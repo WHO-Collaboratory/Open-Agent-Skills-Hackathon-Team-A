@@ -1,0 +1,5 @@
+# Local Claude Code link (created by setup.cmd / setup.sh)
+.claude/
+
+# Agent test runs (git worktrees on local branches; not for main or PRs)
+runs/
