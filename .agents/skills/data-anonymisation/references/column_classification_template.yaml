@@ -1,0 +1,23 @@
+# Column classification for data-anonymisation (instructions step 1).
+# The agent fills it in from the run config, the dictionary and the data, and
+# shows it to the user. scripts/anonymise.py runs only after the user confirms.
+# Saved as <out root>/data-anonymisation/column_classification.yaml.
+# Contains column names only: never data values.
+
+confirmed_by_user: false        # set to true only after the user has confirmed
+sharing_level: internal         # internal | external
+k: 5
+
+# table name (sheet) -> list of columns
+drop: {}                        # direct identifiers that are not link keys, and free text
+link_keys: {}                   # replaced by HMAC codes, consistent across tables
+record_ids_pseudonymise: {}     # IDs that encode a person, place or date
+record_ids_keep: {}             # IDs that carry no meaning
+quasi_identifiers: {}           # kept at internal; generalised at external
+k_groups: {}                    # quasi-identifiers checked together for k-anonymity
+
+# links to verify before and after: [from_table, from_column, to_table, to_column]
+links: []
+
+# sheet holding the data dictionary, if any: its descriptions of pseudonymised columns are marked
+dictionary_sheet: null
