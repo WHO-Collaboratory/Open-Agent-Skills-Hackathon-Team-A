@@ -145,8 +145,9 @@ who_div <- c("#A00016", "#D9777D", "#D6DAE5", "#53ABD0", "#0F2D5B")
 Apply the colours consistently:
 
 - **Confirmed cases** are always WHO blue. **Suspected cases** are always
-  orange `#F4A81D`. **Deaths** are always in the red family. **Contacts** use
-  blue_light (listed) and blue (followed).
+  orange `#F4A81D`. **Deaths** are always in the red family. In every stacked
+  "done / not done" bar (alerts validated, tests positive, contacts followed),
+  the "done" part is WHO blue at the bottom and the remainder is light on top.
 - Show the same metric in the same colour in every chart, map and value box.
 - Never use red/green as the only way to tell values apart. Pair colour with
   a label, position or symbol.
@@ -365,7 +366,12 @@ them silently omitted.
 - Every figure uses `theme_sitrep()` and the `who` palette. Confirmed,
   suspected and deaths keep the same colours throughout.
 - Axis titles are consistent, and every epicurve states its date type.
-- Numbers agree across the value boxes, the summary table and the regional
-  table.
+- Numbers agree across the value boxes, the summary table and both regional
+  tables.
+- The case value boxes count confirmed cases only and carry the "Confirmed
+  cases only" note. Suspected cases appear only as their own table row and
+  epicurve series.
+- The alert-validation, test-positivity and contact follow-up charts are all
+  stacked bars (none dodged) and show their percentage.
 - The "Data notes and gaps" footer lists every indicator that was not
   computed.
