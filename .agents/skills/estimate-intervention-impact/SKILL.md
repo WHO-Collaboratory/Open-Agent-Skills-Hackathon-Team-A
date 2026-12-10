@@ -44,6 +44,15 @@ Saved to `outputs/intervention/`:
 - **`assess_intervention.R`**: Reproducible script generating the outputs from the calibrated fit.
 
 ## Success criteria
+Score each 0 (missing), 1 (partly met) or 2 (fully met), for a total out of 10.
+
+1. **Timing**: checks there is enough data before and after the intervention, and stops or calls the result inconclusive if not.
+2. **Comparison**: compares periods by infection date, allows time for the intervention to take effect and excludes incomplete recent days.
+3. **Effect**: gives transmission before, after and the change, with intervals and the probability of a reduction.
+4. **Other explanations**: checks for changes in testing, case finding or reporting.
+5. **Conclusion**: says plainly whether transmission fell, without claiming the intervention caused it.
+
+### Skill checks (not compared with baseline)
 - All four output files exist and are non-empty.
 - Comparisons use paired posterior draws aligned to **date of infection** and separate well-informed `estimate` days from `estimate based on partial data` days.
 - `intervention_summary.csv` has finite, ordered CrIs and probabilities in [0, 1]; `metadata.json` links to `calibration_dir` and records windows and caveats.

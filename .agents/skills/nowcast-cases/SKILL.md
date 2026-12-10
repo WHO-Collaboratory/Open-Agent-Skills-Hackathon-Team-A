@@ -48,6 +48,14 @@ Saved to `outputs/nowcast/`:
 **Report alongside the files**: engine, date columns, case filter, dropped/missing rows, delay summary & stationarity check, recent observed vs nowcasted counts with intervals, and cache reuse. End the report with an **Assumptions and limitations** section in plain language: each item under Limits below that applies to this run, noting where the data gave reason to doubt it.
 
 ## Success criteria
+Score each 0 (missing), 1 (partly met) or 2 (fully met), for a total out of 8.
+
+1. **Need**: shows that recent counts are incomplete, or says a nowcast isn't needed.
+2. **Adjusted counts**: shows observed and adjusted counts by day, with intervals. Adjusted counts are never below observed ones.
+3. **Uncertainty**: identifies the affected days and shows greater uncertainty for the most recent ones.
+4. **Caveats**: checks whether delays changed and says undetected cases aren't included.
+
+### Skill checks (not compared with baseline)
 - All five output files exist and are non-empty.
 - `metadata.json` records SHA-256 hash, engine, delay-stationarity check, and `converged: true` (or flags failure and stops).
 - `nowcast.csv` has finite, ordered intervals and `truncation_dist.rds` loads cleanly as a `<dist_spec>`.

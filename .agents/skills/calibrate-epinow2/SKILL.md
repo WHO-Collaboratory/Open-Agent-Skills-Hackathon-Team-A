@@ -56,6 +56,15 @@ Saved to `outputs/epinow2/<fit_id>/`:
 **Report alongside the files**: suitability/import check, case filter, date column, window/counts, distribution sources, cache reuse, and diagnostics. End the report with an **Assumptions and limitations** section in plain language: first the defaults taken (`assumptions`), then every item under Limits below that applies to this run, noting where the data gave reason to doubt it (for example a reporting delay that shifted over time). Write the same list to `limitations` in `metadata.json`.
 
 ## Success criteria
+Score each 0 (missing), 1 (partly met) or 2 (fully met), for a total out of 10.
+
+1. **Cases**: excludes ruled-out records, explains how suspected cases are handled, and counts records used and dropped.
+2. **Dates and delays**: justifies the date used, adjusts for reporting delays and counts no delay twice.
+3. **Generation time**: uses a plausible, sourced distribution that includes uncertainty.
+4. **Model checks**: reports convergence or equivalent fit checks, and doesn't present results from a failed model.
+5. **Reproducibility**: re-running from the original data gives the same estimates, within simulation error.
+
+### Skill checks (not compared with baseline)
 - `epinow_fit.rds`, `metadata.json`, and `run_epinow.R` exist and are non-empty.
 - `metadata.json` logs SHA-256 hash, suitability/import check, non-placeholder generation time with source, and passing diagnostics (`converged: true`, isolated divergences warned) — or flags failure and stops.
 - Re-running on unchanged inputs reuses the existing fit without re-running Stan, and a request with different settings adds a new `<fit_id>/` without changing any existing one.
