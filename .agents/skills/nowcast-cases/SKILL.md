@@ -3,8 +3,8 @@ name: nowcast-cases
 description: Adjust recent right-truncated outbreak case counts for reporting or
   confirmation delays (nowcasting) from a cleaned line list or historical snapshots
   using EpiNow2::estimate_truncation() or baselinenowcast. Produces nowcasted counts
-  (for descriptive epi and viz) and a reusable truncation distribution (for
-  calibrate-epinow2 via trunc_opts()).
+  for descriptive epidemiology and visualisation. Not needed for Rt estimation:
+  calibrate-epinow2 handles truncation itself.
 ---
 
 # Nowcast right-truncated cases
@@ -24,7 +24,7 @@ description: Adjust recent right-truncated outbreak case counts for reporting or
 
 ## Instructions
 
-1. **Ingest docs and choose engine.** Check which package(s) are installed and inspect their exact API and defaults. If unspecified, prefer `EpiNow2::estimate_truncation()` when feeding `calibrate-epinow2` (preserves truncation parameter uncertainty), or **ask the user** when both are installed and delays may be non-parametric or time-varying.
+1. **Ingest docs and choose engine.** Check which package(s) are installed and inspect their exact API and defaults. If unspecified, default to `EpiNow2::estimate_truncation()`; use `baselinenowcast` only when the user names it, and log the engine.
 
 2. **Build snapshots or reporting triangle.** Read the data, compute its SHA-256 hash, and apply the case filter (exclude ruled-out records; same default case filter as `calibrate-epinow2` if unspecified). Confirm right-truncation actually exists — if not, **stop and inform the user** that nowcasting is unnecessary.
    - For `estimate_truncation()`: use supplied snapshots or reconstruct retrospective snapshots (`report_date <= snapshot_date`).

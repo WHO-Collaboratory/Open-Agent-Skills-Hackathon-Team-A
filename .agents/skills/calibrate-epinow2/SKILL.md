@@ -11,13 +11,12 @@ description: Calibrate, validate, and cache an EpiNow2 Bayesian transmission mod
 - **Required**:
   - Cleaned line list (`.csv`, `.xlsx`, `.rds`, or `.parquet`) with at least one valid case event date column (e.g. `date_onset`, `date_reporting`).
 - **Optional**:
-  - Case filter, pathogen name or user-supplied distributions (`gt_opts`, `delay_opts`, `trunc_opts`), companion sheets (contacts/exposures) or historical snapshots.
+  - Case filter, pathogen name or user-supplied distributions (`gt_opts`, `delay_opts`, `trunc_opts`), companion sheets (contacts/exposures).
   - Geography column for `regional_epinow()`, intervention date(s) for breakpoints, fitting window (default: most recent **8–12 generation times** if longer), fit id (default: `main`; fits are saved to `outputs/epinow2/<fit_id>/`), and explicit `EpiNow2` option overrides.
 
 ## Tools and resources
 - **Upstream skills**:
-  - `estimate-delays` (`.agents/skills/estimate-delays/SKILL.md`) — estimates uncertain `<dist_spec>` delays via `EpiNow2::estimate_dist()`.
-  - `nowcast-cases` (`.agents/skills/nowcast-cases/SKILL.md`) — estimates right-truncation for `trunc_opts()`.
+  - `estimate-delays` (`.agents/skills/estimate-delays/SKILL.md`) — estimates uncertain `<dist_spec>` delays via `EpiNow2::estimate_dist()`, including the right-truncation delay for `trunc_opts()`.
 - **R packages**:
   - `EpiNow2` (**CRAN binary**; do not install GitHub `main` unless requested). Use `cmdstanr` if working CmdStan is already configured (`!is.null(tryCatch(cmdstanr::cmdstan_version(), error = function(e) NULL))`), else fall back to pre-compiled `rstan` (no C++ toolchain; never install CmdStan silently).
   - I/O & provenance: `data.table` or `dplyr`, `readxl` / `readr`, `jsonlite`, `digest`.
@@ -32,9 +31,7 @@ description: Calibrate, validate, and cache an EpiNow2 Bayesian transmission mod
 
 3. **Resolve epidemiological inputs (default and log).** Use `EpiNow2` defaults for all model, prior, GP, observation, forecast, and Stan options unless overridden or diagnostics require revisiting them. Where the user has not specified a choice below, take the stated default, record it under `assumptions` in `metadata.json`, and list it first in the report; do not stop to ask:
    - **Case inclusion**: Exclude ruled-out records. If unspecified, default to confirmed cases only when the data has a test/confirmation date (suspected records then count as not yet reported, handled by right-truncation on that date); otherwise use all records not ruled out.
-   - **Event date & right-truncation**: Prefer the valid, sufficiently complete date **closest to infection** (e.g. `date_onset` over `date_reporting`); if more than ~20% of included records lack it, fall back to the next date and log the switch; drop and count records missing the chosen date. When right-truncated by a later report/test date or snapshots, reuse or call **`nowcast-cases`**:
-     - *Preferred*: pass raw observed counts + `trunc_opts(dist = readRDS("outputs/nowcast/truncation_dist.rds"))`.
-     - *If delays are strongly time-varying or only nowcasted counts exist*: warn that fitting to point estimates drops nowcasting uncertainty and **ask** how to proceed.
+   - **Event date & right-truncation**: Prefer the valid, sufficiently complete date **closest to infection** (e.g. `date_onset` over `date_reporting`); if more than ~20% of included records lack it, fall back to the next date and log the switch; drop and count records missing the chosen date. When recent counts are right-truncated (the chosen date precedes the date a record becomes countable: report date, or test date for confirmed-only), reuse or call **`estimate-delays`** for that delay (e.g. `onset_to_report`, `onset_to_test`) and pass raw observed counts + `trunc_opts(dist = readRDS("outputs/delays/<delay_name>/dist_spec.rds"))`. Never fit to nowcasted point estimates, which drops nowcasting uncertainty. If that delay looks strongly time-varying, proceed and flag it in `assumptions`.
    - **Generation time (`gt_opts`)**: **Never silently use `Fixed(1)`.** Use a user-supplied distribution, call `estimate-delays` on contact/transmission pairs if available, or for a known pathogen check `epiparameter` → web search (exact citation/DOI/URL). Log the source and flag a literature-sourced value for human review. **Stop** only if none of these yields a generation time.
    - **Delays (`delay_opts`)**: Cover only **infection to chosen event date** (never double-count a delay in `trunc_opts()`). Reuse or call **`estimate-delays`** when estimating from data (incubation only for `date_onset`; incubation + onset-to-event for later dates). If incubation is unavailable, proceed without it, record `rt_reference: "onset"` in `metadata.json`, and state that $R_t$ is indexed by onset date, not infection date.
    - **Fitting window**: Default to the most recent **8–12 generation times** if longer (use full series if shorter, flagging <~3 generation times; extend earlier for full-outbreak trajectories or earlier interventions; log the choice).
@@ -52,7 +49,7 @@ description: Calibrate, validate, and cache an EpiNow2 Bayesian transmission mod
 ## Outputs
 Saved to `outputs/epinow2/<fit_id>/`:
 - **`epinow_fit.rds`**: Serialised `epinow` / `regional_epinow` object.
-- **`metadata.json`**: `engine: "epinow2"`, `fit_id`, forecast horizon, input path + SHA-256 hash, case filter, date column, full & fitting date ranges (with window rationale), counts, import/suitability check, package/backend versions, `seed`, `reused_cached_fit`, `stratified`, distribution specs & sources (`outputs/delays/`, `outputs/nowcast/`, user, or citation), non-default options, `assumptions`, MCMC diagnostics, `converged`.
+- **`metadata.json`**: `engine: "epinow2"`, `fit_id`, forecast horizon, input path + SHA-256 hash, case filter, date column, full & fitting date ranges (with window rationale), counts, import/suitability check, package/backend versions, `seed`, `reused_cached_fit`, `stratified`, distribution specs & sources (`outputs/delays/`, user, or citation), non-default options, `assumptions`, MCMC diagnostics, `converged`.
 - **`run_epinow.R`**: Reproducible script.
 
 **Report alongside the files**: suitability/import check, case filter, date column, window/counts, distribution sources, cache reuse, and diagnostics.
