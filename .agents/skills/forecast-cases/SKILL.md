@@ -12,7 +12,7 @@ description: Project short- to medium-term outbreak trajectories (daily and week
 - **Required**:
   - Cleaned line list (`.csv`, `.xlsx`, `.rds`, or `.parquet`) **or** calibrated fit directory (`outputs/epinow2/<fit_id>/`).
 - **Optional**:
-  - Forecast horizon (days or generation times), future Rt setting (`rt_opts(future = ...)`), population size (`pop`) for susceptible depletion, explicit Rt scenarios (`forecast_infections()` / `simulate_infections()`), optional secondary outcomes (`estimate_secondary()` / `forecast_secondary()`), fit directory to use, stratification (`region`), output directory (default: `outputs/forecast/`).
+  - Forecast horizon (days or generation times), future Rt setting (`rt_opts(future = ...)`), population size (`pop`) for susceptible depletion, explicit Rt scenarios (`forecast_infections()` / `simulate_infections()`), fit directory to use, stratification (`region`), output directory (default: `outputs/forecast/`).
 
 ## Tools and resources
 - **Upstream calibration skill**: `calibrate-epinow2` (`.agents/skills/calibrate-epinow2/SKILL.md`) — `epinow()` with `forecast_opts()`, plus `forecast_infections()` / `simulate_infections()` to extend or simulate scenarios from an existing fit without refitting Stan.
@@ -20,10 +20,10 @@ description: Project short- to medium-term outbreak trajectories (daily and week
 
 ## Instructions
 
-1. **Inspect forecasting docs and set user-specific choices.** Check the installed package's forecasting API and keep package defaults unless overridden. Express the **horizon** in mean generation times, using the generation time resolved by `calibrate-epinow2`. Where the user gave no number, default to three mean generation times, rounded up to whole weeks. Treat forecasts beyond about two generation times as low reliability: past that point most projected cases come from infections that have not happened yet, so they rest on the future-Rt assumption. Warn when a requested horizon goes beyond that. Leave susceptible depletion (`pop`) off unless a population size is supplied. Log all of these in `metadata.json`.
+1. **Inspect forecasting docs and set user-specific choices.** Check the installed package's forecasting API and keep package defaults unless overridden. Express the **horizon** in mean generation times, using the generation time resolved by `calibrate-epinow2`. Where the user gave no number, default to two mean generation times, rounded up to whole weeks. Treat forecasts beyond about two generation times as low reliability: beyond that point compounding of the future-Rt assumption across generations dominates the projection. Warn when a requested horizon goes beyond that. Leave susceptible depletion (`pop`) off unless a population size is supplied. Log all of these in `metadata.json`.
 
 2. **Obtain a calibrated fit covering the horizon.**
-   - Reuse a matching fit from `outputs/epinow2/*/` if it already covers the requested horizon and `future`/`pop` settings.
+   - Reuse a matching fit from `outputs/epinow2/*/` if it already covers the requested horizon and `future`/`pop` settings (if the reused fit has a longer horizon than requested, slice extracted outputs and totals to the requested horizon).
    - If an `EpiNow2` fit exists with a shorter horizon (or for scenarios), use `forecast_infections()` if applicable without refitting Stan; otherwise call `calibrate-epinow2` with the requested `forecast_opts(horizon = ...)` (other options at defaults). Stop if calibration fails.
 
 3. **Extract daily trajectories and draw-aggregated totals.** Extract (overall, or per `region` × `scenario`) via the package's prediction/sample API:

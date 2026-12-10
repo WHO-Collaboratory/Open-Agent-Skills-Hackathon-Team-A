@@ -17,8 +17,8 @@ description: Adjust recent right-truncated outbreak case counts for reporting or
 
 ## Tools and resources
 - **R packages**:
-  - `EpiNow2` (CRAN binary; `cmdstanr` if CmdStan is configured, else pre-compiled `rstan`; returns an uncertain parametric `<dist_spec>` for `trunc_opts()`).
-  - `baselinenowcast` (pure R, on CRAN, no toolchain; returns predictive nowcasts and an empirical delay PMF usable as `NonParametric(pmf)` in `trunc_opts()`).
+  - `EpiNow2` (CRAN binary; `cmdstanr` if CmdStan is configured, else pre-compiled `rstan`; returns an uncertain parametric `<dist_spec>`).
+  - `baselinenowcast` (pure R, on CRAN, no toolchain; returns predictive nowcasts and an empirical delay PMF as `NonParametric(pmf)`).
   - I/O & provenance: `data.table` or `dplyr`, `readxl` / `readr`, `jsonlite`, `digest`.
 - **Docs to inspect first**: Installed package exports, help pages (`?EpiNow2::estimate_truncation`, `?EpiNow2::trunc_opts`, `baselinenowcast` docs), and online vignettes if not bundled locally.
 
@@ -40,7 +40,7 @@ description: Adjust recent right-truncated outbreak case counts for reporting or
 ## Outputs
 Saved to `outputs/nowcast/`:
 - **`nowcast.csv`**: `region`, `date`, `observed_confirm`, `median`, `mean`, `lower_90`, `lower_50`, `upper_50`, `upper_90`, `is_nowcast_window`.
-- **`truncation_dist.rds`**: `EpiNow2`-compatible `<dist_spec>` for `trunc_opts()`.
+- **`truncation_dist.rds`**: Fitted `EpiNow2`-compatible `<dist_spec>` of the reporting-truncation delay.
 - **`truncation_fit.rds`**: Full fitted object (plus `nowcast_draws.rds` when exported).
 - **`metadata.json`**: Input path + SHA-256 hash, columns, case filter, target date, engine, package versions, `seed`, `reused_cached_fit`, time-varying delay check, `dist_has_uncertainty`, diagnostics, `converged`.
 - **`run_nowcast.R`**: Reproducible script.
@@ -50,7 +50,7 @@ Saved to `outputs/nowcast/`:
 ## Success criteria
 - All five output files exist and are non-empty.
 - `metadata.json` records SHA-256 hash, engine, delay-stationarity check, and `converged: true` (or flags failure and stops).
-- `nowcast.csv` has finite, ordered intervals and `truncation_dist.rds` loads cleanly for `trunc_opts()`.
+- `nowcast.csv` has finite, ordered intervals and `truncation_dist.rds` loads cleanly as a `<dist_spec>`.
 - Re-running on unchanged inputs reuses cached outputs without refitting.
 
 ## Limitations and human review

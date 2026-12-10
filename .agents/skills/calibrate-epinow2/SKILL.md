@@ -12,20 +12,20 @@ description: Calibrate, validate, and cache an EpiNow2 Bayesian transmission mod
   - Cleaned line list (`.csv`, `.xlsx`, `.rds`, or `.parquet`) with at least one valid case event date column (e.g. `date_onset`, `date_reporting`).
 - **Optional**:
   - Case filter, pathogen name or user-supplied distributions (`gt_opts`, `delay_opts`, `trunc_opts`), companion sheets (contacts/exposures).
-  - Geography column for `regional_epinow()`, intervention date(s) for breakpoints, fitting window (default: most recent **8–12 generation times** if longer), fit id (default: `main`; fits are saved to `outputs/epinow2/<fit_id>/`), and explicit `EpiNow2` option overrides.
+  - Geography column for `regional_epinow()`, intervention date(s) for breakpoints, fitting window (default: most recent **8–12 generation times** if longer), fit id (default: `main` for the first fit, else a descriptive id; fits are saved to `outputs/epinow2/<fit_id>/`), and explicit `EpiNow2` option overrides.
 
 ## Tools and resources
 - **Upstream skills**:
   - `estimate-delays` (`.agents/skills/estimate-delays/SKILL.md`) — estimates uncertain `<dist_spec>` delays via `EpiNow2::estimate_dist()`, including the right-truncation delay for `trunc_opts()`.
 - **R packages**:
-  - `EpiNow2` (**CRAN binary**; do not install GitHub `main` unless requested). Use `cmdstanr` if working CmdStan is already configured (`!is.null(tryCatch(cmdstanr::cmdstan_version(), error = function(e) NULL))`), else fall back to pre-compiled `rstan` (no C++ toolchain; never install CmdStan silently).
+  - `EpiNow2` (**CRAN binary** — install with `type = "binary"` on macOS/Windows if missing; do not silently update an already-working install or install GitHub `main` unless requested). Use `cmdstanr` if working CmdStan is already configured (`!is.null(tryCatch(cmdstanr::cmdstan_version(), error = function(e) NULL))`), else fall back to pre-compiled `rstan` (no C++ toolchain; never install CmdStan silently).
   - I/O & provenance: `data.table` or `dplyr`, `readxl` / `readr`, `jsonlite`, `digest`.
   - Optional known-pathogen lookup: `epiparameter`, falling back to web search for peer-reviewed/authoritative sources.
 - **Docs to inspect first**: Installed `EpiNow2` version, exports, and `?` help pages (`epinow`, `regional_epinow`, `*_opts()`, `add_breakpoints`, `fill_missing`), plus online workflow/model articles at `https://epiforecasts.io/EpiNow2/` (which cover assumptions and suitability and may not be bundled locally).
 
 ## Instructions
 
-1. **Ingest EpiNow2 docs first.** Check `packageVersion("EpiNow2")`, current function signatures, defaults, and online `estimate_infections_workflow` / model docs. Match the installed version's exact API without upgrading to `main`. Do this once per session: skip it when another skill has already checked the same installed version.
+1. **Ingest EpiNow2 docs first.** Check `packageVersion("EpiNow2")`, current function signatures, defaults, and online `estimate_infections_workflow` / model docs. If `estimate_dist()` is missing in an older install and delays need estimating from data, **stop and ask** before updating to the latest CRAN binary; otherwise match the installed version's exact API without upgrading. Do this once per session: skip it when another skill has already checked the same installed version.
 
 2. **Inspect data and check suitability.** Read the line list (and any companion sheets), compute its SHA-256 hash, and check suitability against `EpiNow2`'s documented assumptions — especially that cases reflect **sustained local transmission in a closed population** rather than import dominance, with usable dates and sufficient counts. **Stop and ask** if suitability appears violated.
 
@@ -38,19 +38,19 @@ description: Calibrate, validate, and cache an EpiNow2 Bayesian transmission mod
    - **Scope**: Overall (`epinow()`) by default; use `regional_epinow()` or `add_breakpoints()` + `rt_opts(use_breakpoints = TRUE)` only when requested.
    - **Delays in one call**: work out every delay this fit needs (generation time, incubation, truncation delay) before calling `estimate-delays`, and request them together.
 
-4. **Reuse a cached fit that covers the request.** Read every `outputs/epinow2/*/metadata.json`. Reuse a fit **only if** SHA-256 hash, case filter, date column, stratification, breakpoints, distributions, and options match, `converged == true`, and its fitting window and forecast horizon cover the requested ones (longer is fine). Otherwise fit into a new directory and leave existing ones untouched: `main` for the first fit, then a descriptive id such as `breakpoint-2026-12-02` or `horizon-42`. If neither delays nor a fit are cached, tell the user what will run before starting: up to three delay fits (generation time, incubation, truncation delay), then one `epinow()` fit.
+4. **Reuse a cached fit that covers the request.** Read every `outputs/epinow2/*/metadata.json`. Reuse a fit **only if** SHA-256 hash, case filter, date column, stratification, breakpoints, distributions, and options match, `converged == true`, its fitting window has the **same end date** and an equal or earlier start date, and its forecast horizon is at least as long as requested. If multiple fits qualify, prefer `main`, else the closest-matching window and horizon. Otherwise fit into a new directory and leave existing ones untouched: `main` for the first fit, then a descriptive id such as `breakpoint-2026-12-02` or `horizon-42`. If neither delays nor a fit are cached, tell the user what will run before starting: up to three delay fits (generation time, incubation, truncation delay), then one `epinow()` fit.
 
 5. **Calibrate.** Aggregate to daily `date` + `confirm` (plus `region` if stratified) with explicit zeros (`fill_missing(..., missing_dates = "zero")`). Save and run `run_epinow.R` with an explicit integer `seed`, up to 4 cores, `cmdstanr` if configured else `rstan`, and package defaults for unspecified arguments. Save `epinow_fit.rds`.
 
 6. **Validate diagnostics and write metadata.** Extract `max_rhat`, `min_ess_bulk`, `min_ess_tail`, `divergences`, `max_treedepth_hits`, and runtime from `fit$fit` (per region if stratified):
    - *Warn and proceed*: isolated divergences (≤ 1% of post-warmup draws) with max R-hat ≤ 1.05 and adequate ESS.
-   - *Fail and stop*: max R-hat > 1.05, low ESS (<400 total or <100/chain), or divergences > 1%. Retry once with a higher `adapt_delta` (logged as a non-default option); if it still fails, report exact values and stop. Never pass an unconverged fit downstream.
+   - *Fail and stop*: max R-hat > 1.05, low ESS (<400 total or <100/chain), or divergences > 1%. Retry once with a higher `adapt_delta` for divergences, or more iterations if only ESS/R-hat failed (logged as a non-default option); if it still fails, report exact values and stop. Never pass an unconverged fit downstream.
    - Write `metadata.json`.
 
 ## Outputs
 Saved to `outputs/epinow2/<fit_id>/`:
 - **`epinow_fit.rds`**: Serialised `epinow` / `regional_epinow` object.
-- **`metadata.json`**: `engine: "epinow2"`, `fit_id`, forecast horizon, input path + SHA-256 hash, case filter, date column, full & fitting date ranges (with window rationale), counts, import/suitability check, package/backend versions, `seed`, `reused_cached_fit`, `stratified`, distribution specs & sources (`outputs/delays/`, user, or citation), non-default options, `assumptions`, MCMC diagnostics, `converged`.
+- **`metadata.json`**: `fit_id`, forecast horizon, input path + SHA-256 hash, case filter, date column, full & fitting date ranges (with window rationale), counts, import/suitability check, package/backend versions, `seed`, `stratified`, distribution specs & sources (`outputs/delays/`, user, or citation), non-default options, `assumptions`, MCMC diagnostics, `converged`.
 - **`run_epinow.R`**: Reproducible script.
 
 **Report alongside the files**: suitability/import check, case filter, date column, window/counts, distribution sources, cache reuse, and diagnostics.

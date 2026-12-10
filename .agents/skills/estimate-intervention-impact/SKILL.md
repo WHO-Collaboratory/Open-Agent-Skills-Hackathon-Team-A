@@ -30,7 +30,7 @@ description: Assess whether a past outbreak intervention reduced transmission (a
    - Smooth posterior pre/post comparison only; add a breakpoint model or counterfactual projection only when requested.
 
 3. **Compute paired posterior comparisons by date of infection.**
-   - Align all comparisons to **date of infection** (never raw report date).
+   - Read `rt_reference` from the calibration `metadata.json` and align comparisons to **date of infection** (never raw report date). If `rt_reference == "onset"` (no incubation delay was fitted), do not claim infection-date alignment: warn prominently that pre/post windows around `intervention_date` are shifted by one incubation period and record `rt_reference` in `metadata.json`.
    - From paired posterior draws (preserving cross-date correlation), compute R_pre, R_post, r_pre, r_post, absolute change R_post − R_pre, relative % change (R_post − R_pre) / R_pre, P(R_post < R_pre), and P(R_post < 1).
    - Extract the breakpoint/step-change posterior if fitted, and if requested project a counterfactual holding R_pre constant from `intervention_date` (`forecast_infections()` / `simulate_infections()`) to estimate infections averted with CrIs.
 
@@ -40,7 +40,7 @@ description: Assess whether a past outbreak intervention reduced transmission (a
 Saved to `outputs/intervention/`:
 - **`intervention_summary.csv`**: `region`, `intervention_date`, `intervention_label`, `pre_window`, `post_window`, `measure` (`R_pre`, `R_post`, `delta_R`, `rel_change_pct`, `prob_reduced`, `prob_post_below_1`, `growth_rate_pre`, `growth_rate_post`, plus optional `breakpoint_effect`, `infections_averted`), `median`, `mean`, `sd`, `lower_90`, `lower_50`, `lower_20`, `upper_20`, `upper_50`, `upper_90`, `unit`, `notes`.
 - **`intervention_timeseries.csv`**: Daily infection-date Rt, r, and infections (plus optional counterfactual) annotated with `period` (`pre`, `buffer`, `post`, `partial_data`) and `intervention_date`.
-- **`metadata.json`**: Links to `calibration_dir`, plus `intervention_dates`, windows, breakpoint/counterfactual flags, `reused_cached_fit`, and surveillance-shift notes.
+- **`metadata.json`**: Links to `calibration_dir`, plus `rt_reference`, `intervention_dates`, windows, breakpoint/counterfactual flags, `reused_cached_fit`, and surveillance-shift notes.
 - **`assess_intervention.R`**: Reproducible script generating the outputs from the calibrated fit.
 
 ## Success criteria
