@@ -1,7 +1,7 @@
 ---
 name: estimate-intervention-impact
 description: Assess whether a past outbreak intervention reduced transmission (and by
-  how much) from a cleaned line list or calibrated EpiNow2/epinowcast fit. Compares
+  how much) from a cleaned line list or calibrated EpiNow2 fit. Compares
   pre- and post-intervention transmission by date of infection using paired posterior
   draws, with optional breakpoint models and counterfactual projections.
 ---
@@ -10,20 +10,20 @@ description: Assess whether a past outbreak intervention reduced transmission (a
 
 ## Inputs
 - **Required**:
-  - Cleaned line list (`.csv`, `.xlsx`, `.rds`, or `.parquet`) **or** calibrated fit directory (`outputs/epinowcast/` or `outputs/epinow2/`).
+  - Cleaned line list (`.csv`, `.xlsx`, `.rds`, or `.parquet`) **or** calibrated fit directory (`outputs/epinow2/`).
   - `intervention_dates` (start date(s), with optional labels such as `"contact tracing started"`).
 - **Optional**:
-  - Pre- and post-intervention infection-date windows (and optional ramp-up buffer), whether to fit an explicit breakpoint / step-change model, whether to run a counterfactual projection (`forecast_infections()` / `simulate_infections()`), preferred backend (`"auto"`, `"epinowcast"`, `"epinow2"`), calibration directory, stratification (`region`), output directory (default: `outputs/intervention/`).
+  - Pre- and post-intervention infection-date windows (and optional ramp-up buffer), whether to fit an explicit breakpoint / step-change model, whether to run a counterfactual projection (`forecast_infections()` / `simulate_infections()`), calibration directory, stratification (`region`), output directory (default: `outputs/intervention/`).
 
 ## Tools and resources
-- **Upstream calibration skills**: `calibrate-epinowcast` and `calibrate-epinow2` (same routing and fallback rules as `estimate-transmission`).
-- **R packages**: Installed `EpiNow2` or `epinowcast` (inspect current summary, sample, breakpoint, and `forecast_infections()` / `simulate_infections()` docs at runtime; use package defaults unless overridden), `data.table` or `dplyr`, `readr`, `jsonlite`.
+- **Upstream calibration skill**: `calibrate-epinow2` (`.agents/skills/calibrate-epinow2/SKILL.md`).
+- **R packages**: Installed `EpiNow2` (inspect current summary, sample, breakpoint, and `forecast_infections()` / `simulate_infections()` docs at runtime; use package defaults unless overridden), `data.table` or `dplyr`, `readr`, `jsonlite`.
 
 ## Instructions
 
 1. **Check timing coverage and obtain a calibrated fit.**
    - Verify the series covers enough **infection-date** time before `intervention_date` (at least ~3–4 generation times) and after it once incubation/reporting delays are accounted for. **Stop and warn** if the intervention is too recent to observe post-intervention infections through reporting delays.
-   - Reuse a matching calibrated fit whose fitting window covers the required pre- and post-intervention periods; otherwise invoke `calibrate-epinowcast` (only if right-truncated and CmdStan works) or `calibrate-epinow2` (default / fallback on technical failure), including breakpoints if requested. Stop if calibration fails to produce a usable fit.
+   - Reuse a matching calibrated fit whose fitting window covers the required pre- and post-intervention periods; otherwise call `calibrate-epinow2`, including breakpoints if requested. Stop if calibration fails to produce a usable fit.
 
 2. **Confirm analysis choices (default-or-ask).** Use package defaults for model options and CrIs; **ask** if ambiguous on:
    - Exact pre- and post-intervention infection-date windows (and whether to exclude an initial ramp-up buffer or uncertain `estimate based on partial data` tail days).
@@ -40,7 +40,7 @@ description: Assess whether a past outbreak intervention reduced transmission (a
 Saved to `outputs/intervention/`:
 - **`intervention_summary.csv`**: `region`, `intervention_date`, `intervention_label`, `pre_window`, `post_window`, `measure` (`R_pre`, `R_post`, `delta_R`, `rel_change_pct`, `prob_reduced`, `prob_post_below_1`, `growth_rate_pre`, `growth_rate_post`, plus optional `breakpoint_effect`, `infections_averted`), `median`, `mean`, `sd`, `lower_90`, `lower_50`, `lower_20`, `upper_20`, `upper_50`, `upper_90`, `unit`, `notes`.
 - **`intervention_timeseries.csv`**: Daily infection-date $R_t$, $r_t$, and infections (plus optional counterfactual) annotated with `period` (`pre`, `buffer`, `post`, `partial_data`) and `intervention_date`.
-- **`metadata.json`**: Links to `calibration_dir` and `calibration_engine`, plus `intervention_dates`, windows, breakpoint/counterfactual flags, `reused_cached_fit`, and surveillance-shift notes.
+- **`metadata.json`**: Links to `calibration_dir`, plus `intervention_dates`, windows, breakpoint/counterfactual flags, `reused_cached_fit`, and surveillance-shift notes.
 - **`assess_intervention.R`**: Reproducible script generating the outputs from the calibrated fit.
 
 ## Success criteria
