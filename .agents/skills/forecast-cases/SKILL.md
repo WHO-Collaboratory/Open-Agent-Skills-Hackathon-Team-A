@@ -10,9 +10,9 @@ description: Project short- to medium-term outbreak trajectories (daily and week
 
 ## Inputs
 - **Required**:
-  - Cleaned line list (`.csv`, `.xlsx`, `.rds`, or `.parquet`) **or** calibrated fit directory (`outputs/epinow2/`).
+  - Cleaned line list (`.csv`, `.xlsx`, `.rds`, or `.parquet`) **or** calibrated fit directory (`outputs/epinow2/<fit_id>/`).
 - **Optional**:
-  - Forecast horizon in days, future $R_t$ setting (`rt_opts(future = ...)`), population size (`pop`) for susceptible depletion, explicit $R_t$ scenarios (`forecast_infections()` / `simulate_infections()`), optional secondary outcomes (`estimate_secondary()` / `forecast_secondary()`), calibration directory, stratification (`region`), output directory (default: `outputs/forecast/`).
+  - Forecast horizon in days, future $R_t$ setting (`rt_opts(future = ...)`), population size (`pop`) for susceptible depletion, explicit $R_t$ scenarios (`forecast_infections()` / `simulate_infections()`), optional secondary outcomes (`estimate_secondary()` / `forecast_secondary()`), fit directory to use, stratification (`region`), output directory (default: `outputs/forecast/`).
 
 ## Tools and resources
 - **Upstream calibration skill**: `calibrate-epinow2` (`.agents/skills/calibrate-epinow2/SKILL.md`) — `epinow()` with `forecast_opts()`, plus `forecast_infections()` / `simulate_infections()` to extend or simulate scenarios from an existing fit without refitting Stan.
@@ -23,7 +23,7 @@ description: Project short- to medium-term outbreak trajectories (daily and week
 1. **Inspect forecasting docs and confirm user-specific choices.** Check the installed package's forecasting API and keep package defaults unless overridden. Confirm only what the package cannot infer: exact **horizon** if the user asked for *"coming weeks"* without a number (warn that reliability degrades beyond ~2–4 weeks), and whether to include susceptible depletion (`pop`) if population size is known and cumulative attack rate is non-negligible.
 
 2. **Obtain a calibrated fit covering the horizon.**
-   - Reuse a matching fit from `outputs/epinow2/` if it already covers the requested horizon and `future`/`pop` settings.
+   - Reuse a matching fit from `outputs/epinow2/*/` if it already covers the requested horizon and `future`/`pop` settings.
    - If an `EpiNow2` fit exists with a shorter horizon (or for scenarios), use `forecast_infections()` if applicable without refitting Stan; otherwise call `calibrate-epinow2` with the requested `forecast_opts(horizon = ...)` (other options at defaults). Stop if calibration fails.
 
 3. **Extract daily trajectories and draw-aggregated totals.** Extract (overall, or per `region` × `scenario`) via the package's prediction/sample API:

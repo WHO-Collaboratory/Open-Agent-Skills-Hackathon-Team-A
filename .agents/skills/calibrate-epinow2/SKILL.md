@@ -12,7 +12,7 @@ description: Calibrate, validate, and cache an EpiNow2 Bayesian transmission mod
   - Cleaned line list (`.csv`, `.xlsx`, `.rds`, or `.parquet`) with at least one valid case event date column (e.g. `date_onset`, `date_reporting`).
 - **Optional**:
   - Case filter, pathogen name or user-supplied distributions (`gt_opts`, `delay_opts`, `trunc_opts`), companion sheets (contacts/exposures) or historical snapshots.
-  - Geography column for `regional_epinow()`, intervention date(s) for breakpoints, fitting window (default: most recent **8–12 generation times** if longer), calibration directory (default: `outputs/epinow2/`), and explicit `EpiNow2` option overrides.
+  - Geography column for `regional_epinow()`, intervention date(s) for breakpoints, fitting window (default: most recent **8–12 generation times** if longer), fit id (default: `main`; fits are saved to `outputs/epinow2/<fit_id>/`), and explicit `EpiNow2` option overrides.
 
 ## Tools and resources
 - **Upstream skills**:
@@ -40,7 +40,7 @@ description: Calibrate, validate, and cache an EpiNow2 Bayesian transmission mod
    - **Fitting window**: Default to the most recent **8–12 generation times** if longer (use full series if shorter, flagging <~3 generation times; extend earlier for full-outbreak trajectories or earlier interventions; confirm if ambiguous).
    - **Scope**: Overall (`epinow()`) by default; use `regional_epinow()` or `add_breakpoints()` + `rt_opts(use_breakpoints = TRUE)` only when requested.
 
-4. **Reuse cached fit if valid.** Check `outputs/epinow2/` for `epinow_fit.rds` and `metadata.json`. Reuse **only if** SHA-256 hash, case filter, date column, fitting window, case count, stratification, breakpoints, distributions, and options match and `converged == true`. If stale or unconverged, explain differences and refit (ask before overwriting a preserved run).
+4. **Reuse a cached fit that covers the request.** Read every `outputs/epinow2/*/metadata.json`. Reuse a fit **only if** SHA-256 hash, case filter, date column, stratification, breakpoints, distributions, and options match, `converged == true`, and its fitting window and forecast horizon cover the requested ones (longer is fine). Otherwise fit into a new directory and leave existing ones untouched: `main` for the first fit, then a descriptive id such as `breakpoint-2026-12-02` or `horizon-42`.
 
 5. **Calibrate.** Aggregate to daily `date` + `confirm` (plus `region` if stratified) with explicit zeros (`fill_missing(..., missing_dates = "zero")`). Save and run `run_epinow.R` with an explicit integer `seed`, up to 4 cores, `cmdstanr` if configured else `rstan`, and package defaults for unspecified arguments. Save `epinow_fit.rds`.
 
@@ -50,9 +50,9 @@ description: Calibrate, validate, and cache an EpiNow2 Bayesian transmission mod
    - Write `metadata.json`.
 
 ## Outputs
-Saved to `outputs/epinow2/`:
+Saved to `outputs/epinow2/<fit_id>/`:
 - **`epinow_fit.rds`**: Serialised `epinow` / `regional_epinow` object.
-- **`metadata.json`**: `engine: "epinow2"`, input path + SHA-256 hash, case filter, date column, full & fitting date ranges (with window rationale), counts, import/suitability check, package/backend versions, `seed`, `reused_cached_fit`, `stratified`, distribution specs & sources (`outputs/delays/`, `outputs/nowcast/`, user, or citation), non-default options, MCMC diagnostics, `converged`.
+- **`metadata.json`**: `engine: "epinow2"`, `fit_id`, forecast horizon, input path + SHA-256 hash, case filter, date column, full & fitting date ranges (with window rationale), counts, import/suitability check, package/backend versions, `seed`, `reused_cached_fit`, `stratified`, distribution specs & sources (`outputs/delays/`, `outputs/nowcast/`, user, or citation), non-default options, MCMC diagnostics, `converged`.
 - **`run_epinow.R`**: Reproducible script.
 
 **Report alongside the files**: suitability/import check, case filter, date column, window/counts, distribution sources, cache reuse, and diagnostics.
@@ -60,7 +60,7 @@ Saved to `outputs/epinow2/`:
 ## Success criteria
 - `epinow_fit.rds`, `metadata.json`, and `run_epinow.R` exist and are non-empty.
 - `metadata.json` logs SHA-256 hash, suitability/import check, non-placeholder generation time with source, and passing diagnostics (`converged: true`, isolated divergences warned) — or flags failure and stops.
-- Re-running on unchanged inputs reuses `epinow_fit.rds` without re-running Stan.
+- Re-running on unchanged inputs reuses the existing fit without re-running Stan, and a request with different settings adds a new `<fit_id>/` without changing any existing one.
 - `run_epinow.R` runs cleanly on installed CRAN `EpiNow2` without deprecated calls.
 
 ## Limitations and human review

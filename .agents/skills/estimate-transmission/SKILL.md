@@ -10,9 +10,9 @@ description: Estimate outbreak transmission dynamics (Rt, growth rate, doubling/
 
 ## Inputs
 - **Required**:
-  - Cleaned line list (`.csv`, `.xlsx`, `.rds`, or `.parquet`) **or** calibrated fit directory (`outputs/epinow2/`).
+  - Cleaned line list (`.csv`, `.xlsx`, `.rds`, or `.parquet`) **or** calibrated fit directory (`outputs/epinow2/<fit_id>/`).
 - **Optional**:
-  - Target snapshot date (default: latest observation date), calibration directory, output directory (default: `outputs/transmission/`).
+  - Target snapshot date (default: latest observation date), fit directory to use, output directory (default: `outputs/transmission/`).
   - `intervention_dates` (with optional labels) — context only: forwarded to calibration if a breakpoint is requested and saved in `metadata.json` for plot annotation (use `estimate-intervention-impact` to evaluate impact).
   - Any calibration preferences to forward (case filter, date columns, distributions, fitting window, stratification, CrIs).
 
@@ -23,7 +23,7 @@ description: Estimate outbreak transmission dynamics (Rt, growth rate, doubling/
 ## Instructions
 
 1. **Obtain a calibrated fit.**
-   - Check `outputs/epinow2/` (or a specified calibration directory) for a matching fit and `metadata.json`; reuse if valid.
+   - Check `outputs/epinow2/*/` (or a specified fit directory) for a fit whose `metadata.json` covers the request; reuse if valid.
    - Otherwise call **`calibrate-epinow2`**, forwarding any `intervention_dates` and preferences. Stop if no usable fit is produced.
 
 2. **Inspect the package's extraction API.** Check `packageVersion("EpiNow2")` and its exact summary/sample/prediction methods so extraction uses zero deprecated calls.

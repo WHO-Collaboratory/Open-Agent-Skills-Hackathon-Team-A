@@ -10,10 +10,10 @@ description: Assess whether a past outbreak intervention reduced transmission (a
 
 ## Inputs
 - **Required**:
-  - Cleaned line list (`.csv`, `.xlsx`, `.rds`, or `.parquet`) **or** calibrated fit directory (`outputs/epinow2/`).
+  - Cleaned line list (`.csv`, `.xlsx`, `.rds`, or `.parquet`) **or** calibrated fit directory (`outputs/epinow2/<fit_id>/`).
   - `intervention_dates` (start date(s), with optional labels such as `"contact tracing started"`).
 - **Optional**:
-  - Pre- and post-intervention infection-date windows (and optional ramp-up buffer), whether to fit an explicit breakpoint / step-change model, whether to run a counterfactual projection (`forecast_infections()` / `simulate_infections()`), calibration directory, stratification (`region`), output directory (default: `outputs/intervention/`).
+  - Pre- and post-intervention infection-date windows (and optional ramp-up buffer), whether to fit an explicit breakpoint / step-change model, whether to run a counterfactual projection (`forecast_infections()` / `simulate_infections()`), fit directory to use, stratification (`region`), output directory (default: `outputs/intervention/`).
 
 ## Tools and resources
 - **Upstream calibration skill**: `calibrate-epinow2` (`.agents/skills/calibrate-epinow2/SKILL.md`).
@@ -23,7 +23,7 @@ description: Assess whether a past outbreak intervention reduced transmission (a
 
 1. **Check timing coverage and obtain a calibrated fit.**
    - Verify the series covers enough **infection-date** time before `intervention_date` (at least ~3–4 generation times) and after it once incubation/reporting delays are accounted for. **Stop and warn** if the intervention is too recent to observe post-intervention infections through reporting delays.
-   - Reuse a matching calibrated fit whose fitting window covers the required pre- and post-intervention periods; otherwise call `calibrate-epinow2`, including breakpoints if requested. Stop if calibration fails to produce a usable fit.
+   - Reuse a matching calibrated fit from `outputs/epinow2/*/` whose fitting window covers the required pre- and post-intervention periods; otherwise call `calibrate-epinow2`, including breakpoints if requested. Stop if calibration fails to produce a usable fit.
 
 2. **Confirm analysis choices (default-or-ask).** Use package defaults for model options and CrIs; **ask** if ambiguous on:
    - Exact pre- and post-intervention infection-date windows (and whether to exclude an initial ramp-up buffer or uncertain `estimate based on partial data` tail days).
