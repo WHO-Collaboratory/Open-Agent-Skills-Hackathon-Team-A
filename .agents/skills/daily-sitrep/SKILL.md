@@ -82,11 +82,6 @@ so that the relative path resolves. Set the PDF metadata title with
 Locate Quarto with `quarto` on PATH or the RStudio bundle
 (`C:/Program Files/RStudio/resources/app/bin/quarto/bin/quarto.exe`).
 
-As an alternative, if `pagedown` is installed and Chrome or Edge is available,
-you can render to `html` with a print CSS file and call
-`pagedown::chrome_print()` (pass `browser =` the path to Edge if Chrome is
-absent). Use one route per report, not both.
-
 Use white space deliberately:
 
 - Use a 2- to 3-mm gap between blocks and keep body text short.
