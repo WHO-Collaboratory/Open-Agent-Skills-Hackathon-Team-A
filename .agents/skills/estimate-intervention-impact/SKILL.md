@@ -25,9 +25,9 @@ description: Assess whether a past outbreak intervention reduced transmission (a
    - Verify the series covers enough **infection-date** time before `intervention_date` (at least ~3–4 generation times) and after it once incubation/reporting delays are accounted for. **Stop and warn** if the intervention is too recent to observe post-intervention infections through reporting delays.
    - Reuse a matching calibrated fit from `outputs/epinow2/*/` whose fitting window covers the required pre- and post-intervention periods; otherwise call `calibrate-epinow2`, including breakpoints if requested. Stop if calibration fails to produce a usable fit.
 
-2. **Confirm analysis choices (default-or-ask).** Use package defaults for model options and CrIs; **ask** if ambiguous on:
-   - Exact pre- and post-intervention infection-date windows (and whether to exclude an initial ramp-up buffer or uncertain `estimate based on partial data` tail days).
-   - Smooth posterior pre/post comparison alone vs adding an explicit breakpoint model and/or counterfactual projection.
+2. **Set analysis choices (default and log).** Use package defaults for model options and CrIs. Where unspecified, record these defaults in `metadata.json`:
+   - Windows by infection date: pre = the two mean generation times (at least 14 days) before `intervention_date`; buffer = one mean generation time after it; post = from the end of the buffer to the last `estimate` day (excluding `estimate based on partial data`).
+   - Smooth posterior pre/post comparison only; add a breakpoint model or counterfactual projection only when requested.
 
 3. **Compute paired posterior comparisons by date of infection.**
    - Align all comparisons to **date of infection** (never raw report date).

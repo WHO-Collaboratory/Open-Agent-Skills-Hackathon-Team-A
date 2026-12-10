@@ -30,14 +30,14 @@ description: Calibrate, validate, and cache an EpiNow2 Bayesian transmission mod
 
 2. **Inspect data and check suitability.** Read the line list (and any companion sheets), compute its SHA-256 hash, and check suitability against `EpiNow2`'s documented assumptions — especially that cases reflect **sustained local transmission in a closed population** rather than import dominance, with usable dates and sufficient counts. **Stop and ask** if suitability appears violated.
 
-3. **Resolve epidemiological inputs (default-or-ask).** Use `EpiNow2` defaults for all model, prior, GP, observation, forecast, and Stan options unless overridden or diagnostics require revisiting them:
-   - **Case inclusion**: Exclude ruled-out records; **ask** if confirmed vs suspected/probable inclusion is unspecified.
-   - **Event date & right-truncation**: Prefer the valid, sufficiently complete date **closest to infection** (e.g. `date_onset` over `date_reporting`; ask before falling back if missingness is high). When right-truncated by a later report/test date or snapshots, reuse or call **`nowcast-cases`**:
+3. **Resolve epidemiological inputs (default and log).** Use `EpiNow2` defaults for all model, prior, GP, observation, forecast, and Stan options unless overridden or diagnostics require revisiting them. Where the user has not specified a choice below, take the stated default, record it under `assumptions` in `metadata.json`, and list it first in the report; do not stop to ask:
+   - **Case inclusion**: Exclude ruled-out records. If unspecified, default to confirmed cases only when the data has a test/confirmation date (suspected records then count as not yet reported, handled by right-truncation on that date); otherwise use all records not ruled out.
+   - **Event date & right-truncation**: Prefer the valid, sufficiently complete date **closest to infection** (e.g. `date_onset` over `date_reporting`); if more than ~20% of included records lack it, fall back to the next date and log the switch; drop and count records missing the chosen date. When right-truncated by a later report/test date or snapshots, reuse or call **`nowcast-cases`**:
      - *Preferred*: pass raw observed counts + `trunc_opts(dist = readRDS("outputs/nowcast/truncation_dist.rds"))`.
      - *If delays are strongly time-varying or only nowcasted counts exist*: warn that fitting to point estimates drops nowcasting uncertainty and **ask** how to proceed.
-   - **Generation time (`gt_opts`)**: **Never silently use `Fixed(1)`.** Use a user-supplied distribution, call `estimate-delays` on contact/transmission pairs if available, or for a known pathogen check `epiparameter` → web search (exact citation/DOI/URL). **Stop and ask** to confirm if missing, novel, or literature-sourced.
-   - **Delays (`delay_opts`)**: Cover only **infection to chosen event date** (never double-count a delay in `trunc_opts()`). Reuse or call **`estimate-delays`** when estimating from data (incubation only for `date_onset`; incubation + onset-to-event for later dates). If incubation is unavailable, **ask** before modelling timing at symptom onset.
-   - **Fitting window**: Default to the most recent **8–12 generation times** if longer (use full series if shorter, flagging <~3 generation times; extend earlier for full-outbreak trajectories or earlier interventions; confirm if ambiguous).
+   - **Generation time (`gt_opts`)**: **Never silently use `Fixed(1)`.** Use a user-supplied distribution, call `estimate-delays` on contact/transmission pairs if available, or for a known pathogen check `epiparameter` → web search (exact citation/DOI/URL). Log the source and flag a literature-sourced value for human review. **Stop** only if none of these yields a generation time.
+   - **Delays (`delay_opts`)**: Cover only **infection to chosen event date** (never double-count a delay in `trunc_opts()`). Reuse or call **`estimate-delays`** when estimating from data (incubation only for `date_onset`; incubation + onset-to-event for later dates). If incubation is unavailable, proceed without it, record `rt_reference: "onset"` in `metadata.json`, and state that $R_t$ is indexed by onset date, not infection date.
+   - **Fitting window**: Default to the most recent **8–12 generation times** if longer (use full series if shorter, flagging <~3 generation times; extend earlier for full-outbreak trajectories or earlier interventions; log the choice).
    - **Scope**: Overall (`epinow()`) by default; use `regional_epinow()` or `add_breakpoints()` + `rt_opts(use_breakpoints = TRUE)` only when requested.
 
 4. **Reuse a cached fit that covers the request.** Read every `outputs/epinow2/*/metadata.json`. Reuse a fit **only if** SHA-256 hash, case filter, date column, stratification, breakpoints, distributions, and options match, `converged == true`, and its fitting window and forecast horizon cover the requested ones (longer is fine). Otherwise fit into a new directory and leave existing ones untouched: `main` for the first fit, then a descriptive id such as `breakpoint-2026-12-02` or `horizon-42`.
@@ -46,13 +46,13 @@ description: Calibrate, validate, and cache an EpiNow2 Bayesian transmission mod
 
 6. **Validate diagnostics and write metadata.** Extract `max_rhat`, `min_ess_bulk`, `min_ess_tail`, `divergences`, `max_treedepth_hits`, and runtime from `fit$fit` (per region if stratified):
    - *Warn and proceed*: isolated divergences ($\le 1\%$ of post-warmup draws) with $\max(\hat{R}) \le 1.05$ and adequate ESS.
-   - *Fail and stop*: $\max(\hat{R}) > 1.05$, low ESS (<400 total or <100/chain), or divergences $> 1\%$. Report exact values and **ask** before changing defaults; never pass an unconverged fit downstream.
+   - *Fail and stop*: $\max(\hat{R}) > 1.05$, low ESS (<400 total or <100/chain), or divergences $> 1\%$. Retry once with a higher `adapt_delta` (logged as a non-default option); if it still fails, report exact values and stop. Never pass an unconverged fit downstream.
    - Write `metadata.json`.
 
 ## Outputs
 Saved to `outputs/epinow2/<fit_id>/`:
 - **`epinow_fit.rds`**: Serialised `epinow` / `regional_epinow` object.
-- **`metadata.json`**: `engine: "epinow2"`, `fit_id`, forecast horizon, input path + SHA-256 hash, case filter, date column, full & fitting date ranges (with window rationale), counts, import/suitability check, package/backend versions, `seed`, `reused_cached_fit`, `stratified`, distribution specs & sources (`outputs/delays/`, `outputs/nowcast/`, user, or citation), non-default options, MCMC diagnostics, `converged`.
+- **`metadata.json`**: `engine: "epinow2"`, `fit_id`, forecast horizon, input path + SHA-256 hash, case filter, date column, full & fitting date ranges (with window rationale), counts, import/suitability check, package/backend versions, `seed`, `reused_cached_fit`, `stratified`, distribution specs & sources (`outputs/delays/`, `outputs/nowcast/`, user, or citation), non-default options, `assumptions`, MCMC diagnostics, `converged`.
 - **`run_epinow.R`**: Reproducible script.
 
 **Report alongside the files**: suitability/import check, case filter, date column, window/counts, distribution sources, cache reuse, and diagnostics.

@@ -20,7 +20,7 @@ description: Project short- to medium-term outbreak trajectories (daily and week
 
 ## Instructions
 
-1. **Inspect forecasting docs and confirm user-specific choices.** Check the installed package's forecasting API and keep package defaults unless overridden. Confirm only what the package cannot infer: exact **horizon** if the user asked for *"coming weeks"* without a number (warn that reliability degrades beyond ~2–4 weeks), and whether to include susceptible depletion (`pop`) if population size is known and cumulative attack rate is non-negligible.
+1. **Inspect forecasting docs and set user-specific choices.** Check the installed package's forecasting API and keep package defaults unless overridden. Where the user gave no number, default the **horizon** to 28 days (warn that reliability degrades beyond ~2–4 weeks) and leave susceptible depletion (`pop`) off unless a population size is supplied; log both in `metadata.json`.
 
 2. **Obtain a calibrated fit covering the horizon.**
    - Reuse a matching fit from `outputs/epinow2/*/` if it already covers the requested horizon and `future`/`pop` settings.

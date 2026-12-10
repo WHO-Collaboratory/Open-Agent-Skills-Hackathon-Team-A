@@ -27,7 +27,7 @@ description: Estimate epidemiological delay distributions (incubation period,
 
 1. **Ingest docs first.** Check `packageVersion("EpiNow2")` and `?EpiNow2::estimate_dist` for exact column names, options, and defaults. Do not use deprecated `estimate_delay()`. If `estimate_dist()` is missing in an older install, **stop and ask** to update `EpiNow2` or use `epidist` — never fall back to a method that drops parameter uncertainty.
 
-2. **Prepare paired dates.** Read the line list, compute its SHA-256 hash (`digest::digest(file = ..., algo = "sha256")`), exclude ruled-out records (ask if confirmed vs suspected is ambiguous), and build the interval table (`pdate_lwr`, `pdate_upr`, `sdate_lwr`, `sdate_upr`, `obs_date`). Log missing, negative, or extreme delays and check whether delays shift over time. **Stop and ask** if usable pairs are very few (<~15–20), missingness is severe, or delays look strongly time-varying.
+2. **Prepare paired dates.** Read the line list, compute its SHA-256 hash (`digest::digest(file = ..., algo = "sha256")`), exclude ruled-out records (same default case filter as `calibrate-epinow2` if unspecified), and build the interval table (`pdate_lwr`, `pdate_upr`, `sdate_lwr`, `sdate_upr`, `obs_date`). Log missing, negative, or extreme delays and check whether delays shift over time. **Stop** if usable pairs are very few (<~15–20). If missingness is severe or delays look strongly time-varying, proceed, log it in `metadata.json`, and flag it in the report.
 
 3. **Reuse cached fit if valid.** Check `outputs/delays/<delay_name>/` for `dist_spec.rds`, `dist_fit.rds`, and `metadata.json`. Reuse if the input hash, delay columns, case filter, `obs_date`, and options match and `converged == true`.
 

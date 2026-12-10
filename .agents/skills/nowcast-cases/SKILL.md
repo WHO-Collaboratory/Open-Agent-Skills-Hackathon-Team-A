@@ -26,10 +26,10 @@ description: Adjust recent right-truncated outbreak case counts for reporting or
 
 1. **Ingest docs and choose engine.** Check which package(s) are installed and inspect their exact API and defaults. If unspecified, prefer `EpiNow2::estimate_truncation()` when feeding `calibrate-epinow2` (preserves truncation parameter uncertainty), or **ask the user** when both are installed and delays may be non-parametric or time-varying.
 
-2. **Build snapshots or reporting triangle.** Read the data, compute its SHA-256 hash, and apply the case filter (exclude ruled-out records; ask if confirmed vs suspected is unspecified). Confirm right-truncation actually exists — if not, **stop and inform the user** that nowcasting is unnecessary.
+2. **Build snapshots or reporting triangle.** Read the data, compute its SHA-256 hash, and apply the case filter (exclude ruled-out records; same default case filter as `calibrate-epinow2` if unspecified). Confirm right-truncation actually exists — if not, **stop and inform the user** that nowcasting is unnecessary.
    - For `estimate_truncation()`: use supplied snapshots or reconstruct retrospective snapshots (`report_date <= snapshot_date`).
    - For `baselinenowcast`: build the `(reference_date, delay)` reporting triangle.
-   - Log missing/negative delays and check whether delays shifted over time; **warn and ask** if delays look strongly time-varying or if counts/snapshots are too sparse.
+   - Log missing/negative delays and check whether delays shifted over time; if delays look strongly time-varying, proceed and flag it; **stop** if counts/snapshots are too sparse to fit.
 
 3. **Reuse cached fit if valid.** Check `outputs/nowcast/` for `metadata.json`, `nowcast.csv`, and `truncation_dist.rds`; reuse if input hash, columns, case filter, target date, engine, stratification, and options match and `converged == true`.
 
