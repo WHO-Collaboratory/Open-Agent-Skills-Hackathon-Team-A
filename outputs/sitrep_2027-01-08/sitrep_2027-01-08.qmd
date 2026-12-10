@@ -1,0 +1,382 @@
+---
+title: "Kentrovirus disease, Ante District: daily situation report"
+subtitle: "Data to end of 8 January 2027 (extract of 9 January 2027)"
+format:
+  pdf:
+    documentclass: article
+    papersize: a4
+    geometry: "margin=1.8cm"
+    fontsize: 10pt
+    fig-width: 7.2
+    fig-height: 3.6
+    fig-dpi: 200
+    fig-pos: "H"
+    tbl-cap-location: top
+    include-in-header:
+      text: |
+        \usepackage{booktabs}
+        \usepackage{float}
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r setup}
+suppressPackageStartupMessages({
+  library(readxl); library(dplyr); library(tidyr); library(ggplot2)
+  library(sf); library(gghighlight); library(patchwork); library(knitr)
+  library(kableExtra); library(stringr); library(scales)
+})
+
+data_file <- "../../data-scenario-A/processed/outbreak_data_processed_2027-01-09.xlsx"
+geo_file  <- "../../data-scenario-A/processed/areas.geojson"
+
+rep_date <- as.Date("2027-01-08")      # last complete day in the extract
+d7  <- c(rep_date - 6,  rep_date)      # last 7 days
+p7  <- c(rep_date - 13, rep_date - 7)  # previous 7 days
+tracing_start <- as.Date("2026-12-02")
+fu_window <- 21                        # contact follow-up window (days)
+
+fmt  <- function(x) format(x, big.mark = ",", trim = TRUE)
+pct  <- function(n, d, digits = 0) ifelse(d > 0, sprintf(paste0("%.", digits, "f%%"), 100 * n / d), "–")
+chg  <- function(now, prev) ifelse(prev > 0, sprintf("%+.0f%%", 100 * (now - prev) / prev), "–")
+fdate <- function(x, yr = TRUE) paste(as.integer(format(x, "%d")), format(x, if (yr) "%b %Y" else "%b"))
+in_rng <- function(x, r) !is.na(x) & x >= r[1] & x <= r[2]
+
+pal <- c(conf = "#B2182B", susp = "#F4A582", list = "#2166AC", fol = "#92C5DE", grey = "grey80")
+theme_set(theme_minimal(base_size = 9) +
+            theme(panel.grid.minor = element_blank(), legend.position = "top",
+                  plot.title.position = "plot"))
+
+# ---- Line list: load and de-duplicate ---------------------------------------
+ll_raw <- read_excel(data_file, "Linelist") %>%
+  mutate(across(starts_with("date_"), as.Date))
+ll0 <- distinct(ll_raw)                               # exact duplicate rows
+with_id <- filter(ll0, !is.na(id)); no_id <- filter(ll0, is.na(id))
+# rows without an id that agree with an id'd row (same name and sub-county)
+# on every field both have filled are the same alert entered twice
+cmp <- setdiff(names(ll0), c("id", "case_name", "sub_county"))
+m <- inner_join(mutate(no_id, .r = row_number()), with_id,
+                by = c("case_name", "sub_county"), suffix = c("", ".w"),
+                relationship = "many-to-many")
+same <- vapply(seq_len(nrow(m)), function(i) all(vapply(cmp, function(cn) {
+  x <- m[[cn]][i]; y <- m[[paste0(cn, ".w")]][i]
+  is.na(x) || is.na(y) || as.character(x) == as.character(y)
+}, logical(1))), logical(1))
+near_dup <- unique(m$.r[same])
+ll <- bind_rows(with_id, no_id[-near_dup, ])
+n_removed <- nrow(ll_raw) - nrow(ll)
+
+ll <- ll %>% mutate(
+  conf  = case_type == "Confirmed case",
+  susp  = case_type == "Suspected case",
+  case  = conf | susp,                                   # not ruled out
+  died  = case & outcome %in% "died",
+  tested = !is.na(date_test)
+)
+cases <- filter(ll, case)
+
+# ---- Alerts -----------------------------------------------------------------
+alerts <- read_excel(data_file, "Alerts") %>%
+  rename(date = Date, sub_county = `Sub-county`, alerts = Alerts) %>%
+  mutate(date = as.Date(date))
+
+# ---- Geography and population ---------------------------------------------
+areas <- st_read(geo_file, quiet = TRUE)
+regions <- sort(areas$sub_county)
+
+# ---- Indicator engine (used for district and sub-county tables) -----------
+indicators <- function(ll_sub, al_sub) {
+  row <- function(dates, n = rep(1, length(dates))) {
+    c(Today = sum(n[in_rng(dates, c(rep_date, rep_date))]),
+      L7 = sum(n[in_rng(dates, d7)]),
+      P7 = sum(n[in_rng(dates, p7)]),
+      Total = sum(n))
+  }
+  ll_c <- filter(ll_sub, conf); ll_d <- filter(ll_sub, died)
+  rbind(
+    Alerts            = row(al_sub$date, al_sub$alerts),
+    `Samples tested`  = row(ll_sub$date_test[ll_sub$tested]),
+    `Confirmed cases` = row(ll_c$date_test),
+    Deaths            = row(ll_d$date_outcome)
+  )
+}
+# Totals must include records with a missing event date
+fix_totals <- function(tab, ll_sub) {
+  tab["Samples tested", "Total"]  <- sum(ll_sub$tested)
+  tab["Confirmed cases", "Total"] <- sum(ll_sub$conf)
+  tab["Deaths", "Total"]          <- sum(ll_sub$died)
+  tab
+}
+ind_all <- fix_totals(indicators(ll, alerts), ll)
+
+# ---- Headline numbers --------------------------------------------------------
+n_conf <- sum(ll$conf); n_susp <- sum(ll$susp); n_case <- n_conf + n_susp
+new_case <- sum(cases$date_reporting == rep_date, na.rm = TRUE)
+new_conf_rep <- sum(cases$conf & cases$date_reporting == rep_date, na.rm = TRUE)
+n_died <- sum(ll$died)
+new_died <- sum(ll$died & ll$date_outcome == rep_date, na.rm = TRUE)
+known_outcome <- sum(cases$outcome %in% c("died", "recovered"))
+cfr <- n_died / known_outcome
+n_outcome_missing <- sum(is.na(cases$outcome))
+
+```{r valueboxes}
+#| fig-height: 1.25
+vb <- tibble(
+  x = 1:5,
+  value = c(fmt(n_case), fmt(new_case), fmt(n_died), fmt(new_died), sprintf("%.0f%%", 100 * cfr)),
+  label = c("Total cases", "New cases (last 24 h)", "Total deaths", "New deaths (last 24 h)", "CFR (all time)"),
+  sub = c(sprintf("%s confirmed, %s suspected", fmt(n_conf), fmt(n_susp)),
+          sprintf("reported %s", fdate(rep_date, FALSE)),
+          "confirmed and suspected",
+          sprintf("died %s", fdate(rep_date, FALSE)),
+          sprintf("%s / %s with known outcome", fmt(n_died), fmt(known_outcome))),
+  fill = c("#B2182B", "#D6604D", "#4D4D4D", "#878787", "#2166AC")
+)
+ggplot(vb) +
+  geom_tile(aes(x, 0, fill = fill), width = 0.94, height = 1) +
+  geom_text(aes(x, 0.18, label = value), colour = "white", size = 7, fontface = "bold") +
+  geom_text(aes(x, -0.17, label = label), colour = "white", size = 2.9, fontface = "bold") +
+  geom_text(aes(x, -0.36, label = sub), colour = "white", size = 2.2) +
+  scale_fill_identity() + theme_void() + coord_cartesian(expand = FALSE)
+```
+
+::: {.callout-note appearance="minimal"}
+**Definitions.** *Cases* are confirmed plus suspected (alerts not ruled out by a negative test). New cases count alerts entered in the line list on `r fdate(rep_date)`. Deaths are among cases; CFR is deaths divided by cases with a recorded outcome (died or recovered). `r n_removed` duplicate rows were removed from the line list (`r fmt(nrow(ll_raw))` to `r fmt(nrow(ll))` records). Outcome is blank for `r n_outcome_missing` cases, so the death count of `r n_died` is a minimum.
+:::
+
+# Situation summary
+
+```{r sit-text}
+t <- ind_all
+conf_chg <- chg(t["Confirmed cases", "L7"], t["Confirmed cases", "P7"])
+death_chg <- chg(t["Deaths", "L7"], t["Deaths", "P7"])
+pos7 <- t["Confirmed cases", "L7"] / t["Samples tested", "L7"]
+```
+
+In the last 7 days (`r fdate(d7[1])` to `r fdate(d7[2])`), `r t["Confirmed cases","L7"]` cases were confirmed (`r conf_chg` on the previous week) and `r t["Deaths","L7"]` deaths were recorded (`r death_chg`). Test positivity over the week was `r sprintf("%.0f%%", 100*pos7)` of `r t["Samples tested","L7"]` samples tested.
+
+```{r sit-table}
+sit_tab <- function(t) tibble(
+  Today = fmt(t[, "Today"]), `Last 7 days` = fmt(t[, "L7"]),
+  `Percent change over previous week` = chg(t[, "L7"], t[, "P7"]),
+  Total = fmt(t[, "Total"])
+)
+bind_cols(Indicator = rownames(ind_all), sit_tab(ind_all)) %>%
+  kable(format = "latex", booktabs = TRUE, align = "lrrrr", col.names = c("", names(sit_tab(ind_all))),
+        caption = sprintf("Ante District situation summary, %s", fdate(rep_date))) %>%
+  kable_styling(latex_options = "HOLD_position", font_size = 9) %>%
+  footnote(general = c(
+    "Alerts by date of alert (Alerts sheet); samples tested and confirmed cases by date of test; deaths by date of death.",
+    "Percent change compares the last 7 days with the 7 days before. Totals include records with a missing date."),
+    threeparttable = TRUE, general_title = "")
+```
+
+# Epicurves
+
+```{r epi-prep}
+delay <- as.numeric(cases$date_reporting - cases$date_onset)
+med_delay <- median(delay, na.rm = TRUE); q90_delay <- quantile(delay, 0.9, na.rm = TRUE)
+week_end <- function(d) rep_date - 7 * floor(as.numeric(rep_date - d) / 7)  # 7-day bins ending on rep_date
+epi <- cases %>% filter(!is.na(date_onset)) %>%
+  mutate(week = week_end(date_onset),
+         type = factor(ifelse(conf, "Confirmed", "Suspected"), c("Suspected", "Confirmed")))
+n_no_onset <- sum(is.na(cases$date_onset))
+peak <- epi %>% count(week) %>% slice_max(n, n = 1, with_ties = FALSE)
+recent_cut <- rep_date - q90_delay
+```
+
+```{r epi-text}
+wk <- epi %>% count(week)
+wk_prev <- wk$n[wk$week == rep_date - 7]
+```
+
+Weekly onsets rose steadily from October to a high of `r peak$n` cases in the week ending `r fdate(peak$week)`, and the week ending `r fdate(rep_date - 7)` was similar (`r wk_prev`), so there is no clear sign of decline yet. The most recent weeks are incomplete: the median delay from onset to reporting is `r med_delay` days and 90% of cases are reported within `r q90_delay` days, so the shaded area will fill in.
+
+```{r epicurve}
+#| fig-cap: !expr 'sprintf("Weekly cases by date of symptom onset (7-day periods ending %s). %d cases with no onset date are not shown. Shading marks onsets after %s, which are likely under-reported.", format(rep_date, "%A"), n_no_onset, fdate(recent_cut))'
+ggplot(epi, aes(week, fill = type)) +
+  annotate("rect", xmin = recent_cut, xmax = rep_date + 4, ymin = -Inf, ymax = Inf, fill = "grey92") +
+  geom_bar(width = 6.3) +
+  scale_fill_manual(values = c(Confirmed = pal[["conf"]], Suspected = pal[["susp"]]), name = NULL) +
+  scale_x_date(date_breaks = "1 month", date_labels = "%b\n%Y") +
+  labs(x = "Week of symptom onset (week ending)", y = "Cases")
+```
+
+```{r epi-region-text}
+reg_last <- epi %>% filter(week > rep_date - 28) %>% count(sub_county) %>% arrange(desc(n))
+```
+
+Over the last four weeks of onsets, `r reg_last$sub_county[1]` (`r reg_last$n[1]` cases) and `r reg_last$sub_county[2]` (`r reg_last$n[2]`) contributed the most cases; every sub-county has reported cases.
+
+```{r epicurve-region}
+#| fig-height: 4.2
+#| fig-cap: "Weekly cases (confirmed and suspected) by date of onset and sub-county of residence. The grey bars behind each panel show the whole district."
+ggplot(epi %>% count(sub_county, week), aes(week, n, fill = sub_county)) +
+  geom_col(width = 6.3, fill = pal[["conf"]]) +
+  gghighlight(use_direct_label = FALSE, unhighlighted_params = list(fill = "grey85")) +
+  facet_wrap(~sub_county, ncol = 3) +
+  scale_x_date(date_breaks = "2 months", date_labels = "%b\n%Y") +
+  labs(x = "Week of symptom onset (week ending)", y = "Cases") +
+  theme(legend.position = "none", strip.text = element_text(face = "bold", size = 9))
+```
+
+# Regional distribution
+
+```{r reg-prep}
+reg_ind <- lapply(regions, function(r) {
+  ls <- filter(ll, sub_county == r)
+  fix_totals(indicators(ls, filter(alerts, sub_county == r)), ls)
+})
+names(reg_ind) <- regions
+reg_sum <- cases %>% count(sub_county, name = "cases") %>%
+  left_join(ll %>% filter(died) %>% count(sub_county, name = "deaths"), by = "sub_county") %>%
+  mutate(deaths = coalesce(deaths, 0L))
+map_df <- areas %>% left_join(reg_sum, by = "sub_county") %>%
+  mutate(across(c(cases, deaths), ~ coalesce(.x, 0L)),
+         ar = 10000 * cases / population)
+top_ar <- map_df %>% st_drop_geometry() %>% arrange(desc(ar))
+top_cases <- map_df %>% st_drop_geometry() %>% arrange(desc(cases))
+```
+
+`r if (top_cases$sub_county[1] == top_ar$sub_county[1]) sprintf("%s has both the most cases (%d, %.0f%% of the district total) and by far the highest attack rate (%.0f per 10,000); the other sub-counties range from %.0f to %.0f per 10,000.", top_ar$sub_county[1], top_cases$cases[1], 100*top_cases$cases[1]/sum(top_cases$cases), top_ar$ar[1], min(top_ar$ar[-1]), max(top_ar$ar[-1])) else sprintf("%s has the most cases (%d), but %s has the highest attack rate (%.0f per 10,000), against %.0f per 10,000 in %s.", top_cases$sub_county[1], top_cases$cases[1], top_ar$sub_county[1], top_ar$ar[1], top_ar$ar[nrow(top_ar)], top_ar$sub_county[nrow(top_ar)])`
+
+```{r reg-table}
+wide_row <- function(name, t) {
+  v <- unlist(lapply(rownames(t), function(i) c(
+    fmt(t[i, "Today"]), fmt(t[i, "L7"]),
+    gsub("%", "\\%", chg(t[i, "L7"], t[i, "P7"]), fixed = TRUE), fmt(t[i, "Total"]))))
+  names(v) <- paste(rep(rownames(t), each = 4), c("Today", "7d", "chg", "Total"))
+  bind_cols(tibble(`Sub-county` = name), as_tibble(as.list(v)))
+}
+reg_tab <- bind_rows(lapply(regions, function(r) {
+  t <- reg_ind[[r]]
+  wide_row(r, t)
+}))
+reg_tab <- bind_rows(reg_tab, wide_row("Ante District", ind_all))
+kable(reg_tab, format = "latex", booktabs = TRUE, align = c("l", rep("r", 16)),
+      col.names = c("Sub-county", rep(c("Today", "7 d", "\\% chg", "Total"), 4)), escape = FALSE,
+      caption = "Indicators by sub-county of residence") %>%
+  add_header_above(c(" " = 1, "Alerts" = 4, "Samples tested" = 4, "Confirmed cases" = 4, "Deaths" = 4)) %>%
+  kable_styling(latex_options = c("HOLD_position", "scale_down"), font_size = 8) %>%
+  row_spec(length(regions), hline_after = TRUE) %>% row_spec(length(regions) + 1, bold = TRUE) %>%
+  footnote(general = "Same definitions as the situation summary. \\\\% chg: last 7 days against the previous 7 days.",
+           threeparttable = TRUE, general_title = "", escape = FALSE)
+```
+
+```{r maps}
+#| fig-height: 3.1
+#| fig-cap: "Cases (confirmed and suspected), deaths, and attack rate per 10,000 residents by sub-county of residence."
+cent <- suppressWarnings(st_point_on_surface(map_df))
+mk_map <- function(var, title, lab, pal_name) {
+  ggplot(map_df) + geom_sf(aes(fill = .data[[var]]), colour = "white", linewidth = 0.4) +
+    geom_sf_label(data = cent, aes(label = paste0(sub_county, "\n", lab(.data[[var]]))),
+                  size = 2.2, label.size = 0, fill = alpha("white", 0.7), lineheight = 0.9) +
+    scale_fill_distiller(palette = pal_name, direction = 1, name = NULL) +
+    labs(title = title) + theme_void(base_size = 9) +
+    theme(legend.position = "bottom", legend.key.height = unit(0.25, "cm"),
+          legend.key.width = unit(0.8, "cm"), plot.title = element_text(face = "bold", hjust = 0.5))
+}
+mk_map("cases", "Cases", fmt, "Reds") +
+  mk_map("deaths", "Deaths", fmt, "Greys") +
+  mk_map("ar", "Attack rate per 10,000", function(x) sprintf("%.0f", x), "Purples")
+```
+
+# Demographics
+
+```{r demo-prep}
+age_breaks <- c(0, 5, 15, 25, 35, 45, 55, 65, Inf)
+age_labs <- c("0–4", "5–14", "15–24", "25–34", "35–44", "45–54", "55–64", "65+")
+pyr <- cases %>% filter(!is.na(age), sex %in% c("f", "m")) %>%
+  mutate(age_group = cut(age, age_breaks, age_labs, right = FALSE),
+         sex = factor(sex, c("m", "f"), c("Male", "Female"))) %>%
+  count(age_group, sex)
+n_demo_missing <- nrow(cases) - sum(pyr$n)
+by_sex <- cases %>% filter(sex %in% c("f", "m")) %>% count(sex)
+top_age <- pyr %>% group_by(age_group) %>% summarise(n = sum(n)) %>% slice_max(n, n = 1)
+child_share <- with(cases %>% filter(!is.na(age)), mean(age < 15))
+```
+
+Males and females are affected about equally (`r by_sex$n[by_sex$sex=="f"]` female, `r by_sex$n[by_sex$sex=="m"]` male). The largest age group is `r top_age$age_group` years, and children under 15 make up `r sprintf("%.0f%%", 100*child_share)` of cases with a known age.
+
+```{r pyramid}
+#| fig-height: 3.2
+#| fig-cap: !expr 'sprintf("Cases (confirmed and suspected) by age group and sex. %d cases with missing age or sex are not shown.", n_demo_missing)'
+mx <- max(pyr$n)
+ggplot(pyr, aes(x = ifelse(sex == "Male", -n, n), y = age_group, fill = sex)) +
+  geom_col(width = 0.85) +
+  geom_text(aes(label = n, hjust = ifelse(sex == "Male", 1.15, -0.15)), size = 2.6) +
+  geom_vline(xintercept = 0, colour = "grey30", linewidth = 0.3) +
+  scale_x_continuous(labels = function(x) abs(x), limits = c(-mx, mx) * 1.15) +
+  scale_fill_manual(values = c(Male = "#4393C3", Female = "#D6604D"), name = NULL) +
+  labs(x = "Cases", y = "Age group (years)")
+```
+
+# Contact tracing
+
+```{r ct-prep}
+contacts <- read_excel(data_file, "Contacts") %>%
+  mutate(across(starts_with("date_"), as.Date))
+# Date listed: the date the naming case was reported (linked by name and sub-county)
+case_rep <- ll %>% filter(!is.na(case_name)) %>% group_by(case_name, sub_county) %>%
+  summarise(date_listed = min(date_reporting, na.rm = TRUE), .groups = "drop")
+contacts <- contacts %>%
+  left_join(case_rep, by = c("from" = "case_name", "sub_county")) %>%
+  mutate(date_listed = if_else(is.infinite(date_listed) | is.na(date_listed),
+                               date_first_contact, date_listed),
+         date_listed = pmax(date_listed, date_first_contact, na.rm = TRUE),
+         traced = !is.na(date_traced) | status == "under_followup",
+         active = !was_case & !is.na(date_last_contact) &
+                  date_last_contact >= rep_date - fu_window + 1)
+ct_ts <- contacts %>% filter(date_listed >= tracing_start) %>%
+  mutate(week = week_end(date_listed)) %>%
+  group_by(week) %>% summarise(Listed = n(), `Followed up` = sum(traced), .groups = "drop") %>%
+  mutate(rate = `Followed up` / Listed)
+ct_all <- contacts %>% filter(date_listed >= tracing_start)
+overall_rate <- mean(ct_all$traced)
+act <- filter(contacts, active)
+```
+
+Since tracing began on `r fdate(tracing_start)`, `r fmt(nrow(ct_all))` contacts have been listed and `r sprintf("%.0f%%", 100*overall_rate)` were reached and followed up. Of the `r fmt(nrow(act))` contacts still inside the `r fu_window`-day follow-up window, `r sprintf("%.0f%%", 100*mean(act$status=="under_followup"))` are under follow-up, and `r fmt(sum(contacts$status=="lost_to_followup"))` contacts in all have been lost to follow-up.
+
+```{r ct-plot}
+#| fig-height: 3.2
+#| fig-cap: !expr 'sprintf("Contacts listed and contacts followed up, by week listed (7-day periods ending %s). Labels show the follow-up completion rate. Date listed is the reporting date of the case who named the contact.", format(rep_date, "%A"))'
+ct_long <- ct_ts %>% pivot_longer(c(Listed, `Followed up`), names_to = "what", values_to = "n") %>%
+  mutate(what = factor(what, c("Listed", "Followed up")))
+ggplot(ct_long, aes(week, n, fill = what)) +
+  geom_col(position = position_dodge(width = 5.6), width = 5.4) +
+  geom_text(data = ct_ts, aes(week, Listed, label = sprintf("%.0f%%", 100 * rate)),
+            inherit.aes = FALSE, vjust = -0.5, size = 3, fontface = "bold") +
+  scale_fill_manual(values = c(Listed = pal[["list"]], `Followed up` = pal[["fol"]]), name = NULL) +
+  scale_x_date(breaks = ct_ts$week, labels = function(x) fdate(x, FALSE)) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
+  labs(x = "Week listed (week ending)", y = "Contacts")
+```
+
+```{r ct-table}
+ct_tab <- contacts %>% group_by(`Sub-county` = sub_county) %>%
+  summarise(listed = n(), fol = sum(active & status == "under_followup"), active = sum(active),
+            became = sum(was_case), lost = sum(status == "lost_to_followup"), .groups = "drop")
+ct_tab <- bind_rows(ct_tab, ct_tab %>% summarise(`Sub-county` = "Ante District", across(-`Sub-county`, sum)))
+ct_tab %>%
+  transmute(`Sub-county`, `Contacts listed` = fmt(listed),
+            `Active contacts` = fmt(active),
+            `Followed up (\\% completion)` = sprintf("%s (%s)", fmt(fol), pct(fol, active)),
+            `Became cases (\\%)` = sprintf("%s (%s)", fmt(became), pct(became, listed)),
+            `Lost to follow-up (\\%)` = sprintf("%s (%s)", fmt(lost), pct(lost, listed))) %>%
+  mutate(across(-1, ~ gsub("%", "\\%", .x, fixed = TRUE))) %>%
+  kable(format = "latex", booktabs = TRUE, align = "lrrrrr", escape = FALSE,
+        caption = "Contact tracing indicators by sub-county of the naming case") %>%
+  kable_styling(latex_options = "HOLD_position", font_size = 9) %>%
+  row_spec(nrow(ct_tab) - 1, hline_after = TRUE) %>% row_spec(nrow(ct_tab), bold = TRUE) %>%
+  footnote(general = c(
+    sprintf("Active: last contact within the past %d days (on or after %s) and not yet a case. Followed up: active contacts traced and in quarantine; completion = followed up / active.", fu_window, fdate(rep_date - fu_window + 1)),
+    "Became cases and lost to follow-up are shown as a percentage of all contacts listed. Contacts named before tracing began are included in the denominators."),
+    threeparttable = TRUE, general_title = "")
+```
+
+::: {.callout-note appearance="minimal"}
+**Methods note.** The `r fu_window`-day follow-up window covers the observed incubation period: among cases with a known date of last contact with their source, 95% had symptom onset within `r round(quantile(as.numeric(ll$date_onset - ll$date_last_contact), 0.95, na.rm = TRUE))` days. Source: processed line list `outbreak_data_processed_2027-01-09.xlsx`; boundaries and populations from `areas.geojson`.
+:::
