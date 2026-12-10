@@ -95,6 +95,7 @@ stages, notes = [], []
 stages.append({"stage": 1, "skill": "input-validation", "status": "done", "output": str(IV)})
 stages.append({"stage": 2, "skill": "data-profiling", "status": "done", "output": str(PR)})
 current, current_rows = RAW, rows_raw
+prev_tables = raw_tables
 logs = []
 for i, s in enumerate(CLEANING, 3):
     rec = recorded.get(s, {})
@@ -113,7 +114,16 @@ for i, s in enumerate(CLEANING, 3):
         else:
             notes.append(f"Stage {i} ({s}) wrote no changes.csv: contract not followed.")
             entry["changes"] = None
-        current, current_rows = Path(rec["output"]), entry["rows_out"]
+        # every row that disappeared must be logged as removed, and nothing else may disappear
+        removed_logged = set(logs[-1].loc[logs[-1].action == "removed", "row_id"]) if entry["changes"] else set()
+        lost = {str(r) for t, df in prev_tables.items() if t in out_tables for r in df.index} - \
+               {str(r) for df in out_tables.values() for r in df.index}
+        entry["rows_removed"] = len(lost)
+        if lost - removed_logged:
+            notes.append(f"Stage {i} ({s}): {len(lost - removed_logged)} rows disappeared without a `removed` entry in changes.csv.")
+        if removed_logged - lost:
+            notes.append(f"Stage {i} ({s}): {len(removed_logged - lost)} rows logged as removed are still in the data.")
+        current, current_rows, prev_tables = Path(rec["output"]), entry["rows_out"], out_tables
     else:
         reason = rec.get("reason") or ("skill not installed" if not installed(s) else "not run")
         entry.update(status=rec.get("status", "skipped"), reason=reason, rows_out=current_rows, changes=0)
