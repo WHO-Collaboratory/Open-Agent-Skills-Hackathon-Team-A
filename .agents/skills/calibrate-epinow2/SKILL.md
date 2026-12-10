@@ -28,7 +28,7 @@ description: Calibrate, validate, and cache an EpiNow2 Bayesian transmission mod
   - `nowcast-cases` (`.agents/skills/nowcast-cases/SKILL.md`) — estimates right-truncation / nowcasts via `EpiNow2::estimate_truncation()` or `baselinenowcast`, saving a reusable truncation `<dist_spec>` (`truncation_dist.rds`) and nowcasted counts (`nowcast.csv`) in `outputs/nowcast/`.
 - **R packages**:
   - `EpiNow2` (**CRAN binary release** — do not install from GitHub `main` unless explicitly requested, as `main` requires C++ compilation). If not installed, ask before installing the CRAN binary via `install.packages("EpiNow2")`.
-  - **Stan backend**: Use `EpiNow2`'s default pre-compiled `rstan` backend (ships with CRAN binaries and requires no C++ toolchain or `cmdstanr`). Do not switch to `cmdstanr` unless the user explicitly asks for it and already has CmdStan configured.
+  - **Stan backend**: Prefer `cmdstanr` (`stan_opts(backend = "cmdstanr", ...)`) when both `cmdstanr` and a working CmdStan installation are already configured (`!is.null(tryCatch(cmdstanr::cmdstan_version(), error = function(e) NULL))`); otherwise — or if `cmdstanr` compilation/execution fails — fall back automatically to `EpiNow2`'s default pre-compiled `rstan` backend (ships with CRAN binaries, requires no C++ toolchain). Never silently install CmdStan.
   - Data I/O and provenance: `data.table` or `dplyr`, `readxl` / `readr`, `jsonlite`, `digest`.
   - Optional literature parameter lookup (only when a known pathogen is named and explicitly cited): `epiparameter`, falling back to web search for peer-reviewed or authoritative public-health sources if `epiparameter` is unavailable or has no match.
 - **EpiNow2 documentation (must be ingested before modelling)**:
@@ -76,7 +76,7 @@ description: Calibrate, validate, and cache an EpiNow2 Bayesian transmission mod
 
 5. **Prepare incidence data and calibrate the model.**
    - Aggregate the filtered line list to daily counts with columns `date` (`Date`) and `confirm` (integer), plus `region` for `regional_epinow()`, filling missing dates within the observation window with explicit zeros (`fill_missing(data, missing_dates = "zero")`).
-   - Write a standalone, reproducible script `run_epinow.R` in the calibration directory that loads the data (and any upstream `dist_spec.rds` / `truncation_dist.rds` artefacts from `outputs/delays/` and `outputs/nowcast/`), constructs the exact distributions and options, sets an explicit integer `seed`, uses `EpiNow2`'s default `rstan` backend with multi-core sampling (up to 4 cores, e.g. `cores = min(4L, max(1L, parallel::detectCores(), na.rm = TRUE))`), and runs `epinow()` (or `regional_epinow()`) keeping `EpiNow2` defaults for all unspecified arguments.
+   - Write a standalone, reproducible script `run_epinow.R` in the calibration directory that loads the data (and any upstream `dist_spec.rds` / `truncation_dist.rds` artefacts from `outputs/delays/` and `outputs/nowcast/`), constructs the exact distributions and options, sets an explicit integer `seed`, selects `backend = "cmdstanr"` if `cmdstanr` + working CmdStan are available (falling back to default `backend = "rstan"` if missing or if `cmdstanr` fails) with multi-core sampling (up to 4 cores, e.g. `cores = min(4L, max(1L, parallel::detectCores(), na.rm = TRUE))`), and runs `epinow()` (or `regional_epinow()`) keeping `EpiNow2` defaults for all unspecified arguments.
    - Execute `run_epinow.R` and save the fitted object to `epinow_fit.rds`.
 
 6. **Validate MCMC diagnostics and write provenance metadata.**
@@ -109,7 +109,7 @@ Saved to `outputs/epinow2/` (or a user-specified calibration directory) for reus
 - `outputs/epinow2/` (or the target directory) contains non-empty `epinow_fit.rds`, `metadata.json`, and `run_epinow.R`.
 - `metadata.json` records a valid SHA-256 input fingerprint, a documented local-transmission/suitability check, a non-placeholder generation time (not `Fixed(1)`) with its source, and passing convergence diagnostics (`max_rhat <= 1.05`, adequate ESS, no excessive divergences, `converged: true`, with any isolated divergences explicitly warned) — or explicitly flags failed convergence and stops.
 - Re-running on the same line list and settings detects the matching `metadata.json` + `epinow_fit.rds` and reuses the calibrated fit without re-running Stan.
-- `run_epinow.R` runs cleanly on the installed CRAN `EpiNow2` version using the default `rstan` backend without deprecated calls or C++ compilation.
+- `run_epinow.R` runs cleanly on the installed CRAN `EpiNow2` version (using `cmdstanr` when configured or falling back to pre-compiled `rstan`) without deprecated calls.
 
 ## Limitations and human review
 - **Known limits and assumptions**:

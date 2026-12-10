@@ -30,12 +30,12 @@ description: Estimate epidemiological delay distributions (such as incubation pe
 
 ## Tools and resources
 - **R packages**:
-  - `EpiNow2` (pre-compiled `rstan` backend — no C++ toolchain required). Uses `EpiNow2::estimate_dist()`, which vendors the `primarycensored` double-interval-censoring and right-truncation likelihoods (the same underlying engine as `epidist`) without requiring compilation at runtime.
+  - `EpiNow2` (using `cmdstanr` if already configured with working CmdStan, otherwise falling back to the pre-compiled `rstan` backend — no C++ toolchain required). Uses `EpiNow2::estimate_dist()`, which vendors the `primarycensored` double-interval-censoring and right-truncation likelihoods (the same underlying engine as `epidist`) without requiring compilation at runtime under `rstan`.
   - Optional: `epidist` (only when explicitly requested for time-varying/covariate delay models and a Stan compilation toolchain is installed).
   - Data I/O and provenance: `data.table` or `dplyr`, `readxl` / `readr`, `jsonlite`, `digest`.
 - **Package documentation (must be ingested first)**:
   - Installed `EpiNow2` version, exports, and help pages (`packageVersion("EpiNow2")`, `args(EpiNow2::estimate_dist)`, `?EpiNow2::estimate_dist`, `?EpiNow2::get_parameters`, and `vignette("estimate_dist_workflow", package = "EpiNow2")` / online docs at `https://epiforecasts.io/EpiNow2/`).
-  - If `estimate_dist` is not exported in an older installed CRAN release, inspect the available delay-fitting functions and inform the user before falling back to deprecated helpers or asking to update.
+  - If `estimate_dist` is not exported in an older installed CRAN release, **stop and inform the user** (asking to update `EpiNow2` or use `epidist`); never fall back to a point-estimate or fixed-parameter method that fails to propagate parameter uncertainty.
 
 ## Instructions
 
@@ -60,9 +60,10 @@ description: Estimate epidemiological delay distributions (such as incubation pe
    - If valid and matching, load and return the cached `dist_spec.rds` without refitting and report that the cached fit was reused.
 
 4. **Fit the delay distribution using defaults (or user-confirmed choices).**
-   - Stick to `EpiNow2::estimate_dist()` defaults (`dist = "lognormal"`, `primary = "uniform"`, default priors, default `obs_time_threshold = 2`, default `rstan` backend) unless the user specifies another family/prior or asks to compare candidate families (e.g., lognormal vs gamma vs weibull).
-   - Write a reproducible script `run_estimate_dist.R` in `outputs/delays/<delay_name>/` with an explicit integer `seed` and multi-core `stan_opts()` (up to 4 cores, `rstan` backend), run `estimate_dist()`, and extract the `<dist_spec>` via `get_parameters()`.
-   - Save `dist_fit.rds` (full fit object) and `dist_spec.rds` (ready for `EpiNow2::delay_opts()` / `gt_opts()` / `trunc_opts()`).
+   - Stick to `EpiNow2::estimate_dist()` defaults (`dist = "lognormal"`, `primary = "uniform"`, default priors, default `obs_time_threshold = 2`) unless the user specifies another family/prior or asks to compare candidate families (e.g., lognormal vs gamma vs weibull).
+   - Write a reproducible script `run_estimate_dist.R` in `outputs/delays/<delay_name>/` with an explicit integer `seed` and multi-core `stan_opts()` (up to 4 cores; `backend = "cmdstanr"` if working CmdStan is configured, falling back to `backend = "rstan"`), run `estimate_dist()`, and extract the **uncertain** `<dist_spec>` via `get_parameters(fit)[["delay"]]` (which preserves posterior parameter uncertainty as `Normal(mean, sd)` parameters).
+   - **Never collapse or discard parameter uncertainty**: do not call `fix_parameters()`, do not replace uncertain parameters with point estimates/medians, and do not substitute an estimator that fails to propagate uncertainty downstream.
+   - Save `dist_fit.rds` (full fit object) and `dist_spec.rds` (uncertain `<dist_spec>`, ready for `EpiNow2::delay_opts()` / `gt_opts()` / `trunc_opts()`).
 
 5. **Check MCMC diagnostics and posterior fit.**
    - Extract Stan diagnostics (`max_rhat`, `min_ess_bulk`, `min_ess_tail`, `divergences`, `max_treedepth_hits`, `runtime_sec`).
@@ -90,7 +91,7 @@ Saved to `outputs/delays/<delay_name>/` (or a user-specified directory):
 ## Success criteria
 - `outputs/delays/<delay_name>/` contains non-empty `dist_spec.rds`, `dist_fit.rds`, `summary.csv`, `metadata.json`, and `run_estimate_dist.R`.
 - `metadata.json` records a valid input SHA-256 hash, explicit `obs_date`, sample counts, and passing MCMC diagnostics (`max_rhat <= 1.05`, `converged: true`) — or explicitly flags failed convergence and stops.
-- `dist_spec.rds` loads cleanly as an `EpiNow2` `<dist_spec>` object with plausible, finite positive parameters and credible intervals.
+- `dist_spec.rds` loads cleanly as an **uncertain** `EpiNow2` `<dist_spec>` object (parameters carry posterior uncertainty, not fixed scalars) with plausible, finite parameters and credible intervals.
 - Re-running on unchanged data and settings reuses the cached fit without re-running Stan.
 
 ## Limitations and human review

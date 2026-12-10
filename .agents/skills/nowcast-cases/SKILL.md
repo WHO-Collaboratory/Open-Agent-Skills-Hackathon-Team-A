@@ -25,7 +25,7 @@ description: Adjust recent right-truncated outbreak case counts for reporting or
 
 ## Tools and resources
 - **R packages**:
-  - `EpiNow2` (CRAN binary with pre-compiled `rstan` for `estimate_truncation()`) and/or `baselinenowcast` (pure R, no C++ toolchain required).
+  - `EpiNow2` (CRAN binary; uses `cmdstanr` when working CmdStan is configured, falling back to pre-compiled `rstan` for `estimate_truncation()`) and/or `baselinenowcast` (pure R, installable as a binary from `https://epinowcast.r-universe.dev` with no C++ toolchain required).
   - Data I/O and provenance: `data.table` or `dplyr`, `readxl` / `readr`, `jsonlite`, `digest`.
 - **Package documentation (must be ingested first)**:
   - Check which nowcasting package(s) are installed (`EpiNow2`, `baselinenowcast`) and inspect their exact documentation and signatures before writing code (`?EpiNow2::estimate_truncation`, `?EpiNow2::trunc_opts`, `vignette(package = "baselinenowcast")`, `args()`, and online docs if vignettes are not bundled locally).
@@ -54,7 +54,7 @@ description: Adjust recent right-truncated outbreak case counts for reporting or
 
 4. **Fit the nowcast / truncation model using package defaults.**
    - Stick to the chosen package's default model/prior settings unless explicitly overridden by the user or diagnostics require revisiting them.
-   - Write a reproducible script `run_nowcast.R` in the target directory with an explicit integer `seed` (and `rstan` multi-core `stan_opts()` if using `EpiNow2::estimate_truncation()`), execute it, and save:
+   - Write a reproducible script `run_nowcast.R` in the target directory with an explicit integer `seed` (and multi-core `stan_opts()` using `backend = "cmdstanr"` if working CmdStan is configured, else `backend = "rstan"`, when using `EpiNow2::estimate_truncation()`), execute it, and save:
      - `truncation_fit.rds` (full fitted object)
      - `truncation_dist.rds`: an `EpiNow2`-compatible `<dist_spec>` — either the fitted parametric truncation distribution from `estimate_truncation()` (extracted via `get_parameters(est)[["truncation"]]` or the installed version's accessor), or a `NonParametric(pmf)` object constructed from `baselinenowcast`'s empirical delay PMF (explicitly noting in `metadata.json` that a fixed PMF does not carry delay-estimation uncertainty).
      - `nowcast.csv`: tidy daily observed vs nowcasted case counts with credible/prediction intervals (`date`, `region`, `observed_confirm`, `median`, `mean`, `lower_90`, `lower_50`, `upper_50`, `upper_90`, `is_nowcast_window`).
