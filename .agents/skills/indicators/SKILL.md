@@ -36,7 +36,7 @@ Put the outputs in two sets of files
 - `outputs/indicators/indicators_summary.md`: all the tables in one file, with written descriptions of indicator defintions and caveats such as sources of bias.
 
 ## Limitations and caveats
-Flag all of the following issues that are relevant, and any others that may be important for interpretation of the results:
+Flag all of the following issues that are relevant, and any others that may be important for interpretation of the results. Be clear which of these issues are supported (or strongly suggested) by data, and which are the AI's speculation based on other data of this kind:
 
 - Recent delays and incidence are right-truncated: check whether there are cases with delays in the same order of magnitude as the data collection period.
 - Case-fatality ratios are not delay-adjusted: The true value lies between the naive and resolved estimates.
