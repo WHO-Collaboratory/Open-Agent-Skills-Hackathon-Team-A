@@ -25,7 +25,7 @@ description: Calibrate, validate, and cache an EpiNow2 Bayesian transmission mod
 
 ## Instructions
 
-1. **Ingest EpiNow2 docs first.** Check `packageVersion("EpiNow2")`, current function signatures, defaults, and online `estimate_infections_workflow` / model docs. Match the installed version's exact API without upgrading to `main`.
+1. **Ingest EpiNow2 docs first.** Check `packageVersion("EpiNow2")`, current function signatures, defaults, and online `estimate_infections_workflow` / model docs. Match the installed version's exact API without upgrading to `main`. Do this once per session: skip it when another skill has already checked the same installed version.
 
 2. **Inspect data and check suitability.** Read the line list (and any companion sheets), compute its SHA-256 hash, and check suitability against `EpiNow2`'s documented assumptions — especially that cases reflect **sustained local transmission in a closed population** rather than import dominance, with usable dates and sufficient counts. **Stop and ask** if suitability appears violated.
 
@@ -36,8 +36,9 @@ description: Calibrate, validate, and cache an EpiNow2 Bayesian transmission mod
    - **Delays (`delay_opts`)**: Cover only **infection to chosen event date** (never double-count a delay in `trunc_opts()`). Reuse or call **`estimate-delays`** when estimating from data (incubation only for `date_onset`; incubation + onset-to-event for later dates). If incubation is unavailable, proceed without it, record `rt_reference: "onset"` in `metadata.json`, and state that $R_t$ is indexed by onset date, not infection date.
    - **Fitting window**: Default to the most recent **8–12 generation times** if longer (use full series if shorter, flagging <~3 generation times; extend earlier for full-outbreak trajectories or earlier interventions; log the choice).
    - **Scope**: Overall (`epinow()`) by default; use `regional_epinow()` or `add_breakpoints()` + `rt_opts(use_breakpoints = TRUE)` only when requested.
+   - **Delays in one call**: work out every delay this fit needs (generation time, incubation, truncation delay) before calling `estimate-delays`, and request them together.
 
-4. **Reuse a cached fit that covers the request.** Read every `outputs/epinow2/*/metadata.json`. Reuse a fit **only if** SHA-256 hash, case filter, date column, stratification, breakpoints, distributions, and options match, `converged == true`, and its fitting window and forecast horizon cover the requested ones (longer is fine). Otherwise fit into a new directory and leave existing ones untouched: `main` for the first fit, then a descriptive id such as `breakpoint-2026-12-02` or `horizon-42`.
+4. **Reuse a cached fit that covers the request.** Read every `outputs/epinow2/*/metadata.json`. Reuse a fit **only if** SHA-256 hash, case filter, date column, stratification, breakpoints, distributions, and options match, `converged == true`, and its fitting window and forecast horizon cover the requested ones (longer is fine). Otherwise fit into a new directory and leave existing ones untouched: `main` for the first fit, then a descriptive id such as `breakpoint-2026-12-02` or `horizon-42`. If neither delays nor a fit are cached, tell the user what will run before starting: up to three delay fits (generation time, incubation, truncation delay), then one `epinow()` fit.
 
 5. **Calibrate.** Aggregate to daily `date` + `confirm` (plus `region` if stratified) with explicit zeros (`fill_missing(..., missing_dates = "zero")`). Save and run `run_epinow.R` with an explicit integer `seed`, up to 4 cores, `cmdstanr` if configured else `rstan`, and package defaults for unspecified arguments. Save `epinow_fit.rds`.
 
