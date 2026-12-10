@@ -62,7 +62,11 @@ Every result and output of the pipeline goes in a folder named
   not exist.
   - The final results (the clean dataset, the cleaning log, the unresolved
     issues, the report and the state file) go **directly** in `cleaned/`.
-  - Each stage writes to its own subfolder, `cleaned/<stage-skill>/`.
+  - Each stage writes to its own subfolder, `cleaned/<stage-skill>/`, or
+    to a timestamped run folder inside it
+    (`cleaned/<stage-skill>/<yyyyMMdd_HHmmss>/`) so earlier runs are kept.
+    Record the exact data file in `pipeline_state.json`; the stage's
+    `changes.csv` is read from the same folder.
     - For stages with a bundled script, pass
       `--out-root <scenario folder>/cleaned` to it.
     - For stages without a script, tell the stage to use that folder.
@@ -132,7 +136,8 @@ Every cleaning stage (3–7) must:
   the original row. Stage 3 adds this column.
 - Write `changes.csv` in the shared log format: `row_id`, `table`,
   `column`, `old_value`, `new_value`, `action` (`fixed`, `flagged`,
-  `removed` or `imputed`), `rule`, `skill`.
+  `removed` or `imputed`), `rule`, `skill`. Extra columns (for example
+  `confidence`, `explanation`, `cleaned_at`) are allowed and kept.
 - List what it could not resolve in its `changes.csv` with
   `action = flagged`. It never guesses.
 - `schema-standardisation` also writes `column_map.csv` (old name to new

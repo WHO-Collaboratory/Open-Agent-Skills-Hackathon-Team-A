@@ -68,6 +68,10 @@ def read_tables(path, sheets=None):
     if path.suffix.lower() in (".xlsx", ".xls"):
         data = pd.read_excel(path, sheet_name=sheets, dtype=str, keep_default_na=False)
         data = data if isinstance(data, dict) else {sheets: data}
+        if sheets is None:  # stage outputs: keep the data tables only (not the dictionary)
+            keep = [t for t in data if t in RAW_TABLES] or \
+                   [t for t in data if not re.search(r"dictionar|codebook|metadata", t, re.I)]
+            data = {t: data[t] for t in keep}
     else:
         data = {path.stem: pd.read_csv(path, dtype=str, keep_default_na=False)}
     for t, df in data.items():
@@ -99,7 +103,10 @@ for i, s in enumerate(CLEANING, 3):
         out_tables = read_tables(rec["output"])
         entry.update(status="done", output=rec["output"], sha256=sha(rec["output"]),
                      rows_out={t: len(df) for t, df in out_tables.items()})
-        ch = OUT / s / "changes.csv"
+        # changes.csv sits next to the stage's output (timestamped run folder)
+        # or directly in cleaned/<skill>/
+        ch = next((c for c in (Path(rec["output"]).parent / "changes.csv", OUT / s / "changes.csv") if c.exists()),
+                  OUT / s / "changes.csv")
         if ch.exists():
             logs.append(pd.read_csv(ch, dtype=str, keep_default_na=False).assign(stage=i))
             entry["changes"] = len(logs[-1])
