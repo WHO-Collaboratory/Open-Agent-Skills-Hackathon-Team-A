@@ -31,24 +31,24 @@ description: Assess whether a past outbreak intervention reduced transmission (a
 
 3. **Compute paired posterior comparisons by date of infection.**
    - Align all comparisons to **date of infection** (never raw report date).
-   - From paired posterior draws (preserving cross-date correlation), compute $R_{\text{pre}}$, $R_{\text{post}}$, $r_{\text{pre}}$, $r_{\text{post}}$, absolute change $\Delta R_t = R_{\text{post}} - R_{\text{pre}}$, relative % change $(R_{\text{post}} - R_{\text{pre}})/R_{\text{pre}}$, $P(R_{\text{post}} < R_{\text{pre}})$, and $P(R_{\text{post}} < 1)$.
-   - Extract the breakpoint/step-change posterior if fitted, and if requested project a counterfactual holding $R_{\text{pre}}$ constant from `intervention_date` (`forecast_infections()` / `simulate_infections()`) to estimate infections averted with CrIs.
+   - From paired posterior draws (preserving cross-date correlation), compute R_pre, R_post, r_pre, r_post, absolute change R_post − R_pre, relative % change (R_post − R_pre) / R_pre, P(R_post < R_pre), and P(R_post < 1).
+   - Extract the breakpoint/step-change posterior if fitted, and if requested project a counterfactual holding R_pre constant from `intervention_date` (`forecast_infections()` / `simulate_infections()`) to estimate infections averted with CrIs.
 
-4. **Check for surveillance shifts and write outputs.** Inspect whether alert investigation, testing volume, pending suspected cases, or reporting delays shifted around `intervention_date` (contact tracing often *raises* ascertainment initially, inflating naive $R_t$). Save `intervention_summary.csv`, `intervention_timeseries.csv`, `metadata.json`, and `assess_intervention.R` to `outputs/intervention/`, reporting estimates alongside explicit non-causal and surveillance caveats.
+4. **Check for surveillance shifts and write outputs.** Inspect whether alert investigation, testing volume, pending suspected cases, or reporting delays shifted around `intervention_date` (contact tracing often *raises* ascertainment initially, inflating naive Rt). Save `intervention_summary.csv`, `intervention_timeseries.csv`, `metadata.json`, and `assess_intervention.R` to `outputs/intervention/`, reporting estimates alongside explicit non-causal and surveillance caveats.
 
 ## Outputs
 Saved to `outputs/intervention/`:
 - **`intervention_summary.csv`**: `region`, `intervention_date`, `intervention_label`, `pre_window`, `post_window`, `measure` (`R_pre`, `R_post`, `delta_R`, `rel_change_pct`, `prob_reduced`, `prob_post_below_1`, `growth_rate_pre`, `growth_rate_post`, plus optional `breakpoint_effect`, `infections_averted`), `median`, `mean`, `sd`, `lower_90`, `lower_50`, `lower_20`, `upper_20`, `upper_50`, `upper_90`, `unit`, `notes`.
-- **`intervention_timeseries.csv`**: Daily infection-date $R_t$, $r_t$, and infections (plus optional counterfactual) annotated with `period` (`pre`, `buffer`, `post`, `partial_data`) and `intervention_date`.
+- **`intervention_timeseries.csv`**: Daily infection-date Rt, r, and infections (plus optional counterfactual) annotated with `period` (`pre`, `buffer`, `post`, `partial_data`) and `intervention_date`.
 - **`metadata.json`**: Links to `calibration_dir`, plus `intervention_dates`, windows, breakpoint/counterfactual flags, `reused_cached_fit`, and surveillance-shift notes.
 - **`assess_intervention.R`**: Reproducible script generating the outputs from the calibrated fit.
 
 ## Success criteria
 - All four output files exist and are non-empty.
 - Comparisons use paired posterior draws aligned to **date of infection** and separate well-informed `estimate` days from `estimate based on partial data` days.
-- `intervention_summary.csv` has finite, ordered CrIs and probabilities in $[0, 1]$; `metadata.json` links to `calibration_dir` and records windows and caveats.
+- `intervention_summary.csv` has finite, ordered CrIs and probabilities in [0, 1]; `metadata.json` links to `calibration_dir` and records windows and caveats.
 - Stops and warns when `intervention_date` is too recent to observe post-intervention transmission through delays.
 
 ## Limitations and human review
-- **Limits**: Association is not causation (behaviour change, susceptible depletion, or concurrent measures can shift $R_t$); active case finding / contact tracing can boost ascertainment and mask true reductions; ramp-up lags and partial data add uncertainty; constant-$R_{\text{pre}}$ counterfactuals ignore saturation and grow speculative quickly.
+- **Limits**: Association is not causation (behaviour change, susceptible depletion, or concurrent measures can shift Rt); active case finding / contact tracing can boost ascertainment and mask true reductions; ramp-up lags and partial data add uncertainty; constant-R_pre counterfactuals ignore saturation and grow speculative quickly.
 - **Human review**: Check for testing/ascertainment changes around `intervention_date`, confirm operational window choices, and review upstream calibration caveats before communicating impact.

@@ -29,9 +29,9 @@ description: Estimate outbreak transmission dynamics (Rt, growth rate, doubling/
 2. **Inspect the package's extraction API.** Check `packageVersion("EpiNow2")` and its exact summary/sample/prediction methods so extraction uses zero deprecated calls.
 
 3. **Extract transmission summaries and daily trajectories.** Load the fit and extract (overall, or per `region` if stratified) using the model's CrI levels:
-   - **Effective reproduction number ($R_t$)** and **exponential growth rate ($r_t$, per day)**: snapshot and daily time series.
-   - **Doubling / halving time (days)**: $\ln(2) / r_t$ (positive = doubling, negative = halving). Inverting $r_t$ reverses CrI bounds when $r_t$ does not cross zero; whenever a CrI of $r_t$ crosses zero, set the corresponding `doubling_time` CrI bounds to `NA` and flag it in `notes`.
-   - **Probability of growth / control**: $P(R_t > 1)$ and $P(R_t \le 1)$ from target-date posterior $R_t$ samples, plus the expected-change category (e.g. `EpiNow2::map_prob_change()`).
+   - **Effective reproduction number (Rt)** and **exponential growth rate (r, per day)**: snapshot and daily time series.
+   - **Doubling / halving time (days)**: ln(2) / r (positive = doubling, negative = halving). Inverting r reverses CrI bounds when r does not cross zero; whenever a CrI of r crosses zero, set the corresponding `doubling_time` CrI bounds to `NA` and flag it in `notes`.
+   - **Probability of growth / control**: P(Rt > 1) and P(Rt ≤ 1) from target-date posterior Rt samples, plus the expected-change category (e.g. `EpiNow2::map_prob_change()`).
    - **Estimated daily infections & reported cases**: `estimate`, `estimate based on partial data`, and `forecast` trajectories paired with `observed_confirm`.
 
 4. **Write outputs.** Save `summary.csv`, `timeseries.csv`, lightweight `metadata.json`, and reproducible `extract_transmission.R` to `outputs/transmission/`. Report cache reuse, pointer to calibration metadata, and latest metrics with CrIs (highlighting partial-data uncertainty).
@@ -50,5 +50,5 @@ Saved to `outputs/transmission/`:
 - Re-running when a matching calibrated fit exists extracts outputs without re-running calibration.
 
 ## Limitations and human review
-- **Limits**: Inherits upstream calibration assumptions; $R_t$ is sensitive to generation time (report alongside $r_t$); doubling/halving time is unstable near $r_t \approx 0$.
+- **Limits**: Inherits upstream calibration assumptions; Rt is sensitive to generation time (report alongside r); doubling/halving time is unstable near r ≈ 0.
 - **Human review**: Check upstream calibration provenance/caveats and distinguish historical `estimate` dates from uncertain `estimate based on partial data` and `forecast` dates before sharing.

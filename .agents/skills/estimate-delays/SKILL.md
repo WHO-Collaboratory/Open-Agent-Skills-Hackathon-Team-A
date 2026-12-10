@@ -33,13 +33,13 @@ description: Estimate epidemiological delay distributions (incubation period,
 
 4. **Fit with package defaults.** Save and run `run_estimate_dist.R` with an explicit integer `seed`, multi-core `stan_opts()` (up to 4 cores; `cmdstanr` if working CmdStan is configured, else `rstan`), and `estimate_dist()` defaults unless overridden. Use only `lognormal` or `gamma` for a delay that feeds `calibrate-epinow2`: the model rejects `normal`, `exp`, and `weibull`. When several delays are requested, fit them in one session (in parallel where cores allow), each written to its own directory. Extract the uncertain `<dist_spec>` via `get_parameters(fit)[["delay"]]`. **Never** call `fix_parameters()` or collapse parameters to point estimates.
 
-5. **Check diagnostics and write outputs.** Extract `max_rhat`, `min_ess_bulk`, `min_ess_tail`, `divergences`, `max_treedepth_hits`, and runtime, and sanity-check implied natural-scale mean/SD/quantiles against empirical delays. Log and warn on isolated divergences ($\le 1\%$ of post-warmup draws) when $\max(\hat{R}) \le 1.05$ and ESS is adequate; **stop and inform the user** if $\max(\hat{R}) > 1.05$, ESS is low, or divergences exceed $1\%$. Write all outputs and cite both `EpiNow2` and `primarycensored`.
+5. **Check diagnostics and write outputs.** Extract `max_rhat`, `min_ess_bulk`, `min_ess_tail`, `divergences`, `max_treedepth_hits`, and runtime, and sanity-check implied natural-scale mean/SD/quantiles against empirical delays. Apply the diagnostic thresholds and single retry defined in step 6 of `calibrate-epinow2` (`.agents/skills/calibrate-epinow2/SKILL.md`); **stop and inform the user** if the fit still fails. Write all outputs and cite both `EpiNow2` and `primarycensored`.
 
 ## Outputs
 Saved to `outputs/delays/<delay_name>/`:
 - **`dist_spec.rds`**: Uncertain `EpiNow2` `<dist_spec>` ready for `delay_opts()` / `gt_opts()` / `trunc_opts()` (omitted for standalone non-stationary `epidist` fits).
 - **`dist_fit.rds`**: Full `<estimate_dist>` (or `epidist`) fit object.
-- **`summary.csv`**: Distribution family, parameter estimates with CrIs, natural-scale mean/SD/median/50%/90%/95% quantiles, valid $n$, dropped count.
+- **`summary.csv`**: Distribution family, parameter estimates with CrIs, natural-scale mean/SD/median/50%/90%/95% quantiles, valid n, dropped count.
 - **`metadata.json`**: Input path + SHA-256 hash, delay name, columns, `obs_date`, case filter, counts, options, package versions, `seed`, `reused_cached_fit`, MCMC diagnostics, `converged`, citations.
 - **`run_estimate_dist.R`**: Reproducible script.
 
@@ -52,5 +52,5 @@ Saved to `outputs/delays/<delay_name>/`:
 - Re-running on unchanged inputs reuses the cached fit without re-running Stan.
 
 ## Limitations and human review
-- **Limits**: `estimate_dist()` assumes a stationary parametric delay and simple primary event distribution; negative serial intervals cannot be fitted; a serial interval has the same mean as the generation time but is more variable, so using it as one tends to lower $R_t$ for a given growth rate; exposure windows can carry recall bias.
+- **Limits**: `estimate_dist()` assumes a stationary parametric delay and simple primary event distribution; negative serial intervals cannot be fitted; a serial interval has the same mean as the generation time but is more variable, so using it as one tends to lower Rt for a given growth rate; exposure windows can carry recall bias.
 - **Human review**: Confirm paired columns and `obs_date`, check whether delays shifted over the outbreak, and verify that fitted mean, spread, and tail are plausible.

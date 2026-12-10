@@ -18,7 +18,7 @@ description: Adjust recent right-truncated outbreak case counts for reporting or
 ## Tools and resources
 - **R packages**:
   - `EpiNow2` (CRAN binary; `cmdstanr` if CmdStan is configured, else pre-compiled `rstan`; returns an uncertain parametric `<dist_spec>` for `trunc_opts()`).
-  - `baselinenowcast` (pure R, binary from `https://epinowcast.r-universe.dev`, no toolchain; returns predictive nowcasts and an empirical delay PMF usable as `NonParametric(pmf)` in `trunc_opts()`).
+  - `baselinenowcast` (pure R, on CRAN, no toolchain; returns predictive nowcasts and an empirical delay PMF usable as `NonParametric(pmf)` in `trunc_opts()`).
   - I/O & provenance: `data.table` or `dplyr`, `readxl` / `readr`, `jsonlite`, `digest`.
 - **Docs to inspect first**: Installed package exports, help pages (`?EpiNow2::estimate_truncation`, `?EpiNow2::trunc_opts`, `baselinenowcast` docs), and online vignettes if not bundled locally.
 
@@ -35,7 +35,7 @@ description: Adjust recent right-truncated outbreak case counts for reporting or
 
 4. **Fit with package defaults.** Save and run `run_nowcast.R` with an explicit integer `seed` (and multi-core `stan_opts()` using `cmdstanr` if configured else `rstan`, for `estimate_truncation()`), keeping package defaults unless overridden. Export `truncation_fit.rds`, `truncation_dist.rds` (uncertain `<dist_spec>` from `estimate_truncation()`, or `NonParametric(pmf)` from `baselinenowcast` with `dist_has_uncertainty: false`), `nowcast.csv`, and optionally `nowcast_draws.rds`.
 
-5. **Validate and write metadata.** For `estimate_truncation()`, log and warn on isolated divergences ($\le 1\%$ of post-warmup draws) when $\max(\hat{R}) \le 1.05$ and ESS is adequate; **stop and inform the user** if $\max(\hat{R}) > 1.05$, ESS is low, or divergences exceed $1\%$. Sanity-check that nowcasts are consistent with observed counts and the reporting triangle, then write `metadata.json`.
+5. **Validate and write metadata.** For `estimate_truncation()`, apply the diagnostic thresholds and single retry defined in step 6 of `calibrate-epinow2` (`.agents/skills/calibrate-epinow2/SKILL.md`); **stop and inform the user** if the fit still fails. Sanity-check that nowcasts are consistent with observed counts and the reporting triangle, then write `metadata.json`.
 
 ## Outputs
 Saved to `outputs/nowcast/`:
