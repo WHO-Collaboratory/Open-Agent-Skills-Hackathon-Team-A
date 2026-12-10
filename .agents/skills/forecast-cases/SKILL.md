@@ -12,7 +12,7 @@ description: Project short- to medium-term outbreak trajectories (daily and week
 - **Required**:
   - Cleaned line list (`.csv`, `.xlsx`, `.rds`, or `.parquet`) **or** calibrated fit directory (`outputs/epinow2/<fit_id>/`).
 - **Optional**:
-  - Forecast horizon in days, future $R_t$ setting (`rt_opts(future = ...)`), population size (`pop`) for susceptible depletion, explicit $R_t$ scenarios (`forecast_infections()` / `simulate_infections()`), optional secondary outcomes (`estimate_secondary()` / `forecast_secondary()`), fit directory to use, stratification (`region`), output directory (default: `outputs/forecast/`).
+  - Forecast horizon (days or generation times), future $R_t$ setting (`rt_opts(future = ...)`), population size (`pop`) for susceptible depletion, explicit $R_t$ scenarios (`forecast_infections()` / `simulate_infections()`), optional secondary outcomes (`estimate_secondary()` / `forecast_secondary()`), fit directory to use, stratification (`region`), output directory (default: `outputs/forecast/`).
 
 ## Tools and resources
 - **Upstream calibration skill**: `calibrate-epinow2` (`.agents/skills/calibrate-epinow2/SKILL.md`) — `epinow()` with `forecast_opts()`, plus `forecast_infections()` / `simulate_infections()` to extend or simulate scenarios from an existing fit without refitting Stan.
@@ -20,7 +20,7 @@ description: Project short- to medium-term outbreak trajectories (daily and week
 
 ## Instructions
 
-1. **Inspect forecasting docs and set user-specific choices.** Check the installed package's forecasting API and keep package defaults unless overridden. Where the user gave no number, default the **horizon** to 28 days (warn that reliability degrades beyond ~2–4 weeks) and leave susceptible depletion (`pop`) off unless a population size is supplied; log both in `metadata.json`.
+1. **Inspect forecasting docs and set user-specific choices.** Check the installed package's forecasting API and keep package defaults unless overridden. Express the **horizon** in mean generation times, using the generation time resolved by `calibrate-epinow2`. Where the user gave no number, default to three mean generation times, rounded up to whole weeks. Treat forecasts beyond about two generation times as low reliability: past that point most projected cases come from infections that have not happened yet, so they rest on the future-$R_t$ assumption. Warn when a requested horizon goes beyond that. Leave susceptible depletion (`pop`) off unless a population size is supplied. Log all of these in `metadata.json`.
 
 2. **Obtain a calibrated fit covering the horizon.**
    - Reuse a matching fit from `outputs/epinow2/*/` if it already covers the requested horizon and `future`/`pop` settings.
@@ -28,7 +28,7 @@ description: Project short- to medium-term outbreak trajectories (daily and week
 
 3. **Extract daily trajectories and draw-aggregated totals.** Extract (overall, or per `region` × `scenario`) via the package's prediction/sample API:
    - **Daily (`forecast_timeseries.csv`)**: `reported_cases` and `infections` across `estimate`, `estimate based on partial data`, and `forecast`, paired with `observed_confirm`.
-   - **Summary (`forecast_summary.csv`)**: compute **from posterior predictive draws** (never by summing daily quantiles) weekly totals, cumulative horizon totals, and probability that projected weekly cases increase vs the latest observed/nowcasted week.
+   - **Summary (`forecast_summary.csv`)**: compute **from posterior predictive draws** (never by summing daily quantiles) weekly totals, cumulative horizon totals, and probability that projected weekly cases increase vs the latest observed/nowcasted week. Flag each period that ends beyond two mean generation times as low reliability in `notes`.
 
 4. **Write outputs.** Save `forecast_summary.csv`, `forecast_timeseries.csv`, `metadata.json`, and `extract_forecast.R` to `outputs/forecast/`. Report forecast origin, horizon, cache reuse, future-$R_t$ / `pop` assumptions, weekly and cumulative totals with CrIs, and caveats.
 
@@ -36,7 +36,7 @@ description: Project short- to medium-term outbreak trajectories (daily and week
 Saved to `outputs/forecast/`:
 - **`forecast_summary.csv`**: `region`, `scenario`, `forecast_origin_date`, `period` (`week_1`, `week_2`, ..., `total_horizon`), `period_start`, `period_end`, `variable` (`reported_cases`, `infections`, `prob_increasing`), `median`, `mean`, `sd`, `lower_90`, `lower_50`, `lower_20`, `upper_20`, `upper_50`, `upper_90`, `notes`.
 - **`forecast_timeseries.csv`**: `region`, `scenario`, `date`, `variable` (`reported_cases`, `infections`), `type` (`estimate`, `estimate based on partial data`, `forecast`), `mean`, `sd`, `median`, `lower_90`, `lower_50`, `lower_20`, `upper_20`, `upper_50`, `upper_90`, `observed_confirm`.
-- **`metadata.json`**: Links to `calibration_dir`, plus `forecast_origin_date`, `horizon_days`, `future_rt_setting`, `pop_adjustment`, `scenarios`, `reused_cached_fit`.
+- **`metadata.json`**: Links to `calibration_dir`, plus `forecast_origin_date`, `horizon_days`, `horizon_generation_times`, `mean_generation_time_days`, `future_rt_setting`, `pop_adjustment`, `scenarios`, `reused_cached_fit`.
 - **`extract_forecast.R`**: Reproducible script generating the forecast tables from the calibrated fit.
 
 ## Success criteria
@@ -46,5 +46,5 @@ Saved to `outputs/forecast/`:
 - Re-running when a matching calibrated fit already covers the horizon extracts outputs without re-running Stan.
 
 ## Limitations and human review
-- **Limits**: Extrapolates recent transmission under the chosen `future` $R_t$ assumption (cannot anticipate future interventions, behaviour change, imports, or surveillance shifts); reliability drops sharply beyond ~2–4 weeks; omits susceptible depletion unless `pop` is supplied; inherits upstream calibration caveats.
+- **Limits**: Extrapolates recent transmission under the chosen `future` $R_t$ assumption (cannot anticipate future interventions, behaviour change, imports, or surveillance shifts); reliability drops sharply beyond about two generation times; omits susceptible depletion unless `pop` is supplied; inherits upstream calibration caveats.
 - **Human review**: Confirm horizon and future-$R_t$ assumption fit the decision question, and inspect whether recent partial-data uncertainty or lab backlogs are driving skewed intervals.
