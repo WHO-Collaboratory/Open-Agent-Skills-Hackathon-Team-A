@@ -23,13 +23,17 @@ Under each main header, write one or two sentences on the main takeaways.
   23:59 on 8 January 2027".
 - Never put the file name, the script name or "Untitled" in the title.
 - Put the **WHO logo** at the top left of page 1, in line with the title block,
-  about 3.5 cm wide. Use `assets/who-logo.svg` (or `.png`) in this skill
-  folder. If the file is missing, render without the logo and tell the user to
-  add the official file from WHO brand resources. Never download a logo from a
-  third-party site. The WHO emblem is reserved for official WHO products.
-- Leave **no gap** between the title block and the content. The value boxes
-  start immediately below the subtitle. Don't use a title page, page breaks
-  before the first section, or the default large title margins.
+  about 3.5 cm wide. Use the official logo shipped with this skill at
+  `.agents/skills/daily-sitrep/assets/who-logo.jpg`. Don't replace, recolour,
+  crop or stretch it, and never download a logo from a third-party site. The
+  WHO emblem is reserved for official WHO products. If the file is missing,
+  render without the logo and tell the user to restore it.
+- Leave **no large gap** between the document title block and the first
+  content on page 1: the value boxes start just below the subtitle (a small
+  `#v(0.3em)` only). Don't use a title page, a page break before the first
+  section, or Quarto's default large title margins. This tight spacing
+  applies **only** to the title block → first figure/value boxes. Everywhere
+  else the page needs breathing room (see "Spacing and page breaks").
 
 ## Rendering and layout
 
@@ -51,11 +55,13 @@ format:
     fig-dpi: 300
     include-in-header:
       text: |
-        #set block(spacing: 0.7em)
-        #set par(spacing: 0.7em)
+        #set block(spacing: 1em)
+        #set par(spacing: 0.9em, leading: 0.6em)
+        #show figure: set block(above: 1em, below: 1.2em)
         #show heading: set text(fill: rgb("#008DC9"), size: 11pt)
-        #show heading: it => block(above: 0.9em, below: 0.4em, width: 100%,
-          stroke: (bottom: 0.5pt + rgb("#008DC9")), inset: (bottom: 2pt), it.body)
+        #show heading: it => block(above: 1.8em, below: 0.8em, width: 100%,
+          sticky: true,
+          stroke: (bottom: 0.5pt + rgb("#008DC9")), inset: (bottom: 3pt), it.body)
 execute: {echo: false, warning: false, message: false}
 ---
 ```
@@ -68,29 +74,65 @@ the strings in R if they are dynamic (`` `r title` ``).
 ````markdown
 ```{=typst}
 #grid(columns: (3.5cm, 1fr), column-gutter: 0.6cm, align: horizon,
-  image("assets/who-logo.svg", width: 3.5cm),
+  image("assets/who-logo.jpg", width: 3.5cm),
   [#text(size: 15pt, weight: "bold", fill: rgb("#0F2D5B"))[Kentrovirus disease outbreak, Ante District] \
    #text(size: 10pt, fill: rgb("#595959"))[Daily situation report no. 12 · data to 23:59, 8 January 2027]])
 #v(0.3em)
 ```
 ````
 
-Copy the logo next to the `.qmd` (for example into `outputs/<report>/assets/`)
-so that the relative path resolves. Set the PDF metadata title with
+Typst can't read files outside the project folder, so in the setup chunk copy
+the logo next to the `.qmd` (into `outputs/<report>/assets/`) so that the
+relative path resolves. Build the source path from the project root rather
+than a fragile relative path:
+
+```r
+logo_src <- file.path(here::here(), ".agents/skills/daily-sitrep/assets/who-logo.jpg")
+has_logo <- file.exists(logo_src)
+if (has_logo) {
+  dir.create("assets", showWarnings = FALSE)
+  file.copy(logo_src, "assets/who-logo.jpg", overwrite = TRUE)
+}
+```
+
+Emit the grid with the image only when `has_logo` is `TRUE`; otherwise emit
+the title and subtitle alone. Set the PDF metadata title with
 `#set document(title: "...")` in the header include.
 
 Locate Quarto with `quarto` on PATH or the RStudio bundle
 (`C:/Program Files/RStudio/resources/app/bin/quarto/bin/quarto.exe`).
 
-Use white space deliberately:
+### Spacing and page breaks
 
-- Use a 2- to 3-mm gap between blocks and keep body text short.
+The report must be compact but **not squished**. Only the title block sits
+tight against the first content; every other element gets clear space.
+
+- **Between sections:** about 1.8em above each header and 0.8em below it
+  (set in the header include above), so sections are visibly separated.
+- **Between text and graphics:** about 1em above and 1.2em below every
+  figure, table and value-box row. Never let a caption, paragraph or the
+  next header touch a figure. Add `#v(0.6em)` in a raw Typst block if a
+  layout grid (side-by-side figures) needs extra separation.
+- **Between paragraphs and bullets:** normal paragraph spacing (~0.9em);
+  don't shrink `par` or `block` spacing below this to squeeze content onto a
+  page. If content doesn't fit, shorten text or reduce figure height instead.
 - Put the value boxes in a single row across the page width.
 - Place small figures side by side (for example, the epicurve with the
   takeaway text, or two maps per row) rather than stacking them full-width
-  with empty margins.
-- Avoid page breaks that leave half-empty pages. Let figures size to their
-  content.
+  with empty margins, leaving a ~0.6cm gutter between them.
+- **Page breaks at sensible places:**
+  - Break only between sections, never inside a section, between a header
+    and its content, or between a figure and its caption. `sticky: true` on
+    headers keeps each header with what follows it.
+  - If a section (header + figure/table) won't fit in the remaining space,
+    start it on the next page with `{{< pagebreak >}}` rather than splitting
+    it. Wrap a figure with its short text in `#block(breakable: false)[...]`
+    when they must stay together.
+  - Avoid leaving more than about a third of a page empty; if a break would,
+    reorder sections or adjust figure heights first.
+  - Don't let a long table start in the last few lines of a page; break
+    before it. Repeat table header rows if a table does span pages.
+  - Check the rendered PDF page by page and move breaks that fall badly.
 - Don't number sections. Use short headers in WHO blue with a thin rule
   underneath.
 
