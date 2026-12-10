@@ -30,7 +30,7 @@ description: Project short- to medium-term outbreak trajectories (daily and week
    - **Daily (`forecast_timeseries.csv`)**: `reported_cases` and `infections` across `estimate`, `estimate based on partial data`, and `forecast`, paired with `observed_confirm`.
    - **Summary (`forecast_summary.csv`)**: compute **from posterior predictive draws** (never by summing daily quantiles) weekly totals, cumulative horizon totals, and probability that projected weekly cases increase vs the latest observed/nowcasted week. Flag each period that ends beyond two mean generation times as low reliability in `notes`.
 
-4. **Write outputs.** Save `forecast_summary.csv`, `forecast_timeseries.csv`, `metadata.json`, and `extract_forecast.R` to `outputs/forecast/`. Report forecast origin, horizon, cache reuse, future-Rt / `pop` assumptions, weekly and cumulative totals with CrIs, and caveats.
+4. **Write outputs.** Save `forecast_summary.csv`, `forecast_timeseries.csv`, `metadata.json`, and `extract_forecast.R` to `outputs/forecast/`. Report forecast origin, horizon, cache reuse, future-Rt / `pop` assumptions, and weekly and cumulative totals with CrIs. End the report with an **Assumptions and limitations** section in plain language: repeat the `assumptions` and `limitations` from the calibration fit's `metadata.json`, then add each item under Limits below that applies.
 
 ## Outputs
 Saved to `outputs/forecast/`:

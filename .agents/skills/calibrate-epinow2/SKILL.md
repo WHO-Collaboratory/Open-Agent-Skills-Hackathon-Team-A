@@ -50,10 +50,10 @@ description: Calibrate, validate, and cache an EpiNow2 Bayesian transmission mod
 ## Outputs
 Saved to `outputs/epinow2/<fit_id>/`:
 - **`epinow_fit.rds`**: Serialised `epinow` / `regional_epinow` object.
-- **`metadata.json`**: `fit_id`, forecast horizon, input path + SHA-256 hash, case filter, date column, full & fitting date ranges (with window rationale), counts, import/suitability check, package/backend versions, `seed`, `stratified`, distribution specs & sources (`outputs/delays/`, user, or citation), non-default options, `assumptions`, MCMC diagnostics, `converged`.
+- **`metadata.json`**: `fit_id`, forecast horizon, input path + SHA-256 hash, case filter, date column, full & fitting date ranges (with window rationale), counts, import/suitability check, package/backend versions, `seed`, `stratified`, distribution specs & sources (`outputs/delays/`, user, or citation), non-default options, `assumptions`, `limitations`, MCMC diagnostics, `converged`.
 - **`run_epinow.R`**: Reproducible script.
 
-**Report alongside the files**: suitability/import check, case filter, date column, window/counts, distribution sources, cache reuse, and diagnostics.
+**Report alongside the files**: suitability/import check, case filter, date column, window/counts, distribution sources, cache reuse, and diagnostics. End the report with an **Assumptions and limitations** section in plain language: first the defaults taken (`assumptions`), then every item under Limits below that applies to this run, noting where the data gave reason to doubt it (for example a reporting delay that shifted over time). Write the same list to `limitations` in `metadata.json`.
 
 ## Success criteria
 - `epinow_fit.rds`, `metadata.json`, and `run_epinow.R` exist and are non-empty.
@@ -62,5 +62,13 @@ Saved to `outputs/epinow2/<fit_id>/`:
 - `run_epinow.R` runs cleanly on installed CRAN `EpiNow2` without deprecated calls.
 
 ## Limitations and human review
-- **Limits**: Inherits `EpiNow2` assumptions (closed homogeneous population, stationary delays, smooth GP on log Rt, sensitivity to surveillance/testing shifts); `rstan` avoids toolchain needs but can be slower than `cmdstanr` on large runs.
+- **Limits** (state each one that applies in the report):
+  - One well-mixed, closed population: no interaction between age groups, areas or other groups is modelled, and no importations. A regional fit treats each region as independent, with no transmission between regions.
+  - Delays (incubation, reporting, truncation) are constant over time and the same for every case.
+  - The generation time is constant over time; when it comes from a serial interval it is a stand-in.
+  - Ascertainment is constant: a change in testing, alert investigation or case definition appears as a change in Rt.
+  - Rt changes smoothly (Gaussian process), so an abrupt change is smoothed out unless a breakpoint is modelled.
+  - The most recent estimates rest on partial data and on the truncation adjustment.
+  - Records outside the case filter, or missing the chosen date, are left out.
+- **Run time**: `rstan` avoids toolchain needs but can be slower than `cmdstanr` on large runs.
 - **Human review**: Confirm sustained local transmission, case definition, date choice, plausible generation time/delays, and MCMC diagnostics before downstream use.

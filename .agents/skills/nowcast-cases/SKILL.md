@@ -45,7 +45,7 @@ Saved to `outputs/nowcast/`:
 - **`metadata.json`**: Input path + SHA-256 hash, columns, case filter, target date, engine, package versions, `seed`, `reused_cached_fit`, time-varying delay check, `dist_has_uncertainty`, diagnostics, `converged`.
 - **`run_nowcast.R`**: Reproducible script.
 
-**Report alongside the files**: engine, date columns, case filter, dropped/missing rows, delay summary & stationarity check, recent observed vs nowcasted counts with intervals, and cache reuse.
+**Report alongside the files**: engine, date columns, case filter, dropped/missing rows, delay summary & stationarity check, recent observed vs nowcasted counts with intervals, and cache reuse. End the report with an **Assumptions and limitations** section in plain language: each item under Limits below that applies to this run, noting where the data gave reason to doubt it.
 
 ## Success criteria
 - All five output files exist and are non-empty.

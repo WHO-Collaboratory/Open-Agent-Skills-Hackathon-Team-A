@@ -34,7 +34,7 @@ description: Estimate outbreak transmission dynamics (Rt, growth rate, doubling/
    - **Probability of growth / control**: P(Rt > 1) and P(Rt ≤ 1) from target-date posterior Rt samples, plus the expected-change category (e.g. `EpiNow2::map_prob_change()`).
    - **Estimated daily infections & reported cases**: `estimate`, `estimate based on partial data`, and `forecast` trajectories paired with `observed_confirm`.
 
-4. **Write outputs.** Save `summary.csv`, `timeseries.csv`, lightweight `metadata.json`, and reproducible `extract_transmission.R` to `outputs/transmission/`. Report cache reuse, pointer to calibration metadata, and latest metrics with CrIs (highlighting partial-data uncertainty).
+4. **Write outputs.** Save `summary.csv`, `timeseries.csv`, lightweight `metadata.json`, and reproducible `extract_transmission.R` to `outputs/transmission/`. Report cache reuse, pointer to calibration metadata, and latest metrics with CrIs (highlighting partial-data uncertainty). End the report with an **Assumptions and limitations** section in plain language: repeat the `assumptions` and `limitations` from the calibration fit's `metadata.json`, then add each item under Limits below that applies.
 
 ## Outputs
 Saved to `outputs/transmission/`:

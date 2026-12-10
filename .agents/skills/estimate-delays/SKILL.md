@@ -43,7 +43,7 @@ Saved to `outputs/delays/<delay_name>/`:
 - **`metadata.json`**: Input path + SHA-256 hash, delay name, columns, `obs_date`, case filter, counts, options, package versions, `seed`, `reused_cached_fit`, MCMC diagnostics, `converged`, citations.
 - **`run_estimate_dist.R`**: Reproducible script.
 
-**Report alongside the files**: valid vs dropped/missing pairs, fitted natural-scale summary with CrIs, cache reuse, diagnostics, and any time-varying delay evidence.
+**Report alongside the files**: valid vs dropped/missing pairs, fitted natural-scale summary with CrIs, cache reuse, diagnostics, and any time-varying delay evidence. End the report with an **Assumptions and limitations** section in plain language: each item under Limits below that applies to this run, noting where the data gave reason to doubt it.
 
 ## Success criteria
 - All five output files exist and are non-empty.
@@ -52,5 +52,5 @@ Saved to `outputs/delays/<delay_name>/`:
 - Re-running on unchanged inputs reuses the cached fit without re-running Stan.
 
 ## Limitations and human review
-- **Limits**: `estimate_dist()` assumes a stationary parametric delay and simple primary event distribution; negative serial intervals cannot be fitted; a serial interval has the same mean as the generation time but is more variable, so using it as one tends to lower Rt for a given growth rate; exposure windows can carry recall bias.
+- **Limits**: `estimate_dist()` assumes a stationary parametric delay and simple primary event distribution; the same delay for all cases, with no differences by age, area or severity; negative serial intervals cannot be fitted; a serial interval has the same mean as the generation time but is more variable, so using it as one tends to lower Rt for a given growth rate; exposure windows can carry recall bias.
 - **Human review**: Confirm paired columns and `obs_date`, check whether delays shifted over the outbreak, and verify that fitted mean, spread, and tail are plausible.
