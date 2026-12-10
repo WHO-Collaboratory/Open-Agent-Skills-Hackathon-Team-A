@@ -3,3 +3,6 @@
 
 # Agent test runs (git worktrees on local branches; not for main or PRs)
 runs/
+
+# Nobody wants this
+.DS_Store
