@@ -1,0 +1,56 @@
+{
+  "fit_id": "main",
+  "calibration_dir": "outputs/modelling/cache/epinow2/main",
+  "calibration_metadata": "outputs/modelling/cache/epinow2/main/metadata.json",
+  "forecast_origin_date": "2026-04-28",
+  "horizon_days": 14,
+  "horizon_generation_times": 5,
+  "mean_generation_time_days": 2.8,
+  "horizon_rationale": "14-day horizon requested and already covered by the cached fit; this is ~5.0 mean generation times, beyond the ~2 generation times (~5.6 days) within which forecasts are most reliable, so both forecast weeks are flagged low reliability",
+  "future_rt_setting": "latest",
+  "pop_adjustment": {
+    "pop": 0,
+    "note": "susceptible depletion not modelled (no population supplied)"
+  },
+  "scenarios": [
+    "baseline"
+  ],
+  "reused_cached_fit": true,
+  "cache_note": "Converged cached fit 'main' reused without refitting Stan: it already covers the 14-day horizon with future = 'latest' and pop = 0",
+  "baseline_week": {
+    "start": "2026-04-22",
+    "end": "2026-04-28",
+    "comparison": "prob_increasing compares each forecast week with the truncation-adjusted posterior of reported cases over the latest observed week, draw by draw",
+    "observed_raw_count": 2069
+  },
+  "path_overrides": {
+    "calibration": "outputs/modelling/cache/epinow2/<fit_id>/ (instead of outputs/epinow2/<fit_id>/)",
+    "delay_cache": "outputs/modelling/cache/delays/<name>/ (instead of outputs/delays/<name>/)",
+    "outputs": "outputs/modelling/forecast/ (instead of outputs/forecast/)"
+  },
+  "assumptions": [
+    "Case inclusion: confirmed cases only; 'Not a case' excluded; suspected cases treated as confirmed-but-not-yet-reported, handled by right truncation (skill default when a test/confirmation date exists).",
+    "Event date: date_onset (closest to infection); 5.3% of confirmed cases missing it (468/8,790), under the 20% fallback bar, dropped and counted.",
+    "Right truncation: onset-to-report gamma delay (mean ~6.0 d) from estimate-delays applied via trunc_opts(); raw observed counts fitted, not nowcasted estimates.",
+    "Generation time: serial interval (lognormal, mean ~2.8 d) from estimate-delays used as the generation time (generation_time_source = 'serial interval').",
+    "Delays: incubation period only (lognormal, mean ~2.9 d) in delay_opts(), covering infection to onset; no delay counted twice; rt_reference = 'infection'.",
+    "Fitting window: full series from first onset 2026-03-06 to data_end 2026-04-28 (full-outbreak trajectory wanted; intervention on 2026-03-24 falls early).",
+    "Forecast horizon: 14 days; future Rt = 'latest' (default).",
+    "No population adjustment (pop = 0): susceptible depletion not modelled.",
+    "Smooth Rt via the default Gaussian process; no breakpoints; overall (unstratified) fit; EpiNow2 defaults for all other options; seed 20260429, cmdstanr backend, 4 cores."
+  ],
+  "limitations": [
+    "One well-mixed, closed population: no interaction between age groups, wards or health zones is modelled, and no importations.",
+    "Delays (incubation, onset-to-report truncation) are assumed constant over time and the same for every case.",
+    "The generation time is assumed constant over time and comes from the serial interval, which is a stand-in for the true generation time.",
+    "Ascertainment is assumed constant: a change in testing, alert investigation or case definition appears as a change in Rt.",
+    "Rt changes smoothly (Gaussian process), so an abrupt change - including any effect of the 2026-03-24 vaccination campaign - is smoothed out; no breakpoint is modelled.",
+    "The most recent estimates rest on partial data and on the truncation adjustment.",
+    "Records outside the case filter (suspected, not-a-case) or missing date_onset are left out.",
+    "Susceptible depletion is not modelled (pop = 0) although cumulative infections may be a non-trivial share of the ~858,000 population; late-series Rt may be slightly overstated as a transmission-potential measure."
+  ],
+  "versions": {
+    "R": "R version 4.6.2 (2026-10-29)",
+    "EpiNow2": "1.9.0.9000"
+  }
+}
