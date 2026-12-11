@@ -1,0 +1,43 @@
+dataset,indicator,type,numerator,denominator,scale,rounding,notes
+linelist,population,count,census population of the unit (areas.geojson; identical to population sheet summed over age groups),NA,NA,integer,"reference denominator, not a linelist count"
+linelist,records,count,all linelist rows (validated alerts),NA,NA,integer,includes 'Not a case'
+linelist,confirmed,count,case_type == 'Confirmed case',NA,NA,integer,NA
+linelist,suspected,count,case_type == 'Suspected case',NA,NA,integer,not yet tested at extract
+linelist,not_a_case,count,case_type == 'Not a case',NA,NA,integer,tested negative; kept so classification sums to records
+linelist,confirmed_suspected,count,"case_type in ('Confirmed case','Suspected case')",NA,NA,integer,NA
+linelist,deaths,count,outcome == 'died' among records not ruled out (case_type != 'Not a case'),NA,NA,integer,NA
+linelist,deaths_confirmed,count,outcome == 'died' among confirmed cases,NA,NA,integer,numerator of cfr_naive_pct
+linelist,recovered,count,outcome == 'recovered' among records not ruled out,NA,NA,integer,NA
+linelist,outcome_alive,count,outcome == 'alive' among records not ruled out,NA,NA,integer,NA
+linelist,outcome_pending,count,outcome missing (blank) among records not ruled out,NA,NA,integer,blank outcome means pending per data dictionary
+linelist,hospitalised,count,non-missing date_admission among records not ruled out,NA,NA,integer,no explicit hospitalisation flag in the data; derived from date_admission
+linelist,confirmed_recent14,count,confirmed with date_onset in 2026-04-15..2026-04-28,NA,NA,integer,last 14 complete days by onset; cases with missing onset excluded from the window
+linelist,confirmed_suspected_recent14,count,confirmed+suspected with date_onset in 2026-04-15..2026-04-28,NA,NA,integer,last 14 complete days by onset; cases with missing onset excluded from the window
+linelist,confirmed_rate_per_10k,rate,confirmed,population,10000,1 dp,cumulative attack rate (confirmed)
+linelist,confirmed_suspected_rate_per_10k,rate,confirmed + suspected,population,10000,1 dp,cumulative attack rate (confirmed + suspected)
+linelist,deaths_rate_per_10k,rate,deaths,population,10000,1 dp,NA
+linelist,confirmed_recent14_rate_per_10k,rate,confirmed_recent14,population,10000,1 dp,"recent (14-day) attack rate, user-requested"
+linelist,confirmed_suspected_recent14_rate_per_10k,rate,confirmed_suspected_recent14,population,10000,1 dp,"recent (14-day) attack rate, user-requested"
+linelist,cfr_naive_pct,percentage,deaths_confirmed,confirmed,100,1 dp,"naive CFR, user-requested; NA when confirmed == 0; interpret with caution where cfr_small_denom == 1"
+linelist,cfr_small_denom,count,"1 if confirmed < 20, else 0",NA,NA,integer,"flag for small CFR denominators, user-requested"
+contacts,named,count,all contact rows (contacts named by cases),NA,NA,integer,"ward/health_zone is the NAMING CASE's residence, not the contact's"
+contacts,status_under_followup,count,status == 'under_followup',NA,NA,integer,NA
+contacts,status_lost_to_followup,count,status == 'lost_to_followup',NA,NA,integer,NA
+contacts,status_case,count,status == 'case',NA,NA,integer,contact became a notified case
+contacts,status_unknown,count,status == 'unknown',NA,NA,integer,NA
+contacts,traced,count,"status in ('under_followup','case')",NA,NA,integer,reached by the tracing team; lost/unknown not counted as traced
+contacts,pct_traced,percentage,traced,named,100,1 dp,NA
+vaccinations,population,count,census population of the unit (areas.geojson),NA,NA,integer,reference denominator
+vaccinations,doses,count,sum of daily doses in the vaccination register,NA,NA,integer,"doses, not persons vaccinated"
+vaccinations,doses_per_10k,rate,doses,population,10000,1 dp,"vaccination coverage proxy per 10,000 residents, user-requested; doses, not persons"
+serosurvey,sampled,count,all serosurvey rows (participants bled),NA,NA,integer,ward/health_zone is the NAMING CASE's residence
+serosurvey,positive,count,result == 'positive',NA,NA,integer,"raw antibody result, not corrected for test sensitivity/specificity"
+serosurvey,negative,count,result == 'negative',NA,NA,integer,NA
+serosurvey,pct_positive,percentage,positive,sampled,100,1 dp,NA
+alerts,raised,count,sum of 'alerts' (alerts by date of alert),NA,NA,integer,NA
+alerts,investigated,count,sum of 'investigated',NA,NA,integer,NA
+alerts,validated,count,sum of 'validated',NA,NA,integer,NA
+alerts,pct_investigated,percentage,investigated,raised,100,1 dp,NA
+alerts,pct_validated,percentage,validated,raised,100,1 dp,NA
+facilities,facilities,count,number of facilities in the unit,NA,NA,integer,NA
+facilities,beds,count,sum of beds set aside for the outbreak,NA,NA,integer,the referral hospital also admits cases from other wards

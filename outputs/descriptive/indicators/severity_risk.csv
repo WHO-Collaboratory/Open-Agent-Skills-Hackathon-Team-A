@@ -1,0 +1,15 @@
+indicator,level,stratum,value,ci_lower,ci_upper,numerator,denominator,unit,period
+CFR naive (confirmed),overall,all,1.33,1.11,1.59,117,8790,%,2026-03-02 to 2026-04-28
+"CFR resolved (confirmed, died/(died+recovered))",overall,all,2.38,1.99,2.84,117,4921,%,2026-03-02 to 2026-04-28
+CFR naive (notified: confirmed+suspected),overall,all,1.13,0.94,1.34,121,10745,%,2026-03-02 to 2026-04-28
+Hospitalisation risk (confirmed),overall,all,15.29,14.55,16.06,1344,8790,%,2026-03-02 to 2026-04-28
+Test positivity (confirmed / tested validated alerts),overall,all,17.37,17.04,17.7,8790,50604,%,2026-03-02 to 2026-04-28
+Secondary attack rate among listed contacts (was_case),overall,all,9.16,8.47,9.89,582,6354,%,2026-03-02 to 2026-04-28
+"Seroprevalence (crude, serosurvey)",overall,all,26.75,23.2,30.63,145,542,%,2026-03-02 to 2026-04-28
+Vaccinated among confirmed cases,overall,all,13.82,13.08,14.59,1115,8068,%,2026-03-02 to 2026-04-28
+"Population vaccination coverage (doses/pop, campaign from 2026-03-24)",overall,all,18,17.92,18.08,154440,857900,%,2026-03-02 to 2026-04-28
+CFR naive (confirmed),health_zone,Lifelo,1.77,1.33,2.34,47,2658,%,2026-03-02 to 2026-04-28
+CFR naive (confirmed),health_zone,Mita,0.89,0.58,1.36,21,2356,%,2026-03-02 to 2026-04-28
+CFR naive (confirmed),health_zone,Ostan,1.3,0.78,2.17,14,1078,%,2026-03-02 to 2026-04-28
+CFR naive (confirmed),health_zone,Renna,1.16,0.7,1.9,15,1296,%,2026-03-02 to 2026-04-28
+CFR naive (confirmed),health_zone,Renren,1.43,0.93,2.19,20,1402,%,2026-03-02 to 2026-04-28

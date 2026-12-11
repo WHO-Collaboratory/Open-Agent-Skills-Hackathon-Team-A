@@ -1,0 +1,16 @@
+dataset,variable,check,value,n,pct
+linelist,ward,missing,NA,0,0
+linelist,health_zone,missing,NA,0,0
+contacts,ward,missing,NA,0,0
+contacts,health_zone,missing,NA,0,0
+vaccinations,ward,missing,NA,0,0
+vaccinations,health_zone,missing,NA,0,0
+serosurvey,ward,unmatched_reference_unit,Vami,0,NA
+serosurvey,ward,missing,NA,0,0
+serosurvey,health_zone,missing,NA,0,0
+alerts,ward,missing,NA,0,0
+alerts,health_zone,missing,NA,0,0
+facilities,ward,missing,NA,0,0
+population,ward,missing,NA,0,0
+mobility,origin,missing,NA,0,0
+mobility,destination,missing,NA,0,0

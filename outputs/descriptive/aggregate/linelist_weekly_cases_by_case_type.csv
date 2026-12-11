@@ -1,0 +1,24 @@
+week,case_type,n
+2026-03-02,Confirmed case,3
+2026-03-02,Not a case,5532
+2026-03-09,Confirmed case,20
+2026-03-09,Not a case,5607
+2026-03-16,Confirmed case,43
+2026-03-16,Not a case,5511
+2026-03-23,Confirmed case,164
+2026-03-23,Not a case,5716
+2026-03-30,Confirmed case,524
+2026-03-30,Not a case,5676
+2026-03-30,Suspected case,3
+2026-04-06,Confirmed case,1437
+2026-04-06,Not a case,5755
+2026-04-06,Suspected case,19
+2026-04-13,Confirmed case,3106
+2026-04-13,Not a case,5111
+2026-04-13,Suspected case,245
+2026-04-20,Confirmed case,3353
+2026-04-20,Not a case,2707
+2026-04-20,Suspected case,1432
+2026-04-27,Confirmed case,114
+2026-04-27,Not a case,70
+2026-04-27,Suspected case,251

@@ -1,0 +1,265 @@
+indicator,level,stratum,value,numerator,denominator,period,unit,ci_lower,ci_upper,group
+CFR naive (confirmed),overall,all,1.33,117,8790,2026-03-02 to 2026-04-28,%,1.11,1.59,severity_risk
+"CFR resolved (confirmed, died/(died+recovered))",overall,all,2.38,117,4921,2026-03-02 to 2026-04-28,%,1.99,2.84,severity_risk
+CFR naive (notified: confirmed+suspected),overall,all,1.13,121,10745,2026-03-02 to 2026-04-28,%,0.94,1.34,severity_risk
+Hospitalisation risk (confirmed),overall,all,15.29,1344,8790,2026-03-02 to 2026-04-28,%,14.55,16.06,severity_risk
+Test positivity (confirmed / tested validated alerts),overall,all,17.37,8790,50604,2026-03-02 to 2026-04-28,%,17.04,17.7,severity_risk
+Secondary attack rate among listed contacts (was_case),overall,all,9.16,582,6354,2026-03-02 to 2026-04-28,%,8.47,9.89,severity_risk
+"Seroprevalence (crude, serosurvey)",overall,all,26.75,145,542,2026-03-02 to 2026-04-28,%,23.2,30.63,severity_risk
+Vaccinated among confirmed cases,overall,all,13.82,1115,8068,2026-03-02 to 2026-04-28,%,13.08,14.59,severity_risk
+"Population vaccination coverage (doses/pop, campaign from 2026-03-24)",overall,all,18,154440,857900,2026-03-02 to 2026-04-28,%,17.92,18.08,severity_risk
+CFR naive (confirmed),health_zone,Lifelo,1.77,47,2658,2026-03-02 to 2026-04-28,%,1.33,2.34,severity_risk
+CFR naive (confirmed),health_zone,Mita,0.89,21,2356,2026-03-02 to 2026-04-28,%,0.58,1.36,severity_risk
+CFR naive (confirmed),health_zone,Ostan,1.3,14,1078,2026-03-02 to 2026-04-28,%,0.78,2.17,severity_risk
+CFR naive (confirmed),health_zone,Renna,1.16,15,1296,2026-03-02 to 2026-04-28,%,0.7,1.9,severity_risk
+CFR naive (confirmed),health_zone,Renren,1.43,20,1402,2026-03-02 to 2026-04-28,%,0.93,2.19,severity_risk
+Cumulative attack rate (confirmed),overall,all,1024.59,8790,857900,2026-03-02 to 2026-04-28,per 1e+05,1003.29,1046.24,population_rates
+Mortality rate (deaths among confirmed),overall,all,13.64,117,857900,2026-03-02 to 2026-04-28,per 1e+05,11.28,16.34,population_rates
+Cumulative attack rate (confirmed),ward,Anrentor,763.96,301,39400,2026-03-02 to 2026-04-28,per 1e+05,680.08,855.32,population_rates
+Cumulative attack rate (confirmed),ward,Barko,1059.21,322,30400,2026-03-02 to 2026-04-28,per 1e+05,946.67,1181.45,population_rates
+Cumulative attack rate (confirmed),ward,Dabel,3011.3,1599,53100,2026-03-02 to 2026-04-28,per 1e+05,2865.49,3162.6,population_rates
+Cumulative attack rate (confirmed),ward,Dateri,433.63,49,11300,2026-03-02 to 2026-04-28,per 1e+05,320.8,573.28,population_rates
+Cumulative attack rate (confirmed),ward,Dukir,464.62,151,32500,2026-03-02 to 2026-04-28,per 1e+05,393.47,544.91,population_rates
+Cumulative attack rate (confirmed),ward,Feka,3307.69,43,1300,2026-03-02 to 2026-04-28,per 1e+05,2393.79,4455.44,population_rates
+Cumulative attack rate (confirmed),ward,Feostfe,723.02,402,55600,2026-03-02 to 2026-04-28,per 1e+05,654.06,797.27,population_rates
+Cumulative attack rate (confirmed),ward,Feumlo,495.93,122,24600,2026-03-02 to 2026-04-28,per 1e+05,411.84,592.15,population_rates
+Cumulative attack rate (confirmed),ward,Ilvelko,1721.1,1444,83900,2026-03-02 to 2026-04-28,per 1e+05,1633.46,1812.21,population_rates
+Cumulative attack rate (confirmed),ward,Koli,647.06,44,6800,2026-03-02 to 2026-04-28,per 1e+05,470.15,868.65,population_rates
+Cumulative attack rate (confirmed),ward,Kopolko,1223.27,778,63600,2026-03-02 to 2026-04-28,per 1e+05,1138.81,1312.33,population_rates
+Cumulative attack rate (confirmed),ward,Lilo,1352.52,188,13900,2026-03-02 to 2026-04-28,per 1e+05,1166.08,1560.28,population_rates
+Cumulative attack rate (confirmed),ward,Lira,994.23,517,52000,2026-03-02 to 2026-04-28,per 1e+05,910.36,1083.75,population_rates
+Cumulative attack rate (confirmed),ward,Marte,565.66,112,19800,2026-03-02 to 2026-04-28,per 1e+05,465.76,680.63,population_rates
+Cumulative attack rate (confirmed),ward,Mimo,312.32,218,69800,2026-03-02 to 2026-04-28,per 1e+05,272.23,356.65,population_rates
+Cumulative attack rate (confirmed),ward,Nosbelli,792.21,61,7700,2026-03-02 to 2026-04-28,per 1e+05,605.98,1017.62,population_rates
+Cumulative attack rate (confirmed),ward,Nosmi,1716.67,103,6000,2026-03-02 to 2026-04-28,per 1e+05,1401.2,2081.96,population_rates
+Cumulative attack rate (confirmed),ward,Ostsa,1453.61,564,38800,2026-03-02 to 2026-04-28,per 1e+05,1336.1,1578.68,population_rates
+Cumulative attack rate (confirmed),ward,Pollitor,568.97,66,11600,2026-03-02 to 2026-04-28,per 1e+05,440.04,723.86,population_rates
+Cumulative attack rate (confirmed),ward,Renlo,1676.77,166,9900,2026-03-02 to 2026-04-28,per 1e+05,1431.39,1952.14,population_rates
+Cumulative attack rate (confirmed),ward,Sakari,1435.06,221,15400,2026-03-02 to 2026-04-28,per 1e+05,1252.09,1637.26,population_rates
+Cumulative attack rate (confirmed),ward,Sanos,489.8,120,24500,2026-03-02 to 2026-04-28,per 1e+05,406.09,585.68,population_rates
+Cumulative attack rate (confirmed),ward,Tabar,429.02,136,31700,2026-03-02 to 2026-04-28,per 1e+05,359.95,507.49,population_rates
+Cumulative attack rate (confirmed),ward,Torve,621.62,46,7400,2026-03-02 to 2026-04-28,per 1e+05,455.11,829.16,population_rates
+Cumulative attack rate (confirmed),ward,Umanve,761.59,230,30200,2026-03-02 to 2026-04-28,per 1e+05,666.34,866.64,population_rates
+Cumulative attack rate (confirmed),ward,Vakir,948.13,329,34700,2026-03-02 to 2026-04-28,per 1e+05,848.43,1056.32,population_rates
+Cumulative attack rate (confirmed),ward,Vami,272.73,24,8800,2026-03-02 to 2026-04-28,per 1e+05,174.74,405.8,population_rates
+Cumulative attack rate (confirmed),ward,Veil,685.46,231,33700,2026-03-02 to 2026-04-28,per 1e+05,599.91,779.79,population_rates
+Cumulative attack rate (confirmed),ward,Velbelfe,477.51,138,28900,2026-03-02 to 2026-04-28,per 1e+05,401.17,564.15,population_rates
+Cumulative attack rate (confirmed),ward,Zenmisa,613.21,65,10600,2026-03-02 to 2026-04-28,per 1e+05,473.26,781.58,population_rates
+"Alerts per 10,000 population",ward,Anrentor,1300.51,5124,39400,2026-03-02 to 2026-04-28,"per 10,000",1265.14,1336.61,population_rates
+"Alerts per 10,000 population",ward,Barko,1387.83,4219,30400,2026-03-02 to 2026-04-28,"per 10,000",1346.26,1430.35,population_rates
+"Alerts per 10,000 population",ward,Dabel,1669.11,8863,53100,2026-03-02 to 2026-04-28,"per 10,000",1634.54,1704.23,population_rates
+"Alerts per 10,000 population",ward,Dateri,1283.19,1450,11300,2026-03-02 to 2026-04-28,"per 10,000",1217.98,1350.97,population_rates
+"Alerts per 10,000 population",ward,Dukir,1280.31,4161,32500,2026-03-02 to 2026-04-28,"per 10,000",1241.7,1319.81,population_rates
+"Alerts per 10,000 population",ward,Feka,3084.62,401,1300,2026-03-02 to 2026-04-28,"per 10,000",2790.06,3401.81,population_rates
+"Alerts per 10,000 population",ward,Feostfe,1348.02,7495,55600,2026-03-02 to 2026-04-28,"per 10,000",1317.67,1378.89,population_rates
+"Alerts per 10,000 population",ward,Feumlo,1298.37,3194,24600,2026-03-02 to 2026-04-28,"per 10,000",1253.73,1344.2,population_rates
+"Alerts per 10,000 population",ward,Ilvelko,1427.53,11977,83900,2026-03-02 to 2026-04-28,"per 10,000",1402.08,1453.33,population_rates
+"Alerts per 10,000 population",ward,Koli,1348.53,917,6800,2026-03-02 to 2026-04-28,"per 10,000",1262.65,1438.71,population_rates
+"Alerts per 10,000 population",ward,Kopolko,1381.29,8785,63600,2026-03-02 to 2026-04-28,"per 10,000",1352.55,1410.48,population_rates
+"Alerts per 10,000 population",ward,Lilo,1587.77,2207,13900,2026-03-02 to 2026-04-28,"per 10,000",1522.21,1655.43,population_rates
+"Alerts per 10,000 population",ward,Lira,1362.88,7087,52000,2026-03-02 to 2026-04-28,"per 10,000",1331.34,1394.99,population_rates
+"Alerts per 10,000 population",ward,Marte,1330.81,2635,19800,2026-03-02 to 2026-04-28,"per 10,000",1280.48,1382.61,population_rates
+"Alerts per 10,000 population",ward,Mimo,1288.68,8995,69800,2026-03-02 to 2026-04-28,"per 10,000",1262.19,1315.59,population_rates
+"Alerts per 10,000 population",ward,Nosbelli,1328.57,1023,7700,2026-03-02 to 2026-04-28,"per 10,000",1248.4,1412.55,population_rates
+"Alerts per 10,000 population",ward,Nosmi,1550,930,6000,2026-03-02 to 2026-04-28,"per 10,000",1451.97,1652.91,population_rates
+"Alerts per 10,000 population",ward,Ostsa,1501.55,5826,38800,2026-03-02 to 2026-04-28,"per 10,000",1463.23,1540.61,population_rates
+"Alerts per 10,000 population",ward,Pollitor,1308.62,1518,11600,2026-03-02 to 2026-04-28,"per 10,000",1243.61,1376.15,population_rates
+"Alerts per 10,000 population",ward,Renlo,1584.85,1569,9900,2026-03-02 to 2026-04-28,"per 10,000",1507.39,1665.26,population_rates
+"Alerts per 10,000 population",ward,Sakari,1392.86,2145,15400,2026-03-02 to 2026-04-28,"per 10,000",1334.53,1453.08,population_rates
+"Alerts per 10,000 population",ward,Sanos,1330.61,3260,24500,2026-03-02 to 2026-04-28,"per 10,000",1285.32,1377.09,population_rates
+"Alerts per 10,000 population",ward,Tabar,1289.91,4089,31700,2026-03-02 to 2026-04-28,"per 10,000",1250.67,1330.06,population_rates
+"Alerts per 10,000 population",ward,Torve,1364.86,1010,7400,2026-03-02 to 2026-04-28,"per 10,000",1281.98,1451.7,population_rates
+"Alerts per 10,000 population",ward,Umanve,1321.19,3990,30200,2026-03-02 to 2026-04-28,"per 10,000",1280.51,1362.84,population_rates
+"Alerts per 10,000 population",ward,Vakir,1376.66,4777,34700,2026-03-02 to 2026-04-28,"per 10,000",1337.89,1416.26,population_rates
+"Alerts per 10,000 population",ward,Vami,1351.14,1189,8800,2026-03-02 to 2026-04-28,"per 10,000",1275.42,1430.17,population_rates
+"Alerts per 10,000 population",ward,Veil,1313.95,4428,33700,2026-03-02 to 2026-04-28,"per 10,000",1275.53,1353.23,population_rates
+"Alerts per 10,000 population",ward,Velbelfe,1334.6,3857,28900,2026-03-02 to 2026-04-28,"per 10,000",1292.81,1377.4,population_rates
+"Alerts per 10,000 population",ward,Zenmisa,1341.51,1422,10600,2026-03-02 to 2026-04-28,"per 10,000",1272.68,1413.09,population_rates
+Onset to reporting,overall,all,4,NA,46919,2026-03-02 to 2026-04-28,days (median; ci_* = IQR),3,7,delays
+Onset to test,overall,all,5,NA,47898,2026-03-02 to 2026-04-28,days (median; ci_* = IQR),4,8,delays
+Onset to admission,overall,all,2,NA,1980,2026-03-02 to 2026-04-28,days (median; ci_* = IQR),1,3,delays
+Reporting to test,overall,all,1,NA,47720,2026-03-02 to 2026-04-28,days (median; ci_* = IQR),0,2,delays
+Onset to reporting,health_zone,Lifelo,5,NA,10429,2026-03-02 to 2026-04-28,days (median; ci_* = IQR),3,8,delays
+Onset to reporting,health_zone,Mita,4,NA,11057,2026-03-02 to 2026-04-28,days (median; ci_* = IQR),2,6,delays
+Onset to reporting,health_zone,Ostan,5,NA,8984,2026-03-02 to 2026-04-28,days (median; ci_* = IQR),3,8,delays
+Onset to reporting,health_zone,Renna,4,NA,7645,2026-03-02 to 2026-04-28,days (median; ci_* = IQR),2,6,delays
+Onset to reporting,health_zone,Renren,4,NA,8804,2026-03-02 to 2026-04-28,days (median; ci_* = IQR),3,7,delays
+Onset to reporting,week,2026-03-02,3,NA,1739,2026-03-02 to 2026-04-28,days (median; ci_* = IQR),2,4,delays
+Onset to reporting,week,2026-03-09,4,NA,4418,2026-03-02 to 2026-04-28,days (median; ci_* = IQR),3,6,delays
+Onset to reporting,week,2026-03-16,5,NA,5017,2026-03-02 to 2026-04-28,days (median; ci_* = IQR),3,7,delays
+Onset to reporting,week,2026-03-23,5,NA,5018,2026-03-02 to 2026-04-28,days (median; ci_* = IQR),3,8,delays
+Onset to reporting,week,2026-03-30,5,NA,5293,2026-03-02 to 2026-04-28,days (median; ci_* = IQR),3,7,delays
+Onset to reporting,week,2026-04-06,5,NA,5223,2026-03-02 to 2026-04-28,days (median; ci_* = IQR),3,7,delays
+Onset to reporting,week,2026-04-13,5,NA,7560,2026-03-02 to 2026-04-28,days (median; ci_* = IQR),3,8,delays
+Onset to reporting,week,2026-04-20,4,NA,9179,2026-03-02 to 2026-04-28,days (median; ci_* = IQR),3,7,delays
+Onset to reporting,week,2026-04-27,4,NA,3472,2026-03-02 to 2026-04-28,days (median; ci_* = IQR),2,6,delays
+Onset to test,week,2026-03-02,4,NA,1739,2026-03-02 to 2026-04-28,days (median; ci_* = IQR),2,5,delays
+Onset to test,week,2026-03-09,5,NA,4418,2026-03-02 to 2026-04-28,days (median; ci_* = IQR),4,7,delays
+Onset to test,week,2026-03-16,6,NA,5017,2026-03-02 to 2026-04-28,days (median; ci_* = IQR),4,8,delays
+Onset to test,week,2026-03-23,6,NA,5018,2026-03-02 to 2026-04-28,days (median; ci_* = IQR),4,9,delays
+Onset to test,week,2026-03-30,6,NA,5293,2026-03-02 to 2026-04-28,days (median; ci_* = IQR),4,8,delays
+Onset to test,week,2026-04-06,6,NA,5223,2026-03-02 to 2026-04-28,days (median; ci_* = IQR),4,8,delays
+Onset to test,week,2026-04-13,5,NA,7560,2026-03-02 to 2026-04-28,days (median; ci_* = IQR),4,8,delays
+Onset to test,week,2026-04-20,5,NA,9179,2026-03-02 to 2026-04-28,days (median; ci_* = IQR),4,8,delays
+Onset to test,week,2026-04-27,4,NA,1722,2026-03-02 to 2026-04-28,days (median; ci_* = IQR),3,7,delays
+Missing: sex,overall,all,5.71,2999,52559,2026-03-02 to 2026-04-28,%,5.51,5.91,completeness
+Missing: age,overall,all,5.48,2881,52559,2026-03-02 to 2026-04-28,%,5.29,5.68,completeness
+Missing: ward,overall,all,0,0,52559,2026-03-02 to 2026-04-28,%,0,0.01,completeness
+Missing: date_onset,overall,all,5.35,2811,52559,2026-03-02 to 2026-04-28,%,5.16,5.54,completeness
+Missing: outcome,overall,all,21.17,11127,52559,2026-03-02 to 2026-04-28,%,20.82,21.52,completeness
+Missing: outcome among notified cases reported >=14 d before extract,overall,all,11.36,177,1558,2026-03-02 to 2026-04-28,%,9.88,13.03,completeness
+Missing: sex,health_zone,Lifelo,5.28,618,11694,2026-03-02 to 2026-04-28,%,4.89,5.71,completeness
+Missing: sex,health_zone,Mita,5.9,735,12459,2026-03-02 to 2026-04-28,%,5.5,6.33,completeness
+Missing: sex,health_zone,Ostan,5.59,561,10039,2026-03-02 to 2026-04-28,%,5.16,6.05,completeness
+Missing: sex,health_zone,Renna,6.05,515,8510,2026-03-02 to 2026-04-28,%,5.56,6.58,completeness
+Missing: sex,health_zone,Renren,5.78,570,9857,2026-03-02 to 2026-04-28,%,5.34,6.26,completeness
+Missing: age,health_zone,Lifelo,5.39,630,11694,2026-03-02 to 2026-04-28,%,4.99,5.81,completeness
+Missing: age,health_zone,Mita,5.78,720,12459,2026-03-02 to 2026-04-28,%,5.38,6.2,completeness
+Missing: age,health_zone,Ostan,4.93,495,10039,2026-03-02 to 2026-04-28,%,4.52,5.37,completeness
+Missing: age,health_zone,Renna,5.72,487,8510,2026-03-02 to 2026-04-28,%,5.25,6.24,completeness
+Missing: age,health_zone,Renren,5.57,549,9857,2026-03-02 to 2026-04-28,%,5.13,6.04,completeness
+Missing: ward,health_zone,Lifelo,0,0,11694,2026-03-02 to 2026-04-28,%,0,0.03,completeness
+Missing: ward,health_zone,Mita,0,0,12459,2026-03-02 to 2026-04-28,%,0,0.03,completeness
+Missing: ward,health_zone,Ostan,0,0,10039,2026-03-02 to 2026-04-28,%,0,0.04,completeness
+Missing: ward,health_zone,Renna,0,0,8510,2026-03-02 to 2026-04-28,%,0,0.05,completeness
+Missing: ward,health_zone,Renren,0,0,9857,2026-03-02 to 2026-04-28,%,0,0.04,completeness
+Missing: date_onset,health_zone,Lifelo,5.46,638,11694,2026-03-02 to 2026-04-28,%,5.06,5.88,completeness
+Missing: date_onset,health_zone,Mita,5.73,714,12459,2026-03-02 to 2026-04-28,%,5.34,6.15,completeness
+Missing: date_onset,health_zone,Ostan,5.28,530,10039,2026-03-02 to 2026-04-28,%,4.86,5.73,completeness
+Missing: date_onset,health_zone,Renna,5.04,429,8510,2026-03-02 to 2026-04-28,%,4.6,5.53,completeness
+Missing: date_onset,health_zone,Renren,5.07,500,9857,2026-03-02 to 2026-04-28,%,4.66,5.52,completeness
+Missing: outcome,health_zone,Lifelo,21.06,2463,11694,2026-03-02 to 2026-04-28,%,20.33,21.81,completeness
+Missing: outcome,health_zone,Mita,23.15,2884,12459,2026-03-02 to 2026-04-28,%,22.42,23.9,completeness
+Missing: outcome,health_zone,Ostan,18.71,1878,10039,2026-03-02 to 2026-04-28,%,17.96,19.48,completeness
+Missing: outcome,health_zone,Renna,21.72,1848,8510,2026-03-02 to 2026-04-28,%,20.85,22.6,completeness
+Missing: outcome,health_zone,Renren,20.84,2054,9857,2026-03-02 to 2026-04-28,%,20.05,21.65,completeness
+Alerts investigated,overall,all,93.39,110704,118543,2026-03-02 to 2026-04-28,%,93.24,93.53,surveillance_performance
+Investigated alerts validated,overall,all,57.98,64182,110704,2026-03-02 to 2026-04-28,%,57.69,58.27,surveillance_performance
+Alerts investigated,ward,Anrentor,100,5124,5124,2026-03-02 to 2026-04-28,%,99.93,100,surveillance_performance
+Alerts investigated,ward,Barko,100,4219,4219,2026-03-02 to 2026-04-28,%,99.91,100,surveillance_performance
+Alerts investigated,ward,Dabel,95.1,8429,8863,2026-03-02 to 2026-04-28,%,94.63,95.53,surveillance_performance
+Alerts investigated,ward,Dateri,81.66,1184,1450,2026-03-02 to 2026-04-28,%,79.58,83.56,surveillance_performance
+Alerts investigated,ward,Dukir,89.67,3731,4161,2026-03-02 to 2026-04-28,%,88.7,90.55,surveillance_performance
+Alerts investigated,ward,Feka,83.29,334,401,2026-03-02 to 2026-04-28,%,79.33,86.62,surveillance_performance
+Alerts investigated,ward,Feostfe,94.5,7083,7495,2026-03-02 to 2026-04-28,%,93.96,95,surveillance_performance
+Alerts investigated,ward,Feumlo,84.13,2687,3194,2026-03-02 to 2026-04-28,%,82.82,85.35,surveillance_performance
+Alerts investigated,ward,Ilvelko,100,11977,11977,2026-03-02 to 2026-04-28,%,99.97,100,surveillance_performance
+Alerts investigated,ward,Koli,88.99,816,917,2026-03-02 to 2026-04-28,%,86.79,90.85,surveillance_performance
+Alerts investigated,ward,Kopolko,100,8785,8785,2026-03-02 to 2026-04-28,%,99.96,100,surveillance_performance
+Alerts investigated,ward,Lilo,86.45,1908,2207,2026-03-02 to 2026-04-28,%,84.96,87.82,surveillance_performance
+Alerts investigated,ward,Lira,95.33,6756,7087,2026-03-02 to 2026-04-28,%,94.81,95.8,surveillance_performance
+Alerts investigated,ward,Marte,85.16,2244,2635,2026-03-02 to 2026-04-28,%,83.75,86.47,surveillance_performance
+Alerts investigated,ward,Mimo,86.86,7813,8995,2026-03-02 to 2026-04-28,%,86.15,87.54,surveillance_performance
+Alerts investigated,ward,Nosbelli,95.89,981,1023,2026-03-02 to 2026-04-28,%,94.5,96.95,surveillance_performance
+Alerts investigated,ward,Nosmi,88.39,822,930,2026-03-02 to 2026-04-28,%,86.17,90.29,surveillance_performance
+Alerts investigated,ward,Ostsa,84.79,4940,5826,2026-03-02 to 2026-04-28,%,83.85,85.69,surveillance_performance
+Alerts investigated,ward,Pollitor,87.81,1333,1518,2026-03-02 to 2026-04-28,%,86.07,89.36,surveillance_performance
+Alerts investigated,ward,Renlo,100,1569,1569,2026-03-02 to 2026-04-28,%,99.76,100,surveillance_performance
+Alerts investigated,ward,Sakari,100,2145,2145,2026-03-02 to 2026-04-28,%,99.82,100,surveillance_performance
+Alerts investigated,ward,Sanos,96.44,3144,3260,2026-03-02 to 2026-04-28,%,95.75,97.02,surveillance_performance
+Alerts investigated,ward,Tabar,93.93,3841,4089,2026-03-02 to 2026-04-28,%,93.16,94.63,surveillance_performance
+Alerts investigated,ward,Torve,86.73,876,1010,2026-03-02 to 2026-04-28,%,84.5,88.69,surveillance_performance
+Alerts investigated,ward,Umanve,94.14,3756,3990,2026-03-02 to 2026-04-28,%,93.36,94.82,surveillance_performance
+Alerts investigated,ward,Vakir,97.63,4664,4777,2026-03-02 to 2026-04-28,%,97.16,98.03,surveillance_performance
+Alerts investigated,ward,Vami,90.41,1075,1189,2026-03-02 to 2026-04-28,%,88.61,91.96,surveillance_performance
+Alerts investigated,ward,Veil,90.18,3993,4428,2026-03-02 to 2026-04-28,%,89.26,91.02,surveillance_performance
+Alerts investigated,ward,Velbelfe,83.28,3212,3857,2026-03-02 to 2026-04-28,%,82.07,84.42,surveillance_performance
+Alerts investigated,ward,Zenmisa,88.82,1263,1422,2026-03-02 to 2026-04-28,%,87.07,90.35,surveillance_performance
+Investigated alerts validated,ward,Anrentor,54.84,2810,5124,2026-03-02 to 2026-04-28,%,53.47,56.2,surveillance_performance
+Investigated alerts validated,ward,Barko,58.47,2467,4219,2026-03-02 to 2026-04-28,%,56.98,59.95,surveillance_performance
+Investigated alerts validated,ward,Dabel,65.58,5528,8429,2026-03-02 to 2026-04-28,%,64.56,66.59,surveillance_performance
+Investigated alerts validated,ward,Dateri,57.35,679,1184,2026-03-02 to 2026-04-28,%,54.51,60.14,surveillance_performance
+Investigated alerts validated,ward,Dukir,54.97,2051,3731,2026-03-02 to 2026-04-28,%,53.37,56.56,surveillance_performance
+Investigated alerts validated,ward,Feka,61.38,205,334,2026-03-02 to 2026-04-28,%,56.05,66.44,surveillance_performance
+Investigated alerts validated,ward,Feostfe,57.17,4049,7083,2026-03-02 to 2026-04-28,%,56.01,58.31,surveillance_performance
+Investigated alerts validated,ward,Feumlo,56.01,1505,2687,2026-03-02 to 2026-04-28,%,54.13,57.88,surveillance_performance
+Investigated alerts validated,ward,Ilvelko,59.02,7069,11977,2026-03-02 to 2026-04-28,%,58.14,59.9,surveillance_performance
+Investigated alerts validated,ward,Koli,60.66,495,816,2026-03-02 to 2026-04-28,%,57.27,63.96,surveillance_performance
+Investigated alerts validated,ward,Kopolko,57.56,5057,8785,2026-03-02 to 2026-04-28,%,56.53,58.59,surveillance_performance
+Investigated alerts validated,ward,Lilo,61.53,1174,1908,2026-03-02 to 2026-04-28,%,59.33,63.69,surveillance_performance
+Investigated alerts validated,ward,Lira,57.08,3856,6756,2026-03-02 to 2026-04-28,%,55.89,58.25,surveillance_performance
+Investigated alerts validated,ward,Marte,54.77,1229,2244,2026-03-02 to 2026-04-28,%,52.7,56.82,surveillance_performance
+Investigated alerts validated,ward,Mimo,55.77,4357,7813,2026-03-02 to 2026-04-28,%,54.66,56.86,surveillance_performance
+Investigated alerts validated,ward,Nosbelli,56.68,556,981,2026-03-02 to 2026-04-28,%,53.56,59.75,surveillance_performance
+Investigated alerts validated,ward,Nosmi,61.31,504,822,2026-03-02 to 2026-04-28,%,57.94,64.58,surveillance_performance
+Investigated alerts validated,ward,Ostsa,61.86,3056,4940,2026-03-02 to 2026-04-28,%,60.5,63.21,surveillance_performance
+Investigated alerts validated,ward,Pollitor,54.24,723,1333,2026-03-02 to 2026-04-28,%,51.56,56.9,surveillance_performance
+Investigated alerts validated,ward,Renlo,62.91,987,1569,2026-03-02 to 2026-04-28,%,60.49,65.26,surveillance_performance
+Investigated alerts validated,ward,Sakari,58.65,1258,2145,2026-03-02 to 2026-04-28,%,56.55,60.71,surveillance_performance
+Investigated alerts validated,ward,Sanos,56.49,1776,3144,2026-03-02 to 2026-04-28,%,54.75,58.21,surveillance_performance
+Investigated alerts validated,ward,Tabar,54.78,2104,3841,2026-03-02 to 2026-04-28,%,53.2,56.35,surveillance_performance
+Investigated alerts validated,ward,Torve,58.11,509,876,2026-03-02 to 2026-04-28,%,54.81,61.33,surveillance_performance
+Investigated alerts validated,ward,Umanve,56.52,2123,3756,2026-03-02 to 2026-04-28,%,54.93,58.1,surveillance_performance
+Investigated alerts validated,ward,Vakir,57.74,2693,4664,2026-03-02 to 2026-04-28,%,56.32,59.15,surveillance_performance
+Investigated alerts validated,ward,Vami,53.3,573,1075,2026-03-02 to 2026-04-28,%,50.31,56.27,surveillance_performance
+Investigated alerts validated,ward,Veil,57.3,2288,3993,2026-03-02 to 2026-04-28,%,55.76,58.83,surveillance_performance
+Investigated alerts validated,ward,Velbelfe,56.35,1810,3212,2026-03-02 to 2026-04-28,%,54.63,58.06,surveillance_performance
+Investigated alerts validated,ward,Zenmisa,54.71,691,1263,2026-03-02 to 2026-04-28,%,51.96,57.44,surveillance_performance
+Alerts investigated,week,2026-03-02,93.57,11294,12070,2026-03-02 to 2026-04-28,%,93.12,93.99,surveillance_performance
+Alerts investigated,week,2026-03-09,93,11133,11971,2026-03-02 to 2026-04-28,%,92.53,93.44,surveillance_performance
+Alerts investigated,week,2026-03-16,93.39,11168,11958,2026-03-02 to 2026-04-28,%,92.93,93.82,surveillance_performance
+Alerts investigated,week,2026-03-23,93.32,11338,12149,2026-03-02 to 2026-04-28,%,92.87,93.75,surveillance_performance
+Alerts investigated,week,2026-03-30,93.24,11641,12485,2026-03-02 to 2026-04-28,%,92.79,93.67,surveillance_performance
+Alerts investigated,week,2026-04-06,93.41,12862,13769,2026-03-02 to 2026-04-28,%,92.99,93.82,surveillance_performance
+Alerts investigated,week,2026-04-13,93.36,14752,15802,2026-03-02 to 2026-04-28,%,92.96,93.73,surveillance_performance
+Alerts investigated,week,2026-04-20,93.49,19511,20869,2026-03-02 to 2026-04-28,%,93.15,93.82,surveillance_performance
+Alerts investigated,week,2026-04-27,93.78,7005,7470,2026-03-02 to 2026-04-28,%,93.2,94.3,surveillance_performance
+Investigated alerts validated,week,2026-03-02,49.88,5634,11294,2026-03-02 to 2026-04-28,%,48.96,50.81,surveillance_performance
+Investigated alerts validated,week,2026-03-09,50.02,5569,11133,2026-03-02 to 2026-04-28,%,49.09,50.95,surveillance_performance
+Investigated alerts validated,week,2026-03-16,49.41,5518,11168,2026-03-02 to 2026-04-28,%,48.48,50.34,surveillance_performance
+Investigated alerts validated,week,2026-03-23,51.34,5821,11338,2026-03-02 to 2026-04-28,%,50.42,52.26,surveillance_performance
+Investigated alerts validated,week,2026-03-30,52.58,6121,11641,2026-03-02 to 2026-04-28,%,51.67,53.49,surveillance_performance
+Investigated alerts validated,week,2026-04-06,56.07,7212,12862,2026-03-02 to 2026-04-28,%,55.21,56.93,surveillance_performance
+Investigated alerts validated,week,2026-04-13,61.75,9109,14752,2026-03-02 to 2026-04-28,%,60.96,62.53,surveillance_performance
+Investigated alerts validated,week,2026-04-20,70.92,13837,19511,2026-03-02 to 2026-04-28,%,70.28,71.55,surveillance_performance
+Investigated alerts validated,week,2026-04-27,76.53,5361,7005,2026-03-02 to 2026-04-28,%,75.52,77.51,surveillance_performance
+Validated alerts tested,overall,all,96.28,50604,52559,2026-03-02 to 2026-04-28,%,96.12,96.44,surveillance_performance
+Validated alerts tested,ward,Anrentor,97.14,2375,2445,2026-03-02 to 2026-04-28,%,96.4,97.73,surveillance_performance
+Validated alerts tested,ward,Barko,96.57,1968,2038,2026-03-02 to 2026-04-28,%,95.68,97.27,surveillance_performance
+Validated alerts tested,ward,Dabel,95.67,4201,4391,2026-03-02 to 2026-04-28,%,95.03,96.24,surveillance_performance
+Validated alerts tested,ward,Dateri,95.68,532,556,2026-03-02 to 2026-04-28,%,93.66,97.08,surveillance_performance
+Validated alerts tested,ward,Dukir,96.8,1541,1592,2026-03-02 to 2026-04-28,%,95.81,97.56,surveillance_performance
+Validated alerts tested,ward,Feka,98.14,158,161,2026-03-02 to 2026-04-28,%,94.67,99.36,surveillance_performance
+Validated alerts tested,ward,Feostfe,96.35,3062,3178,2026-03-02 to 2026-04-28,%,95.64,96.95,surveillance_performance
+Validated alerts tested,ward,Feumlo,96.9,1157,1194,2026-03-02 to 2026-04-28,%,95.76,97.74,surveillance_performance
+Validated alerts tested,ward,Ilvelko,95.83,5836,6090,2026-03-02 to 2026-04-28,%,95.3,96.3,surveillance_performance
+Validated alerts tested,ward,Koli,95.66,353,369,2026-03-02 to 2026-04-28,%,93.07,97.31,surveillance_performance
+Validated alerts tested,ward,Kopolko,96.04,4216,4390,2026-03-02 to 2026-04-28,%,95.42,96.57,surveillance_performance
+Validated alerts tested,ward,Lilo,94.47,820,868,2026-03-02 to 2026-04-28,%,92.74,95.8,surveillance_performance
+Validated alerts tested,ward,Lira,96,3262,3398,2026-03-02 to 2026-04-28,%,95.28,96.61,surveillance_performance
+Validated alerts tested,ward,Marte,96.05,948,987,2026-03-02 to 2026-04-28,%,94.64,97.1,surveillance_performance
+Validated alerts tested,ward,Mimo,97.3,3426,3521,2026-03-02 to 2026-04-28,%,96.71,97.79,surveillance_performance
+Validated alerts tested,ward,Nosbelli,96,432,450,2026-03-02 to 2026-04-28,%,93.77,97.46,surveillance_performance
+Validated alerts tested,ward,Nosmi,94.04,363,386,2026-03-02 to 2026-04-28,%,91.22,96,surveillance_performance
+Validated alerts tested,ward,Ostsa,95.81,2264,2363,2026-03-02 to 2026-04-28,%,94.93,96.55,surveillance_performance
+Validated alerts tested,ward,Pollitor,97.09,568,585,2026-03-02 to 2026-04-28,%,95.4,98.18,surveillance_performance
+Validated alerts tested,ward,Renlo,95.07,733,771,2026-03-02 to 2026-04-28,%,93.31,96.39,surveillance_performance
+Validated alerts tested,ward,Sakari,97.24,1020,1049,2026-03-02 to 2026-04-28,%,96.06,98.07,surveillance_performance
+Validated alerts tested,ward,Sanos,97.3,1332,1369,2026-03-02 to 2026-04-28,%,96.3,98.03,surveillance_performance
+Validated alerts tested,ward,Tabar,96.46,1691,1753,2026-03-02 to 2026-04-28,%,95.49,97.23,surveillance_performance
+Validated alerts tested,ward,Torve,96.15,375,390,2026-03-02 to 2026-04-28,%,93.75,97.66,surveillance_performance
+Validated alerts tested,ward,Umanve,95.97,1666,1736,2026-03-02 to 2026-04-28,%,94.94,96.8,surveillance_performance
+Validated alerts tested,ward,Vakir,96.07,2052,2136,2026-03-02 to 2026-04-28,%,95.16,96.81,surveillance_performance
+Validated alerts tested,ward,Vami,97.65,457,468,2026-03-02 to 2026-04-28,%,95.84,98.68,surveillance_performance
+Validated alerts tested,ward,Veil,96.78,1835,1896,2026-03-02 to 2026-04-28,%,95.89,97.49,surveillance_performance
+Validated alerts tested,ward,Velbelfe,96.17,1406,1462,2026-03-02 to 2026-04-28,%,95.06,97.04,surveillance_performance
+Validated alerts tested,ward,Zenmisa,97.88,555,567,2026-03-02 to 2026-04-28,%,96.34,98.79,surveillance_performance
+Validated alerts tested,week,2026-03-02,100,1816,1816,2026-03-02 to 2026-04-28,%,99.79,100,surveillance_performance
+Validated alerts tested,week,2026-03-09,100,4666,4666,2026-03-02 to 2026-04-28,%,99.92,100,surveillance_performance
+Validated alerts tested,week,2026-03-16,100,5291,5291,2026-03-02 to 2026-04-28,%,99.93,100,surveillance_performance
+Validated alerts tested,week,2026-03-23,100,5318,5318,2026-03-02 to 2026-04-28,%,99.93,100,surveillance_performance
+Validated alerts tested,week,2026-03-30,100,5618,5618,2026-03-02 to 2026-04-28,%,99.93,100,surveillance_performance
+Validated alerts tested,week,2026-04-06,100,5544,5544,2026-03-02 to 2026-04-28,%,99.93,100,surveillance_performance
+Validated alerts tested,week,2026-04-13,100,7969,7969,2026-03-02 to 2026-04-28,%,99.95,100,surveillance_performance
+Validated alerts tested,week,2026-04-20,99.99,9683,9684,2026-03-02 to 2026-04-28,%,99.94,100,surveillance_performance
+Validated alerts tested,week,2026-04-27,49.54,1815,3664,2026-03-02 to 2026-04-28,%,47.92,51.15,surveillance_performance
+Contacts listed per notified case (confirmed+suspected),overall,all,0.591,6354,10745,2026-03-02 to 2026-04-28,ratio,NA,NA,surveillance_performance
+Contacts listed per naming case (unique 'from'),overall,all,1.42,6354,4470,2026-03-02 to 2026-04-28,ratio,NA,NA,surveillance_performance
+Notified cases with >=1 listed contact,overall,all,38,4083,10745,2026-03-02 to 2026-04-28,%,37.09,38.92,surveillance_performance
+Contact follow-up status,status,case,9.16,582,6354,2026-03-02 to 2026-04-28,%,8.47,9.89,surveillance_performance
+Contact follow-up status,status,lost_to_followup,9.84,625,6354,2026-03-02 to 2026-04-28,%,9.13,10.59,surveillance_performance
+Contact follow-up status,status,under_followup,78.38,4980,6354,2026-03-02 to 2026-04-28,%,77.35,79.37,surveillance_performance
+Contact follow-up status,status,unknown,2.63,167,6354,2026-03-02 to 2026-04-28,%,2.26,3.05,surveillance_performance
+"Confirmed cases appearing in contact list ('to' match, any time)",overall,all,5.92,490,8281,2026-03-02 to 2026-04-28,%,5.43,6.45,surveillance_performance
+Confirmed cases listed as contact on/before own onset,overall,all,5.62,465,8281,2026-03-02 to 2026-04-28,%,5.14,6.13,surveillance_performance
+Listed contacts who became cases (was_case),overall,all,9.16,582,6354,2026-03-02 to 2026-04-28,%,8.47,9.89,surveillance_performance

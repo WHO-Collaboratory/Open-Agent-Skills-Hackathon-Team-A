@@ -1,0 +1,12 @@
+case_type,outcome,n,proportion
+Confirmed case,alive,25,0.0028
+Confirmed case,died,117,0.0133
+Confirmed case,pending (blank),3844,0.4373
+Confirmed case,recovered,4804,0.5465
+Not a case,alive,158,0.0038
+Not a case,died,47,0.0011
+Not a case,pending (blank),5785,0.1384
+Not a case,recovered,35824,0.8567
+Suspected case,died,4,0.002
+Suspected case,pending (blank),1498,0.7662
+Suspected case,recovered,453,0.2317

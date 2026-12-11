@@ -1,0 +1,178 @@
+date,case_type,count
+2026-03-01,Confirmed case,0
+2026-03-01,Not a case,0
+2026-03-01,Suspected case,0
+2026-03-02,Confirmed case,0
+2026-03-02,Not a case,795
+2026-03-02,Suspected case,0
+2026-03-03,Confirmed case,0
+2026-03-03,Not a case,768
+2026-03-03,Suspected case,0
+2026-03-04,Confirmed case,0
+2026-03-04,Not a case,755
+2026-03-04,Suspected case,0
+2026-03-05,Confirmed case,0
+2026-03-05,Not a case,784
+2026-03-05,Suspected case,0
+2026-03-06,Confirmed case,2
+2026-03-06,Not a case,796
+2026-03-06,Suspected case,0
+2026-03-07,Confirmed case,1
+2026-03-07,Not a case,808
+2026-03-07,Suspected case,0
+2026-03-08,Confirmed case,0
+2026-03-08,Not a case,749
+2026-03-08,Suspected case,0
+2026-03-09,Confirmed case,2
+2026-03-09,Not a case,777
+2026-03-09,Suspected case,0
+2026-03-10,Confirmed case,2
+2026-03-10,Not a case,743
+2026-03-10,Suspected case,0
+2026-03-11,Confirmed case,3
+2026-03-11,Not a case,755
+2026-03-11,Suspected case,0
+2026-03-12,Confirmed case,5
+2026-03-12,Not a case,740
+2026-03-12,Suspected case,0
+2026-03-13,Confirmed case,3
+2026-03-13,Not a case,798
+2026-03-13,Suspected case,0
+2026-03-14,Confirmed case,2
+2026-03-14,Not a case,763
+2026-03-14,Suspected case,0
+2026-03-15,Confirmed case,3
+2026-03-15,Not a case,783
+2026-03-15,Suspected case,0
+2026-03-16,Confirmed case,3
+2026-03-16,Not a case,736
+2026-03-16,Suspected case,0
+2026-03-17,Confirmed case,5
+2026-03-17,Not a case,736
+2026-03-17,Suspected case,0
+2026-03-18,Confirmed case,6
+2026-03-18,Not a case,731
+2026-03-18,Suspected case,0
+2026-03-19,Confirmed case,8
+2026-03-19,Not a case,750
+2026-03-19,Suspected case,0
+2026-03-20,Confirmed case,6
+2026-03-20,Not a case,746
+2026-03-20,Suspected case,0
+2026-03-21,Confirmed case,4
+2026-03-21,Not a case,760
+2026-03-21,Suspected case,0
+2026-03-22,Confirmed case,10
+2026-03-22,Not a case,779
+2026-03-22,Suspected case,0
+2026-03-23,Confirmed case,13
+2026-03-23,Not a case,770
+2026-03-23,Suspected case,0
+2026-03-24,Confirmed case,7
+2026-03-24,Not a case,771
+2026-03-24,Suspected case,0
+2026-03-25,Confirmed case,23
+2026-03-25,Not a case,782
+2026-03-25,Suspected case,0
+2026-03-26,Confirmed case,13
+2026-03-26,Not a case,719
+2026-03-26,Suspected case,0
+2026-03-27,Confirmed case,26
+2026-03-27,Not a case,837
+2026-03-27,Suspected case,0
+2026-03-28,Confirmed case,35
+2026-03-28,Not a case,788
+2026-03-28,Suspected case,0
+2026-03-29,Confirmed case,45
+2026-03-29,Not a case,751
+2026-03-29,Suspected case,0
+2026-03-30,Confirmed case,46
+2026-03-30,Not a case,755
+2026-03-30,Suspected case,0
+2026-03-31,Confirmed case,52
+2026-03-31,Not a case,787
+2026-03-31,Suspected case,0
+2026-04-01,Confirmed case,55
+2026-04-01,Not a case,787
+2026-04-01,Suspected case,0
+2026-04-02,Confirmed case,68
+2026-04-02,Not a case,728
+2026-04-02,Suspected case,0
+2026-04-03,Confirmed case,91
+2026-04-03,Not a case,780
+2026-04-03,Suspected case,0
+2026-04-04,Confirmed case,100
+2026-04-04,Not a case,761
+2026-04-04,Suspected case,0
+2026-04-05,Confirmed case,97
+2026-04-05,Not a case,768
+2026-04-05,Suspected case,3
+2026-04-06,Confirmed case,117
+2026-04-06,Not a case,803
+2026-04-06,Suspected case,0
+2026-04-07,Confirmed case,141
+2026-04-07,Not a case,786
+2026-04-07,Suspected case,1
+2026-04-08,Confirmed case,176
+2026-04-08,Not a case,761
+2026-04-08,Suspected case,3
+2026-04-09,Confirmed case,205
+2026-04-09,Not a case,725
+2026-04-09,Suspected case,3
+2026-04-10,Confirmed case,218
+2026-04-10,Not a case,808
+2026-04-10,Suspected case,1
+2026-04-11,Confirmed case,259
+2026-04-11,Not a case,806
+2026-04-11,Suspected case,2
+2026-04-12,Confirmed case,291
+2026-04-12,Not a case,775
+2026-04-12,Suspected case,9
+2026-04-13,Confirmed case,357
+2026-04-13,Not a case,756
+2026-04-13,Suspected case,9
+2026-04-14,Confirmed case,367
+2026-04-14,Not a case,668
+2026-04-14,Suspected case,15
+2026-04-15,Confirmed case,389
+2026-04-15,Not a case,748
+2026-04-15,Suspected case,17
+2026-04-16,Confirmed case,412
+2026-04-16,Not a case,726
+2026-04-16,Suspected case,25
+2026-04-17,Confirmed case,450
+2026-04-17,Not a case,723
+2026-04-17,Suspected case,36
+2026-04-18,Confirmed case,484
+2026-04-18,Not a case,615
+2026-04-18,Suspected case,59
+2026-04-19,Confirmed case,518
+2026-04-19,Not a case,595
+2026-04-19,Suspected case,84
+2026-04-20,Confirmed case,575
+2026-04-20,Not a case,606
+2026-04-20,Suspected case,99
+2026-04-21,Confirmed case,558
+2026-04-21,Not a case,523
+2026-04-21,Suspected case,133
+2026-04-22,Confirmed case,575
+2026-04-22,Not a case,439
+2026-04-22,Suspected case,158
+2026-04-23,Confirmed case,519
+2026-04-23,Not a case,336
+2026-04-23,Suspected case,239
+2026-04-24,Confirmed case,409
+2026-04-24,Not a case,257
+2026-04-24,Suspected case,263
+2026-04-25,Confirmed case,319
+2026-04-25,Not a case,174
+2026-04-25,Suspected case,275
+2026-04-26,Confirmed case,184
+2026-04-26,Not a case,82
+2026-04-26,Suspected case,264
+2026-04-27,Confirmed case,50
+2026-04-27,Not a case,25
+2026-04-27,Suspected case,132
+2026-04-28,Confirmed case,13
+2026-04-28,Not a case,3
+2026-04-28,Suspected case,20

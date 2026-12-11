@@ -1,0 +1,31 @@
+week_start,iso_week,case_type,count
+2026-02-23,2026-W09,Confirmed case,0
+2026-02-23,2026-W09,Not a case,0
+2026-02-23,2026-W09,Suspected case,0
+2026-03-02,2026-W10,Confirmed case,3
+2026-03-02,2026-W10,Not a case,5455
+2026-03-02,2026-W10,Suspected case,0
+2026-03-09,2026-W11,Confirmed case,20
+2026-03-09,2026-W11,Not a case,5359
+2026-03-09,2026-W11,Suspected case,0
+2026-03-16,2026-W12,Confirmed case,42
+2026-03-16,2026-W12,Not a case,5238
+2026-03-16,2026-W12,Suspected case,0
+2026-03-23,2026-W13,Confirmed case,162
+2026-03-23,2026-W13,Not a case,5418
+2026-03-23,2026-W13,Suspected case,0
+2026-03-30,2026-W14,Confirmed case,509
+2026-03-30,2026-W14,Not a case,5366
+2026-03-30,2026-W14,Suspected case,3
+2026-04-06,2026-W15,Confirmed case,1407
+2026-04-06,2026-W15,Not a case,5464
+2026-04-06,2026-W15,Suspected case,19
+2026-04-13,2026-W16,Confirmed case,2977
+2026-04-13,2026-W16,Not a case,4831
+2026-04-13,2026-W16,Suspected case,245
+2026-04-20,2026-W17,Confirmed case,3139
+2026-04-20,2026-W17,Not a case,2417
+2026-04-20,2026-W17,Suspected case,1431
+2026-04-27,2026-W18,Confirmed case,63
+2026-04-27,2026-W18,Not a case,28
+2026-04-27,2026-W18,Suspected case,152
