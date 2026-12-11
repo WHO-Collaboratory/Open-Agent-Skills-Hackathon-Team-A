@@ -77,6 +77,12 @@ MISSING = {str(x).strip().lower() for x in
 MISSING |= {str(x).strip().lower() for x in (cfg.get("missing_tokens") or [])} | {""}
 PERSONAL = set(cfg.get("personal_columns") or
                (((run_cfg.get("security") or {}).get("personal_data_columns") or {}).get("value") or []))
+# personal columns are named as in the raw data in run_config; follow stage 3 renames
+for cm in sorted(OUT_ROOT.glob("schema-standardi[sz]ation/**/column_map.csv"), key=lambda x: x.stat().st_mtime)[-1:]:
+    with open(cm) as fh:
+        ren = {f"{r['table']}.{r['old_name'].strip()}": f"{r['table']}.{r['new_name']}" for r in csv.DictReader(fh)}
+    PERSONAL |= {ren[x] for x in PERSONAL if x in ren}
+PERSONAL_KEYS = {re.sub(r"[^0-9a-z]+", "_", x.lower()) for x in PERSONAL}
 AUDIT = bool(cfg.get("audit_only"))
 FLAG_COLS = cfg.get("add_flag_columns", True)
 FLAG_UNRESOLVED = cfg.get("flag_unresolved", True)
@@ -126,7 +132,7 @@ for R in RULES:
     grp_of = {r: g for g, rs in groups.items() for r in rs}
     for c in fill:
         before_missing.setdefault((t, c), sum(missing(ws.cell(r, h[c]).value) for r in rows))
-        personal = f"{t}.{c}" in PERSONAL
+        personal = f"{t}.{c}" in PERSONAL or re.sub(r"[^0-9a-z]+", "_", f"{t}.{c}".lower()) in PERSONAL_KEYS
         for r in rows:
             cell = ws.cell(r, h[c])
             if not missing(cell.value):

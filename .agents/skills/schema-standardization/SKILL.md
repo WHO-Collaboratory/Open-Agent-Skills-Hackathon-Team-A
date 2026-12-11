@@ -1,9 +1,57 @@
 ---
 name: schema-standardization
-description: Explore imported outbreak surveillance datasets, check for an existing data dictionary, and standardize schemas, controlled vocabularies, dates, identifiers, and metadata using WHO Go.Data for individual-level tables, complementary public-health/geospatial standards for aggregate and reference tables, and lightweight clinical/lab terminologies (ICD-10, LOINC, SNOMED CT, ISO 8601). Use when importing raw outbreak files, auditing or building a data dictionary, or harmonizing multi-sheet epidemiological data for downstream analysis.
+description: Explore imported outbreak surveillance datasets, check for an existing data dictionary, and standardize schemas, controlled vocabularies, dates, identifiers, and metadata using WHO Go.Data for individual-level tables, complementary public-health/geospatial standards for aggregate and reference tables, and lightweight clinical/lab terminologies (ICD-10, LOINC, SNOMED CT, ISO 8601). Use when importing raw outbreak files, auditing or building a data dictionary, or harmonizing multi-sheet epidemiological data for downstream analysis. Inside linelist-cleaning-pipeline it runs as stage 3 (pipeline mode): column names, category codes, units and ID format only.
 ---
 
 # Outbreak Data Schema Standardization
+
+## Two modes
+
+| | Standalone mode | Pipeline mode (stage 3) |
+|---|---|---|
+| When | The user wants one-step standardisation outside the pipeline | Run by `linelist-cleaning-pipeline` as stage 3 |
+| Script | `scripts/standardize_outbreak.py` / `clean_outbreak_data.R` | `scripts/standardize_schema.py` |
+| Does | Everything in the Instructions below | Column names, category codes, numbers with units, ID format, dictionary sheet |
+| Leaves to later stages | — | Place names (stage 4), dates (5), duplicates (6), missing values (7), pseudonymisation (9) |
+
+### Pipeline mode (stage 3)
+
+The later stages need every row, the names and a `row_id`, so this mode
+**never removes or merges rows, never drops or pseudonymises columns and
+does not touch dates or place names.**
+
+1. Draft `<scenario folder>/cleaned/schema_config.yaml` from
+   `references/schema_config_template.yaml`:
+   - `columns`: standard names from `references/godata-schema.md` (person-level
+     tables) and `references/complementary-standards.md` (other tables).
+     Keep personal-name columns (e.g. `name`, `contact_name`); they are
+     pseudonymised in stage 9.
+   - `value_maps`: from `data-profiling/value_variants.csv` and the option
+     sets in the references. Map only variants whose meaning is clear;
+     leave the rest out, and they are flagged.
+   - `age_columns`, `id_columns`, `dictionary`.
+2. Show the draft in one message, and set `confirmed_by_user: true` only after
+   the user confirms.
+3. Run:
+   ```bash
+   python .agents/skills/schema-standardization/scripts/standardize_schema.py \
+     --input <raw workbook> --config <schema_config.yaml> \
+     --out-root <scenario folder>/cleaned
+   ```
+4. The output goes to `cleaned/schema-standardization/<yyyyMMdd_HHmmss>/`:
+   - the workbook: same sheets and rows, new column names, a `row_id`
+     column first in every data sheet, and changed cells highlighted;
+   - `column_map.csv` (`table, old_name, new_name`);
+   - `changes.csv` in the pipeline's shared format;
+   - `schema_report.md`, which ends with a verification re-read from the
+     saved file: same row counts, the names as mapped, and no other cell
+     changed;
+   - the config copy and `run_command.txt`.
+5. Record it in `pipeline_state.json` as `{"skill": "schema-standardization",
+   "status": "done", "output": "<run folder>/<input name>.xlsx"}`. Later
+   stages, and the stage 8 checks, use the new names and codes.
+
+The rest of this file describes the standalone mode.
 
 ## Inputs
 - **Required**: One or more raw outbreak data files (Excel `.xlsx`, `.csv`/`.tsv`, and/or `.geojson`/`.gpkg`), typically containing individual-level records (e.g., case line list, contacts, lab/serosurvey) and/or aggregate/reference tables (e.g., alerts, health facilities, population denominators, mixing matrices, administrative boundaries).

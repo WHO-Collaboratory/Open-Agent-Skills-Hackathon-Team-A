@@ -6,3 +6,9 @@ runs/
 
 # Nobody wants this
 .DS_Store
+
+# Pseudonym keys and secrets (data-anonymisation); never commit
+secure/
+
+# Pipeline outputs (cleaned data, logs with personal data); never commit
+cleaned/
