@@ -211,7 +211,11 @@ metadata <- list(
   n_cases_fitted = sum(counts$confirm, na.rm = TRUE),
   n_dropped_missing_date = n_dropped,
   stratified = stratified,
-  breakpoint_dates = format(config$breakpoint_dates),
+  breakpoint_dates = if (is.null(config$breakpoint_dates)) {
+    NULL
+  } else {
+    format(config$breakpoint_dates)
+  },
   forecast_horizon = config$horizon,
   future_rt_setting = config$future_rt,
   pop = config$pop %||% 0,
