@@ -1,0 +1,38 @@
+{
+  "fit_id": "main",
+  "horizon": 14,
+  "input": "data-scenario-A/cleaned/outbreak_data_2027-01-09_clean.xlsx",
+  "sha256": "6e5bffe4933df45cd490901f211707b5507b80f86235cbbc38d78125b726ff9d",
+  "case_filter": "classification == 'confirmed'",
+  "date_column": "date_of_onset",
+  "n_obs_days": 186,
+  "full_range": ["2026-07-06", "2027-01-07"],
+  "fitting_window": "full series (~186 d, < 12 generation times of ~11.4 d); logged",
+  "suitability": "sustained local transmission in a closed 5-sub-county area; no imports recorded",
+  "backend": "cmdstanr",
+  "seed": 42,
+  "stratified": false,
+  "packages": {
+    "EpiNow2": "1.9.0.9000"
+  },
+  "generation_time_source": "serial interval from 216 linked case-contact onset pairs (gamma MLE + bootstrap uncertainty, mean ~11.4 sd ~5.1); stand-in for generation time",
+  "delays": {
+    "incubation": "lognormal fitted on exposure-window midpoints, n=217 (fitdistrplus MLE + bootstrap uncertainty)",
+    "truncation": "gamma mean 8.66 sd 9.97 from outputs/delays/onset_to_notification.json (right-truncation-corrected fit)"
+  },
+  "non_default_options": {
+    "samples": 2000,
+    "horizon": 14
+  },
+  "assumptions": ["confirmed cases only; suspected handled as not yet confirmed", "onset date used; 66 confirmed without onset excluded", "serial interval stands in for generation time", "delays constant over time; ascertainment constant", "Rt smooth (GP), no breakpoints in main fit"],
+  "limitations": ["single well-mixed population; no between-area structure despite mixing matrix", "recent estimates rest on the truncation adjustment", "incubation from exposure midpoints, not full-window censoring", "1.0% divergent transitions (19/2000): at the warn-and-proceed threshold"],
+  "diagnostics": {
+    "max_rhat": 1.0053,
+    "min_ess_bulk": 1409.1479,
+    "min_ess_tail": 1290.2967,
+    "divergences": 12,
+    "post_warmup_draws": 4000,
+    "max_treedepth_hits": 0
+  },
+  "converged": true
+}

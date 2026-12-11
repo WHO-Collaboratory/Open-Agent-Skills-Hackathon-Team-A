@@ -1,0 +1,28 @@
+{
+  "input": "data-scenario-A/cleaned/outbreak_data_2027-01-09_clean.xlsx",
+  "sha256": "6e5bffe4933df45cd490901f211707b5507b80f86235cbbc38d78125b726ff9d",
+  "columns": {
+    "reference": "date_of_onset",
+    "report": "date_of_notification"
+  },
+  "case_filter": "classification == 'confirmed'",
+  "target_date": "2027-01-08",
+  "engine": "EpiNow2::estimate_truncation",
+  "seed": 42,
+  "packages": {
+    "EpiNow2": "1.9.0.9000"
+  },
+  "reused_cached_fit": false,
+  "negative_delays_dropped": 10,
+  "delay_stationarity": "median onset->notification delay by month printed in log; roughly stable (see report)",
+  "dist_has_uncertainty": true,
+  "snapshots": ["2026-12-11", "2026-12-18", "2026-12-25", "2027-01-01", "2027-01-08"],
+  "diagnostics": {
+    "max_rhat": 1.0058,
+    "min_ess_bulk": 615.761,
+    "min_ess_tail": 560.4709,
+    "divergences": 0,
+    "post_warmup_draws": 2000
+  },
+  "converged": true
+}

@@ -1,0 +1,108 @@
+skill,direction,artefact,format,producing_script,verdict,evidence
+input-validation,in,raw workbook outbreak_data_*.xlsx,xlsx,,verified,"run 2026-12-10: WARN, 7 issues; SHA recorded"
+input-validation,in,"areas.geojson (boundaries, population)",geojson,,verified,boundary checks in validate_inputs.py
+input-validation,out,run_config.yaml,yaml,validate_inputs.py,,
+input-validation,out,manifest.json (+SHA-256),json,validate_inputs.py,,
+input-validation,out,validation_report.md,md,validate_inputs.py,,
+data-profiling,in,raw workbook outbreak_data_*.xlsx,xlsx,,verified,profile_data.py reads raw via manifest
+data-profiling,in,manifest.json (+SHA-256),json,,verified,SHA check before profiling
+data-profiling,in,run_config.yaml,yaml,,verified,"placeholders, age range from run_config"
+data-profiling,out,issues.csv + issue_rows.csv (routing),csv,profile_data.py,,
+data-profiling,out,"column_profile.csv, value_variants.csv",csv,profile_data.py,,
+data-profiling,out,profile_report.md,md,profile_data.py,,
+schema-standardization,in,raw workbook outbreak_data_*.xlsx,xlsx,,verified,stage 3 reads raw per pipeline contract
+schema-standardization,in,"column_profile.csv, value_variants.csv",csv,,verified,variant groups drove category maps
+schema-standardization,in,issues.csv + issue_rows.csv (routing),csv,,broken,"SKILL.md's own script outputs standardized_output/ with dedup+pseudonymisation+date-fixes at stage 3, violating the pipeline contract (stages 5/6/9 own those); run required a custom replacement script honouring changes.csv + column_map.csv"
+schema-standardization,out,staged workbook (schema→geo→date→dedup→impute),xlsx,,,
+schema-standardization,out,changes.csv per stage; removed_rows.csv,csv,,,
+geolocation-validation,in,staged workbook (schema→geo→date→dedup→impute),xlsx,,verified,stage 4 read stage 3 workbook; row_id preserved
+geolocation-validation,in,"areas.geojson (boundaries, population)",geojson,,verified,238 fixes vs boundary names
+geolocation-validation,in,"per-stage configs (geo, date, dedup, imputation, classification)",yaml,,verified,geolocation_config.yaml confirmed_by_user
+geolocation-validation,out,staged workbook (schema→geo→date→dedup→impute),xlsx,validate_geolocation.py,,
+geolocation-validation,out,changes.csv per stage; removed_rows.csv,csv,validate_geolocation.py,,
+date-cleaning,in,staged workbook (schema→geo→date→dedup→impute),xlsx,,verified,stage 5 read stage 4 output
+date-cleaning,in,run_config.yaml,yaml,,verified,extract date -> window end
+date-cleaning,in,pipeline_checks.yaml (user-confirmed),yaml,,verified,date_order reused when config omits order
+date-cleaning,in,"per-stage configs (geo, date, dedup, imputation, classification)",yaml,,verified,date_cleaning_config.yaml
+date-cleaning,out,staged workbook (schema→geo→date→dedup→impute),xlsx,clean_dates.py,,
+date-cleaning,out,changes.csv per stage; removed_rows.csv,csv,clean_dates.py,,
+linelist-deduplication,in,staged workbook (schema→geo→date→dedup→impute),xlsx,,verified,stage 6 read stage 5 output; 23 removed
+linelist-deduplication,in,"per-stage configs (geo, date, dedup, imputation, classification)",yaml,,verified,dedup_config.yaml; numeric_id true
+linelist-deduplication,out,staged workbook (schema→geo→date→dedup→impute),xlsx,deduplicate.py,,
+linelist-deduplication,out,changes.csv per stage; removed_rows.csv,csv,deduplicate.py,,
+missing-value-imputation,in,staged workbook (schema→geo→date→dedup→impute),xlsx,,verified,stage 7 read stage 6 output; 2 fills
+missing-value-imputation,in,"per-stage configs (geo, date, dedup, imputation, classification)",yaml,,verified,imputation_config.yaml
+missing-value-imputation,out,staged workbook (schema→geo→date→dedup→impute),xlsx,impute_missing.py,,
+missing-value-imputation,out,changes.csv per stage; removed_rows.csv,csv,impute_missing.py,,
+linelist-cleaning-pipeline,in,staged workbook (schema→geo→date→dedup→impute),xlsx,,verified,stage 8 pipeline_checks.py on current dataset
+linelist-cleaning-pipeline,in,pipeline_checks.yaml (user-confirmed),yaml,,verified,confirmed_by_user gate enforced by script
+linelist-cleaning-pipeline,in,pipeline_state.json,json,,verified,stage statuses + fingerprints
+linelist-cleaning-pipeline,in,issues.csv + issue_rows.csv (routing),csv,,verified,unrouted issues -> unresolved_issues.csv
+linelist-cleaning-pipeline,in,changes.csv per stage; removed_rows.csv,csv,,verified,combined into cleaning_log.csv; removed rows reconciled
+linelist-cleaning-pipeline,out,outbreak_data_*_clean.xlsx (THE clean workbook),xlsx,pipeline_checks.py,,
+linelist-cleaning-pipeline,out,"cleaning_log.csv, unresolved_issues.csv, pipeline_report.md",csv/md,pipeline_checks.py,,
+linelist-cleaning-pipeline,out,pipeline_state.json,json,pipeline_checks.py,,
+linelist-cleaning-pipeline,out,pipeline_checks.yaml (user-confirmed),yaml,pipeline_checks.py,,
+data-anonymisation,in,outbreak_data_*_clean.xlsx (THE clean workbook),xlsx,,verified,stage 9 on clean workbook; leak scan 0
+data-anonymisation,in,run_config.yaml,yaml,,verified,"personal_data_columns, secure_dir"
+data-anonymisation,in,"per-stage configs (geo, date, dedup, imputation, classification)",yaml,,verified,column_classification.yaml
+data-anonymisation,out,anonymised workbook + pseudonym key (secure/),xlsx/csv,anonymise.py,,
+data-exploration,in,outbreak_data_*_clean.xlsx (THE clean workbook),xlsx,,assumed,SKILL defaults to data-scenario-A/processed/ — stale path; cleaned/ is where the pipeline writes
+data-exploration,out,data_exploration_summary.md + csvs,md/csv,,,
+aggregate,in,outbreak_data_*_clean.xlsx (THE clean workbook),xlsx,,assumed,generic 'dataset' input; not exercised (overlaps temporal/spatial)
+aggregate,out,aggregate summary tables + PNGs,csv/png,,,
+temporal-date-series,in,outbreak_data_*_clean.xlsx (THE clean workbook),xlsx,,verified,"run: 694 confirmed, zero-filled daily+weekly"
+temporal-date-series,out,temporal_series_*.csv (zero-filled),csv,,,
+spatial-counts,in,outbreak_data_*_clean.xlsx (THE clean workbook),xlsx,,verified,run: 0 unmatched place names after cleaning
+spatial-counts,in,"areas.geojson (boundaries, population)",geojson,,verified,choropleth geojson join kept all 5 geometries
+spatial-counts,out,spatial counts CSVs + choropleth geojson,csv/geojson,,,
+indicators,in,outbreak_data_*_clean.xlsx (THE clean workbook),xlsx,,verified,run: 4 indicator groups + summary md
+indicators,out,indicators CSVs + indicators_summary.md,csv/md,,,
+literature-priors,in,published literature (web),web,,verified,"36 sourced rows, 10 refs, DOIs opened"
+literature-priors,in,outbreak_data_*_clean.xlsx (THE clean workbook),xlsx,,verified,compare.py recomputes data values
+literature-priors,in,data_exploration_summary.md + csvs,md/csv,,broken,literature-priors lists optional input 'data-exploration report.md' but data-exploration writes data_exploration_summary.md — name mismatch
+literature-priors,out,"priors.csv, recommended_priors.csv, model_structure.md",csv/md,,,
+delay-distributions,in,outbreak_data_*_clean.xlsx (THE clean workbook),xlsx,,verified,"4 delays fitted, censoring+truncation stated"
+delay-distributions,in,severity_config.json (shared mapping),json,,verified,shared config format (references/config.md)
+delay-distributions,out,outputs/delays/<name>.json + fits/sensitivity CSVs,json/csv,fit_delays.py,,
+delay-distributions,out,severity_config.json (shared mapping),json,fit_delays.py,,
+estimate-delays,in,outbreak_data_*_clean.xlsx (THE clean workbook),xlsx,,assumed,declared; not exercised — delay-distributions used instead (duplicate capability)
+estimate-delays,out,outputs/delays/<delay>/dist_spec.rds,rds,,,
+severity-cfr,in,outbreak_data_*_clean.xlsx (THE clean workbook),xlsx,,verified,cfr.py run; headline 60.5%
+severity-cfr,in,severity_config.json (shared mapping),json,,verified,same config file passed
+severity-cfr,in,outputs/delays/<name>.json + fits/sensitivity CSVs,json/csv,,verified,--delay-json onset_to_death.json / --recovery-delay-json accepted
+severity-cfr,out,"cfr_summary.csv, cfr_by_*.csv, cfr_report.md",csv/md,cfr.py,,
+hospital-severity-burden,in,outbreak_data_*_clean.xlsx (THE clean workbook),xlsx,,verified,hospital_burden.py run; beds+population blocks in shared config
+hospital-severity-burden,in,severity_config.json (shared mapping),json,,verified,beds/population keys read
+hospital-severity-burden,out,"capacity.csv, hospital_ratios.csv, hospital_report.md",csv/md,hospital_burden.py,,
+infection-severity-serosurvey,in,outbreak_data_*_clean.xlsx (THE clean workbook),xlsx,,verified,sero_ifr.py run (after bootstrap cache bugfix)
+infection-severity-serosurvey,in,"briefing: assay Se/Sp, totals (dictionary)",text,,verified,Se 92.7 / Sp 98.5 from dictionary note
+infection-severity-serosurvey,in,"cfr_summary.csv, cfr_by_*.csv, cfr_report.md",csv/md,,verified,CFR 0.605 (CI) from cfr_summary.csv into sero_config
+infection-severity-serosurvey,in,severity_config.json (shared mapping),json,,verified,linelist_config pointer
+infection-severity-serosurvey,out,"ascertainment_ifr.csv, seroprevalence.csv, sero_report.md",csv/md,sero_ifr.py,,
+calibrate-epinow2,in,outbreak_data_*_clean.xlsx (THE clean workbook),xlsx,,verified,"confirmed by onset, zero-filled; converged after retry"
+calibrate-epinow2,in,outputs/delays/<name>.json + fits/sensitivity CSVs,json/csv,,verified,"onset_to_notification.json -> trunc_opts (works, but not the declared path)"
+calibrate-epinow2,in,outputs/delays/<delay>/dist_spec.rds,rds,,assumed,SKILL declares trunc_opts(readRDS('outputs/delays/<delay>/dist_spec.rds')) from estimate-delays — never exercised; folder layout collides with delay-distributions' flat outputs/delays/<name>.json
+calibrate-epinow2,in,"priors.csv, recommended_priors.csv, model_structure.md",csv/md,,assumed,'using priors in outputs/literature-priors when available' — run derived SI from contact pairs instead
+calibrate-epinow2,out,outputs/epinow2/<fit_id>/ (epinow_fit.rds + metadata.json),rds/json,,,
+estimate-transmission,in,outputs/epinow2/<fit_id>/ (epinow_fit.rds + metadata.json),rds/json,,verified,"fit reused, no Stan rerun; Rt 1.21"
+estimate-transmission,out,transmission summary.csv + timeseries.csv,csv,,,
+nowcast-cases,in,outbreak_data_*_clean.xlsx (THE clean workbook),xlsx,,verified,snapshots from onset+notification; estimate_truncation converged
+nowcast-cases,in,transmission summary.csv + timeseries.csv,csv,,verified,EpiNow2 1.9.0 returns no corrected series from estimate_truncation; run sourced nowcast.csv from the calibrated fit's reported_cases — a workaround the SKILL does not describe
+nowcast-cases,out,nowcast.csv + truncation_dist.rds,csv/rds,,,
+forecast-cases,in,outputs/epinow2/<fit_id>/ (epinow_fit.rds + metadata.json),rds/json,,verified,horizon 14 d sliced from fit; draws-based weekly totals
+forecast-cases,out,forecast_summary.csv + forecast_timeseries.csv,csv,,,
+estimate-intervention-impact,in,outputs/epinow2/<fit_id>/ (epinow_fit.rds + metadata.json),rds/json,,assumed,declared; not runnable — no intervention_dates exist in data or run_config
+estimate-intervention-impact,in,intervention dates — NOT captured anywhere,n/a,,broken,required input intervention_dates is produced by no skill and captured by no config field (input-validation run_config has no intervention slot)
+estimate-intervention-impact,out,intervention_summary.csv (not produced: no dates),csv,,,
+build-epi-dashboard,in,outbreak_data_*_clean.xlsx (THE clean workbook),xlsx,,broken,"SKILL hardcodes data-scenario-A/processed/outbreak_data_processed_2027-01-09.xlsx, which no skill produces; pipeline writes cleaned/outbreak_data_*_clean.xlsx — run overrode the path"
+build-epi-dashboard,in,"areas.geojson (boundaries, population)",geojson,,verified,areas.geojson joined; attack-rate choropleth checked
+build-epi-dashboard,out,epishiny dashboard (app.R + rds data),shiny,,,
+daily-sitrep,in,outbreak_data_*_clean.xlsx (THE clean workbook),xlsx,,verified,all tables computed from clean workbook
+daily-sitrep,in,"areas.geojson (boundaries, population)",geojson,,verified,3 choropleths
+daily-sitrep,in,transmission summary.csv + timeseries.csv,csv,,verified,Rt table in 'Transmission and short-term outlook' — consumed in run but NOT declared in daily-sitrep SKILL.md
+daily-sitrep,in,forecast_summary.csv + forecast_timeseries.csv,csv,,verified,expected cases 9–15 / 16–22 Jan — consumed in run but NOT declared
+daily-sitrep,in,"capacity.csv, hospital_ratios.csv, hospital_report.md",csv/md,,verified,"bed occupancy + HFR in key indicators — manual transfer, not declared"
+daily-sitrep,in,"cfr_summary.csv, cfr_by_*.csv, cfr_report.md",csv/md,,verified,"delay-adjusted CFR on value box — manual transfer, not declared"
+daily-sitrep,in,"ascertainment_ifr.csv, seroprevalence.csv, sero_report.md",csv/md,,verified,"IFR/ascertainment rows — manual transfer, not declared"
+daily-sitrep,out,"sitrep PDF (WHO-styled, Typst)",pdf,,,

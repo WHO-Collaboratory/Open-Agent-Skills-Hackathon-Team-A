@@ -6,3 +6,8 @@ runs/
 
 # Nobody wants this
 .DS_Store
+
+# Data pipeline outputs holding personal data
+data-scenario-A/cleaned/
+data-scenario-A/secure/
+.venv-pipeline/
