@@ -1,0 +1,73 @@
+table,column,class,action,detail,rows_affected
+linelist,row_id,other,kept,,0
+linelist,id,record identifier,kept,carries no meaning,0
+linelist,case_name,link key,pseudonymised,"HMAC-SHA256 of normalised value, 12 hex chars, prefix P-",49681
+linelist,case_type,other,kept,,0
+linelist,sex,quasi-identifier,kept,sharing level internal: not generalised,0
+linelist,age,quasi-identifier,kept,sharing level internal: not generalised,0
+linelist,health_zone,quasi-identifier,kept,sharing level internal: not generalised,0
+linelist,ward,quasi-identifier,kept,sharing level internal: not generalised,0
+linelist,date_onset,quasi-identifier,kept,sharing level internal: not generalised,0
+linelist,date_reporting,quasi-identifier,kept,sharing level internal: not generalised,0
+linelist,date_test,quasi-identifier,kept,sharing level internal: not generalised,0
+linelist,date_admission,quasi-identifier,kept,sharing level internal: not generalised,0
+linelist,hospital,quasi-identifier,kept,sharing level internal: not generalised,0
+linelist,outcome,other,kept,,0
+linelist,date_outcome,quasi-identifier,kept,sharing level internal: not generalised,0
+linelist,date_first_contact,quasi-identifier,kept,sharing level internal: not generalised,0
+linelist,date_last_contact,quasi-identifier,kept,sharing level internal: not generalised,0
+linelist,vaccination_status,other,kept,,0
+linelist,date_vaccination,quasi-identifier,kept,sharing level internal: not generalised,0
+contacts,row_id,other,kept,,0
+contacts,from,link key,pseudonymised,"HMAC-SHA256 of normalised value, 12 hex chars, prefix P-",6354
+contacts,health_zone,quasi-identifier,kept,sharing level internal: not generalised,0
+contacts,ward,quasi-identifier,kept,sharing level internal: not generalised,0
+contacts,to,link key,pseudonymised,"HMAC-SHA256 of normalised value, 12 hex chars, prefix P-",6354
+contacts,contact_age,quasi-identifier,kept,sharing level internal: not generalised,0
+contacts,contact_sex,quasi-identifier,kept,sharing level internal: not generalised,0
+contacts,date_first_contact,quasi-identifier,kept,sharing level internal: not generalised,0
+contacts,date_last_contact,quasi-identifier,kept,sharing level internal: not generalised,0
+contacts,was_case,other,kept,,0
+contacts,status,other,kept,,0
+contacts,date_vaccination,quasi-identifier,kept,sharing level internal: not generalised,0
+vaccinations,row_id,other,kept,,0
+vaccinations,date,other,kept,,0
+vaccinations,health_zone,other,kept,,0
+vaccinations,ward,other,kept,,0
+vaccinations,doses,other,kept,,0
+serosurvey,row_id,other,kept,,0
+serosurvey,participant_id,record identifier,kept,carries no meaning,0
+serosurvey,contact_name,link key,pseudonymised,"HMAC-SHA256 of normalised value, 12 hex chars, prefix P-",542
+serosurvey,named_by,link key,pseudonymised,"HMAC-SHA256 of normalised value, 12 hex chars, prefix P-",542
+serosurvey,health_zone,quasi-identifier,kept,sharing level internal: not generalised,0
+serosurvey,ward,quasi-identifier,kept,sharing level internal: not generalised,0
+serosurvey,date_sampled,quasi-identifier,kept,sharing level internal: not generalised,0
+serosurvey,age,quasi-identifier,kept,sharing level internal: not generalised,0
+serosurvey,sex,quasi-identifier,kept,sharing level internal: not generalised,0
+serosurvey,result,other,kept,,0
+alerts,row_id,other,kept,,0
+alerts,date,other,kept,,0
+alerts,health_zone,other,kept,,0
+alerts,ward,other,kept,,0
+alerts,alerts,other,kept,,0
+alerts,investigated,other,kept,,0
+alerts,validated,other,kept,,0
+facilities,row_id,other,kept,,0
+facilities,hospital,other,kept,,0
+facilities,ward,other,kept,,0
+facilities,type,other,kept,,0
+facilities,beds,other,kept,,0
+facilities,longitude,other,kept,,0
+facilities,latitude,other,kept,,0
+population,row_id,other,kept,,0
+population,ward,other,kept,,0
+population,age_group,other,kept,,0
+population,population,other,kept,,0
+mobility,row_id,other,kept,,0
+mobility,origin,other,kept,,0
+mobility,destination,other,kept,,0
+mobility,share_of_contacts,other,kept,,0
+data_dictionary,sheet,other,kept,,0
+data_dictionary,column,other,kept,,0
+data_dictionary,description,other,kept,,0
+data_dictionary,description,other,kept,"5 descriptions marked as pseudonymised, 0 removed",5

@@ -1,0 +1,1 @@
+python .agents/skills/data-profiling/scripts/profile_data.py data-scenario-B/raw/outbreak_data_2026-04-29.xlsx --out-root data-scenario-B/cleaned

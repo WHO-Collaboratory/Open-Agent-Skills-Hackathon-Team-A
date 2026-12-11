@@ -1,0 +1,45 @@
+issue_id,table,column,issue_type,n_rows,example_values,example_row_ids,routed_to
+I027,linelist,date_first_contact,missing values: 98% of rows,52039,,linelist:2; linelist:3; linelist:4; linelist:5; linelist:6,missing-value-imputation
+I028,linelist,date_last_contact,missing values: 98% of rows,52028,,linelist:2; linelist:3; linelist:4; linelist:5; linelist:6,missing-value-imputation
+I019,linelist,date_admission,missing values: 96% of rows,50848,,linelist:2; linelist:3; linelist:4; linelist:5; linelist:6,missing-value-imputation
+I020,linelist,hospital,missing values: 96% of rows,50719,,linelist:2; linelist:3; linelist:4; linelist:5; linelist:6,missing-value-imputation
+I030,linelist,date_vaccination,missing values: 84% of rows,44631,,linelist:2; linelist:3; linelist:4; linelist:5; linelist:6,missing-value-imputation
+I016,linelist,ward,32 rare values not matched to a frequent value (need a codebook),27787,Anrentor; Ostsa; Vakir; Veil; Umanve,linelist:12; linelist:20; linelist:29; linelist:31; linelist:37,schema-standardisation
+I011,linelist,sex,9 spellings of 'F',19315,f; female; Female; FEMALE; female ,linelist:3; linelist:6; linelist:7; linelist:11; linelist:14,schema-standardisation
+I012,linelist,sex,10 spellings of 'M',18038,m; Male; male; MALE; Masculin,linelist:2; linelist:4; linelist:5; linelist:10; linelist:12,schema-standardisation
+I023,linelist,outcome,missing values: 21% of rows,11214,,linelist:6; linelist:15; linelist:124; linelist:133; linelist:135,missing-value-imputation
+I026,linelist,date_outcome,missing values: 21% of rows,11193,,linelist:10; linelist:53; linelist:65; linelist:80; linelist:86,missing-value-imputation
+I036,contacts,date_vaccination,missing values: 79% of rows,5000,,contacts:2; contacts:4; contacts:7; contacts:8; contacts:9,missing-value-imputation
+I029,linelist,vaccination_status,missing values: 8% of rows,4275,,linelist:40; linelist:69; linelist:71; linelist:81; linelist:97,missing-value-imputation
+I001,linelist,id,blank identifiers,3734,,linelist:5; linelist:6; linelist:9; linelist:10; linelist:13,linelist-deduplication
+I010,linelist,sex,missing values: 6% of rows,3020,,linelist:78; linelist:83; linelist:91; linelist:123; linelist:151,missing-value-imputation
+I018,linelist,date_reporting,missing values: 6% of rows,3009,,linelist:4; linelist:16; linelist:34; linelist:49; linelist:51,missing-value-imputation
+I014,linelist,age,missing values: 5% of rows,2912,,linelist:27; linelist:29; linelist:30; linelist:45; linelist:76,missing-value-imputation
+I006,linelist,case_name,missing values: 5% of rows,2901,***,linelist:2; linelist:25; linelist:45; linelist:61; linelist:89,missing-value-imputation
+I033,contacts,ward,25 rare values not matched to a frequent value (need a codebook),2844,Feostfe; Vakir; Barko; Anrentor; Umanve,contacts:2; contacts:3; contacts:4; contacts:5; contacts:6,schema-standardisation
+I017,linelist,date_onset,missing values: 5% of rows,2829,,linelist:26; linelist:73; linelist:116; linelist:119; linelist:121,missing-value-imputation
+I009,linelist,case_type,8 rare values not matched to a frequent value (need a codebook),2441,Suspected case; negative; discarded; suspect; susp,linelist:744; linelist:1304; linelist:1359; linelist:1748; linelist:2706,schema-standardisation
+I005,linelist,id,identifiers with an unusual length,1540,ID-45718; 4689; ID-380207; 9715; 120791 ,linelist:74; linelist:93; linelist:104; linelist:110; linelist:131,linelist-deduplication
+I015,linelist,age,"numbers with units: ans=391, yrs=379, years=372, y=365",1507,2 years; 1 years; 1y; 15 years; 3 years,linelist:14; linelist:15; linelist:63; linelist:67; linelist:91,schema-standardisation
+I022,linelist,hospital,25 rare values not matched to a frequent value (need a codebook),1034,Lira Hospital; Feostfe Hospital; Mimo Hospital; Vakir Hospital; Anrentor Hospital,linelist:72; linelist:111; linelist:158; linelist:170; linelist:233,schema-standardisation
+I002,linelist,id,repeated identifiers (495 IDs used more than once),990,208728; 27091; 328773; 359696; 222946,linelist:47; linelist:84; linelist:259; linelist:664; linelist:703,linelist-deduplication
+I032,linelist,,rows identical except for ['id'],850,,linelist:47; linelist:84; linelist:259; linelist:664; linelist:712,linelist-deduplication
+I031,linelist,,rows identical in every column,814,,linelist:47; linelist:84; linelist:259; linelist:664; linelist:712,linelist-deduplication
+I025,linelist,outcome,7 rare values not matched to a frequent value (need a codebook),738,Discharged; discharged; alive; died; Deceased,linelist:36; linelist:48; linelist:67; linelist:86; linelist:158,schema-standardisation
+I007,linelist,case_type,4 spellings of 'Not a case',663,not a case; NOT A CASE; Not case,linelist:9796; linelist:9806; linelist:9808; linelist:9838; linelist:10022,schema-standardisation
+I024,linelist,outcome,5 spellings of 'recovered',608,RECOVERED; recov; recovered ; Recovered,linelist:73; linelist:78; linelist:141; linelist:165; linelist:251,schema-standardisation
+I042,contacts,from,9% of distinct values not found in linelist.case_name (possible spelling problems in a link),567,***,contacts:4; contacts:18; contacts:35; contacts:50; contacts:67,linelist-cleaning-pipeline
+I034,contacts,date_last_contact,missing values: 7% of rows,459,,contacts:3; contacts:16; contacts:56; contacts:57; contacts:58,missing-value-imputation
+I004,linelist,id,identifiers with leading zeros,307,00450421; 0078039; 0089397; 00108883; 0049340,linelist:140; linelist:212; linelist:283; linelist:666; linelist:667,linelist-deduplication
+I003,linelist,id,identifiers with a decimal ending (.0),298,405174.0; 194390.0; 356257.0; 315859.0; 8216.0,linelist:46; linelist:128; linelist:352; linelist:429; linelist:709,linelist-deduplication
+I008,linelist,case_type,6 spellings of 'Confirmed case',249,conf; Conf.; confirmed ; CONFIRMED; lab confirmed,linelist:45; linelist:127; linelist:192; linelist:204; linelist:237,schema-standardisation
+I044,linelist,ward,place names not in the reference list,191,Taabr; Bakro,linelist:551; linelist:556; linelist:655; linelist:1028; linelist:2157,geolocation-validation
+I035,contacts,status,possible placeholder values (unknown/99/999) — check whether they are real answers,167,unknown,contacts:39; contacts:74; contacts:158; contacts:167; contacts:172,missing-value-imputation
+I013,linelist,sex,1 rare values not matched to a frequent value (need a codebook),64,Woman,linelist:315; linelist:738; linelist:1159; linelist:1385; linelist:2165,schema-standardisation
+I043,serosurvey,named_by,8% of distinct values not found in linelist.case_name (possible spelling problems in a link),46,***,serosurvey:2; serosurvey:8; serosurvey:10; serosurvey:24; serosurvey:46,linelist-cleaning-pipeline
+I039,alerts,investigated,possible placeholder values (unknown/99/999) — check whether they are real answers,8,99,alerts:164; alerts:248; alerts:284; alerts:398; alerts:488,missing-value-imputation
+I021,linelist,hospital,2 spellings of 'Dabel Hospital',8,Dateri Hospital,linelist:3561; linelist:5112; linelist:9619; linelist:42230; linelist:42329,schema-standardisation
+I038,alerts,alerts,possible placeholder values (unknown/99/999) — check whether they are real answers,7,99,alerts:4; alerts:44; alerts:454; alerts:722; alerts:788,missing-value-imputation
+I040,alerts,validated,possible placeholder values (unknown/99/999) — check whether they are real answers,6,99,alerts:1000; alerts:1448; alerts:1508; alerts:1538; alerts:1546,missing-value-imputation
+I037,vaccinations,doses,possible placeholder values (unknown/99/999) — check whether they are real answers,4,99,vaccinations:262; vaccinations:405; vaccinations:525; vaccinations:855,missing-value-imputation
+I041,facilities,type,1 rare values not matched to a frequent value (need a codebook),1,referral,facilities:3,schema-standardisation

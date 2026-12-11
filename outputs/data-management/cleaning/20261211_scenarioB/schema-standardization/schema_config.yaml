@@ -1,0 +1,127 @@
+# schema-standardization config for scenario B (outbreak_data_2026-04-29.xlsx).
+# Confirmation: the user approved the pipeline cleaning config as drafted on
+# 2026-12-11 ("map only unambiguous variants, flag everything else"); this file
+# implements that decision, so confirmed_by_user is set under that approval.
+# Deliberate choices:
+#   - ward values are NOT mapped here: place names belong to geolocation-validation.
+#   - hospital values are NOT mapped: all 30 linelist hospital names match the
+#     facilities roster exactly (profiling's "Dateri Hospital"->"Dabel Hospital"
+#     suggestion was wrong: Dateri Hospital is a real facility).
+#   - outcome "alive" (x183) is NOT mapped (could mean recovered or still ill):
+#     left for flagging as S2_UNMAPPED_VALUE.
+
+confirmed_by_user: true
+audit_only: false
+auto_snake_case: true
+
+table_standards:
+  linelist: "WHO Go.Data (CASE)-aligned, original column names kept"
+  contacts: "WHO Go.Data (CONTACT)-aligned, original column names kept"
+  serosurvey: "survey table, original column names kept"
+
+# S1: column names are already clean snake_case; keep them all.
+columns: {}
+
+# S2: unambiguous categorical variants only.
+value_maps:
+  linelist:
+    case_type:
+      "Confirmed case": "Confirmed case"
+      "conf": "Confirmed case"
+      "Conf.": "Confirmed case"
+      "confirmed": "Confirmed case"
+      "CONFIRMED": "Confirmed case"
+      "lab confirmed": "Confirmed case"
+      "Not a case": "Not a case"
+      "not a case": "Not a case"
+      "NOT A CASE": "Not a case"
+      "Not case": "Not a case"
+      "negative": "Not a case"
+      "discarded": "Not a case"
+      "Suspected case": "Suspected case"
+      "suspect": "Suspected case"
+      "Suspect": "Suspected case"
+      "susp": "Suspected case"
+      "suspected": "Suspected case"
+      "SUSPECTED": "Suspected case"
+    sex:
+      "F": "F"
+      "f": "F"
+      "female": "F"
+      "Female": "F"
+      "FEMALE": "F"
+      "Feminin": "F"
+      "f.": "F"
+      "Woman": "F"
+      "M": "M"
+      "m": "M"
+      "male": "M"
+      "Male": "M"
+      "MALE": "M"
+      "Masculin": "M"
+      "Man": "M"
+      "m.": "M"
+    outcome:
+      "recovered": "recovered"
+      "RECOVERED": "recovered"
+      "recov": "recovered"
+      "Recovered": "recovered"
+      "Discharged": "recovered"
+      "discharged": "recovered"
+      "died": "died"
+      "dead": "died"
+      "Dead": "died"
+      "Deceased": "died"
+  contacts:
+    contact_sex:
+      "F": "F"
+      "f": "F"
+      "female": "F"
+      "Female": "F"
+      "M": "M"
+      "m": "M"
+      "male": "M"
+      "Male": "M"
+
+# S3: ages recorded with year units ("35 yrs", "26 ans").
+age_columns:
+  linelist: [age]
+  contacts: [contact_age]
+  serosurvey: [age]
+age_units: [years, year, yrs, yr, y, ans, an, a]
+
+# S4: identifiers (strip whitespace / trailing .0, keep leading zeros, store as text).
+id_columns:
+  linelist: [id]
+  serosurvey: [participant_id]
+
+# S5: guarded numeric casts.
+numeric_columns:
+  facilities:
+    beds: int
+    longitude: float
+    latitude: float
+  population:
+    population: int
+  vaccinations:
+    doses: int
+  alerts:
+    alerts: int
+    investigated: int
+    validated: int
+  mobility:
+    share_of_contacts: float
+
+terminology_columns: {}
+
+# S7: workbook dictionary sheet.
+dictionary:
+  sheet: data_dictionary
+  table_column: sheet
+  column_column: column
+
+study_metadata:
+  disease: "pandemic influenza A(H5N12)"
+  geography: "Kirmi City, Ostloora"
+  extract_date: "2026-04-29"
+  serosurvey_assay: {sensitivity: 0.873, specificity: 0.989, source: "data_dictionary sheet"}

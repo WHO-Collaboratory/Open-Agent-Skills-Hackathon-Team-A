@@ -1,0 +1,1 @@
+python .agents/skills/data-anonymisation/scripts/anonymise.py data-scenario-B/cleaned/outbreak_data_2026-04-29_clean.xlsx --classification data-scenario-B/cleaned/data-anonymisation/column_classification.yaml --out-root data-scenario-B/cleaned --secure-dir data-scenario-B/secure

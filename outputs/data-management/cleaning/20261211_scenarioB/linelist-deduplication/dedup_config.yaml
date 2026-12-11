@@ -1,0 +1,18 @@
+# linelist-deduplication config for scenario B.
+# Confirmation: covered by the user's pipeline set-up approval of 2026-12-11
+# (duplicate_keys: all_except_ids; uncertain cases flagged, never removed).
+confirmed_by_user: true
+audit_only: false
+normalise_text: true
+missing_tokens: []
+
+tables:
+  - table: linelist
+    id_column: id
+    numeric_id: true
+    # match_columns omitted: a row is removed only when EVERY column agrees.
+    conflict_columns: [case_name]
+  - table: serosurvey
+    id_column: participant_id
+    numeric_id: false
+    conflict_columns: [contact_name]

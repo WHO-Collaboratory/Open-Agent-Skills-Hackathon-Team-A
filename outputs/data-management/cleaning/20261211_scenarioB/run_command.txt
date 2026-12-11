@@ -1,0 +1,1 @@
+python .agents/skills/linelist-cleaning-pipeline/scripts/pipeline_checks.py --scenario data-scenario-B

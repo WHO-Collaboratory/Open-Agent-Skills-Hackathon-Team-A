@@ -1,0 +1,41 @@
+# Consistency checks for stage 8 of linelist-cleaning-pipeline (scenario B).
+# Column names are the post-standardisation names; if schema-standardisation
+# renames them, stage 8 translates through its column_map.csv.
+
+confirmed_by_user: true  # approved as drafted 2026-12-11; imputation declined (report only)
+
+# Dates that must not go backwards: [table, earlier column, later column]
+date_order:
+  - [linelist, date_first_contact, date_last_contact]
+  - [linelist, date_onset, date_reporting]
+  - [linelist, date_onset, date_test]
+  - [linelist, date_onset, date_admission]
+  - [linelist, date_onset, date_outcome]
+  - [linelist, date_admission, date_outcome]
+  - [contacts, date_first_contact, date_last_contact]
+
+# A filled column requires another filled column.
+pairs:
+  - {table: linelist, column: outcome, requires: date_outcome, both_ways: true}
+  - {table: linelist, column: date_admission, requires: hospital, both_ways: true}
+  - {table: linelist, column: vaccination_status_vaccinated, requires: date_vaccination, both_ways: false}
+
+# A column's value decides whether another column must be filled or blank.
+conditional:
+  - {table: linelist, column: case_type, values: ["Confirmed case", "Not a case"], requires_filled: date_test}
+  - {table: linelist, column: case_type, values: ["Suspected case"], requires_blank: date_test}
+  - {table: linelist, column: vaccination_status, values: ["vaccinated"], requires_filled: date_vaccination}
+  - {table: linelist, column: vaccination_status, values: ["unvaccinated"], requires_blank: date_vaccination}
+
+# Numeric ranges. Ages use cleaning_rules.age_range from the run config.
+ages:
+  - [linelist, age]
+  - [contacts, contact_age]
+  - [serosurvey, age]
+
+# From the taskforce figures given by the user.
+expected_totals:
+  records: {linelist: 51673}
+  by_category:
+    - {table: linelist, column: case_type,
+       counts: {"Confirmed case": 8642, "Not a case": 41103, "Suspected case": 1928}}

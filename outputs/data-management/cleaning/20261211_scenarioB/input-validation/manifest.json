@@ -1,0 +1,845 @@
+{
+  "status": "WARN",
+  "checked_at": "2026-12-11T13:46:05",
+  "inputs": [
+    {
+      "path": "data-scenario-B/raw/outbreak_data_2026-04-29.xlsx",
+      "role": "data",
+      "sha256": "648dac3f2b646f392d84474677eb66a7f949f7f9815cf030704c10f31d91706a",
+      "dictionary_sheets": [
+        "data_dictionary"
+      ],
+      "tables": [
+        {
+          "file": "data-scenario-B/raw/outbreak_data_2026-04-29.xlsx",
+          "sheet": "linelist",
+          "type": "case_linelist",
+          "id_columns": [
+            "id"
+          ],
+          "n_rows": 52957,
+          "n_cols": 18,
+          "columns": [
+            "id",
+            "case_name",
+            "case_type",
+            "sex",
+            "age",
+            "health_zone",
+            "ward",
+            "date_onset",
+            "date_reporting",
+            "date_test",
+            "date_admission",
+            "hospital",
+            "outcome",
+            "date_outcome",
+            "date_first_contact",
+            "date_last_contact",
+            "vaccination_status",
+            "date_vaccination"
+          ]
+        },
+        {
+          "file": "data-scenario-B/raw/outbreak_data_2026-04-29.xlsx",
+          "sheet": "contacts",
+          "type": "contacts",
+          "id_columns": [],
+          "n_rows": 6354,
+          "n_cols": 11,
+          "columns": [
+            "from",
+            "health_zone",
+            "ward",
+            "to",
+            "contact_age",
+            "contact_sex",
+            "date_first_contact",
+            "date_last_contact",
+            "was_case",
+            "status",
+            "date_vaccination"
+          ]
+        },
+        {
+          "file": "data-scenario-B/raw/outbreak_data_2026-04-29.xlsx",
+          "sheet": "vaccinations",
+          "type": "other",
+          "id_columns": [],
+          "n_rows": 1080,
+          "n_cols": 4,
+          "columns": [
+            "date",
+            "health_zone",
+            "ward",
+            "doses"
+          ]
+        },
+        {
+          "file": "data-scenario-B/raw/outbreak_data_2026-04-29.xlsx",
+          "sheet": "serosurvey",
+          "type": "survey",
+          "id_columns": [
+            "participant_id"
+          ],
+          "n_rows": 542,
+          "n_cols": 9,
+          "columns": [
+            "participant_id",
+            "contact_name",
+            "named_by",
+            "health_zone",
+            "ward",
+            "date_sampled",
+            "age",
+            "sex",
+            "result"
+          ]
+        },
+        {
+          "file": "data-scenario-B/raw/outbreak_data_2026-04-29.xlsx",
+          "sheet": "alerts",
+          "type": "aggregated_counts",
+          "id_columns": [],
+          "n_rows": 1740,
+          "n_cols": 6,
+          "columns": [
+            "date",
+            "health_zone",
+            "ward",
+            "alerts",
+            "investigated",
+            "validated"
+          ]
+        },
+        {
+          "file": "data-scenario-B/raw/outbreak_data_2026-04-29.xlsx",
+          "sheet": "facilities",
+          "type": "facilities",
+          "id_columns": [],
+          "n_rows": 30,
+          "n_cols": 6,
+          "columns": [
+            "hospital",
+            "ward",
+            "type",
+            "beds",
+            "longitude",
+            "latitude"
+          ]
+        },
+        {
+          "file": "data-scenario-B/raw/outbreak_data_2026-04-29.xlsx",
+          "sheet": "population",
+          "type": "population",
+          "id_columns": [],
+          "n_rows": 120,
+          "n_cols": 3,
+          "columns": [
+            "ward",
+            "age_group",
+            "population"
+          ]
+        },
+        {
+          "file": "data-scenario-B/raw/outbreak_data_2026-04-29.xlsx",
+          "sheet": "mobility",
+          "type": "other",
+          "id_columns": [],
+          "n_rows": 900,
+          "n_cols": 3,
+          "columns": [
+            "origin",
+            "destination",
+            "share_of_contacts"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "data-scenario-B/raw/areas.geojson",
+      "role": "reference",
+      "sha256": "4d440d46808fb2b1192d28c2f5dfdd40661e66c9464c1a07aa2882f7d35d318f",
+      "tables": []
+    },
+    {
+      "path": "data-scenario-B/raw/health_zones.geojson",
+      "role": "reference",
+      "sha256": "9ebfa53da16cb36ef2336dbb37bcdff14fba07fef825f6492a5fbd45349755c7",
+      "tables": []
+    }
+  ],
+  "dictionary_comparison": [
+    {
+      "table": "linelist",
+      "data_column": "id",
+      "dictionary_column": "id",
+      "match": "exact"
+    },
+    {
+      "table": "linelist",
+      "data_column": "case_name",
+      "dictionary_column": "case_name",
+      "match": "exact"
+    },
+    {
+      "table": "linelist",
+      "data_column": "case_type",
+      "dictionary_column": "case_type",
+      "match": "exact"
+    },
+    {
+      "table": "linelist",
+      "data_column": "sex",
+      "dictionary_column": "sex",
+      "match": "exact"
+    },
+    {
+      "table": "linelist",
+      "data_column": "age",
+      "dictionary_column": "age",
+      "match": "exact"
+    },
+    {
+      "table": "linelist",
+      "data_column": "health_zone",
+      "dictionary_column": "health_zone",
+      "match": "exact"
+    },
+    {
+      "table": "linelist",
+      "data_column": "ward",
+      "dictionary_column": "ward",
+      "match": "exact"
+    },
+    {
+      "table": "linelist",
+      "data_column": "date_onset",
+      "dictionary_column": "date_onset",
+      "match": "exact"
+    },
+    {
+      "table": "linelist",
+      "data_column": "date_reporting",
+      "dictionary_column": "date_reporting",
+      "match": "exact"
+    },
+    {
+      "table": "linelist",
+      "data_column": "date_test",
+      "dictionary_column": "date_test",
+      "match": "exact"
+    },
+    {
+      "table": "linelist",
+      "data_column": "date_admission",
+      "dictionary_column": "date_admission",
+      "match": "exact"
+    },
+    {
+      "table": "linelist",
+      "data_column": "hospital",
+      "dictionary_column": "hospital",
+      "match": "exact"
+    },
+    {
+      "table": "linelist",
+      "data_column": "outcome",
+      "dictionary_column": "outcome",
+      "match": "exact"
+    },
+    {
+      "table": "linelist",
+      "data_column": "date_outcome",
+      "dictionary_column": "date_outcome",
+      "match": "exact"
+    },
+    {
+      "table": "linelist",
+      "data_column": "date_first_contact",
+      "dictionary_column": "date_first_contact",
+      "match": "exact"
+    },
+    {
+      "table": "linelist",
+      "data_column": "date_last_contact",
+      "dictionary_column": "date_last_contact",
+      "match": "exact"
+    },
+    {
+      "table": "linelist",
+      "data_column": "vaccination_status",
+      "dictionary_column": "vaccination_status",
+      "match": "exact"
+    },
+    {
+      "table": "linelist",
+      "data_column": "date_vaccination",
+      "dictionary_column": "date_vaccination",
+      "match": "exact"
+    },
+    {
+      "table": "contacts",
+      "data_column": "from",
+      "dictionary_column": "from",
+      "match": "exact"
+    },
+    {
+      "table": "contacts",
+      "data_column": "health_zone",
+      "dictionary_column": "health_zone",
+      "match": "exact"
+    },
+    {
+      "table": "contacts",
+      "data_column": "ward",
+      "dictionary_column": "ward",
+      "match": "exact"
+    },
+    {
+      "table": "contacts",
+      "data_column": "to",
+      "dictionary_column": "to",
+      "match": "exact"
+    },
+    {
+      "table": "contacts",
+      "data_column": "contact_age",
+      "dictionary_column": "contact_age",
+      "match": "exact"
+    },
+    {
+      "table": "contacts",
+      "data_column": "contact_sex",
+      "dictionary_column": "contact_sex",
+      "match": "exact"
+    },
+    {
+      "table": "contacts",
+      "data_column": "date_first_contact",
+      "dictionary_column": "date_first_contact",
+      "match": "exact"
+    },
+    {
+      "table": "contacts",
+      "data_column": "date_last_contact",
+      "dictionary_column": "date_last_contact",
+      "match": "exact"
+    },
+    {
+      "table": "contacts",
+      "data_column": "was_case",
+      "dictionary_column": "was_case",
+      "match": "exact"
+    },
+    {
+      "table": "contacts",
+      "data_column": "status",
+      "dictionary_column": "status",
+      "match": "exact"
+    },
+    {
+      "table": "contacts",
+      "data_column": "date_vaccination",
+      "dictionary_column": "date_vaccination",
+      "match": "exact"
+    },
+    {
+      "table": "vaccinations",
+      "data_column": "date",
+      "dictionary_column": "date",
+      "match": "exact"
+    },
+    {
+      "table": "vaccinations",
+      "data_column": "health_zone",
+      "dictionary_column": "health_zone",
+      "match": "exact"
+    },
+    {
+      "table": "vaccinations",
+      "data_column": "ward",
+      "dictionary_column": "ward",
+      "match": "exact"
+    },
+    {
+      "table": "vaccinations",
+      "data_column": "doses",
+      "dictionary_column": "doses",
+      "match": "exact"
+    },
+    {
+      "table": "serosurvey",
+      "data_column": "participant_id",
+      "dictionary_column": "participant_id",
+      "match": "exact"
+    },
+    {
+      "table": "serosurvey",
+      "data_column": "contact_name",
+      "dictionary_column": "contact_name",
+      "match": "exact"
+    },
+    {
+      "table": "serosurvey",
+      "data_column": "named_by",
+      "dictionary_column": "named_by",
+      "match": "exact"
+    },
+    {
+      "table": "serosurvey",
+      "data_column": "health_zone",
+      "dictionary_column": "health_zone",
+      "match": "exact"
+    },
+    {
+      "table": "serosurvey",
+      "data_column": "ward",
+      "dictionary_column": "ward",
+      "match": "exact"
+    },
+    {
+      "table": "serosurvey",
+      "data_column": "date_sampled",
+      "dictionary_column": "date_sampled",
+      "match": "exact"
+    },
+    {
+      "table": "serosurvey",
+      "data_column": "age",
+      "dictionary_column": "age",
+      "match": "exact"
+    },
+    {
+      "table": "serosurvey",
+      "data_column": "sex",
+      "dictionary_column": "sex",
+      "match": "exact"
+    },
+    {
+      "table": "serosurvey",
+      "data_column": "result",
+      "dictionary_column": "result",
+      "match": "exact"
+    },
+    {
+      "table": "alerts",
+      "data_column": "date",
+      "dictionary_column": "date",
+      "match": "exact"
+    },
+    {
+      "table": "alerts",
+      "data_column": "health_zone",
+      "dictionary_column": "health_zone",
+      "match": "exact"
+    },
+    {
+      "table": "alerts",
+      "data_column": "ward",
+      "dictionary_column": "ward",
+      "match": "exact"
+    },
+    {
+      "table": "alerts",
+      "data_column": "alerts",
+      "dictionary_column": "alerts",
+      "match": "exact"
+    },
+    {
+      "table": "alerts",
+      "data_column": "investigated",
+      "dictionary_column": "investigated",
+      "match": "exact"
+    },
+    {
+      "table": "alerts",
+      "data_column": "validated",
+      "dictionary_column": "validated",
+      "match": "exact"
+    },
+    {
+      "table": "facilities",
+      "data_column": "hospital",
+      "dictionary_column": "hospital",
+      "match": "exact"
+    },
+    {
+      "table": "facilities",
+      "data_column": "ward",
+      "dictionary_column": "ward",
+      "match": "exact"
+    },
+    {
+      "table": "facilities",
+      "data_column": "type",
+      "dictionary_column": "type",
+      "match": "exact"
+    },
+    {
+      "table": "facilities",
+      "data_column": "beds",
+      "dictionary_column": "beds",
+      "match": "exact"
+    },
+    {
+      "table": "facilities",
+      "data_column": "longitude",
+      "dictionary_column": "longitude",
+      "match": "exact"
+    },
+    {
+      "table": "facilities",
+      "data_column": "latitude",
+      "dictionary_column": "latitude",
+      "match": "exact"
+    },
+    {
+      "table": "population",
+      "data_column": "ward",
+      "dictionary_column": "ward",
+      "match": "exact"
+    },
+    {
+      "table": "population",
+      "data_column": "age_group",
+      "dictionary_column": "age_group",
+      "match": "exact"
+    },
+    {
+      "table": "population",
+      "data_column": "population",
+      "dictionary_column": "population",
+      "match": "exact"
+    },
+    {
+      "table": "mobility",
+      "data_column": "origin",
+      "dictionary_column": "origin",
+      "match": "exact"
+    },
+    {
+      "table": "mobility",
+      "data_column": "destination",
+      "dictionary_column": "destination",
+      "match": "exact"
+    },
+    {
+      "table": "mobility",
+      "data_column": "share_of_contacts",
+      "dictionary_column": "share_of_contacts",
+      "match": "exact"
+    }
+  ],
+  "reference_files": [
+    {
+      "path": "data-scenario-B/raw/areas.geojson",
+      "n_features": 30,
+      "crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+      "geometry_types": [
+        "MultiPolygon"
+      ],
+      "coordinates_out_of_range": 0,
+      "attributes": [
+        "ward",
+        "population",
+        "area_km2",
+        "health_zone"
+      ],
+      "name_attribute": "ward",
+      "numeric_attributes": [
+        "population",
+        "area_km2"
+      ],
+      "place_columns": [
+        {
+          "table": "linelist",
+          "column": "ward",
+          "share_exact": 0.986,
+          "share_after_normalising": 0.996
+        },
+        {
+          "table": "contacts",
+          "column": "ward",
+          "share_exact": 1.0,
+          "share_after_normalising": 1.0
+        },
+        {
+          "table": "vaccinations",
+          "column": "ward",
+          "share_exact": 1.0,
+          "share_after_normalising": 1.0
+        },
+        {
+          "table": "serosurvey",
+          "column": "ward",
+          "share_exact": 1.0,
+          "share_after_normalising": 1.0
+        },
+        {
+          "table": "alerts",
+          "column": "ward",
+          "share_exact": 1.0,
+          "share_after_normalising": 1.0
+        },
+        {
+          "table": "facilities",
+          "column": "ward",
+          "share_exact": 1.0,
+          "share_after_normalising": 1.0
+        },
+        {
+          "table": "population",
+          "column": "ward",
+          "share_exact": 1.0,
+          "share_after_normalising": 1.0
+        },
+        {
+          "table": "mobility",
+          "column": "origin",
+          "share_exact": 1.0,
+          "share_after_normalising": 1.0
+        },
+        {
+          "table": "mobility",
+          "column": "destination",
+          "share_exact": 1.0,
+          "share_after_normalising": 1.0
+        }
+      ]
+    },
+    {
+      "path": "data-scenario-B/raw/health_zones.geojson",
+      "n_features": 5,
+      "crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+      "geometry_types": [
+        "MultiPolygon",
+        "Polygon"
+      ],
+      "coordinates_out_of_range": 0,
+      "attributes": [
+        "health_zone",
+        "population",
+        "area_km2"
+      ],
+      "name_attribute": "health_zone",
+      "numeric_attributes": [
+        "population",
+        "area_km2"
+      ],
+      "place_columns": [
+        {
+          "table": "linelist",
+          "column": "health_zone",
+          "share_exact": 1.0,
+          "share_after_normalising": 1.0
+        },
+        {
+          "table": "linelist",
+          "column": "ward",
+          "share_exact": 0.0,
+          "share_after_normalising": 0.0
+        },
+        {
+          "table": "contacts",
+          "column": "health_zone",
+          "share_exact": 1.0,
+          "share_after_normalising": 1.0
+        },
+        {
+          "table": "contacts",
+          "column": "ward",
+          "share_exact": 0.0,
+          "share_after_normalising": 0.0
+        },
+        {
+          "table": "vaccinations",
+          "column": "health_zone",
+          "share_exact": 1.0,
+          "share_after_normalising": 1.0
+        },
+        {
+          "table": "vaccinations",
+          "column": "ward",
+          "share_exact": 0.0,
+          "share_after_normalising": 0.0
+        },
+        {
+          "table": "serosurvey",
+          "column": "health_zone",
+          "share_exact": 1.0,
+          "share_after_normalising": 1.0
+        },
+        {
+          "table": "serosurvey",
+          "column": "ward",
+          "share_exact": 0.0,
+          "share_after_normalising": 0.0
+        },
+        {
+          "table": "alerts",
+          "column": "health_zone",
+          "share_exact": 1.0,
+          "share_after_normalising": 1.0
+        },
+        {
+          "table": "alerts",
+          "column": "ward",
+          "share_exact": 0.0,
+          "share_after_normalising": 0.0
+        },
+        {
+          "table": "facilities",
+          "column": "ward",
+          "share_exact": 0.0,
+          "share_after_normalising": 0.0
+        },
+        {
+          "table": "population",
+          "column": "ward",
+          "share_exact": 0.0,
+          "share_after_normalising": 0.0
+        }
+      ]
+    }
+  ],
+  "personal_data_columns": [
+    {
+      "table": "linelist",
+      "column": "case_name",
+      "n_values": 50056,
+      "detected_by": [
+        "column name",
+        "dictionary",
+        "value shape"
+      ]
+    },
+    {
+      "table": "contacts",
+      "column": "from",
+      "n_values": 6354,
+      "detected_by": [
+        "dictionary",
+        "value shape"
+      ]
+    },
+    {
+      "table": "contacts",
+      "column": "to",
+      "n_values": 6354,
+      "detected_by": [
+        "dictionary",
+        "value shape"
+      ]
+    },
+    {
+      "table": "serosurvey",
+      "column": "contact_name",
+      "n_values": 542,
+      "detected_by": [
+        "column name",
+        "dictionary",
+        "value shape"
+      ]
+    },
+    {
+      "table": "serosurvey",
+      "column": "named_by",
+      "n_values": 542,
+      "detected_by": [
+        "column name",
+        "dictionary",
+        "value shape"
+      ]
+    },
+    {
+      "table": "facilities",
+      "column": "hospital",
+      "n_values": 30,
+      "detected_by": [
+        "value shape"
+      ]
+    }
+  ],
+  "link_keys": [
+    {
+      "from": "linelist.case_name",
+      "to": "contacts.from",
+      "kind": "name",
+      "share_shared": 0.91
+    },
+    {
+      "from": "linelist.case_name",
+      "to": "serosurvey.named_by",
+      "kind": "name",
+      "share_shared": 0.921
+    },
+    {
+      "from": "contacts.from",
+      "to": "serosurvey.named_by",
+      "kind": "name",
+      "share_shared": 1.0
+    },
+    {
+      "from": "contacts.to",
+      "to": "serosurvey.contact_name",
+      "kind": "name",
+      "share_shared": 1.0
+    }
+  ],
+  "security_checks": [
+    {
+      "check": "git ignores data-scenario-B/cleaned/",
+      "result": "OK",
+      "detail": "ignored"
+    },
+    {
+      "check": "git ignores data-scenario-B/secure/",
+      "result": "OK",
+      "detail": "ignored"
+    },
+    {
+      "check": "cloud-synced folder",
+      "result": "OK",
+      "detail": "none"
+    },
+    {
+      "check": "input file permissions",
+      "result": "WARN",
+      "detail": "3 input files readable by every user on this machine"
+    },
+    {
+      "check": "secure folder permissions",
+      "result": "WARN",
+      "detail": "checked"
+    },
+    {
+      "check": "input integrity (SHA-256 unchanged)",
+      "result": "OK",
+      "detail": "unchanged"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "WARN",
+      "file": null,
+      "table": null,
+      "column": null,
+      "message": "6 columns appear to hold personal data"
+    },
+    {
+      "severity": "WARN",
+      "file": null,
+      "table": null,
+      "column": null,
+      "message": "Security: input file permissions: 3 input files readable by every user on this machine"
+    },
+    {
+      "severity": "WARN",
+      "file": null,
+      "table": null,
+      "column": null,
+      "message": "Security: secure folder permissions: checked"
+    }
+  ]
+}

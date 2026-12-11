@@ -1,0 +1,37 @@
+# geolocation-validation config for scenario B.
+# Confirmation: covered by the user's pipeline set-up approval of 2026-12-11
+# ("approve as drafted; uncertain changes flagged, never auto-fixed").
+# health_zone columns are validated in a second pass against
+# health_zones.geojson (same rules), recorded in the same run folder.
+confirmed_by_user: true
+audit_only: false
+
+boundaries:
+  file: data-scenario-B/raw/areas.geojson
+  name_property: ward
+  population_property: population
+  area_property: area_km2
+  area_tolerance_km2: 5
+
+place_name_columns:
+  linelist: [ward]
+  contacts: [ward]
+  vaccinations: [ward]
+  alerts: [ward]
+  serosurvey: [ward]
+  facilities: [ward]
+  population: [ward]
+  mobility: [origin, destination]
+
+aliases: {}
+
+fuzzy_min_ratio: 85
+fuzzy_margin: 10
+
+points:
+  - {table: facilities, lon: longitude, lat: latitude, area: ward}
+
+population_table:
+  table: population
+  area_column: ward
+  value_column: population

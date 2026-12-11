@@ -1,0 +1,483 @@
+{
+  "profile": "data-package",
+  "name": "outbreak_data_2026_04_29-standardized",
+  "created": "2026-12-11T13:48:26+01:00",
+  "audit_only": false,
+  "source_file": "outbreak_data_2026-04-29.xlsx",
+  "source_sha256": "648dac3f2b646f392d84474677eb66a7f949f7f9815cf030704c10f31d91706a",
+  "study_metadata": {
+    "disease": "pandemic influenza A(H5N12)",
+    "geography": "Kirmi City, Ostloora",
+    "extract_date": "2026-04-29",
+    "serosurvey_assay": {
+      "sensitivity": 0.873,
+      "specificity": 0.989,
+      "source": "data_dictionary sheet"
+    }
+  },
+  "resources": [
+    {
+      "name": "linelist",
+      "title": "linelist",
+      "path": "outbreak_data_2026-04-29.xlsx",
+      "sheet": "linelist",
+      "standard": "WHO Go.Data (CASE)-aligned, original column names kept",
+      "row_count": 52957,
+      "schema": {
+        "fields": [
+          {
+            "name": "row_id",
+            "type": "string"
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "source_column": "id"
+          },
+          {
+            "name": "case_name",
+            "type": "string",
+            "source_column": "case_name"
+          },
+          {
+            "name": "case_type",
+            "type": "string",
+            "source_column": "case_type",
+            "constraints": {
+              "enum": [
+                "Confirmed case",
+                "Not a case",
+                "Suspected case"
+              ]
+            }
+          },
+          {
+            "name": "sex",
+            "type": "string",
+            "source_column": "sex",
+            "constraints": {
+              "enum": [
+                "F",
+                "M"
+              ]
+            }
+          },
+          {
+            "name": "age",
+            "type": "integer",
+            "expected_type": "number",
+            "source_column": "age"
+          },
+          {
+            "name": "health_zone",
+            "type": "string",
+            "source_column": "health_zone"
+          },
+          {
+            "name": "ward",
+            "type": "string",
+            "source_column": "ward"
+          },
+          {
+            "name": "date_onset",
+            "type": "string",
+            "source_column": "date_onset"
+          },
+          {
+            "name": "date_reporting",
+            "type": "string",
+            "source_column": "date_reporting"
+          },
+          {
+            "name": "date_test",
+            "type": "string",
+            "source_column": "date_test"
+          },
+          {
+            "name": "date_admission",
+            "type": "string",
+            "source_column": "date_admission"
+          },
+          {
+            "name": "hospital",
+            "type": "string",
+            "source_column": "hospital"
+          },
+          {
+            "name": "outcome",
+            "type": "string",
+            "source_column": "outcome",
+            "constraints": {
+              "enum": [
+                "died",
+                "recovered"
+              ]
+            }
+          },
+          {
+            "name": "date_outcome",
+            "type": "string",
+            "source_column": "date_outcome"
+          },
+          {
+            "name": "date_first_contact",
+            "type": "string",
+            "source_column": "date_first_contact"
+          },
+          {
+            "name": "date_last_contact",
+            "type": "string",
+            "source_column": "date_last_contact"
+          },
+          {
+            "name": "vaccination_status",
+            "type": "string",
+            "source_column": "vaccination_status"
+          },
+          {
+            "name": "date_vaccination",
+            "type": "date",
+            "format": "%Y-%m-%d",
+            "source_column": "date_vaccination"
+          }
+        ]
+      }
+    },
+    {
+      "name": "contacts",
+      "title": "contacts",
+      "path": "outbreak_data_2026-04-29.xlsx",
+      "sheet": "contacts",
+      "standard": "WHO Go.Data (CONTACT)-aligned, original column names kept",
+      "row_count": 6354,
+      "schema": {
+        "fields": [
+          {
+            "name": "row_id",
+            "type": "string"
+          },
+          {
+            "name": "from",
+            "type": "string",
+            "source_column": "from"
+          },
+          {
+            "name": "health_zone",
+            "type": "string",
+            "source_column": "health_zone"
+          },
+          {
+            "name": "ward",
+            "type": "string",
+            "source_column": "ward"
+          },
+          {
+            "name": "to",
+            "type": "string",
+            "source_column": "to"
+          },
+          {
+            "name": "contact_age",
+            "type": "integer",
+            "expected_type": "number",
+            "source_column": "contact_age"
+          },
+          {
+            "name": "contact_sex",
+            "type": "string",
+            "source_column": "contact_sex",
+            "constraints": {
+              "enum": [
+                "F",
+                "M"
+              ]
+            }
+          },
+          {
+            "name": "date_first_contact",
+            "type": "date",
+            "format": "%Y-%m-%d",
+            "source_column": "date_first_contact"
+          },
+          {
+            "name": "date_last_contact",
+            "type": "date",
+            "format": "%Y-%m-%d",
+            "source_column": "date_last_contact"
+          },
+          {
+            "name": "was_case",
+            "type": "boolean",
+            "source_column": "was_case"
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "source_column": "status"
+          },
+          {
+            "name": "date_vaccination",
+            "type": "date",
+            "format": "%Y-%m-%d",
+            "source_column": "date_vaccination"
+          }
+        ]
+      }
+    },
+    {
+      "name": "vaccinations",
+      "title": "vaccinations",
+      "path": "outbreak_data_2026-04-29.xlsx",
+      "sheet": "vaccinations",
+      "standard": "Standardized tabular schema",
+      "row_count": 1080,
+      "schema": {
+        "fields": [
+          {
+            "name": "row_id",
+            "type": "string"
+          },
+          {
+            "name": "date",
+            "type": "date",
+            "format": "%Y-%m-%d",
+            "source_column": "date"
+          },
+          {
+            "name": "health_zone",
+            "type": "string",
+            "source_column": "health_zone"
+          },
+          {
+            "name": "ward",
+            "type": "string",
+            "source_column": "ward"
+          },
+          {
+            "name": "doses",
+            "type": "integer",
+            "source_column": "doses"
+          }
+        ]
+      }
+    },
+    {
+      "name": "serosurvey",
+      "title": "serosurvey",
+      "path": "outbreak_data_2026-04-29.xlsx",
+      "sheet": "serosurvey",
+      "standard": "survey table, original column names kept",
+      "row_count": 542,
+      "schema": {
+        "fields": [
+          {
+            "name": "row_id",
+            "type": "string"
+          },
+          {
+            "name": "participant_id",
+            "type": "string",
+            "source_column": "participant_id"
+          },
+          {
+            "name": "contact_name",
+            "type": "string",
+            "source_column": "contact_name"
+          },
+          {
+            "name": "named_by",
+            "type": "string",
+            "source_column": "named_by"
+          },
+          {
+            "name": "health_zone",
+            "type": "string",
+            "source_column": "health_zone"
+          },
+          {
+            "name": "ward",
+            "type": "string",
+            "source_column": "ward"
+          },
+          {
+            "name": "date_sampled",
+            "type": "date",
+            "format": "%Y-%m-%d",
+            "source_column": "date_sampled"
+          },
+          {
+            "name": "age",
+            "type": "integer",
+            "expected_type": "number",
+            "source_column": "age"
+          },
+          {
+            "name": "sex",
+            "type": "string",
+            "source_column": "sex"
+          },
+          {
+            "name": "result",
+            "type": "string",
+            "source_column": "result"
+          }
+        ]
+      }
+    },
+    {
+      "name": "alerts",
+      "title": "alerts",
+      "path": "outbreak_data_2026-04-29.xlsx",
+      "sheet": "alerts",
+      "standard": "Standardized tabular schema",
+      "row_count": 1740,
+      "schema": {
+        "fields": [
+          {
+            "name": "row_id",
+            "type": "string"
+          },
+          {
+            "name": "date",
+            "type": "date",
+            "format": "%Y-%m-%d",
+            "source_column": "date"
+          },
+          {
+            "name": "health_zone",
+            "type": "string",
+            "source_column": "health_zone"
+          },
+          {
+            "name": "ward",
+            "type": "string",
+            "source_column": "ward"
+          },
+          {
+            "name": "alerts",
+            "type": "integer",
+            "source_column": "alerts"
+          },
+          {
+            "name": "investigated",
+            "type": "integer",
+            "source_column": "investigated"
+          },
+          {
+            "name": "validated",
+            "type": "integer",
+            "source_column": "validated"
+          }
+        ]
+      }
+    },
+    {
+      "name": "facilities",
+      "title": "facilities",
+      "path": "outbreak_data_2026-04-29.xlsx",
+      "sheet": "facilities",
+      "standard": "Standardized tabular schema",
+      "row_count": 30,
+      "schema": {
+        "fields": [
+          {
+            "name": "row_id",
+            "type": "string"
+          },
+          {
+            "name": "hospital",
+            "type": "string",
+            "source_column": "hospital"
+          },
+          {
+            "name": "ward",
+            "type": "string",
+            "source_column": "ward"
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "source_column": "type"
+          },
+          {
+            "name": "beds",
+            "type": "integer",
+            "source_column": "beds"
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "source_column": "longitude"
+          },
+          {
+            "name": "latitude",
+            "type": "number",
+            "source_column": "latitude"
+          }
+        ]
+      }
+    },
+    {
+      "name": "population",
+      "title": "population",
+      "path": "outbreak_data_2026-04-29.xlsx",
+      "sheet": "population",
+      "standard": "Standardized tabular schema",
+      "row_count": 120,
+      "schema": {
+        "fields": [
+          {
+            "name": "row_id",
+            "type": "string"
+          },
+          {
+            "name": "ward",
+            "type": "string",
+            "source_column": "ward"
+          },
+          {
+            "name": "age_group",
+            "type": "string",
+            "source_column": "age_group"
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "source_column": "population"
+          }
+        ]
+      }
+    },
+    {
+      "name": "mobility",
+      "title": "mobility",
+      "path": "outbreak_data_2026-04-29.xlsx",
+      "sheet": "mobility",
+      "standard": "Standardized tabular schema",
+      "row_count": 900,
+      "schema": {
+        "fields": [
+          {
+            "name": "row_id",
+            "type": "string"
+          },
+          {
+            "name": "origin",
+            "type": "string",
+            "source_column": "origin"
+          },
+          {
+            "name": "destination",
+            "type": "string",
+            "source_column": "destination"
+          },
+          {
+            "name": "share_of_contacts",
+            "type": "number",
+            "source_column": "share_of_contacts"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+# date-cleaning config for scenario B.
+# Confirmation: covered by the user's pipeline set-up approval of 2026-12-11
+# (window 2026-02-20..2026-04-28 and date order approved there; uncertain
+# changes flagged, never auto-fixed).
+confirmed_by_user: true
+audit_only: false
+include_format_changes: false
+
+date_columns:
+  linelist: [date_onset, date_reporting, date_test, date_admission, date_outcome,
+             date_first_contact, date_last_contact, date_vaccination]
+  contacts: [date_first_contact, date_last_contact, date_vaccination]
+  vaccinations: [date]
+  serosurvey: [date_sampled]
+  alerts: [date]
+
+# Reuse date_order from pipeline_checks.yaml.
+order: []
+
+# From run_config study period; end = extract date - 1.
+window:
+  start: 2026-02-20
+  end: 2026-04-28
+
+lead_columns:
+  linelist: [date_first_contact, date_last_contact]
+  contacts: [date_first_contact, date_last_contact]
+lead_days: 14
+
+# Observed reversed in 468 rows; test date corroborates (follows reporting closely).
+swap_pair: [linelist, date_onset, date_reporting]
+corroborate: [linelist, date_test]
+
+column_min: {}
+
+date_convention: auto
+max_unparseable_pct: 5

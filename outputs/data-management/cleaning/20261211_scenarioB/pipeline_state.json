@@ -1,0 +1,185 @@
+{
+  "run_finished": "2026-12-11T14:13:35",
+  "scenario_folder": "data-scenario-B",
+  "raw_input": "data-scenario-B/raw/outbreak_data_2026-04-29.xlsx",
+  "raw_sha256": "648dac3f2b646f392d84474677eb66a7f949f7f9815cf030704c10f31d91706a",
+  "raw_unchanged": true,
+  "extract_date": "2026-04-29",
+  "stages": [
+    {
+      "stage": 1,
+      "skill": "input-validation",
+      "status": "done",
+      "output": "data-scenario-B/cleaned/input-validation"
+    },
+    {
+      "stage": 2,
+      "skill": "data-profiling",
+      "status": "done",
+      "output": "data-scenario-B/cleaned/data-profiling"
+    },
+    {
+      "stage": 3,
+      "skill": "schema-standardisation",
+      "rows_in": {
+        "linelist": 52957,
+        "contacts": 6354,
+        "vaccinations": 1080,
+        "serosurvey": 542,
+        "alerts": 1740,
+        "facilities": 30,
+        "population": 120,
+        "mobility": 900
+      },
+      "status": "done",
+      "output": "data-scenario-B/cleaned/schema-standardization/20261211_134826/outbreak_data_2026-04-29.xlsx",
+      "sha256": "8469cb5a2a253ad1a4a8465259af41fa0bb440c1f09fbaee8bc2a88e8e8df7d1",
+      "rows_out": {
+        "linelist": 52957,
+        "contacts": 6354,
+        "vaccinations": 1080,
+        "serosurvey": 542,
+        "alerts": 1740,
+        "facilities": 30,
+        "population": 120,
+        "mobility": 900
+      },
+      "changes": 48548,
+      "rows_removed": 0,
+      "issues_routed": 14
+    },
+    {
+      "stage": 4,
+      "skill": "geolocation-validation",
+      "rows_in": {
+        "linelist": 52957,
+        "contacts": 6354,
+        "vaccinations": 1080,
+        "serosurvey": 542,
+        "alerts": 1740,
+        "facilities": 30,
+        "population": 120,
+        "mobility": 900
+      },
+      "status": "done",
+      "output": "data-scenario-B/cleaned/geolocation-validation/20261211_135959/outbreak_data_2026-04-29.xlsx",
+      "sha256": "87284e4326a1385ac0dd823ac588951a72e696464de94a58135ce7df18c298fe",
+      "rows_out": {
+        "linelist": 52957,
+        "contacts": 6354,
+        "vaccinations": 1080,
+        "serosurvey": 542,
+        "alerts": 1740,
+        "facilities": 30,
+        "population": 120,
+        "mobility": 900
+      },
+      "changes": 762,
+      "rows_removed": 0,
+      "issues_routed": 1
+    },
+    {
+      "stage": 5,
+      "skill": "date-cleaning",
+      "rows_in": {
+        "linelist": 52957,
+        "contacts": 6354,
+        "vaccinations": 1080,
+        "serosurvey": 542,
+        "alerts": 1740,
+        "facilities": 30,
+        "population": 120,
+        "mobility": 900
+      },
+      "status": "done",
+      "output": "data-scenario-B/cleaned/date-cleaning/20261211_140111/outbreak_data_2026-04-29.xlsx",
+      "sha256": "c96faf6f5db3a443b1645da8b547b2a46e559239af241f4d1c46d0073bbe3ffc",
+      "rows_out": {
+        "linelist": 52957,
+        "contacts": 6354,
+        "vaccinations": 1080,
+        "serosurvey": 542,
+        "alerts": 1740,
+        "facilities": 30,
+        "population": 120,
+        "mobility": 900
+      },
+      "changes": 941,
+      "rows_removed": 0,
+      "issues_routed": 0
+    },
+    {
+      "stage": 6,
+      "skill": "linelist-deduplication",
+      "rows_in": {
+        "linelist": 52957,
+        "contacts": 6354,
+        "vaccinations": 1080,
+        "serosurvey": 542,
+        "alerts": 1740,
+        "facilities": 30,
+        "population": 120,
+        "mobility": 900
+      },
+      "status": "done",
+      "output": "data-scenario-B/cleaned/linelist-deduplication/20261211_140153/outbreak_data_2026-04-29.xlsx",
+      "sha256": "74aa34d47ab111025a98f0bdc7c12e075eb86d0bb141e9b5285bccb80de24f0e",
+      "rows_out": {
+        "linelist": 52559,
+        "contacts": 6354,
+        "vaccinations": 1080,
+        "serosurvey": 542,
+        "alerts": 1740,
+        "facilities": 30,
+        "population": 120,
+        "mobility": 900
+      },
+      "changes": 606,
+      "rows_removed": 398,
+      "issues_routed": 7
+    },
+    {
+      "stage": 7,
+      "skill": "missing-value-imputation",
+      "rows_in": {
+        "linelist": 52559,
+        "contacts": 6354,
+        "vaccinations": 1080,
+        "serosurvey": 542,
+        "alerts": 1740,
+        "facilities": 30,
+        "population": 120,
+        "mobility": 900
+      },
+      "status": "skipped",
+      "reason": "user chose report-only: missing values are reported, not filled",
+      "rows_out": {
+        "linelist": 52559,
+        "contacts": 6354,
+        "vaccinations": 1080,
+        "serosurvey": 542,
+        "alerts": 1740,
+        "facilities": 30,
+        "population": 120,
+        "mobility": 900
+      },
+      "changes": 0,
+      "issues_routed": 20
+    },
+    {
+      "stage": 8,
+      "skill": "consistency and reconciliation",
+      "status": "done",
+      "flagged_records": 4606
+    },
+    {
+      "stage": 9,
+      "skill": "data-anonymisation",
+      "status": "done",
+      "output": "data-scenario-B/cleaned/data-anonymisation/outbreak_data_2026-04-29_clean_anon.xlsx"
+    }
+  ],
+  "current_dataset": "data-scenario-B/cleaned/linelist-deduplication/20261211_140153/outbreak_data_2026-04-29.xlsx",
+  "clean_dataset": "data-scenario-B/cleaned/outbreak_data_2026-04-29_clean.xlsx",
+  "clean_dataset_sha256": "74aa34d47ab111025a98f0bdc7c12e075eb86d0bb141e9b5285bccb80de24f0e"
+}

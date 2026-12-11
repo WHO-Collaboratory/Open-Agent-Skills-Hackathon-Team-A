@@ -6,3 +6,8 @@ runs/
 
 # Nobody wants this
 .DS_Store
+
+# Pipeline working folders: personal data and keys never leave the data folder
+data-scenario-B/cleaned/
+data-scenario-B/secure/
+.venv-pipeline/

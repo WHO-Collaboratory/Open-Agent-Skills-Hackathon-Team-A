@@ -1,0 +1,42 @@
+# Column classification for data-anonymisation, scenario B.
+# Confirmation: covered by the user's pipeline set-up approval of 2026-12-11
+# (anonymisation at 'internal' sharing level approved there).
+# Contains column names only: never data values.
+
+confirmed_by_user: true
+sharing_level: internal
+k: 5
+
+# Names are link keys (used to join tables), so none are plain-dropped;
+# they are pseudonymised below. No free-text columns exist.
+drop: {}
+
+link_keys:
+  linelist: [case_name]
+  contacts: [from, to]
+  serosurvey: [contact_name, named_by]
+
+record_ids_pseudonymise: {}
+record_ids_keep:
+  linelist: [id]
+  serosurvey: [participant_id]
+
+quasi_identifiers:
+  linelist: [age, sex, ward, health_zone, hospital, date_onset, date_reporting,
+             date_test, date_admission, date_outcome, date_first_contact,
+             date_last_contact, date_vaccination]
+  contacts: [contact_age, contact_sex, ward, health_zone, date_first_contact,
+             date_last_contact, date_vaccination]
+  serosurvey: [age, sex, ward, health_zone, date_sampled]
+
+k_groups:
+  linelist: [age, sex, ward]
+  contacts: [contact_age, contact_sex, ward]
+  serosurvey: [age, sex, ward]
+
+links:
+  - [contacts, from, linelist, case_name]
+  - [serosurvey, named_by, linelist, case_name]
+  - [serosurvey, contact_name, contacts, to]
+
+dictionary_sheet: data_dictionary

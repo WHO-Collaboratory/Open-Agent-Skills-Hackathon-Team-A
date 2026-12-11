@@ -1,0 +1,1 @@
+python .agents/skills/geolocation-validation/scripts/validate_geolocation.py --input data-scenario-B/cleaned/schema-standardization/20261211_134826/outbreak_data_2026-04-29.xlsx --config data-scenario-B/cleaned/geolocation-validation/geolocation_config.yaml --out-root data-scenario-B/cleaned

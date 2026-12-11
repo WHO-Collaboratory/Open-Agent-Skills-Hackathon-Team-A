@@ -1,0 +1,1 @@
+python .agents/skills/schema-standardization/scripts/standardize_schema.py --input data-scenario-B/raw/outbreak_data_2026-04-29.xlsx --config data-scenario-B/cleaned/schema-standardization/schema_config.yaml --out-root data-scenario-B/cleaned

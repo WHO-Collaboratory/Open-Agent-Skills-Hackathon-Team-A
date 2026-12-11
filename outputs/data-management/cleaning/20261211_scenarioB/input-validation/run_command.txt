@@ -1,0 +1,1 @@
+python .agents/skills/input-validation/scripts/validate_inputs.py data-scenario-B/raw/outbreak_data_2026-04-29.xlsx data-scenario-B/raw/areas.geojson data-scenario-B/raw/health_zones.geojson --extract-date 2026-04-29 --out-root data-scenario-B/cleaned

@@ -1,0 +1,68 @@
+# Run configuration for the data-cleaning pipeline (scenario B).
+# Written at set-up by input-validation; read by every later cleaning skill.
+
+context:
+  disease:           {value: "pandemic influenza A(H5N12)", source: user}
+  geography:         {value: "Kirmi City, Ostloora (pop. 858,000; 30 wards, 5 health zones)", source: user}
+  extract_date:      {value: "2026-04-29", source: user}   # export taken the morning of 29 Apr 2026
+  study_period:
+    start:           {value: "2026-02-20", source: inferred}  # two weeks before first known onset (6 Mar 2026), to admit exposure dates
+    end:             {value: "2026-04-28", source: user}      # data complete through 28 Apr
+  data_languages:    {value: [en, fr], source: inferred}      # "77 yrs" / "26 ans"
+  date_convention:   {value: infer, source: default}          # observed ISO yyyy-mm-dd throughout
+
+data:
+  files:
+    - {path: data-scenario-B/raw/outbreak_data_2026-04-29.xlsx, role: data}
+    - {path: data-scenario-B/raw/areas.geojson, role: reference}
+    - {path: data-scenario-B/raw/health_zones.geojson, role: reference}
+  tables:
+    - {file: outbreak_data_2026-04-29.xlsx, sheet: linelist,    type: case_linelist,     id_columns: [id],            n_rows: 52957}
+    - {file: outbreak_data_2026-04-29.xlsx, sheet: contacts,    type: contacts,          id_columns: [],              n_rows: 6354}
+    - {file: outbreak_data_2026-04-29.xlsx, sheet: vaccinations, type: aggregated_counts, id_columns: [],             n_rows: 1080}
+    - {file: outbreak_data_2026-04-29.xlsx, sheet: serosurvey,  type: survey,            id_columns: [participant_id], n_rows: 542}
+    - {file: outbreak_data_2026-04-29.xlsx, sheet: alerts,      type: aggregated_counts, id_columns: [],              n_rows: 1740}
+    - {file: outbreak_data_2026-04-29.xlsx, sheet: facilities,  type: facilities,        id_columns: [hospital],      n_rows: 30}
+    - {file: outbreak_data_2026-04-29.xlsx, sheet: population,  type: population,        id_columns: [ward, age_group], n_rows: 120}
+    - {file: outbreak_data_2026-04-29.xlsx, sheet: mobility,    type: other,             id_columns: [origin, destination], n_rows: 900}
+    - {file: outbreak_data_2026-04-29.xlsx, sheet: data_dictionary, type: other,         id_columns: [],              n_rows: 68}
+  link_keys:
+    - {from: contacts.from,          to: linelist.case_name,  kind: name}
+    - {from: serosurvey.named_by,    to: linelist.case_name,  kind: name}
+    - {from: serosurvey.contact_name, to: contacts.to,        kind: name}
+    - {from: linelist.hospital,      to: facilities.hospital, kind: name}
+    - {from: linelist.ward,          to: population.ward,     kind: name}
+  required_columns:
+    value: [linelist.id, linelist.case_type, linelist.ward, linelist.date_onset, linelist.date_reporting]
+    source: inferred
+  expected_totals:
+    value:
+      records: {linelist: 51673}   # investigated and validated alerts, per the taskforce
+      by_classification: {"Confirmed case": 8642, "Not a case": 41103, "Suspected case": 1928}
+      deaths_among_not_ruled_out: 122
+    source: user
+
+reference:
+  boundary_file:     {value: data-scenario-B/raw/areas.geojson, source: user}
+  name_attribute:    {value: ward, source: inferred}
+  admin_level:       {value: ward, source: user}
+  extra_boundaries:  {value: data-scenario-B/raw/health_zones.geojson, source: user}
+  codebook:          {value: default, source: default}
+
+cleaning_rules:
+  missing_value_tokens: {value: ["", "NA", "N/A", "null", "none", "-", "?"], source: default}
+  age_range:         {value: [0, 110], source: default}
+  date_order:        {value: [date_first_contact, date_last_contact, date_onset, date_reporting, date_admission, date_outcome], source: inferred}
+  duplicate_keys:    {value: all_except_ids, source: default}
+  on_uncertain:      {value: flag, source: default}
+
+security:
+  sharing_level:     {value: internal, source: user}   # internally-shareable anonymised copy requested
+  output_dir:        {value: "data-scenario-B/cleaned/", source: default}
+  secure_dir:        {value: "data-scenario-B/secure/", source: default}   # git-ignored
+  personal_data_columns:
+    value: [linelist.case_name, contacts.from, contacts.to, serosurvey.contact_name, serosurvey.named_by]
+    source: inferred
+  external_services_allowed: {value: false, source: default}
+  access:            {value: "data-management team only until anonymised", source: default}
+  retention:         {value: "intermediates kept locally (git-ignored), removable after the run", source: default}
