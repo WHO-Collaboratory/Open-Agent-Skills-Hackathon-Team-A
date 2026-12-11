@@ -1,9 +1,19 @@
 ---
 name: delay-distributions
-description: Fits epidemiological delay distributions (for example onset to death, onset to admission, onset to recovery, onset to report, admission to discharge) from a case line list. Handles dates recorded to the day (double interval censoring) and right truncation during an ongoing outbreak, compares gamma, lognormal and Weibull fits, and runs required checks and sensitivity analyses. Use when asked for a delay, time to death, time to hospitalisation, reporting delay, time to recovery or length of stay, or when another analysis (CFR, nowcasting, Rt) needs one. Works with any column names through a short config.
+description: Fits epidemiological delay distributions (onset to death, onset to admission, onset to recovery, admission to discharge or death) from a case line list. Handles dates recorded to the day (double interval censoring) and right truncation during an ongoing outbreak, compares gamma, lognormal and Weibull fits, and runs required checks and sensitivity analyses. Use for severity work: when asked for time to death, time to hospitalisation, time to recovery or length of stay, or when severity-cfr or hospital-severity-burden needs a delay as JSON. Do NOT use for nowcasting, Rt or forecasting (including reporting delays for them), or for incubation periods and serial intervals: use estimate-delays, whose output feeds EpiNow2 directly. Works with any column names through a short config.
 ---
 
 # Epidemiological delay distributions
+
+**Which delay skill?**
+- **This skill: severity only.** Frequentist fits (maximum likelihood, bootstrap CIs)
+  written as JSON for `severity-cfr --delay-json` and `hospital-severity-burden`, or a
+  standalone report on delays to death, admission, recovery or discharge.
+- **`estimate-delays`: everything for EpiNow2.** Nowcasting, Rt and forecasting need
+  delays (including onset-to-report and generation-time inputs) as a `<dist_spec>`
+  from `EpiNow2::estimate_dist()`. Its fits plug straight into EpiNow2, so **do not use
+  this skill's output for nowcasting or Rt**; stop and use `estimate-delays`. It also
+  covers incubation periods and serial intervals from exposure windows.
 
 The script fits the distributions. **It is not the whole analysis.** The checks and
 sensitivity analyses below are required, and each must appear in the report with its
@@ -37,6 +47,13 @@ numbers. Then look for anything else unusual.
    - Fit time to an outcome only among people with that outcome (`--outcome death`
      or `--outcome recovered`).
    - Use `--no-truncation` only for an outbreak that is over.
+   - If the data came from the cleaning pipeline, set `"dedupe": {"enabled": false}`
+     in the config (see `references/config.md`).
+   - **Stop for a delay with fewer than 10 usable records** (the script also refuses
+     to fit it). Report the count and say the delay cannot be estimated from these data;
+     do not substitute a literature value without citing it and saying so. With 10–29
+     records, fit it but call it **unreliable** and give only the mean with its CI.
+     Groups with fewer than 30 records are flagged `reliable = False`: do not interpret them.
 4. **Required checks.** Report each with its numbers, from the logs:
    1. **Duplicates removed;** totals compared with the official figures in the brief
       (report every discrepancy with both numbers).

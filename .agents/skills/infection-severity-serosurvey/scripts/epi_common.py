@@ -229,6 +229,17 @@ def wilson(k: float, n: float, z: float = 1.96) -> tuple[float, float, float]:
     return (p, max(0.0, centre - half), min(1.0, centre + half))
 
 
+def beta_ci(d: float, u: float) -> tuple[float, float]:
+    """Approximate 95% CI for p = d/u where u is an effective (delay-adjusted)
+    denominator. Guarded for d = 0, d = u and u <= 0."""
+    if not np.isfinite(u) or u <= 0:
+        return (np.nan, np.nan)
+    d = min(max(d, 0.0), u)
+    lo = stats.beta.ppf(0.025, d, u - d + 1) if d > 0 else 0.0
+    hi = stats.beta.ppf(0.975, d + 1, u - d) if u - d > 0 else 1.0
+    return (float(lo), float(hi))
+
+
 DISTS = {
     "gamma": stats.gamma,
     "lognormal": stats.lognorm,

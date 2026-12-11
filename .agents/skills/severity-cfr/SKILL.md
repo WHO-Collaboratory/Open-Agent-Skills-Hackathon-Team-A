@@ -35,6 +35,8 @@ numbers. Then look for anything else unusual.
 - `scripts/epi_common.py`: data mapping, duplicate removal, delay fitting.
   Delays use double interval censoring (both dates recorded to the day) and a
   right-truncation correction.
+- `scripts/cfr_cfrnow.R` (optional): Bayesian cross-check with the R package
+  `cfrnow` (epiforecasts). Needs R, `cfrnow` and CmdStan; skip it if they are missing.
 - `references/config.md`: map any dataset onto the standard roles. Read it before step 2.
 - `references/methods.md`: estimators and biases. Read it before writing the report.
 
@@ -56,8 +58,19 @@ numbers. Then look for anything else unusual.
    - Add `--delay-json <file>` (onset to death) and `--recovery-delay-json <file>`
      (onset to recovery) if fits from `delay-distributions` exist.
    - Default output folder: `outputs/severity_cfr/`.
+   - **Optional Bayesian cross-check** (only if `Rscript -e 'library(cfrnow); cmdstanr::cmdstan_path()'`
+     works; otherwise say it was not run). Rerun with
+     `--export-linelist <tmpdir>/cfrnow_input.csv`, where `<tmpdir>` is a temporary folder
+     **outside** the output folder, then
+     `Rscript .agents/skills/severity-cfr/scripts/cfr_cfrnow.R --input <tmpdir>/cfrnow_input.csv --ref <reference date> --out <out>`.
+     The R script deletes the input file (record-level dates can re-identify people);
+     check it is gone. Report the cfrnow estimate next to the headline and say whether
+     they agree. It is a cross-check, not the headline: it leaves out records with an
+     outcome date but no outcome type.
 4. **Required checks.** Read `cfr_log.txt` and report each with its numbers:
    1. **Duplicates:** how many were removed, and how; any repeated ids that remain.
+      If the data came from the cleaning pipeline (`linelist-deduplication`), set
+      `"dedupe": {"enabled": false}` and say so: do not remove duplicates twice.
    2. **Codes:** every classification and outcome value is mapped; none unmapped.
    3. **Totals vs official figures:** records, cases by class and deaths compared with
       the brief. **Report every discrepancy with both numbers.** Do not force them to match.
@@ -81,6 +94,9 @@ numbers. Then look for anything else unusual.
      (the range these give is reported with the headline; use the competing-outcomes
      column, because in the Nishiura column "as recoveries" equals the primary);
    - delay fitted without the right-truncation correction.
+
+   Give a 95% CI for the naive and resolved bounds as well as the headline, and say
+   how many records each estimate uses (from the totals to the analysed set, step by step).
 6. **Then look for anything else unusual in the data and report it.** Examples:
    - an area or period with a very different CFR or testing rate;
    - deaths with no onset date;
@@ -111,6 +127,8 @@ In the output folder:
 - **`cfr_summary.csv`:** primary estimate and all sensitivity rows.
 - **`cfr_by_stratum.csv`** and **`cfr_by_period.csv`**, each with a `reliable` flag.
 - **`cfr_figure.png`**, **`delay_used.json`**, **`recovery_delay_used.json`** and **`cfr_log.txt`**.
+- If the cross-check ran: **`cfrnow_summary.csv`**, **`cfrnow_figure.png`**, **`cfrnow_log.txt`**.
+  Never leave the record-level input file in the outputs.
 - **`cfr_report.md`:** **at most 1,000 words** (tables excluded), with these sections in order. Put detail in tables, not prose:
   1. **Headline:** CFR, 95% CI, which cases, data as of which date.
   2. **Bounds** (naive, resolved) and why they differ.

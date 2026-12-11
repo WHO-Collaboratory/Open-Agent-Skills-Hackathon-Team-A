@@ -43,7 +43,8 @@ numbers. Then look for anything else unusual.
      --config <out>/severity_config.json --out <out>
    ```
 4. **Required checks.** Report each with its numbers, from `hospital_log.txt`:
-   1. **Duplicates removed;** totals compared with the official figures in the brief
+   1. **Duplicates removed** (or de-duplication switched off with `"dedupe": {"enabled": false}`
+      because the data came from the cleaning pipeline; say which); totals compared with the official figures in the brief
       (report every discrepancy with both numbers).
    2. **Admission fields:** admitted patients without an admission date (imputed how);
       hospital named but no date.
