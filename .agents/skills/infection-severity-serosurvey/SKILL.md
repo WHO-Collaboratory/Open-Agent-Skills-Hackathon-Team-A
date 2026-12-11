@@ -57,13 +57,38 @@ numbers. Then look for anything else unusual.
    - **CFR:** use `--cfr-summary` from a `severity-cfr` run, or a CFR the user gives,
      with its source. If neither is available, ask; **never invent one**. Without a
      CFR, report seroprevalence and ascertainment only.
+   - **Every key the script reads** (anything else is ignored):
+
+     | Key | Meaning |
+     |---|---|
+     | `serosurvey.path`, `.sheet` | Serosurvey table (CSV, Excel or Parquet). |
+     | `serosurvey.columns` | Role → column: `result` (required), `sampled` (sample date), `cluster` (e.g. naming case or household, for the cluster bootstrap), `area`, `age`, `sex`, and `case_flag` (a yes/true column marking participants who are notified cases; used **only when there is no `link`**). |
+     | `serosurvey.positive`, `.negative` | Raw result codes. Default `positive/pos/1/true` and `negative/neg/0/false`; anything else is excluded and logged. |
+     | `serosurvey.strata` | Breakdowns for seroprevalence. Default `["area", "age_group", "sex"]`. |
+     | `serosurvey.dedupe_on` | Columns identifying a participant, to drop repeat samples. Leave out when the data came from the cleaning pipeline (already de-duplicated). |
+     | `assay.sensitivity`, `.specificity` | Required, with `assay.source`. |
+     | `assay.sensitivity_n`, `.specificity_n` | Validation sample sizes; when given, assay uncertainty enters the bootstrap. |
+     | `assay.grid` | Values for the assay sensitivity rows, e.g. `{"sensitivity": [0.88, 0.95], "specificity": [0.97, 0.995]}`. Default: Se ± 0.03, Sp ± 0.01. |
+     | `linelist_config` | Path to (or inline copy of) the `severity_config.json` used to read the line list. |
+     | `link.sero_on`, `link.linelist_on` | Columns that join participants to line-list cases. |
+     | `extra_links[]` | Other tables to join: `path`, `sheet`, `sero_on`, `other_on`, `columns`. |
+     | `notified_flag` | Column (from the serosurvey or an extra link) flagging notified cases; unlinked ones are reported and used in a sensitivity row. |
+     | `sensitivity_excludes[]` | `{label, column, values}`: rerun the main estimate without these participants. |
+     | `seroconversion_days` | Days from onset to detectable antibodies (default 14). |
+     | `cfr` | `{estimate, lo, hi, source}` when not using `--cfr-summary`. |
+     | `age_breaks`, `seed` | As in `references/config.md`. |
    - **`seroconversion_days`:** the time for antibodies to appear. Take it from the data
      dictionary or literature (cite it), and check it against the timing table.
 3. **Run** from the project root:
    ```bash
    python3 .agents/skills/infection-severity-serosurvey/scripts/sero_ifr.py \
-     --config <out>/sero_config.json --out <out>
+     --config <out>/sero_config.json --out <out> \
+     --cfr-summary <severity-cfr out>/cfr_summary.csv
    ```
+   - `--cfr-summary` takes the headline CFR (and its CI) from a `severity-cfr` run.
+     Leave it out when the CFR comes from the user or the literature: put it in the
+     config `cfr` block with its source instead. Without either, the script reports
+     seroprevalence and ascertainment only.
 4. **Required checks.** Report each with its numbers, from `sero_log.txt`:
    1. **Linkage:** participants linked to the line list by class, and those flagged as
       cases elsewhere but unlinked. Line-list keys shared by more than one record.

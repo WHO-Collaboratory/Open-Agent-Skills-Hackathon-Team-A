@@ -30,7 +30,7 @@ from scipy import stats
 
 sys.dont_write_bytecode = True  # keep the skill folder clean
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from epi_common import (add_age_group, best_delay_fit, fit_delay, frozen_from_fit,  # noqa: E402
+from epi_common import (add_age_group, beta_ci, best_delay_fit, fit_delay, frozen_from_fit,  # noqa: E402
                         load_config, load_linelist, obs_cdf, read_table,
                         reference_date, wilson)
 
@@ -190,10 +190,10 @@ def main() -> None:
         t = (ref - adm.adm_date).dt.days.dropna().to_numpy()
         u = float(obs_cdf(F, t).sum())
         d_ok = int(((adm.outcome_std == "death") & adm.adm_date.notna()).sum())
+        lo_, hi_ = beta_ci(d_ok, u)
         rows.append({"measure": "HFR delay-adjusted (Nishiura)", "numerator": d_ok,
-                     "denominator": u, "estimate": d_ok / u,
-                     "lo": stats.beta.ppf(0.025, d_ok, u - d_ok + 1),
-                     "hi": stats.beta.ppf(0.975, d_ok + 1, u - d_ok)})
+                     "denominator": u, "estimate": d_ok / u if u > 0 else np.nan,
+                     "lo": lo_, "hi": hi_})
         log.append(f"Admission->death (gamma, truncation-adjusted, n={ad_fit['n']}): "
                    f"mean {ad_fit['mean']:.1f}, p95 {ad_fit['p95']:.1f} days")
     except ValueError as e:

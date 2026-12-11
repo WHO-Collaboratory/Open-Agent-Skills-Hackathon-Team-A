@@ -283,14 +283,18 @@ def main() -> None:
     def resample(g):
         if not clus:
             return g.iloc[rng.integers(0, len(g), len(g))]
-        key = (id(g), len(g), g.index[0] if len(g) else None, g.index[-1] if len(g) else None)
-        if key not in _groups:  # positions of each cluster, computed once per frame
+        # Positions of each cluster, computed once per frame. The cache keeps a
+        # reference to the frame and checks identity, so a recycled id() of a
+        # freed temporary frame can never return another frame's clusters.
+        hit = _groups.get(id(g))
+        if hit is None or hit[0] is not g:
             codes = pd.factorize(g[clus])[0]
             order = np.argsort(codes, kind="stable")
             bounds = np.searchsorted(codes[order], np.arange(codes.max() + 2))
-            _groups[key] = ([order[bounds[i]:bounds[i + 1]] for i in range(codes.max() + 1)],
-                            np.flatnonzero(codes < 0))
-        parts, nan_idx = _groups[key]
+            hit = (g, [order[bounds[i]:bounds[i + 1]] for i in range(codes.max() + 1)],
+                   np.flatnonzero(codes < 0))
+            _groups[id(g)] = hit
+        _, parts, nan_idx = hit
         pick = rng.integers(0, len(parts), len(parts))
         return g.iloc[np.concatenate([parts[i] for i in pick] + [nan_idx])]
 
