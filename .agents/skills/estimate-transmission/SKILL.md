@@ -1,16 +1,17 @@
 ---
 name: estimate-transmission
 description: Estimate outbreak transmission dynamics (Rt, growth rate, doubling/halving
-  time, probability of growth, and estimated infections) from a cleaned line list or
-  calibrated EpiNow2 fit. Reuses an existing fit or calls calibrate-epinow2, writing
-  tidy outputs for downstream summary and visualisation skills.
+  time, probability of growth, and estimated infections) from a cleaned line list,
+  aggregated case counts, or a calibrated EpiNow2 fit. Reuses an existing fit or
+  calls calibrate-epinow2, writing tidy outputs for downstream summary and
+  visualisation skills.
 ---
 
 # Estimate outbreak transmission
 
 ## Inputs
 - **Required**:
-  - Cleaned line list (`.csv`, `.xlsx`, `.rds`, or `.parquet`) **or** calibrated fit directory (`outputs/epinow2/<fit_id>/`).
+  - Cleaned line list or aggregated case counts (`.csv`, `.xlsx`, `.rds`, or `.parquet`) **or** calibrated fit directory (`outputs/epinow2/<fit_id>/`).
 - **Optional**:
   - Target snapshot date (default: latest observation date), fit directory to use, output directory (default: `outputs/transmission/<fit_id>/`, so results from different fits sit side by side).
   - `intervention_dates` (with optional labels) — context only: forwarded to calibration if a breakpoint is requested and saved in `metadata.json` for plot annotation (use `estimate-intervention-impact` to evaluate impact).
@@ -24,7 +25,7 @@ description: Estimate outbreak transmission dynamics (Rt, growth rate, doubling/
 
 1. **Obtain a calibrated fit.**
    - Check `outputs/epinow2/*/` (or a specified fit directory) for a fit whose `metadata.json` covers the request; reuse if valid.
-   - Otherwise call **`calibrate-epinow2`**, forwarding any `intervention_dates` and preferences. Stop if no usable fit is produced.
+   - Otherwise call **`calibrate-epinow2`**, forwarding any `intervention_dates` and preferences (which produces an overall `main` fit and, when a geography column has qualifying regions, a `regional` fit too). Extract outputs for each produced fit into its own `outputs/transmission/<fit_id>/` directory, looping over `fitted_regions` in its `metadata.json` for a regional fit. Stop if no usable fit is produced.
 
 2. **Inspect the package's extraction API.** Check `packageVersion("EpiNow2")` and its exact summary/sample/prediction methods so extraction uses zero deprecated calls.
 
@@ -34,7 +35,7 @@ description: Estimate outbreak transmission dynamics (Rt, growth rate, doubling/
    - **Probability of growth / control**: P(Rt > 1) and P(Rt ≤ 1) from target-date posterior Rt samples, plus the expected-change category (e.g. `EpiNow2::map_prob_change()`).
    - **Estimated daily infections & reported cases**: `estimate`, `estimate based on partial data`, and `forecast` trajectories paired with `observed_confirm`.
 
-4. **Write outputs.** Save `summary.csv`, `timeseries.csv`, lightweight `metadata.json`, and reproducible `extract_transmission.R` to `outputs/transmission/<fit_id>/`. Report cache reuse, pointer to calibration metadata, and latest metrics with CrIs (highlighting partial-data uncertainty). End the report with an **Assumptions and limitations** section in plain language: repeat the `assumptions` and `limitations` from the calibration fit's `metadata.json`, then add each item under Limits below that applies.
+4. **Write outputs.** Save `summary.csv`, `timeseries.csv`, lightweight `metadata.json`, and reproducible `extract_transmission.R` to `outputs/transmission/<fit_id>/`. Report cache reuse, pointer to calibration metadata, latest metrics with CrIs (highlighting partial-data uncertainty), and—for regional fits—any `excluded_regions` and `failed_regions` from calibration metadata, with each fitted region's first-day width ratio and latest Rt 90% CrI from its `diagnostics`, naming regions the calibration report described as data-sparse. End the report with an **Assumptions and limitations** section in plain language: repeat the `assumptions` and `limitations` from the calibration fit's `metadata.json`, then add each item under Limits below that applies.
 
 ## Outputs
 Saved to `outputs/transmission/<fit_id>/`. The `lower_*` / `upper_*` columns below are those of the default CrIs (20%, 50%, 90%); a fit run with other levels gets one pair of columns per level it used, listed under `CrIs` in `metadata.json`:

@@ -85,7 +85,7 @@ config <- list(
   # Outputs of other analyses shown in extra modules (see
   # references/extra-modules.md): name = short name, value = path. Each is
   # copied to <out_dir>/extra/<name>.<ext>. Empty = core dashboard only.
-  extra_outputs = c()                 # e.g. c(forecast = "outputs/forecast/forecast_timeseries.csv")
+  extra_outputs = c()                 # e.g. c(forecast = "outputs/forecast/main/forecast_timeseries.csv")
 )
 # ---- END CONFIGURATION ------------------------------------------------------------
 
