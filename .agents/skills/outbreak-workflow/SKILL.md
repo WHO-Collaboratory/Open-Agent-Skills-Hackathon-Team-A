@@ -23,6 +23,7 @@ skill; this skill never computes anything itself.
 | 4 Delays | `estimate-delays` | C3 (+ C4) | **C6** `outputs/modelling/cache/delays/` |
 | 5 Modelling | `model-transmission`; then `project-incidence`, `intervention-impact`; `estimate-severity`, `hospital-burden` | C5 counts, C6 delays, C4 priors (transmission family); C3 + C6 (severity family) | **C6** `outputs/modelling/cache/epinow2/`, **C7** `outputs/modelling/` |
 | 6 Reporting | `epi-figures`; then `daily-sitrep`, `outbreak-dashboard`, `outbreak-presentation` | C5, C7 (+ C4) | **C8** `outputs/reporting/figures/`, rendered products |
+| 7 Run review | `workflow-run-review` | the outputs tree + this skill's run log | `outputs/review/run_review_*.html/.json` |
 
 Paths follow `project-organisation`, which supersedes any skill's own path.
 
@@ -70,8 +71,15 @@ step.
 
 ## Outputs
 - No analysis outputs of its own. When run as the end-to-end pipeline, a
-  short run log at `outputs/review/workflow_run_{YYYY-MM-DD}.md`: the
-  chain executed, each stage's outcome, and the closing state summary.
+  run log at `outputs/review/workflow_run_{YYYY-MM-DD}.md` holding:
+  - the chain executed, each stage's outcome, and the closing state
+    summary;
+  - **run metadata for `workflow-run-review`**: start and end time, the
+    executing model's name, the agents or subagents used per stage, and
+    token usage where the harness reports it — write "not recorded" rather
+    than omitting or guessing a value.
+- A full pipeline run ends by offering (or, if the user asked for the
+  works, running) `workflow-run-review` on the finished run.
 
 ## Success criteria
 - The stated chain is minimal: nothing current was re-run, nothing missing

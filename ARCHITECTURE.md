@@ -50,8 +50,8 @@ folders on `main`.
 
 ## 2. The proposal at a glance
 
-**18 pipeline skills** (down from 29 analysis skills on `main`) **+ 4 meta
-skills** = 22 folders (down from 31). Six sequential stages over eight
+**19 pipeline skills** (down from 29 analysis skills on `main`) **+ 4 meta
+skills** = 23 folders (down from 31). Seven sequential stages over eight
 contracts.
 
 ```mermaid
@@ -97,6 +97,8 @@ flowchart TD
     MT -- C6 fit cache --> PI & IM
     MT & PI & IM & ES & HB -- C7 tidy summaries --> FIG
     OP -- C4 disease facts --> SIT & PRES
+
+    S6 -- finished run + OW's run log --> RR[workflow-run-review]
 ```
 
 | Stage | Domain | Skills | Consumes | Publishes |
@@ -108,6 +110,7 @@ flowchart TD
 | 4. Delay estimation | 3 | `estimate-delays` | C3, C4 | C6 (delays) |
 | 5. Modelling | 3 | `model-transmission`, `project-incidence`, `intervention-impact`, `estimate-severity`, `hospital-burden` | C3, C4, C5, C6 | C6 (fits), C7 |
 | 6. Reporting | 4 | `epi-figures`, `daily-sitrep`, `outbreak-dashboard`, `outbreak-presentation` | C4, C5, C7 | C8, rendered products |
+| 7. Run review | — | `workflow-run-review` | outputs tree, run log, C1, C4, flowmap | `outputs/review/run_review_*.html/.json` |
 
 Meta (outside the pipeline): `skill-template`, `ai-hackathon-testing`,
 `skill-quality-review`, `e2e-workflow-review`.
@@ -337,6 +340,24 @@ deck for a named audience (taskforce, partners, community), assembled from
 C8 figures and C5/C7 key numbers, with an explicit audience → content
 selection rule.
 
+### Stage 7 — Run review *(the closing step; 1 skill)*
+
+**`workflow-run-review`** *(new)*. Audits **one executed analysis run** and
+closes it with a succinct, self-contained HTML page (plus a machine-readable
+JSON twin) at `outputs/review/run_review_<date>.html`: (1) run metadata —
+date, time window, model used, tokens, agents involved — sourced from
+`outbreak-workflow`'s run log and the artefact timestamps, with "not
+recorded" rather than any invented value; (2) the key assumptions each stage
+stated, each traced to its config or report; (3) the prior knowledge that
+actually fed the analyses (which `recommended_priors.csv` rows were consumed,
+by whom, with citation and confidence); (4) feedback on the run — skills
+triggered and their order, artefacts produced vs consumed against C1–C8,
+skipped stages, stale or orphaned artefacts — linking `e2e-workflow-review`'s
+flowmap for the detailed map. Distinct from `e2e-workflow-review` (library
+composition) and `skill-quality-review` (per-skill quality): this reviews a
+run, not the library. `outbreak-workflow`'s run log records the metadata
+this skill reads, and a full pipeline run ends by offering it.
+
 ### Meta *(4 skills, unchanged)*
 
 `skill-template`, `ai-hackathon-testing`, `skill-quality-review`,
@@ -380,8 +401,11 @@ selection rule.
 | — | **outbreak-workflow** (new) |
 | — | **epi-figures** (new) |
 | — | **outbreak-presentation** (new) |
+| — | **workflow-run-review** (new, stage 7) |
 
-**29 analysis skills → 18** (11 merged away, 2 retired as folders, 3 new).
+**29 analysis skills → 19** (11 merged away, 2 retired as folders, 4 new:
+`outbreak-workflow`, `epi-figures`, `outbreak-presentation`,
+`workflow-run-review`).
 Every merge reuses the source skills' scripts, references and safety text;
 nothing graded Strong in the review is discarded, only re-housed.
 
@@ -457,7 +481,7 @@ missing or stale rather than refitting divergently.
 
 ## 9. Implementation notes (2026-12-11)
 
-All 18 pipeline skills + 4 meta skills are built; the 25 superseded folders
+All 19 pipeline skills + 4 meta skills are built; the 25 superseded folders
 are removed. Every SKILL.md frontmatter parses; all bundled Python compiles
 and R templates parse; scenario-residue and old-name sweeps are clean.
 Decisions taken during implementation (within the architecture's room):
@@ -488,6 +512,12 @@ Decisions taken during implementation (within the architecture's room):
 - **Style:** the shared palette uses neutral colour-blind-safe hexes
   (Okabe-Ito-leaning), with organisation branding (incl. WHO) strictly
   opt-in via config.
+- **Run review (added same day):** stage 7's `workflow-run-review` closes a
+  run with a self-contained HTML + JSON review (metadata, assumptions,
+  priors provenance, chain feedback); `outbreak-workflow`'s run log now
+  records start/end time, model, agents and tokens ("not recorded" when the
+  harness doesn't report them) so the review has a source, and a full
+  pipeline run ends by offering the review.
 
 Open items for fine-tuning:
 1. `hospital_burden.py` still fits its delays internally; SKILL.md mandates
