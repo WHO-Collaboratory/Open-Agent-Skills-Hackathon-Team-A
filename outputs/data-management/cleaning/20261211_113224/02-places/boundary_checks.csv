@@ -1,0 +1,6 @@
+area,geometry_type,parts,rings_closed,coords_in_wgs84,area_reported_km2,area_computed_km2,population_boundary,population_table,status
+Surte,MultiPolygon,1,True,True,,934.01,56400.0,,ok
+Lova,MultiPolygon,1,True,True,,676.79,87900.0,,ok
+Tesasa,MultiPolygon,4,True,True,,648.34,102600.0,,ok
+Bartebar,MultiPolygon,1,True,True,,485.31,68100.0,,ok
+Selteli,MultiPolygon,1,True,True,,573.92,35000.0,,ok

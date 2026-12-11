@@ -1,0 +1,1 @@
+python .agents/skills/clean-linelist/scripts/run_pipeline_checks.py --config outputs/data-management/cleaning/cleaning_config_2026-12-11.yaml --run-dir outputs/data-management/cleaning/20261211_113224

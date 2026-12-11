@@ -1,0 +1,27 @@
+row_id,table,column,rule,group,group_rows,reason
+Linelist:140,Linelist,name,D2_ID_CONFLICT,Linelist:140,Linelist:140 Linelist:1393,same case_id on 2 rows with 2 different name values
+Linelist:1393,Linelist,name,D2_ID_CONFLICT,Linelist:140,Linelist:140 Linelist:1393,same case_id on 2 rows with 2 different name values
+Linelist:399,Linelist,case_id,D3_ID_REPEATED,Linelist:399,Linelist:399 Linelist:1391,same case_id on 2 rows that differ in other columns
+Linelist:1391,Linelist,case_id,D3_ID_REPEATED,Linelist:399,Linelist:399 Linelist:1391,same case_id on 2 rows that differ in other columns
+Linelist:543,Linelist,name,D2_ID_CONFLICT,Linelist:543,Linelist:543 Linelist:1669,same case_id on 2 rows with 2 different name values
+Linelist:1669,Linelist,name,D2_ID_CONFLICT,Linelist:543,Linelist:543 Linelist:1669,same case_id on 2 rows with 2 different name values
+Linelist:1014,Linelist,name,D2_ID_CONFLICT,Linelist:1014,Linelist:1014 Linelist:1305,same case_id on 2 rows with 2 different name values
+Linelist:1305,Linelist,name,D2_ID_CONFLICT,Linelist:1014,Linelist:1014 Linelist:1305,same case_id on 2 rows with 2 different name values
+Linelist:1142,Linelist,name,D2_ID_CONFLICT,Linelist:1142,Linelist:1142 Linelist:1592,same case_id on 2 rows with 2 different name values
+Linelist:1592,Linelist,name,D2_ID_CONFLICT,Linelist:1142,Linelist:1142 Linelist:1592,same case_id on 2 rows with 2 different name values
+Linelist:1558,Linelist,name,D2_ID_CONFLICT,Linelist:1558,Linelist:1558 Linelist:1595,same case_id on 2 rows with 2 different name values
+Linelist:1595,Linelist,name,D2_ID_CONFLICT,Linelist:1558,Linelist:1558 Linelist:1595,same case_id on 2 rows with 2 different name values
+Linelist:140,Linelist,case_id,D4_SAME_RECORD_DIFFERENT_ID,Linelist:140,Linelist:140 Linelist:879,2 rows identical on all 14 other match columns but with 2 different case_id values
+Linelist:879,Linelist,case_id,D4_SAME_RECORD_DIFFERENT_ID,Linelist:140,Linelist:140 Linelist:879,2 rows identical on all 14 other match columns but with 2 different case_id values
+Linelist:546,Linelist,case_id,D4_SAME_RECORD_DIFFERENT_ID,Linelist:546,Linelist:546 Linelist:1060,2 rows identical on all 14 other match columns but with 2 different case_id values; the IDs differ by one character or two swapped characters (likely typo)
+Linelist:1060,Linelist,case_id,D4_SAME_RECORD_DIFFERENT_ID,Linelist:546,Linelist:546 Linelist:1060,2 rows identical on all 14 other match columns but with 2 different case_id values; the IDs differ by one character or two swapped characters (likely typo)
+Linelist:773,Linelist,case_id,D4_SAME_RECORD_DIFFERENT_ID,Linelist:773,Linelist:773 Linelist:1759,2 rows identical on all 14 other match columns but with 2 different case_id values
+Linelist:1759,Linelist,case_id,D4_SAME_RECORD_DIFFERENT_ID,Linelist:773,Linelist:773 Linelist:1759,2 rows identical on all 14 other match columns but with 2 different case_id values
+Linelist:843,Linelist,case_id,D4_SAME_RECORD_DIFFERENT_ID,Linelist:843,Linelist:843 Linelist:856,2 rows identical on all 14 other match columns but with 2 different case_id values; the IDs differ by one character or two swapped characters (likely typo)
+Linelist:856,Linelist,case_id,D4_SAME_RECORD_DIFFERENT_ID,Linelist:843,Linelist:843 Linelist:856,2 rows identical on all 14 other match columns but with 2 different case_id values; the IDs differ by one character or two swapped characters (likely typo)
+Linelist:1226,Linelist,case_id,D4_SAME_RECORD_DIFFERENT_ID,Linelist:1226,Linelist:1226 Linelist:1659,2 rows identical on all 14 other match columns but with 2 different case_id values; the IDs differ by one character or two swapped characters (likely typo)
+Linelist:1659,Linelist,case_id,D4_SAME_RECORD_DIFFERENT_ID,Linelist:1226,Linelist:1226 Linelist:1659,2 rows identical on all 14 other match columns but with 2 different case_id values; the IDs differ by one character or two swapped characters (likely typo)
+Linelist:1423,Linelist,case_id,D4_SAME_RECORD_DIFFERENT_ID,Linelist:1423,Linelist:1423 Linelist:1594,2 rows identical on all 14 other match columns but with 2 different case_id values; the IDs differ by one character or two swapped characters (likely typo)
+Linelist:1594,Linelist,case_id,D4_SAME_RECORD_DIFFERENT_ID,Linelist:1423,Linelist:1423 Linelist:1594,2 rows identical on all 14 other match columns but with 2 different case_id values; the IDs differ by one character or two swapped characters (likely typo)
+Linelist:1645,Linelist,case_id,D4_SAME_RECORD_DIFFERENT_ID,Linelist:1645,Linelist:1645 Linelist:1739,2 rows identical on all 14 other match columns but with 2 different case_id values
+Linelist:1739,Linelist,case_id,D4_SAME_RECORD_DIFFERENT_ID,Linelist:1645,Linelist:1645 Linelist:1739,2 rows identical on all 14 other match columns but with 2 different case_id values

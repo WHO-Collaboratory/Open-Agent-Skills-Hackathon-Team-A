@@ -1,0 +1,822 @@
+row_id,table,column,old_value,new_value,action,rule,module,confidence,explanation,cleaned_at
+Linelist:6,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:8,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:10,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:19,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:24,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:36,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:38,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:41,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:51,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:68,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:70,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:115,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:119,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:131,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:142,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:144,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:149,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:152,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:172,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:175,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:180,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:188,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:192,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:214,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:229,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:238,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:246,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:258,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:275,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:281,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:283,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:286,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:287,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:289,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:290,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:302,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:305,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:328,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:345,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:351,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:356,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:371,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:392,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:415,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:419,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:434,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:435,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:444,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:454,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:463,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:470,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:496,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:503,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:506,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:508,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:528,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:542,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:546,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:556,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:567,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:575,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:586,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:587,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:590,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:596,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:621,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:628,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:632,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:642,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:646,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:647,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:651,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:652,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:658,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:669,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:683,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:685,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:693,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:701,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:707,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:724,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:731,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:741,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:754,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:772,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:774,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:780,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:805,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:819,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:824,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:853,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:862,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:870,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:880,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:882,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:920,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:926,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:949,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:953,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:965,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1011,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1029,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1030,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1041,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1048,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1056,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1058,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1060,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1080,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1095,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1109,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1120,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1125,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1163,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1170,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1184,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1188,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1214,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1227,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1233,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1243,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1246,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1269,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1273,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1281,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1284,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1287,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1298,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1327,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1334,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1340,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1343,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1347,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1363,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1375,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1379,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1380,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1400,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1401,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1403,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1409,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1415,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1425,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1434,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1435,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1475,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1504,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1517,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1543,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1544,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1547,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1551,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1571,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1579,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1583,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1587,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1591,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1604,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1639,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1642,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1664,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1690,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1694,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1705,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1717,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1719,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1727,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1728,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1752,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1755,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1760,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1763,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1767,Linelist,sex,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1769,Linelist,sex,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a sex value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:7,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:16,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:31,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:32,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:60,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:67,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:73,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:83,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:89,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:100,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:119,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:120,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:127,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:154,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:164,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:165,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:168,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:216,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:224,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:232,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:238,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:240,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:260,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:273,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:279,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:282,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:302,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:312,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:313,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:315,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:320,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:328,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:334,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:336,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:344,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:352,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:353,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:355,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:370,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:392,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:394,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:395,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:418,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:433,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:434,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:436,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:445,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:466,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:471,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:483,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:492,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:497,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:499,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:508,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:519,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:529,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:584,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:607,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:613,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:636,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:642,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:647,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:648,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:649,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:653,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:682,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:694,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:707,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:711,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:714,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:726,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:755,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:757,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:760,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:761,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:770,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:784,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:796,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:801,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:806,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:813,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:821,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:830,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:833,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:838,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:846,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:853,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:857,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:865,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:868,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:875,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:877,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:896,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:913,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:914,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:923,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:943,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:950,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:952,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:977,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:979,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:988,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1025,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1027,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1045,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1065,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1071,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1076,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1078,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1103,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1104,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1121,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1123,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1130,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1141,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1147,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1152,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1165,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1180,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1188,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1198,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1205,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1215,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1228,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1236,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1239,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1241,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1249,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1271,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1274,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1277,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1282,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1285,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1306,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1313,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1316,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1322,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1323,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1324,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1325,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1334,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1344,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1350,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1351,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1370,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1374,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1375,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1379,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1386,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1391,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1401,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1408,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1414,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1421,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1435,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1443,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1446,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1456,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1462,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1512,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1522,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1523,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1524,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1530,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1534,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1541,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1544,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1566,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1570,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1575,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1601,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1610,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1622,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1628,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1629,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1632,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1651,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1652,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1662,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1673,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1680,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1681,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1689,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1698,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1702,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1709,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1712,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1727,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1755,Linelist,age_years,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1772,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1784,Linelist,age_years,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a age_years value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:14,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:15,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:27,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:31,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:32,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:35,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:56,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:67,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:102,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:103,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:109,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:111,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:122,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:141,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:157,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:160,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:170,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:171,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:184,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:185,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:188,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:191,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:216,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:217,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:245,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:253,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:261,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:265,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:275,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:282,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:310,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:331,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:338,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:340,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:352,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:360,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:361,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:387,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:448,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:453,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:459,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:469,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:470,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:472,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:474,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:479,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:482,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:489,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:499,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:505,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:517,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:520,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:523,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:526,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:539,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:549,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:554,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:563,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:578,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:622,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:639,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:650,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:658,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:670,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:688,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:697,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:708,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:709,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:717,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:719,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:723,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:746,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:753,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:765,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:770,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:771,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:773,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:780,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:781,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:786,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:791,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:793,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:796,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:827,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:863,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:865,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:877,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:880,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:882,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:894,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:945,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:953,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:958,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:963,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:974,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:987,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:997,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1016,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1026,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1035,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1037,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1055,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1075,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1093,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1117,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1120,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1138,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1144,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1152,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1181,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1202,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1207,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1223,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1226,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1228,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1243,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1281,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1295,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1297,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1308,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1315,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1330,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1333,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1344,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1345,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1352,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1355,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1357,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1358,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1365,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1375,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1380,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1389,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1405,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1451,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1453,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1458,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1460,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1469,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1480,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1493,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1504,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1533,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1559,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1562,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1581,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1585,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1592,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1612,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1629,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1645,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1648,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1653,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1659,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1666,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1668,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1678,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1685,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1699,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1712,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1724,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1729,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1730,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1734,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1739,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1743,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1759,Linelist,onset_date,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a onset_date value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1767,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1779,Linelist,onset_date,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:7,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:16,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:19,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:23,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:36,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:43,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:45,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:55,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:74,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:75,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:86,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:105,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:109,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:112,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:127,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:131,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:156,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:158,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:171,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:184,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:206,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:213,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:223,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:225,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:239,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:285,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:301,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:304,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:331,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:335,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:338,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:343,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:344,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:367,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:375,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:380,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:387,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:409,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:429,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:434,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:444,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:452,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:509,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:536,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:546,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:547,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:557,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:575,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:586,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:587,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:589,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:620,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:627,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:636,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:638,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:641,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:645,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:660,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:665,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:667,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:688,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:700,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:712,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:724,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:737,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:739,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:746,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:758,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:802,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:807,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:809,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:810,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:831,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:835,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:841,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:842,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:860,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:883,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:936,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:950,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:953,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:958,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:960,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:965,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:970,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:981,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:991,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1002,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1008,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1026,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1039,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1046,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1055,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1059,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1060,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1080,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1084,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1086,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1117,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1118,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1132,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1138,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1140,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1142,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1159,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1182,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1198,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1203,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1210,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1224,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1228,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1235,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1245,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1258,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1261,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1269,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1273,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1277,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1280,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1292,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1299,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1329,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1342,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1363,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1370,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1383,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1394,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1403,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1411,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1422,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1450,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1502,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1524,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1530,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1535,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1558,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1574,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1595,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1603,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1609,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1617,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1629,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1634,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1635,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1655,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1665,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1679,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1690,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1697,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1706,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1741,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1747,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1765,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1783,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1784,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1791,Linelist,date_notified,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_notified value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1802,Linelist,date_notified,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:141,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:157,Linelist,date_test,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:237,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:263,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:271,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:285,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:301,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:309,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:322,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:339,Linelist,date_test,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:348,Linelist,date_test,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:349,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:358,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:372,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:381,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:383,Linelist,date_test,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:392,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:422,Linelist,date_test,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:444,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:445,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:451,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:462,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:465,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:472,Linelist,date_test,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:478,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:491,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:493,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:512,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:515,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:520,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:536,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:541,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:548,Linelist,date_test,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:550,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:552,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:554,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:558,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:563,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:568,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:569,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:573,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:585,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:588,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:595,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:598,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:613,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:619,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:622,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:626,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:633,Linelist,date_test,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:636,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:638,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:645,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:646,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:649,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:650,Linelist,date_test,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:659,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:667,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:668,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:670,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:680,Linelist,date_test,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:682,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:688,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:692,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:693,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:695,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:696,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:699,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:702,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:705,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:707,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:715,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:717,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:718,Linelist,date_test,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:719,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:720,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:727,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:729,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:731,Linelist,date_test,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:733,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:734,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:737,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:739,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:740,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:744,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:746,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:748,Linelist,date_test,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:749,Linelist,date_test,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:756,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:757,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:761,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:763,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:764,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:772,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:773,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:774,Linelist,date_test,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:775,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:776,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:782,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:783,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:784,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:785,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:786,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:787,Linelist,date_test,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:788,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:789,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:790,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:791,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:889,Linelist,date_test,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:925,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:926,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:927,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:928,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:930,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:932,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:933,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:934,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:935,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:936,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1178,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1183,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1266,Linelist,date_test,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1483,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1487,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1491,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1492,Linelist,date_test,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1506,Linelist,date_test,,,flagged,M3_KEY_MISSING,missingness,,"case_id + name missing, so no matching rows can be used; left missing.",2026-12-11T11:33:00+01:00
+Linelist:1663,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1759,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00
+Linelist:1798,Linelist,date_test,,,flagged,M3_NO_SOURCE,missingness,,no other row with the same case_id + name has a date_test value; left missing.,2026-12-11T11:33:00+01:00

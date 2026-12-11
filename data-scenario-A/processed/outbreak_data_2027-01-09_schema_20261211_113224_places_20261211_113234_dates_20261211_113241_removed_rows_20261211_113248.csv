@@ -1,0 +1,24 @@
+table,removed_row_id,kept_row_id,admission_date,age_years,case_id,classification,date_notified,date_test,first_contact,hospital,last_contact,name,onset_date,outcome,outcome_date,sex,sub_county
+Linelist,Linelist:742,Linelist:45,,47,4243,confirmed,,2026-10-14 00:00:00,2026-09-24 00:00:00,,2026-09-30 00:00:00,Lisa Wada,2026-10-08 00:00:00,,2026-10-14 00:00:00,female,Surte
+Linelist,Linelist:1607,Linelist:77,,25,4120,confirmed,2026-11-04 00:00:00,2026-11-07 00:00:00,,Surte Hospital,,Bakar al-Shehadeh,2026-10-24 00:00:00,died,2026-10-30 00:00:00,male,Surte
+Linelist,Linelist:307,Linelist:133,,26,6252,confirmed,2026-11-19 00:00:00,2026-11-21 00:00:00,2026-10-30 00:00:00,,2026-11-02 00:00:00,Faadi el-Akram,2026-11-08 00:00:00,recovered,2026-12-13 00:00:00,male,Surte
+Linelist,Linelist:1637,Linelist:174,2026-11-17 00:00:00,32,16930,confirmed,2026-11-14 00:00:00,2026-11-14 00:00:00,,Selteli Hospital,,Jowan Torres,2026-11-14 00:00:00,died,2026-11-22 00:00:00,male,Selteli
+Linelist,Linelist:1057,Linelist:205,,13,17088,confirmed,2026-11-22 00:00:00,2026-11-23 00:00:00,,,,Shenandoah Yanito,2026-11-20 00:00:00,,,male,Surte
+Linelist,Linelist:750,Linelist:242,,18,1370,confirmed,2026-12-02 00:00:00,2026-12-17 00:00:00,,,,Emanuel Long,2026-11-25 00:00:00,recovered,2026-12-09 00:00:00,male,Surte
+Linelist,Linelist:326,Linelist:249,2026-11-30 00:00:00,9,11988,confirmed,2026-12-20 00:00:00,2026-12-22 00:00:00,,Selteli Hospital,,Minnas Mack,2026-11-25 00:00:00,,,male,Selteli
+Linelist,Linelist:1468,Linelist:276,2026-12-03 00:00:00,48,17910,confirmed,2026-12-05 00:00:00,2026-12-07 00:00:00,,Tesasa Hospital,,Hamdoona al-Maroun,2026-11-28 00:00:00,died,2026-12-07 00:00:00,female,Surte
+Linelist,Linelist:1124,Linelist:316,2026-12-08 00:00:00,22,14069,confirmed,2026-12-08 00:00:00,2026-12-08 00:00:00,2026-11-13 00:00:00,Surte Hospital,2026-11-19 00:00:00,Eric Gramm,2026-12-02 00:00:00,died,2026-12-09 00:00:00,male,Surte
+Linelist,Linelist:1686,Linelist:331,,7,4897,confirmed,,2026-12-28 00:00:00,2026-11-11 00:00:00,,2026-11-16 00:00:00,,,recovered,2026-12-26 00:00:00,male,Selteli
+Linelist,Linelist:910,Linelist:351,2026-12-08 00:00:00,21,8247,confirmed,2026-12-05 00:00:00,2026-12-06 00:00:00,,Surte Hospital,2026-11-23 00:00:00,Salaah el-Matin,2026-12-05 00:00:00,died,2026-12-09 00:00:00,,Surte
+Linelist,Linelist:1649,Linelist:598,2026-12-25 00:00:00,47,12632,suspected,2026-12-31 00:00:00,,2026-12-16 00:00:00,Surte Hospital,2026-12-23 00:00:00,Najlaa al-Bilal,2026-12-24 00:00:00,died,2027-01-01 00:00:00,female,Surte
+Linelist,Linelist:951,Linelist:667,2026-12-29 00:00:00,33,287,suspected,,,,Surte Hospital,,Cadin Yazzie,2026-12-28 00:00:00,died,2027-01-04 00:00:00,male,Surte
+Linelist,Linelist:1171,Linelist:704,2027-01-01 00:00:00,15,13232,confirmed,2026-12-30 00:00:00,2027-01-01 00:00:00,2026-12-12 00:00:00,Tesasa Hospital,2026-12-18 00:00:00,Dalene Bufano,2026-12-30 00:00:00,,,female,Surte
+Linelist,Linelist:1704,Linelist:926,,2,17971,suspected,2026-12-28 00:00:00,,,,,Ladreshalek Crespo,2026-12-19 00:00:00,,,,Surte
+Linelist,Linelist:1538,Linelist:1040,,17,3956,not_a_case,2026-09-16 00:00:00,2026-09-17 00:00:00,,,,Hana Rhee,2026-09-10 00:00:00,died,2026-09-20 00:00:00,female,Lova
+Linelist,Linelist:1478,Linelist:1062,2026-09-30 00:00:00,18,16246,not_a_case,2026-10-03 00:00:00,2026-10-04 00:00:00,,Tesasa Hospital,,Aneesa el-Mansur,2026-09-26 00:00:00,recovered,2026-10-15 00:00:00,female,Lova
+Linelist,Linelist:1511,Linelist:1213,,69,2031,not_a_case,2026-07-15 00:00:00,2026-07-15 00:00:00,,,,Savannah Aguilar,2026-07-11 00:00:00,recovered,2026-07-26 00:00:00,female,Tesasa
+Linelist,Linelist:1776,Linelist:1227,,13,004809,not_a_case,2026-07-29 00:00:00,2026-07-31 00:00:00,,,,Alonis Vigil,2026-07-24 00:00:00,recovered,2026-08-14 00:00:00,,Tesasa
+Linelist,Linelist:1388,Linelist:1375,,,10439,not_a_case,2026-11-08 00:00:00,2026-11-09 00:00:00,,,,Hunter Magsaysay II,,recovered,2026-12-06 00:00:00,,Tesasa
+Linelist,Linelist:1707,Linelist:1684,,13,8079,not_a_case,2026-08-02 00:00:00,2026-08-04 00:00:00,,,,Felicia Singh,2026-07-23 00:00:00,died,2026-07-26 00:00:00,female,Selteli
+Linelist,Linelist:1799,Linelist:1691,,10,ID-5611,not_a_case,2026-08-10 00:00:00,2026-08-12 00:00:00,,,,Damien Ackerman,2026-08-05 00:00:00,recovered,2026-09-13 00:00:00,male,Selteli
+Linelist,Linelist:1788,Linelist:1729,,11,8702,not_a_case,2026-09-23 00:00:00,2026-09-23 00:00:00,,,,Cassidy Maddy,,recovered,2026-10-18 00:00:00,female,Selteli

@@ -1,0 +1,51 @@
+table,old_name,new_name
+Linelist,Case ID,case_id
+Linelist,Name,name
+Linelist,Classification,classification
+Linelist,Sex,sex
+Linelist,Age (years),age_years
+Linelist,Sub-county,sub_county
+Linelist,onset_date,onset_date
+Linelist,Date notified,date_notified
+Linelist,date_test,date_test
+Linelist,admission_date,admission_date
+Linelist,Hospital,hospital
+Linelist,Outcome ,outcome
+Linelist,outcome_date,outcome_date
+Linelist,first_contact,first_contact
+Linelist,last_contact,last_contact
+Contacts,Case,case_name
+Contacts,Sub-county,sub_county
+Contacts,Contact,contact_name
+Contacts,Age (years),age_years
+Contacts,Sex,sex
+Contacts,first_contact,first_contact
+Contacts,last_contact,last_contact
+Contacts,Became case,became_case
+Contacts,Status,status
+Contacts,Date traced,date_traced
+Serosurvey,participant_id,participant_id
+Serosurvey,contact_name,contact_name
+Serosurvey,named_by,named_by
+Serosurvey,Sub-county,sub_county
+Serosurvey,date_sampled,date_sampled
+Serosurvey,age,age_years
+Serosurvey,sex,sex
+Serosurvey,result,result
+Alerts,Date,date
+Alerts,Sub-county,sub_county
+Alerts,Alerts,alerts
+Alerts,Investigated,investigated
+Alerts,Validated,validated
+Hospitals,Hospital,hospital
+Hospitals,Sub-county,sub_county
+Hospitals,Type,type
+Hospitals,Beds,beds
+Hospitals,longitude,longitude
+Hospitals,latitude,latitude
+Population,sub_county,sub_county
+Population,age_group,age_group
+Population,population,population
+Mixing,origin,origin
+Mixing,destination,destination
+Mixing,share_of_contacts,share_of_contacts

@@ -1,0 +1,822 @@
+row_id,table,column,rule,reason
+Linelist:6,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:8,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:10,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:19,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:24,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:36,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:38,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:41,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:51,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:68,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:70,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:115,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:119,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:131,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:142,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:144,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:149,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:152,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:172,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:175,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:180,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:188,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:192,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:214,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:229,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:238,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:246,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:258,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:275,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:281,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:283,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:286,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:287,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:289,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:290,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:302,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:305,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:328,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:345,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:351,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:356,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:371,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:392,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:415,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:419,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:434,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:435,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:444,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:454,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:463,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:470,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:496,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:503,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:506,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:508,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:528,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:542,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:546,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:556,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:567,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:575,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:586,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:587,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:590,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:596,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:621,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:628,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:632,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:642,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:646,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:647,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:651,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:652,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:658,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:669,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:683,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:685,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:693,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:701,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:707,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:724,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:731,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:741,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:754,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:772,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:774,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:780,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:805,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:819,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:824,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:853,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:862,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:870,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:880,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:882,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:920,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:926,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:949,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:953,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:965,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1011,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1029,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1030,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1041,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1048,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1056,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1058,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1060,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1080,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1095,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1109,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1120,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1125,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1163,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1170,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1184,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1188,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1214,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1227,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1233,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1243,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1246,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1269,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1273,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1281,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1284,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1287,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1298,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1327,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1334,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1340,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1343,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1347,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1363,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1375,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1379,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1380,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1400,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1401,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1403,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1409,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1415,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1425,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1434,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1435,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1475,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1504,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1517,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1543,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1544,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1547,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1551,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1571,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1579,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1583,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1587,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1591,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1604,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1639,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1642,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1664,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1690,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1694,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1705,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1717,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1719,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1727,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1728,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1752,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1755,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1760,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1763,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:1767,Linelist,sex,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1769,Linelist,sex,M3_NO_SOURCE,no other row with the same case_id + name has a sex value
+Linelist:7,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:16,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:31,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:32,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:60,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:67,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:73,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:83,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:89,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:100,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:119,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:120,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:127,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:154,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:164,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:165,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:168,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:216,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:224,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:232,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:238,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:240,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:260,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:273,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:279,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:282,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:302,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:312,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:313,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:315,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:320,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:328,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:334,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:336,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:344,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:352,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:353,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:355,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:370,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:392,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:394,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:395,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:418,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:433,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:434,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:436,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:445,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:466,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:471,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:483,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:492,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:497,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:499,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:508,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:519,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:529,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:584,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:607,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:613,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:636,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:642,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:647,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:648,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:649,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:653,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:682,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:694,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:707,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:711,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:714,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:726,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:755,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:757,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:760,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:761,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:770,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:784,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:796,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:801,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:806,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:813,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:821,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:830,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:833,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:838,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:846,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:853,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:857,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:865,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:868,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:875,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:877,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:896,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:913,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:914,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:923,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:943,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:950,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:952,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:977,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:979,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:988,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1025,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1027,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1045,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1065,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1071,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1076,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1078,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1103,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1104,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1121,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1123,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1130,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1141,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1147,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1152,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1165,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1180,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1188,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1198,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1205,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1215,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1228,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1236,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1239,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1241,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1249,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1271,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1274,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1277,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1282,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1285,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1306,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1313,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1316,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1322,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1323,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1324,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1325,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1334,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1344,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1350,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1351,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1370,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1374,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1375,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1379,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1386,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1391,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1401,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1408,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1414,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1421,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1435,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1443,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1446,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1456,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1462,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1512,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1522,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1523,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1524,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1530,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1534,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1541,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1544,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1566,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1570,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1575,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1601,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1610,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1622,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1628,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1629,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1632,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1651,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1652,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1662,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1673,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1680,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1681,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1689,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1698,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1702,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1709,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1712,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1727,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1755,Linelist,age_years,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1772,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:1784,Linelist,age_years,M3_NO_SOURCE,no other row with the same case_id + name has a age_years value
+Linelist:14,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:15,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:27,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:31,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:32,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:35,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:56,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:67,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:102,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:103,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:109,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:111,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:122,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:141,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:157,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:160,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:170,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:171,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:184,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:185,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:188,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:191,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:216,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:217,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:245,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:253,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:261,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:265,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:275,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:282,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:310,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:331,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:338,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:340,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:352,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:360,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:361,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:387,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:448,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:453,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:459,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:469,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:470,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:472,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:474,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:479,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:482,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:489,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:499,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:505,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:517,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:520,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:523,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:526,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:539,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:549,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:554,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:563,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:578,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:622,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:639,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:650,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:658,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:670,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:688,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:697,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:708,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:709,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:717,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:719,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:723,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:746,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:753,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:765,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:770,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:771,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:773,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:780,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:781,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:786,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:791,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:793,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:796,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:827,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:863,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:865,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:877,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:880,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:882,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:894,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:945,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:953,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:958,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:963,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:974,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:987,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:997,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1016,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1026,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1035,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1037,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1055,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1075,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1093,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1117,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1120,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1138,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1144,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1152,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1181,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1202,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1207,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1223,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1226,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1228,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1243,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1281,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1295,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1297,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1308,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1315,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1330,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1333,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1344,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1345,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1352,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1355,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1357,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1358,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1365,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1375,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1380,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1389,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1405,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1451,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1453,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1458,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1460,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1469,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1480,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1493,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1504,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1533,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1559,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1562,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1581,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1585,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1592,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1612,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1629,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1645,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1648,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1653,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1659,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1666,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1668,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1678,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1685,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1699,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1712,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1724,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1729,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1730,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1734,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1739,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1743,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1759,Linelist,onset_date,M3_NO_SOURCE,no other row with the same case_id + name has a onset_date value
+Linelist:1767,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1779,Linelist,onset_date,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:7,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:16,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:19,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:23,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:36,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:43,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:45,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:55,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:74,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:75,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:86,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:105,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:109,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:112,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:127,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:131,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:156,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:158,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:171,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:184,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:206,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:213,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:223,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:225,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:239,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:285,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:301,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:304,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:331,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:335,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:338,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:343,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:344,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:367,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:375,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:380,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:387,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:409,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:429,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:434,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:444,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:452,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:509,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:536,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:546,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:547,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:557,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:575,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:586,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:587,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:589,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:620,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:627,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:636,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:638,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:641,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:645,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:660,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:665,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:667,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:688,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:700,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:712,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:724,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:737,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:739,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:746,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:758,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:802,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:807,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:809,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:810,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:831,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:835,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:841,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:842,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:860,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:883,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:936,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:950,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:953,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:958,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:960,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:965,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:970,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:981,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:991,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1002,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1008,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1026,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1039,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1046,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1055,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1059,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1060,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1080,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1084,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1086,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1117,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1118,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1132,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1138,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1140,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1142,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1159,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1182,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1198,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1203,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1210,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1224,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1228,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1235,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1245,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1258,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1261,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1269,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1273,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1277,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1280,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1292,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1299,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1329,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1342,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1363,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1370,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1383,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1394,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1403,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1411,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1422,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1450,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1502,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1524,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1530,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1535,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1558,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1574,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1595,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1603,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1609,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1617,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1629,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1634,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1635,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1655,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1665,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1679,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1690,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1697,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1706,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1741,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1747,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1765,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1783,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1784,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1791,Linelist,date_notified,M3_NO_SOURCE,no other row with the same case_id + name has a date_notified value
+Linelist:1802,Linelist,date_notified,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:141,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:157,Linelist,date_test,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:237,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:263,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:271,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:285,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:301,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:309,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:322,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:339,Linelist,date_test,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:348,Linelist,date_test,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:349,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:358,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:372,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:381,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:383,Linelist,date_test,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:392,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:422,Linelist,date_test,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:444,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:445,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:451,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:462,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:465,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:472,Linelist,date_test,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:478,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:491,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:493,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:512,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:515,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:520,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:536,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:541,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:548,Linelist,date_test,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:550,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:552,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:554,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:558,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:563,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:568,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:569,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:573,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:585,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:588,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:595,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:598,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:613,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:619,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:622,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:626,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:633,Linelist,date_test,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:636,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:638,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:645,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:646,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:649,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:650,Linelist,date_test,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:659,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:667,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:668,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:670,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:680,Linelist,date_test,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:682,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:688,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:692,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:693,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:695,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:696,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:699,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:702,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:705,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:707,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:715,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:717,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:718,Linelist,date_test,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:719,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:720,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:727,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:729,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:731,Linelist,date_test,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:733,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:734,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:737,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:739,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:740,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:744,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:746,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:748,Linelist,date_test,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:749,Linelist,date_test,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:756,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:757,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:761,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:763,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:764,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:772,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:773,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:774,Linelist,date_test,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:775,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:776,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:782,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:783,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:784,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:785,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:786,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:787,Linelist,date_test,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:788,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:789,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:790,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:791,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:889,Linelist,date_test,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:925,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:926,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:927,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:928,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:930,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:932,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:933,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:934,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:935,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:936,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:1178,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:1183,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:1266,Linelist,date_test,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1483,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:1487,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:1491,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:1492,Linelist,date_test,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1506,Linelist,date_test,M3_KEY_MISSING,"case_id + name missing, so no matching rows can be used"
+Linelist:1663,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:1759,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value
+Linelist:1798,Linelist,date_test,M3_NO_SOURCE,no other row with the same case_id + name has a date_test value

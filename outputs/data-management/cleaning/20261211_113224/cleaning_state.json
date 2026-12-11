@@ -1,0 +1,245 @@
+{
+  "run_started": "2026-12-11T11:32:28+01:00",
+  "raw_input": "data-scenario-A/raw/outbreak_data_2027-01-09.xlsx",
+  "run_config": "outputs/data-management/intake/20261211_112505/run_config.yaml",
+  "modules": [
+    {
+      "module": "schema",
+      "status": "done",
+      "timestamp": "2026-12-11T11:32:24+01:00",
+      "input": "data-scenario-A/raw/outbreak_data_2027-01-09.xlsx",
+      "input_sha256": "cfc509d820d7a7355580929099b2669dd2091507cf3e668a17b02e70fa438c0a",
+      "output": "data-scenario-A/processed/outbreak_data_2027-01-09_schema_20261211_113224.xlsx",
+      "output_sha256": "f1d51a640a57983b5ea244ce4b393cde7f7bada9d9d44af76ba4fb7231fd2858",
+      "rows_in": {
+        "Linelist": 1801,
+        "Contacts": 3561,
+        "Serosurvey": 600,
+        "Alerts": 980,
+        "Hospitals": 5,
+        "Population": 20,
+        "Mixing": 25
+      },
+      "rows_out": {
+        "Linelist": 1801,
+        "Contacts": 3561,
+        "Serosurvey": 600,
+        "Alerts": 980,
+        "Hospitals": 5,
+        "Population": 20,
+        "Mixing": 25
+      },
+      "changes": 7647,
+      "log_dir": "outputs/data-management/cleaning/20261211_113224/01-schema",
+      "audit_only": false
+    },
+    {
+      "module": "places",
+      "status": "done",
+      "timestamp": "2026-12-11T11:32:34+01:00",
+      "input": "data-scenario-A/processed/outbreak_data_2027-01-09_schema_20261211_113224.xlsx",
+      "input_sha256": "f1d51a640a57983b5ea244ce4b393cde7f7bada9d9d44af76ba4fb7231fd2858",
+      "output": "data-scenario-A/processed/outbreak_data_2027-01-09_schema_20261211_113224_places_20261211_113234.xlsx",
+      "output_sha256": "61dae6128d3f88b1900a30fa44c226896106a914e2a5bc1cf75cac6b04ffff44",
+      "boundaries": "data-scenario-A/raw/areas.geojson",
+      "boundaries_sha256": "72c7074f4ea12a197a66098f9d2299f361bcee6782df3f5e5ad01c602c28b06f",
+      "changes": 239,
+      "log_dir": "outputs/data-management/cleaning/20261211_113224/02-places",
+      "audit_only": false
+    },
+    {
+      "module": "dates",
+      "status": "done",
+      "timestamp": "2026-12-11T11:32:41+01:00",
+      "input": "data-scenario-A/processed/outbreak_data_2027-01-09_schema_20261211_113224_places_20261211_113234.xlsx",
+      "input_sha256": "61dae6128d3f88b1900a30fa44c226896106a914e2a5bc1cf75cac6b04ffff44",
+      "output": "data-scenario-A/processed/outbreak_data_2027-01-09_schema_20261211_113224_places_20261211_113234_dates_20261211_113241.xlsx",
+      "output_sha256": "75d08273d05b342e8cc6bebb73ba4e421277b3cba776419e958d566ddb63ccef",
+      "changes": 44,
+      "log_dir": "outputs/data-management/cleaning/20261211_113224/03-dates",
+      "audit_only": false
+    },
+    {
+      "module": "duplicates",
+      "status": "done",
+      "timestamp": "2026-12-11T11:32:48+01:00",
+      "input": "data-scenario-A/processed/outbreak_data_2027-01-09_schema_20261211_113224_places_20261211_113234_dates_20261211_113241.xlsx",
+      "input_sha256": "75d08273d05b342e8cc6bebb73ba4e421277b3cba776419e958d566ddb63ccef",
+      "output": "data-scenario-A/processed/outbreak_data_2027-01-09_schema_20261211_113224_places_20261211_113234_dates_20261211_113241_duplicates_20261211_113248.xlsx",
+      "output_sha256": "b303a10e314024fed6157b886dafde44c31da8398e64f98812b6b07a19668f9e",
+      "removed_rows_file": "data-scenario-A/processed/outbreak_data_2027-01-09_schema_20261211_113224_places_20261211_113234_dates_20261211_113241_removed_rows_20261211_113248.csv",
+      "rows_in": {
+        "Linelist": 1801
+      },
+      "rows_out": {
+        "Linelist": 1778
+      },
+      "rows_removed": 23,
+      "changes": 49,
+      "log_dir": "outputs/data-management/cleaning/20261211_113224/04-duplicates",
+      "audit_only": false
+    },
+    {
+      "module": "missingness",
+      "status": "done",
+      "timestamp": "2026-12-11T11:33:00+01:00",
+      "input": "data-scenario-A/processed/outbreak_data_2027-01-09_schema_20261211_113224_places_20261211_113234_dates_20261211_113241_duplicates_20261211_113248.xlsx",
+      "input_sha256": "b303a10e314024fed6157b886dafde44c31da8398e64f98812b6b07a19668f9e",
+      "output": "data-scenario-A/processed/outbreak_data_2027-01-09_schema_20261211_113224_places_20261211_113234_dates_20261211_113241_duplicates_20261211_113248_missingness_20261211_113300.xlsx",
+      "output_sha256": "a58616ae25dc9831fc36b27fa1d4e36a8fc3e862665ee9253253c6457920395d",
+      "changes": 821,
+      "log_dir": "outputs/data-management/cleaning/20261211_113224/05-missingness",
+      "audit_only": false
+    }
+  ],
+  "raw_sha256": "cfc509d820d7a7355580929099b2669dd2091507cf3e668a17b02e70fa438c0a",
+  "run_finished": "2026-12-11T11:33:12+01:00",
+  "raw_fingerprint_ok": true,
+  "extract_date": "2027-01-09",
+  "reconciliation": [
+    {
+      "order": 1,
+      "module": "schema",
+      "rows_in": {
+        "Linelist": 1801,
+        "Contacts": 3561,
+        "Serosurvey": 600,
+        "Alerts": 980,
+        "Hospitals": 5,
+        "Population": 20,
+        "Mixing": 25
+      },
+      "status": "done",
+      "output": "data-scenario-A/processed/outbreak_data_2027-01-09_schema_20261211_113224.xlsx",
+      "sha256": "f1d51a640a57983b5ea244ce4b393cde7f7bada9d9d44af76ba4fb7231fd2858",
+      "rows_out": {
+        "Linelist": 1801,
+        "Contacts": 3561,
+        "Serosurvey": 600,
+        "Alerts": 980,
+        "Hospitals": 5,
+        "Population": 20,
+        "Mixing": 25
+      },
+      "audit_only": false,
+      "changes": 7647,
+      "rows_removed": 0
+    },
+    {
+      "order": 2,
+      "module": "places",
+      "rows_in": {
+        "Linelist": 1801,
+        "Contacts": 3561,
+        "Serosurvey": 600,
+        "Alerts": 980,
+        "Hospitals": 5,
+        "Population": 20,
+        "Mixing": 25
+      },
+      "status": "done",
+      "output": "data-scenario-A/processed/outbreak_data_2027-01-09_schema_20261211_113224_places_20261211_113234.xlsx",
+      "sha256": "61dae6128d3f88b1900a30fa44c226896106a914e2a5bc1cf75cac6b04ffff44",
+      "rows_out": {
+        "Linelist": 1801,
+        "Contacts": 3561,
+        "Serosurvey": 600,
+        "Alerts": 980,
+        "Hospitals": 5,
+        "Population": 20,
+        "Mixing": 25
+      },
+      "audit_only": false,
+      "changes": 239,
+      "rows_removed": 0
+    },
+    {
+      "order": 3,
+      "module": "dates",
+      "rows_in": {
+        "Linelist": 1801,
+        "Contacts": 3561,
+        "Serosurvey": 600,
+        "Alerts": 980,
+        "Hospitals": 5,
+        "Population": 20,
+        "Mixing": 25
+      },
+      "status": "done",
+      "output": "data-scenario-A/processed/outbreak_data_2027-01-09_schema_20261211_113224_places_20261211_113234_dates_20261211_113241.xlsx",
+      "sha256": "75d08273d05b342e8cc6bebb73ba4e421277b3cba776419e958d566ddb63ccef",
+      "rows_out": {
+        "Linelist": 1801,
+        "Contacts": 3561,
+        "Serosurvey": 600,
+        "Alerts": 980,
+        "Hospitals": 5,
+        "Population": 20,
+        "Mixing": 25
+      },
+      "audit_only": false,
+      "changes": 44,
+      "rows_removed": 0
+    },
+    {
+      "order": 4,
+      "module": "duplicates",
+      "rows_in": {
+        "Linelist": 1801,
+        "Contacts": 3561,
+        "Serosurvey": 600,
+        "Alerts": 980,
+        "Hospitals": 5,
+        "Population": 20,
+        "Mixing": 25
+      },
+      "status": "done",
+      "output": "data-scenario-A/processed/outbreak_data_2027-01-09_schema_20261211_113224_places_20261211_113234_dates_20261211_113241_duplicates_20261211_113248.xlsx",
+      "sha256": "b303a10e314024fed6157b886dafde44c31da8398e64f98812b6b07a19668f9e",
+      "rows_out": {
+        "Linelist": 1778,
+        "Contacts": 3561,
+        "Serosurvey": 600,
+        "Alerts": 980,
+        "Hospitals": 5,
+        "Population": 20,
+        "Mixing": 25
+      },
+      "audit_only": false,
+      "changes": 49,
+      "rows_removed": 23
+    },
+    {
+      "order": 5,
+      "module": "missingness",
+      "rows_in": {
+        "Linelist": 1778,
+        "Contacts": 3561,
+        "Serosurvey": 600,
+        "Alerts": 980,
+        "Hospitals": 5,
+        "Population": 20,
+        "Mixing": 25
+      },
+      "status": "done",
+      "output": "data-scenario-A/processed/outbreak_data_2027-01-09_schema_20261211_113224_places_20261211_113234_dates_20261211_113241_duplicates_20261211_113248_missingness_20261211_113300.xlsx",
+      "sha256": "a58616ae25dc9831fc36b27fa1d4e36a8fc3e862665ee9253253c6457920395d",
+      "rows_out": {
+        "Linelist": 1778,
+        "Contacts": 3561,
+        "Serosurvey": 600,
+        "Alerts": 980,
+        "Hospitals": 5,
+        "Population": 20,
+        "Mixing": 25
+      },
+      "audit_only": false,
+      "changes": 821,
+      "rows_removed": 0
+    }
+  ],
+  "flagged_records": 378,
+  "current_dataset": "data-scenario-A/processed/outbreak_data_2027-01-09_schema_20261211_113224_places_20261211_113234_dates_20261211_113241_duplicates_20261211_113248_missingness_20261211_113300.xlsx",
+  "clean_dataset": "data-scenario-A/processed/outbreak_data_2027-01-09_clean_20261211_113312.xlsx",
+  "clean_dataset_sha256": "a58616ae25dc9831fc36b27fa1d4e36a8fc3e862665ee9253253c6457920395d"
+}

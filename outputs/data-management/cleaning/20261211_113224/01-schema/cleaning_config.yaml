@@ -1,0 +1,173 @@
+# clean-linelist: the ONE cleaning config for this run.
+# Built from data-intake 20261211_112505's proposed_cleaning_config.yaml,
+# which the user confirmed as proposed ("Apply as proposed", 2026-12-11).
+confirmed_by_user: true
+audit_only: false
+
+run:
+  input: data-scenario-A/raw/outbreak_data_2027-01-09.xlsx
+  run_config: outputs/data-management/intake/20261211_112505/run_config.yaml
+  intake_dir: outputs/data-management/intake/20261211_112505
+  data_dir: data-scenario-A
+  out_root: outputs/data-management/cleaning
+  modules: [schema, places, dates, duplicates, missingness]
+
+schema:
+  auto_snake_case: true
+  columns:
+    Linelist:
+      "Case ID": case_id
+      "Name": name
+      "Age (years)": age_years
+      "Sub-county": sub_county
+      "Date notified": date_notified
+      "Outcome ": outcome
+      "Hospital": hospital
+    Contacts:
+      "Case": case_name
+      "Contact": contact_name
+      "Age (years)": age_years
+      "Sub-county": sub_county
+      "Became case": became_case
+      "Date traced": date_traced
+    Serosurvey:
+      "Sub-county": sub_county
+      "age": age_years
+    Alerts:
+      "Sub-county": sub_county
+    Hospitals:
+      "Sub-county": sub_county
+  value_maps:
+    Linelist:
+      "Classification":
+        "Confirmed case": confirmed
+        "CONFIRMED": confirmed
+        "conf": confirmed
+        "lab confirmed": confirmed
+        "Suspected case": suspected
+        "SUSPECTED": suspected
+        "Suspect": suspected
+        "Not a case": not_a_case
+        "Not case": not_a_case
+        "negative": not_a_case
+        "discarded": not_a_case
+      "Sex":
+        "m": male
+        "Male": male
+        "Man": male
+        "Masculin": male
+        "Female": female
+        "f": female
+        "Feminin": female
+        "Woman": female
+      "Outcome ":
+        "died": died
+        "dead": died
+        "death": died
+        "Deceased": died
+        "recovered": recovered
+        "recov": recovered
+        "Discharged": recovered
+        "alive": recovered
+    Contacts:
+      "Sex":
+        "m": male
+        "Male": male
+        "f": female
+        "Female": female
+    Serosurvey:
+      "sex":
+        "m": male
+        "Male": male
+        "f": female
+        "Female": female
+  age_columns:
+    Linelist: ["Age (years)"]
+    Contacts: ["Age (years)"]
+    Serosurvey: ["age"]
+  age_units: [years, year, yrs, yr, y, ans, an, a]
+  id_columns:
+    Linelist: ["Case ID"]
+    Serosurvey: ["participant_id"]
+  dictionary: {sheet: Dictionary, table_column: Sheet, column_column: Column}
+
+places:
+  boundaries:
+    file: data-scenario-A/raw/areas.geojson
+    name_property: sub_county
+    population_property: population
+  place_name_columns:
+    Linelist: [sub_county]
+    Contacts: [sub_county]
+    Serosurvey: [sub_county]
+    Alerts: [sub_county]
+    Hospitals: [sub_county]
+    Population: [sub_county]
+    Mixing: [origin, destination]
+  aliases: # transpositions confirmed by the user with the intake proposal
+    Sutre: Surte
+    Setleli: Selteli
+  fuzzy_min_ratio: 85
+  fuzzy_margin: 10
+  points:
+    - {table: Hospitals, lon: longitude, lat: latitude, area: sub_county}
+
+dates:
+  date_columns:
+    Linelist: [onset_date, date_notified, date_test, admission_date, outcome_date, first_contact, last_contact]
+    Contacts: [first_contact, last_contact, date_traced]
+    Serosurvey: [date_sampled]
+    Alerts: [date]
+  order:
+    - [Linelist, onset_date, date_notified]
+    - [Linelist, admission_date, outcome_date]
+    - [Linelist, first_contact, last_contact]
+    - [Contacts, first_contact, last_contact]
+  window:
+    start: 2026-06-20   # first known onset 2026-07-06; small lead for earlier undetected onsets
+    end: 2027-01-08     # extract 2027-01-09, complete through the 8th
+  lead_columns:
+    Linelist: [first_contact, last_contact]
+    Contacts: [first_contact, last_contact]
+  lead_days: 14
+  date_convention: day_first   # proven from unambiguous rows at intake
+  month_languages: [en, fr]
+  max_unparseable_pct: 5
+  include_format_changes: false
+
+duplicates:
+  normalise_text: true
+  tables:
+    - table: Linelist
+      id_column: case_id
+      numeric_id: true          # 004809 = 4809.0 = 4809; 'ID-' prefixes stripped by schema
+      conflict_columns: [name]
+
+missingness:
+  add_flag_columns: true
+  flag_unresolved: true
+  rules:
+    # copy-only, from agreeing rows of the same person (repeated-ID groups)
+    - {table: Linelist, fill: [sex, age_years, sub_county], match_on: [case_id, name]}
+    - {table: Linelist, fill: [onset_date, date_notified, date_test], match_on: [case_id, name]}
+
+checks:
+  date_order:
+    - [Linelist, onset_date, date_notified]
+    - [Linelist, admission_date, outcome_date]
+    - [Linelist, first_contact, last_contact]
+    - [Contacts, first_contact, last_contact]
+  pairs:
+    - {table: Linelist, column: outcome, requires: outcome_date, both_ways: true}
+    - {table: Linelist, column: admission_date, requires: hospital, both_ways: true}
+  conditional:
+    - {table: Linelist, column: classification, values: [confirmed, not_a_case], requires_filled: date_test}
+    - {table: Linelist, column: classification, values: [suspected], requires_blank: date_test}
+  ages:
+    - [Linelist, age_years]
+    - [Contacts, age_years]
+    - [Serosurvey, age_years]
+  link_keys: []   # defaults to run config data.link_keys
+  expected_totals:
+    records: {}
+    by_category: []
