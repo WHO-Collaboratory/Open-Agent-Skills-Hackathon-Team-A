@@ -21,20 +21,22 @@ description: Assess whether a past outbreak intervention reduced transmission (a
 
 ## Instructions
 
-1. **Check timing coverage and obtain a calibrated fit.**
+1. **Confirm the intervention date.** If the user hasn't given a start date, look for one in the scenario briefing and ask the user to confirm it. If none is found, ask for it. Never infer it from the case data. Record the date and its source in `metadata.json`.
+
+2. **Check timing coverage and obtain a calibrated fit.**
    - Verify the series covers enough **infection-date** time before `intervention_date` (at least ~3–4 generation times) and after it once incubation/reporting delays are accounted for. **Stop and warn** if the intervention is too recent to observe post-intervention infections through reporting delays.
    - Reuse a matching calibrated fit from `outputs/epinow2/*/` whose fitting window covers the required pre- and post-intervention periods; otherwise call `calibrate-epinow2`, including breakpoints if requested. Stop if calibration fails to produce a usable fit.
 
-2. **Set analysis choices (default and log).** Use package defaults for model options and CrIs. Where unspecified, record these defaults in `metadata.json`:
+3. **Set analysis choices (default and log).** Use package defaults for model options and CrIs. Where unspecified, record these defaults in `metadata.json`:
    - Windows by infection date: pre = the two mean generation times (at least 14 days) before `intervention_date`; buffer = one mean generation time after it; post = from the end of the buffer to the last `estimate` day (excluding `estimate based on partial data`).
    - Smooth posterior pre/post comparison only; add a breakpoint model or counterfactual projection only when requested.
 
-3. **Compute paired posterior comparisons by date of infection.**
+4. **Compute paired posterior comparisons by date of infection.**
    - Read `rt_reference` from the calibration `metadata.json` and align comparisons to **date of infection** (never raw report date). If `rt_reference == "onset"` (no incubation delay was fitted), do not claim infection-date alignment: warn prominently that pre/post windows around `intervention_date` are shifted by one incubation period and record `rt_reference` in `metadata.json`.
    - From paired posterior draws (preserving cross-date correlation), compute R_pre, R_post, r_pre, r_post, absolute change R_post − R_pre, relative % change (R_post − R_pre) / R_pre, P(R_post < R_pre), and P(R_post < 1).
    - Extract the breakpoint/step-change posterior if fitted, and if requested project a counterfactual holding R_pre constant from `intervention_date` (`forecast_infections()` / `simulate_infections()`) to estimate infections averted with CrIs.
 
-4. **Check for surveillance shifts and write outputs.** Inspect whether alert investigation, testing volume, pending suspected cases, or reporting delays shifted around `intervention_date` (contact tracing often *raises* ascertainment initially, inflating naive Rt). Save `intervention_summary.csv`, `intervention_timeseries.csv`, `metadata.json`, and `assess_intervention.R` to `outputs/intervention/`, reporting estimates alongside explicit non-causal and surveillance caveats. End the report with an **Assumptions and limitations** section in plain language: repeat the `assumptions` and `limitations` from the calibration fit's `metadata.json`, then add each item under Limits below that applies.
+5. **Check for surveillance shifts and write outputs.** Inspect whether alert investigation, testing volume, pending suspected cases, or reporting delays shifted around `intervention_date` (contact tracing often *raises* ascertainment initially, inflating naive Rt). Save `intervention_summary.csv`, `intervention_timeseries.csv`, `metadata.json`, and `assess_intervention.R` to `outputs/intervention/`, reporting estimates alongside explicit non-causal and surveillance caveats. End the report with an **Assumptions and limitations** section in plain language: repeat the `assumptions` and `limitations` from the calibration fit's `metadata.json`, then add each item under Limits below that applies.
 
 ## Outputs
 Saved to `outputs/intervention/`:
