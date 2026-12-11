@@ -1,0 +1,35 @@
+# Column classification for anonymise-data (internal sharing level).
+# Confirmation: the user confirmed the anonymise_data block of
+# outputs/data-management/intake/20261211_112505/proposed_cleaning_config.yaml
+# ("Apply as proposed", 2026-12-11), which names exactly these direct
+# identifiers / link keys, the quasi-identifiers and the secure key location.
+# That confirmation is carried over here; no other column is personal.
+confirmed_by_user: true
+sharing_level: internal
+k: 5
+
+drop: {}                        # no direct identifier is non-link; no free-text columns exist
+link_keys:                      # every name column joins Linelist<->Contacts<->Serosurvey
+  Linelist: [name]
+  Contacts: [case_name, contact_name]
+  Serosurvey: [contact_name, named_by]
+record_ids_pseudonymise: {}     # case_id / participant_id carry no personal meaning
+record_ids_keep:
+  Linelist: [case_id]
+  Serosurvey: [participant_id]
+quasi_identifiers:              # kept as-is at internal level
+  Linelist: [age_years, sex, sub_county, onset_date, date_notified, date_test, admission_date, hospital, outcome_date, first_contact, last_contact]
+  Contacts: [age_years, sex, sub_county, first_contact, last_contact, date_traced]
+  Serosurvey: [age_years, sex, sub_county, date_sampled]
+k_groups:                       # reported at internal, enforced only at external
+  Linelist: [age_years, sex, sub_county]
+  Contacts: [age_years, sex, sub_county]
+  Serosurvey: [age_years, sex, sub_county]
+
+links:
+  - [Linelist, name, Contacts, case_name]
+  - [Linelist, name, Serosurvey, named_by]
+  - [Contacts, case_name, Serosurvey, named_by]
+  - [Contacts, contact_name, Serosurvey, contact_name]
+
+dictionary_sheet: Dictionary

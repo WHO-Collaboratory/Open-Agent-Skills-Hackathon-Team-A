@@ -1,0 +1,68 @@
+table,column,class,action,detail,rows_affected
+Linelist,row_id,other,kept,,0
+Linelist,case_id,record identifier,kept,carries no meaning,0
+Linelist,name,link key,pseudonymised,"HMAC-SHA256 of normalised value, 12 hex chars, prefix P-",1596
+Linelist,classification,other,kept,,0
+Linelist,sex,quasi-identifier,kept,sharing level internal: not generalised,0
+Linelist,age_years,quasi-identifier,kept,sharing level internal: not generalised,0
+Linelist,sub_county,quasi-identifier,kept,sharing level internal: not generalised,0
+Linelist,onset_date,quasi-identifier,kept,sharing level internal: not generalised,0
+Linelist,date_notified,quasi-identifier,kept,sharing level internal: not generalised,0
+Linelist,date_test,quasi-identifier,kept,sharing level internal: not generalised,0
+Linelist,admission_date,quasi-identifier,kept,sharing level internal: not generalised,0
+Linelist,hospital,quasi-identifier,kept,sharing level internal: not generalised,0
+Linelist,outcome,other,kept,,0
+Linelist,outcome_date,quasi-identifier,kept,sharing level internal: not generalised,0
+Linelist,first_contact,quasi-identifier,kept,sharing level internal: not generalised,0
+Linelist,last_contact,quasi-identifier,kept,sharing level internal: not generalised,0
+Linelist,sex_imputed,other,kept,,0
+Linelist,age_years_imputed,other,kept,,0
+Linelist,sub_county_imputed,other,kept,,0
+Linelist,onset_date_imputed,other,kept,,0
+Linelist,date_notified_imputed,other,kept,,0
+Linelist,date_test_imputed,other,kept,,0
+Contacts,row_id,other,kept,,0
+Contacts,case_name,link key,pseudonymised,"HMAC-SHA256 of normalised value, 12 hex chars, prefix P-",3561
+Contacts,sub_county,quasi-identifier,kept,sharing level internal: not generalised,0
+Contacts,contact_name,link key,pseudonymised,"HMAC-SHA256 of normalised value, 12 hex chars, prefix P-",3561
+Contacts,age_years,quasi-identifier,kept,sharing level internal: not generalised,0
+Contacts,sex,quasi-identifier,kept,sharing level internal: not generalised,0
+Contacts,first_contact,quasi-identifier,kept,sharing level internal: not generalised,0
+Contacts,last_contact,quasi-identifier,kept,sharing level internal: not generalised,0
+Contacts,became_case,other,kept,,0
+Contacts,status,other,kept,,0
+Contacts,date_traced,quasi-identifier,kept,sharing level internal: not generalised,0
+Serosurvey,row_id,other,kept,,0
+Serosurvey,participant_id,record identifier,kept,carries no meaning,0
+Serosurvey,contact_name,link key,pseudonymised,"HMAC-SHA256 of normalised value, 12 hex chars, prefix P-",600
+Serosurvey,named_by,link key,pseudonymised,"HMAC-SHA256 of normalised value, 12 hex chars, prefix P-",600
+Serosurvey,sub_county,quasi-identifier,kept,sharing level internal: not generalised,0
+Serosurvey,date_sampled,quasi-identifier,kept,sharing level internal: not generalised,0
+Serosurvey,age_years,quasi-identifier,kept,sharing level internal: not generalised,0
+Serosurvey,sex,quasi-identifier,kept,sharing level internal: not generalised,0
+Serosurvey,result,other,kept,,0
+Alerts,row_id,other,kept,,0
+Alerts,date,other,kept,,0
+Alerts,sub_county,other,kept,,0
+Alerts,alerts,other,kept,,0
+Alerts,investigated,other,kept,,0
+Alerts,validated,other,kept,,0
+Hospitals,row_id,other,kept,,0
+Hospitals,hospital,other,kept,,0
+Hospitals,sub_county,other,kept,,0
+Hospitals,type,other,kept,,0
+Hospitals,beds,other,kept,,0
+Hospitals,longitude,other,kept,,0
+Hospitals,latitude,other,kept,,0
+Population,row_id,other,kept,,0
+Population,sub_county,other,kept,,0
+Population,age_group,other,kept,,0
+Population,population,other,kept,,0
+Mixing,row_id,other,kept,,0
+Mixing,origin,other,kept,,0
+Mixing,destination,other,kept,,0
+Mixing,share_of_contacts,other,kept,,0
+Dictionary,Sheet,other,kept,,0
+Dictionary,Column,other,kept,,0
+Dictionary,Description,other,kept,,0
+Dictionary,Description,other,kept,"5 descriptions marked as pseudonymised, 0 removed",5
