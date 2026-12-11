@@ -29,6 +29,7 @@ config <- list(
   future_rt = "latest", # rt_opts(future = ...)
   pop = NULL, # population size; NULL leaves susceptible depletion off
   seed = 1234L,
+  backend = NULL, # "rstan" or "cmdstanr"; NULL uses cmdstanr when configured
   cores = min(4L, parallel::detectCores()),
   # "infection" when delays include the incubation period, "onset" when not
   rt_reference = "<infection|onset>",
@@ -81,7 +82,7 @@ if (!is.null(config$breakpoint_dates)) {
   counts <- add_breakpoints(counts, dates = config$breakpoint_dates)
 }
 
-backend <- if (
+backend <- config$backend %||% if (
   requireNamespace("cmdstanr", quietly = TRUE) &&
     !is.null(tryCatch(cmdstanr::cmdstan_version(), error = function(e) NULL))
 ) {
