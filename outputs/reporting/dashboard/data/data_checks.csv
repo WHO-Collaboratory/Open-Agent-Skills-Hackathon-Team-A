@@ -1,0 +1,28 @@
+"check","n"
+"Rows in source",52559
+"Duplicate rows removed (rule: exact)",0
+"Records kept",52559
+"Classification: Confirmed",8790
+"Classification: Suspected",1955
+"Classification: Not a case",41814
+"Classification missing or unrecognised",0
+"Cases (shown on the dashboard)",10745
+"Date of onset missing among cases",573
+"Date values that could not be parsed (date_onset)",0
+"Date values that could not be parsed (date_reporting)",0
+"Date values that could not be parsed (date_test)",0
+"Date values that could not be parsed (date_admission)",0
+"Date values that could not be parsed (date_outcome)",0
+"Date values that could not be parsed (date_vaccination)",0
+"Any date after the extract date",0
+"Onset after report date",0
+"Age missing among cases",565
+"Age outside 0-120",0
+"Sex missing or unrecognised among cases",603
+"Values not in the recode maps (sex)",0
+"Values not in the recode maps (classification)",0
+"Values not in the recode maps (outcome)",0
+"Ward missing",0
+"Ward not in boundaries",0
+"Health zone not in boundaries",0
+"Deaths among cases",121
