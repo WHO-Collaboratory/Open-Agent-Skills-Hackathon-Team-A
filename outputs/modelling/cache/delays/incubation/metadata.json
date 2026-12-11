@@ -1,0 +1,79 @@
+{
+  "delay_name": "incubation",
+  "input_path": "/Users/hugzsoubrier/GitHub/Open-Agent-Skills-Hackathon-Team-A/data-scenario-B/processed/outbreak_data_2026-04-29_clean_anon.xlsx",
+  "input_sha256": "fa94dcbc415100f0bf8029bd467d499280fd6d9c97ce4528541ec7463715e8d2",
+  "output_dir_override": "outputs/modelling/cache/delays/incubation/ used instead of skill default outputs/delays/incubation/ (shared cache for downstream EpiNow2 skills)",
+  "columns": {
+    "primary": "exposure window: date_first_contact (pdate_lwr) to date_last_contact + 1 (pdate_upr)",
+    "secondary": "date_onset"
+  },
+  "obs_date": "2026-04-29",
+  "case_filter": ["Confirmed case", "Suspected case"],
+  "counts": {
+    "cases_after_filter": 10745,
+    "valid_pairs": 811,
+    "missing": 9934,
+    "negative_dropped": 0,
+    "extreme_dropped": 0,
+    "bad_window_dropped": 0,
+    "onset_within_exposure_window_kept": 344
+  },
+  "empirical": {
+    "mean": 2.858816,
+    "sd": 2.182419,
+    "median": 6,
+    "q95": 10,
+    "note": "empirical mean from window midpoint; sd/median/q95 of delay from first contact (upper bound)"
+  },
+  "time_variation_by_fortnight": [
+    {
+      "period": "2026-03-16",
+      "n": 15,
+      "mean_delay": 5.866667
+    },
+    {
+      "period": "2026-03-30",
+      "n": 165,
+      "mean_delay": 5.739394
+    },
+    {
+      "period": "2026-04-13",
+      "n": 622,
+      "mean_delay": 5.829582
+    },
+    {
+      "period": "2026-04-27",
+      "n": 9,
+      "mean_delay": 5.444444
+    }
+  ],
+  "options": {
+    "dist": "lognormal",
+    "primary": "uniform",
+    "censoring": "daily (double interval)",
+    "right_truncation": true,
+    "backend": "cmdstanr",
+    "cores": 4,
+    "chains": 4,
+    "non_default": []
+  },
+  "seed": 20260429,
+  "reused_cached_fit": false,
+  "packages": {
+    "EpiNow2": "1.9.0.9000",
+    "cmdstanr": "0.9.0",
+    "cmdstan": "2.40.0",
+    "R": "R version 4.6.2 (2026-10-29)"
+  },
+  "diagnostics": {
+    "max_rhat": 1.00455,
+    "min_ess_bulk": 799.246481,
+    "min_ess_tail": 857.714538,
+    "divergences": 0,
+    "max_treedepth_hits": 0,
+    "post_warmup_draws": 2000
+  },
+  "runtime_seconds": 15.99999,
+  "converged": true,
+  "citations": ["Abbott S et al. EpiNow2: Estimate real-time case counts and time-varying epidemiological parameters.", "Brand SPC, Park SW, Charniga K et al. primarycensored: Primary event censored distributions.", "Park SW et al. (2024) doi:10.1101/2024.01.12.24301247", "Charniga K et al. (2024) PLoS Comput Biol 20(10): e1012520"]
+}
