@@ -168,3 +168,13 @@ overwrite each other or your skill.
 When your skill is ready, open a pull request against `main` that includes
 only your skill folders under `.agents/skills/` (not `runs/` or other local
 test artefacts). Your CSO will review it and merge after inspection.
+
+### Slide Set 
+
+2 slides per domain group 
+2 slides for CSO 
+
+```bash
+https://docs.google.com/presentation/d/1akav9Usgn9c2rIbtZZlsR0B5jyF8d7PKPUCQne5P-wk/edit?usp=sharing
+```
+
