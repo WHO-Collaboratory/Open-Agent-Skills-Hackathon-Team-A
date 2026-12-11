@@ -24,8 +24,8 @@ description: Estimate outbreak transmission dynamics (Rt, growth rate, doubling/
 ## Instructions
 
 1. **Obtain a calibrated fit.**
-   - Check `outputs/epinow2/*/` (or a specified fit directory) for a fit whose `metadata.json` covers the request; reuse if valid.
-   - Otherwise call **`calibrate-epinow2`**, forwarding any `intervention_dates` and preferences (which produces an overall `main` fit and, when a geography column has qualifying regions, a `regional` fit too). Extract outputs for each produced fit into its own `outputs/transmission/<fit_id>/` directory, looping over `fitted_regions` in its `metadata.json` for a regional fit. Stop if no usable fit is produced.
+   - Check `outputs/epinow2/*/` (or a specified fit directory) for a fit whose `metadata.json` covers the request; reuse if valid. When both an overall and a regional fit are cached and the user did not name one, use both.
+   - Otherwise call **`calibrate-epinow2`**, forwarding any `intervention_dates` and preferences (which produces an overall `main` fit and, when a geography column has qualifying regions, a `regional` fit too). Extract outputs for each fit, reused or new, into its own `outputs/transmission/<fit_id>/` directory, looping over `fitted_regions` in its `metadata.json` for a regional fit. Stop if no usable fit is produced.
 
 2. **Inspect the package's extraction API.** Check `packageVersion("EpiNow2")` and its exact summary/sample/prediction methods so extraction uses zero deprecated calls.
 
