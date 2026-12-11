@@ -40,6 +40,14 @@ Saved to `outputs/forecast/`:
 - **`extract_forecast.R`**: Reproducible script generating the forecast tables from the calibrated fit.
 
 ## Success criteria
+Score each 0 (missing), 1 (partly met) or 2 (fully met), for a total out of 8.
+
+1. **Totals**: gives weekly and overall totals with intervals calculated from full simulations, not by adding daily limits.
+2. **Horizon**: states the start date, justifies the length and flags less reliable weeks.
+3. **Assumptions**: states what is assumed about future transmission and what could change it.
+4. **Starting point**: doesn't mistake incomplete recent counts for a real decline.
+
+### Skill checks (not compared with baseline)
 - All four output files exist and are non-empty.
 - Weekly and cumulative totals are aggregated from posterior draws (not summed daily quantiles) with finite, ordered CrIs.
 - `metadata.json` links to `calibration_dir` and records origin, horizon, and assumptions.

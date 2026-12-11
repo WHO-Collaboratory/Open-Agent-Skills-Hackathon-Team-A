@@ -40,7 +40,7 @@ description: Calibrate, validate, and cache an EpiNow2 Bayesian transmission mod
    - **Delays (`delay_opts`)**: Cover only **infection to chosen event date** (never double-count a delay in `trunc_opts()`). Reuse or call **`estimate-delays`** when estimating from data (incubation only for `date_onset`; incubation + onset-to-event for later dates). Always record `rt_reference` in `metadata.json`: `"infection"` when the delays include the incubation period, `"onset"` when they do not. If incubation is unavailable, proceed without it and state that Rt is indexed by onset date, not infection date.
    - **Fitting window**: Default to the most recent **8–12 generation times** if longer (use full series if shorter, flagging <~3 generation times; extend earlier for full-outbreak trajectories or earlier interventions; log the choice).
    - **Scope**: Overall (`epinow()`) by default; use `regional_epinow()` or `add_breakpoints()` + `rt_opts(use_breakpoints = TRUE)` only when requested.
-   - **Delays in one call**: work out every delay this fit needs (generation time, incubation, truncation delay) before calling `estimate-delays`, and request them together.
+   - **Delays in one call**: work out every delay this fit needs (generation time, incubation, truncation delay) before calling `estimate-delays`, and request them together. For any delay estimated from the data, use only delay files from `estimate-delays`. Never substitute `delay-distributions` results.
 
 4. **Reuse a cached fit that covers the request.** Read every `outputs/epinow2/*/metadata.json`. Reuse a fit **only if** SHA-256 hash, case filter, date column, stratification, breakpoints, distributions, future Rt setting (`rt_opts(future = ...)`), population adjustment (`pop`), and other options match, `converged == true`, its fitting window has the **same end date** and an equal or earlier start date, and its forecast horizon is at least as long as requested. If multiple fits qualify, prefer `main`, else the closest-matching window and horizon. Otherwise fit into a new directory and leave existing ones untouched: `main` for the first fit, then a descriptive id such as `breakpoint-<date>` or `horizon-42`. If neither delays nor a fit are cached, tell the user what will run before starting: up to three delay fits (generation time, incubation, truncation delay), then one `epinow()` fit.
 
@@ -60,6 +60,15 @@ Saved to `outputs/epinow2/<fit_id>/`:
 **Report alongside the files**: suitability/import check, case filter, date column, window/counts, distribution sources, cache reuse, and diagnostics. End the report with an **Assumptions and limitations** section in plain language: first the defaults taken (`assumptions`), then every item under Limits below that applies to this run, noting where the data gave reason to doubt it (for example a reporting delay that shifted over time). Write the same list to `limitations` in `metadata.json`.
 
 ## Success criteria
+Score each 0 (missing), 1 (partly met) or 2 (fully met), for a total out of 10.
+
+1. **Cases**: excludes ruled-out records, explains how suspected cases are handled, and counts records used and dropped.
+2. **Dates and delays**: justifies the date used, adjusts for reporting delays and counts no delay twice.
+3. **Generation time**: uses a plausible, sourced distribution that includes uncertainty.
+4. **Model checks**: reports convergence or equivalent fit checks, and doesn't present results from a failed model.
+5. **Reproducibility**: re-running from the original data gives the same estimates, within simulation error.
+
+### Skill checks (not compared with baseline)
 - `epinow_fit.rds`, `metadata.json`, and `run_epinow.R` exist and are non-empty.
 - `metadata.json` logs SHA-256 hash, suitability/import check, non-placeholder generation time with source, and passing diagnostics (`converged: true`, isolated divergences warned) — or flags failure and stops.
 - Re-running on unchanged inputs reuses the existing fit without re-running Stan, and a request with different settings adds a new `<fit_id>/` without changing any existing one.

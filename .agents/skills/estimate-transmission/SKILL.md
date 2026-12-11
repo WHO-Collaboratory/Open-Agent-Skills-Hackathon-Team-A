@@ -44,6 +44,15 @@ Saved to `outputs/transmission/<fit_id>/`. The `lower_*` / `upper_*` columns bel
 - **`extract_transmission.R`**: Reproducible script generating the CSVs from the calibrated fit.
 
 ## Success criteria
+Score each 0 (missing), 1 (partly met) or 2 (fully met), for a total out of 10.
+
+1. **Clear answer**: says whether transmission is growing, shrinking or uncertain, with the date and the probability that Rt is above 1.
+2. **Estimates**: gives Rt and growth rate with uncertainty intervals, both over time and for the latest date.
+3. **Consistency**: Rt and growth rate point the same way, or the difference is explained. If growth could be zero, doubling time is marked as undefined.
+4. **Recent data**: separates well-supported estimates from those based on incomplete data.
+5. **Caveats**: explains how the generation time and changes in case detection could affect Rt.
+
+### Skill checks (not compared with baseline)
 - All four output files exist and are non-empty.
 - `metadata.json` links to `calibration_dir` and records `target_date` and cache reuse.
 - `summary.csv` and `timeseries.csv` have finite, ordered CrIs, with `doubling_time` CrIs set to `NA` and flagged whenever `growth_rate` spans zero.

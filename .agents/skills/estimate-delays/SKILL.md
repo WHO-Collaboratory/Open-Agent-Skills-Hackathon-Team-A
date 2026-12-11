@@ -50,6 +50,15 @@ Saved to `outputs/delays/<delay_name>/`:
 **Report alongside the files**: valid vs dropped/missing pairs, fitted natural-scale summary with CrIs, cache reuse, diagnostics, and any time-varying delay evidence. End the report with an **Assumptions and limitations** section in plain language: each item under Limits below that applies to this run, noting where the data gave reason to doubt it.
 
 ## Success criteria
+Score each 0 (missing), 1 (partly met) or 2 (fully met), for a total out of 10.
+
+1. **Records**: uses the correct start and end dates, and counts valid, missing, negative and implausible delays.
+2. **Bias**: accounts for dates recorded only to the day and for recent delays not yet observed.
+3. **Estimates**: gives the mean, median, spread and 95th percentile, with intervals for the mean and median.
+4. **Fit**: compares the fitted distribution with observed delays and reports model checks.
+5. **Stability**: checks whether the delay changed during the outbreak and explains the effect.
+
+### Skill checks (not compared with baseline)
 - All five output files exist and are non-empty.
 - `metadata.json` records SHA-256 hash, `obs_date`, sample counts, and passing diagnostics (`converged: true`) — or flags failure and stops.
 - `dist_spec.rds` loads as an **uncertain** `<dist_spec>` (not fixed scalars) with finite, plausible parameters.
