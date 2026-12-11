@@ -1,0 +1,11 @@
+parameter,data_value,literature_range,verdict,likely_reason
+onset_to_report,"median 4 d (IQR 2-6, n=7850)",not found in literature,data only,no transferable literature estimate; use data value
+onset_to_admission,"median 2 d (IQR 1-3, n=1199)","4.2-4.9 d (avian A(H7N9)/A(H5N1), Cowling 2013)",lower,active alert-based surveillance finds cases earlier than passive avian-case series
+onset_to_death,"median 9 d (IQR 7-12, n=102)","7-10 d (A(H1N1)pdm09: Yang 2010, Cox 2011)",consistent,matches A(H1N1)pdm09 fatal-case series
+onset_to_recovery,"median 7 d (IQR 4-10, n=4282)",~4.8 d shedding as mild-case proxy (Carrat 2008),higher,administrative recovery recording lags true clinical recovery; shedding is only a proxy
+onset_after_last_contact (incubation proxy),"median 1 d (IQR 0-2, n=459)",incubation 1.4 d (H1N1pdm09) to 3.1-3.3 d (avian),lower,last-contact dates truncate the exposure window (contact often ongoing at onset); true incubation likely 1.5-3 d
+CFR_confirmed,naive 1.33% (117/8790); resolved 2.38%,sCFR 0.015-0.048% (H1N1pdm09); 47.9% crude (H5N1); 1.4% (US H5N1 2024-25),"higher than H1N1pdm09, far lower than hospitalised H5N1",confirmed-case denominator misses mild/untested infections (testing is capacity-limited); resolved CFR also inflated by right-censoring of recent recoveries
+hospitalisation_ratio_confirmed,14.5% (1271/8790),0.54-1.44% of symptomatic (H1N1pdm09),higher,"denominator is confirmed (tested) cases, and testing prioritises severe/admitted patients; not comparable with symptomatic-case ratios"
+age_pattern,"confirmed: median age 13, 67% under 25","H1N1pdm09 skewed young (median ~20s, strongly <25)",consistent (even younger),pandemic subtype with no prior population immunity hits children hardest
+sex_pattern,F 52% / M 48%,no strong sex pattern expected,consistent,no sex skew
+serosurvey_positivity_contacts,"raw 26.8%, test-adjusted 29.8% (n=542)","household secondary infection risk ~13% (Vink/Lau meta-analyses, H1N1pdm09 range 3-38%)",higher,contacts of cases (not household-representative); suggests substantial subclinical infection and under-ascertainment

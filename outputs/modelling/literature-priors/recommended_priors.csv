@@ -1,0 +1,14 @@
+parameter,recommended,basis,confidence,note
+incubation_period,"gamma, mean 2.0 d, sd 1.0 d",both,medium,between H1N1pdm09 1.4 d and avian 3.1 d; data proxy truncated
+generation_time/serial_interval,"gamma, mean 2.8 d, sd 1.5 d (Vink 2014)",literature,medium,infector-infectee pairs not identifiable in data
+R0/early Rt,estimate from data; prior LogNormal centred 1.5 (0.5),both,high,Biggerstaff 2014 median 1.46; estimate Rt from line list
+onset_to_report,"estimate from data (median 4 d, IQR 2-6)",data,high,nothing transferable in literature
+onset_to_admission,estimate from data (median 2 d),data,high,data measures it directly
+onset_to_death,estimate from data (median 9 d); lit 7-10 d as check,both,high,
+onset_to_recovery,estimate from data (median 7 d),data,medium,administrative recording caveat
+CFR,estimate from data with delay adjustment; expect >>H1N1pdm09 sCFR,data,high,confirmed-case CFR ~1-3%; interpret with ascertainment
+IFR,CFR x ascertainment from serosurvey,data,medium,serosurvey-based ascertainment; assay-adjusted
+hospitalisation_ratio,estimate from data among confirmed,data,medium,not comparable to symptomatic ratios
+proportion_asymptomatic,0.16 (0.13-0.19) virologic; up to 0.65-0.85 serologic,literature,low,data cannot measure directly; serosurvey hints high subclinical share
+vaccine_effectiveness_single_dose,"0.56-0.72, protection from ~14-21 d after dose",literature,medium,campaign effect estimated from data; VE for interpretation
+overdispersion_k,"0.94 (0.59-1.72), near-homogeneous",literature,low,single source (1918 households); flu less overdispersed than SARS
