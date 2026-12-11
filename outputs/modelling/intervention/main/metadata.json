@@ -1,0 +1,36 @@
+{
+  "calibration_dir": "outputs/modelling/cache/epinow2/main",
+  "fit_id": "main",
+  "reused_cached_fit": true,
+  "rt_reference": "infection",
+  "intervention_dates": [
+    {
+      "date": "2026-12-02",
+      "label": "Contact tracing started",
+      "modelled_as_breakpoint": false
+    }
+  ],
+  "windows": {
+    "pre": ["2026-11-08", "2026-12-01"],
+    "buffer_days": 11.8,
+    "post": ["2026-12-14", "2027-01-08"],
+    "sensitivity_post": ["2026-12-02", "2026-12-05"]
+  },
+  "window_defaults": "pre = 2 mean generation times before the date; buffer = 1 generation time; post = to the last non-forecast day",
+  "last_well_informed_infection_date": "2026-12-05",
+  "stop_condition_fired": true,
+  "stop_condition_detail": "intervention-impact stops and warns when the intervention is too recent to observe post-intervention infections through reporting delays. The last well-informed infection date is 2026-12-05, three days after tracing began, so the post-intervention window contains no well-informed days. Results are reported with every post row flagged as partial data; they are not a verdict on the intervention.",
+  "breakpoint_model": false,
+  "counterfactual": false,
+  "surveillance_shift_notes": {
+    "alerts_raised_per_day": "33.0 pre vs 53.1 post (+61%)",
+    "linelist_records_per_day": "5.9 pre vs 18.6 post (3.2x)",
+    "share_of_alerts_validated": "25.5% pre vs 52.5% post",
+    "testing_coverage": "99.8% pre vs 83.8% post",
+    "test_positivity": "23.4% pre vs 71.2% post (3x)",
+    "onset_to_notification_median": "7 days pre vs 4 days post",
+    "interpretation": "Case ascertainment rose sharply when tracing began. More infections are being detected per infection occurring, which inflates the apparent Rt after 2026-12-02 and would mask a real reduction in transmission."
+  },
+  "assumptions": ["Case filter: confirmed + suspected (suspected = untested alerts, not ruled out). Confirmed-only was not used because a negative test is what defines not-a-case here, so suspected cases are genuinely undiagnosed cases, not pending reports.", "Event date: onset (closest to infection; 10% of cases lack it and are excluded by the C5 series).", "Generation time: the data-fitted serial interval stands in for the generation time.", "Right truncation: onset-to-notification delay, so recent onsets are inflated back up.", "Susceptible depletion on, population 350,000.", "Forecast: 14 days, future Rt held at the latest estimate."],
+  "limitations": ["One well-mixed closed population; no importations modelled.", "Delays and generation time constant over time and across cases.", "A serial interval used as the generation time is more variable than the true generation time, which pulls Rt toward 1 for a given growth rate.", "Constant ascertainment assumed: the testing-coverage gap in Surte would appear as a change in Rt.", "Rt changes smoothly; no breakpoint was modelled in this fit.", "The most recent estimates rest on partial data and the truncation adjustment.", "Doubling/halving time is unstable when the growth rate is near zero."]
+}
