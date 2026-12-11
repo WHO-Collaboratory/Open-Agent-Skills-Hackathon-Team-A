@@ -1,78 +1,92 @@
 ---
 name: calibrate-epinow2
 description: Calibrate, validate, and cache an EpiNow2 Bayesian transmission model
-  from a cleaned outbreak line list, or reuse an existing calibrated fit when data
-  and settings match. Shared calibration step for downstream epidemiology skills.
-  Use when asked to fit, calibrate or refit an EpiNow2 model, or when
-  estimate-transmission, forecast-cases or estimate-intervention-impact needs a
-  fit and none in the cache matches.
+  from a cleaned outbreak line list or aggregated case counts, or reuse an existing
+  calibrated fit when data and settings match. Shared calibration step for
+  downstream epidemiology skills. Use when asked to fit, calibrate or refit an
+  EpiNow2 model, or when estimate-transmission, forecast-cases or
+  estimate-intervention-impact needs a fit and none in the cache matches.
 ---
 
 # Calibrate an EpiNow2 model
 
+The `EpiNow2` documentation is the reference for how to call the package. This skill covers what the documentation leaves to the analyst: which choices to make, what to save so that other skills can reuse the fit, and what to report.
+
 ## Inputs
-- **Required**:
-  - Cleaned line list (`.csv`, `.xlsx`, `.rds`, or `.parquet`) with at least one valid case event date column (e.g. `date_onset`, `date_reporting`).
-- **Optional**:
-  - Case filter, pathogen name or user-supplied distributions (`gt_opts`, `delay_opts`, `trunc_opts`), companion sheets (contacts/exposures).
-  - Geography column for `regional_epinow()`, intervention date(s) for breakpoints, fitting window (default: most recent **8–12 generation times** if longer), fit id (default: `main` for the first fit, else a descriptive id; fits are saved to `outputs/epinow2/<fit_id>/`), and explicit `EpiNow2` option overrides.
+- **Required**: a cleaned line list with at least one case event date column, **or** aggregated case counts (`date` + count, optionally `region`; daily or less frequent).
+- **Optional**: case filter, companion sheets (contacts/exposures), pathogen name, user-supplied distributions, geography column, intervention date(s) for breakpoints, fitting window, fit id, and `EpiNow2` option overrides. For aggregated counts: which event the dates represent and the reporting cadence.
 
 ## Tools and resources
-- **Upstream skills**:
-  - `estimate-delays` (`.agents/skills/estimate-delays/SKILL.md`) — estimates uncertain `<dist_spec>` delays via `EpiNow2::estimate_dist()`, including the right-truncation delay for `trunc_opts()`.
-- **R packages**:
-  - `EpiNow2` (**CRAN binary** — install with `type = "binary"` on macOS/Windows if missing; do not silently update an already-working install or install GitHub `main` unless requested). Use `cmdstanr` if working CmdStan is already configured (`!is.null(tryCatch(cmdstanr::cmdstan_version(), error = function(e) NULL))`), else fall back to pre-compiled `rstan` (no C++ toolchain; never install CmdStan silently).
-  - I/O & provenance: `data.table` or `dplyr`, `readxl` / `readr`, `jsonlite`, `digest`.
-  - Optional known-pathogen lookup: `epiparameter`, falling back to the `literature-priors` skill (`.agents/skills/literature-priors/SKILL.md`), which searches and cites the literature and writes `recommended_priors.csv`.
-- **Bundled script**: `scripts/run_epinow_template.R` — calibration skeleton (daily aggregation, `epinow()` call, diagnostics with the single retry, `metadata.json`), written against `EpiNow2` 1.9.0.
-- **Docs to inspect first**: Installed `EpiNow2` version, exports, and `?` help pages (`epinow`, `regional_epinow`, `*_opts()`, `add_breakpoints`, `fill_missing`), plus online workflow/model articles at `https://epiforecasts.io/EpiNow2/` (which cover assumptions and suitability and may not be bundled locally).
+- **`EpiNow2`**, as installed. Read `packageVersion("EpiNow2")`, the help pages of the functions you call, and the workflow articles at `https://epiforecasts.io/EpiNow2/` before writing code, once per session. Do not update a working install or install CmdStan without asking; use `cmdstanr` when CmdStan is already configured, else `rstan`.
+- **`estimate-delays`** (`.agents/skills/estimate-delays/SKILL.md`) is the supported route for a delay estimated from the data. A delay obtained another way is acceptable only if it meets that skill's success criteria and its checks on `metadata.json` and `dist_spec.rds`, and is saved in the same layout so the evidence can be read. `delay-distributions` results carry point estimates and do not qualify as they are.
+- **`literature-priors`** (`.agents/skills/literature-priors/SKILL.md`) and `epiparameter` for delays that cannot be estimated from the data.
+- **`scripts/run_epinow_example.R`**: a short runnable example of the diagnostics and `metadata.json`, written against `EpiNow2` 1.9.0. Adapt it; it is not a complete pipeline.
 
 ## Instructions
 
-1. **Ingest EpiNow2 docs first.** Check `packageVersion("EpiNow2")`, current function signatures, defaults, and online `estimate_infections_workflow` / model docs. If `estimate_dist()` is missing in an older install and delays need estimating from data, **stop and ask** before updating to the latest CRAN binary; otherwise match the installed version's exact API without upgrading. Do this once per session: skip it when another skill has already checked the same installed version.
+1. **Check suitability.** Read the input, compute its SHA-256 hash, and check it against the assumptions in the `EpiNow2` documentation, above all that cases reflect sustained local transmission in a closed population and are not dominated by imports. For aggregated counts, confirm what event the date column represents and the cadence, and log that import status and per-case missingness could not be checked. **Stop and ask** if suitability looks violated or the event date is ambiguous.
 
-2. **Inspect data and check suitability.** Read the line list (and any companion sheets), compute its SHA-256 hash, and check suitability against `EpiNow2`'s documented assumptions — especially that cases reflect **sustained local transmission in a closed population** rather than import dominance, with usable dates and sufficient counts. **Stop and ask** if suitability appears violated.
+2. **Resolve the inputs.** Keep package defaults for model, prior and Stan options unless overridden. Where the user has not specified a choice below, take the stated default, record it under `assumptions` in `metadata.json`, and do not stop to ask:
+   - **Cases**: exclude ruled-out records. Default to confirmed cases only when the data have a test or confirmation date (suspected records then count as not yet reported, handled by truncation on that date); otherwise all records not ruled out.
+   - **Event date**: the sufficiently complete date closest to infection (onset before report). If more than about 20% of included records lack it, use the next date and log the switch. Drop and count records missing the chosen date.
+   - **Truncation**: when the chosen date precedes the date a record becomes countable, pass raw counts with `trunc_opts()` on that delay, from `estimate-delays`. Never fit to nowcasted point estimates. For aggregated counts indexed by onset with no truncation distribution available, **stop and ask**.
+   - **Generation time**: never `Fixed(1)`. In order: a user-supplied distribution; a serial interval from `estimate-delays` when linked infector–infectee pairs exist (record it as a stand-in for the generation time); `epiparameter`; the `recommended_priors.csv` row from `literature-priors`. Keep the stated uncertainty, log the source with its citation, and flag a literature value for human review. **Stop** if none yields a generation time.
+   - **Delays** (`delay_opts()`): infection to the chosen event date only, never a delay already in `trunc_opts()`. Record `rt_reference`: `"infection"` when the incubation period is included, `"onset"` when it is not.
+   - **Fitting window**: the most recent 8–12 generation times if the series is longer; the full series if shorter, flagging fewer than about 3.
+   - **Scope**: always an overall fit (`fit_id = "main"`). Add a regional fit (`fit_id = "regional"`) when a geography column is present and at least two regions plausibly have sustained local transmission, unless trajectories are uniform, one region has nearly all cases, or the areas are tightly coupled. Exclude only regions that clearly lack sustained transmission (active span under about 3 generation times, long zero-case gaps, isolated cases), with no case-count cutoff, and list each with its counts and reason. Never pool sparse regions into an "Other" group. Confirm with the user before fitting many regions.
+   - **Breakpoints**: only when requested.
 
-3. **Resolve epidemiological inputs (default and log).** Use `EpiNow2` defaults for all model, prior, GP, observation, forecast, and Stan options unless overridden or diagnostics require revisiting them. Where the user has not specified a choice below, take the stated default, record it under `assumptions` in `metadata.json`, and list it first in the report; do not stop to ask:
-   - **Case inclusion**: Exclude ruled-out records. If unspecified, default to confirmed cases only when the data has a test/confirmation date (suspected records then count as not yet reported, handled by right-truncation on that date); otherwise use all records not ruled out.
-   - **Event date & right-truncation**: Prefer the valid, sufficiently complete date **closest to infection** (e.g. `date_onset` over `date_reporting`); if more than ~20% of included records lack it, fall back to the next date and log the switch; drop and count records missing the chosen date. When recent counts are right-truncated (the chosen date precedes the date a record becomes countable: report date, or test date for confirmed-only), reuse or call **`estimate-delays`** for that delay (e.g. `onset_to_report`, `onset_to_test`) and pass raw observed counts + `trunc_opts(dist = readRDS("outputs/delays/<delay_name>/dist_spec.rds"))`. Never fit to nowcasted point estimates, which drops nowcasting uncertainty. If that delay looks strongly time-varying, proceed and flag it in `assumptions`.
-   - **Generation time (`gt_opts`)**: **Never silently use `Fixed(1)`.** Use a user-supplied distribution; else, if linked infector–infectee pairs exist, call `estimate-delays` for `serial_interval` and use it as the generation time, recording `generation_time_source: "serial interval"` in `metadata.json` and stating the caveat in the report; else, for a known pathogen, check `epiparameter`; if it has no entry, take the generation time (or serial interval) row of `recommended_priors.csv` from `literature-priors` (default `outputs/literature-priors/`), running that skill first if the file does not exist, and convert it to a `<dist_spec>` that keeps the stated uncertainty. Log the source with its exact citation/DOI/URL (for a `literature-priors` value, from the matching row of its `priors.csv`) and flag a literature-sourced value for human review. **Stop** only if none of these yields a generation time.
-   - **Delays (`delay_opts`)**: Cover only **infection to chosen event date** (never double-count a delay in `trunc_opts()`). Reuse or call **`estimate-delays`** when estimating from data (incubation only for `date_onset`; incubation + onset-to-event for later dates). Always record `rt_reference` in `metadata.json`: `"infection"` when the delays include the incubation period, `"onset"` when they do not. If incubation is unavailable, proceed without it and state that Rt is indexed by onset date, not infection date.
-   - **Fitting window**: Default to the most recent **8–12 generation times** if longer (use full series if shorter, flagging <~3 generation times; extend earlier for full-outbreak trajectories or earlier interventions; log the choice).
-   - **Scope**: Overall (`epinow()`) by default; use `regional_epinow()` or `add_breakpoints()` + `rt_opts(use_breakpoints = TRUE)` only when requested.
-   - **Delays in one call**: work out every delay this fit needs (generation time, incubation, truncation delay) before calling `estimate-delays`, and request them together. For any delay estimated from the data, use only delay files from `estimate-delays`. Never substitute `delay-distributions` results.
+3. **Reuse a cached fit that covers the request.** Read every `outputs/epinow2/*/metadata.json`. Reuse a fit only if the input hash, case filter, date column, regions requested (equal to `included_regions`), breakpoints, distributions, future Rt setting and `pop` match, `converged` is true, the fitting window has the same end date and an equal or earlier start, and the horizon is at least as long as requested. A reused regional fit holds only its `fitted_regions`: report a requested region listed in `failed_regions` or `excluded_regions` as unavailable, with its reason, and do not refit it with the same settings. Otherwise fit into a new `outputs/epinow2/<fit_id>/` and leave existing ones untouched.
 
-4. **Reuse a cached fit that covers the request.** Read every `outputs/epinow2/*/metadata.json`. Reuse a fit **only if** SHA-256 hash, case filter, date column, stratification, breakpoints, distributions, future Rt setting (`rt_opts(future = ...)`), population adjustment (`pop`), and other options match, `converged == true`, its fitting window has the **same end date** and an equal or earlier start date, and its forecast horizon is at least as long as requested. If multiple fits qualify, prefer `main`, else the closest-matching window and horizon. Otherwise fit into a new directory and leave existing ones untouched: `main` for the first fit, then a descriptive id such as `breakpoint-<date>` or `horizon-42`. If neither delays nor a fit are cached, tell the user what will run before starting: up to three delay fits (generation time, incubation, truncation delay), then one `epinow()` fit.
+4. **Fit.** Write `run_epinow.R` with an explicit integer seed and up to 4 cores.
+   - Daily counts: fill missing dates with zeros up to the last day the data cover (the extract date), even when the last case is earlier.
+   - Weekly or other accumulated counts: keep the cadence with `fill_missing(..., missing_dates = "accumulate")`, and give every reporting period a row, with a zero for a period without cases. A skipped period makes the next count the total for the whole gap.
+   - Save `epinow_fit.rds` as soon as sampling ends, before any summary or plot.
 
-5. **Calibrate.** Aggregate to daily `date` + `confirm` (plus `region` if stratified) with explicit zeros (`fill_missing(..., missing_dates = "zero")`), running to the last day the data cover (the extract date) even when the last case is earlier. Copy `scripts/run_epinow_template.R` to `run_epinow.R`, fill in its configuration block and `read_cases()`, adapt any call the installed version has changed, and run it with an explicit integer `seed`, up to 4 cores, `cmdstanr` if configured else `rstan`, and package defaults for unspecified arguments. Save `epinow_fit.rds`.
+5. **Check the fit.** For the overall fit and for each region, extract max R-hat, minimum bulk and tail ESS, divergences and treedepth hits:
+   - *Pass with a warning*: divergences in at most 1% of post-warmup draws, with max R-hat ≤ 1.05 and ESS ≥ 400 in total and ≥ 100 per chain.
+   - *Otherwise retry once*: a higher `adapt_delta` for divergences, more samples for R-hat or ESS, chosen for each region by its own failure. Record the retry.
+   - *Still failing*: stop on an overall fit and never pass it downstream. For a regional fit, remove the region from the saved fit and list it in `failed_regions`; stop only if no region converged.
+   - *How far the data informed Rt*: record the 90% CrI of Rt on the first day against that of the `rt_opts()` prior (which describes initial Rt only), and the 90% CrI of Rt on the latest `estimate` day. Report both for every region. Apply no cutoff: where an interval is close to the prior's width, or too wide to place Rt against 1, say so and describe the fit as data-sparse.
 
-6. **Validate diagnostics and write metadata.** Extract `max_rhat`, `min_ess_bulk`, `min_ess_tail`, `divergences`, `max_treedepth_hits`, and runtime from `fit$fit` (per region if stratified):
-   - *Warn and proceed*: isolated divergences (≤ 1% of post-warmup draws) with max R-hat ≤ 1.05 and adequate ESS.
-   - *Fail and stop*: max R-hat > 1.05, low ESS (<400 total or <100/chain), or divergences > 1%. Retry once with a higher `adapt_delta` for divergences, or more iterations if only ESS/R-hat failed (logged as a non-default option); if it still fails, report exact values and stop. Never pass an unconverged fit downstream.
-   - Write `metadata.json`.
+6. **Write `metadata.json` and report.**
+
+## Known traps (EpiNow2 1.9.0)
+The documentation does not warn about these. Check whether each still applies to the installed version.
+- `fit$estimates` is defunct. Use `summary(fit, type = "parameters")` and `get_samples(fit)`.
+- `regional_summary()` and the summary step of `regional_epinow()` fail when the data carry the `accumulate` column from `fill_missing()` ([EpiNow2#1715](https://github.com/epiforecasts/EpiNow2/issues/1715)). Call `regional_epinow(output = c("regions", "samples"))`, save the fit, then call `regional_summary()` on data with only `region`, `date` and `confirm`.
+- `fill_missing(by = "region")` pads every region back to the earliest date of any region. With accumulated counts, a region that starts later then has its first count spread over all the time before it: fill each region separately.
+- `regional_epinow()` leaves out regions with fewer than `non_zero_points` days with cases without an error. Compare the regions returned with those passed in, and add the missing ones to `excluded_regions`.
+- ESS is missing for a parameter whose draws barely vary. Take minima with `na.rm = TRUE`, or the fit counts as failed.
 
 ## Outputs
 Saved to `outputs/epinow2/<fit_id>/`:
-- **`epinow_fit.rds`**: Serialised `epinow` / `regional_epinow` object.
-- **`metadata.json`**: `fit_id`, forecast horizon, input path + SHA-256 hash, case filter, date column, full & fitting date ranges (with window rationale), counts, import/suitability check, package/backend versions, `backend` (`"rstan"` or `"cmdstanr"`), `seed`, `stratified`, `rt_reference` (`"infection"` or `"onset"`), `future_rt_setting`, `pop` (0 when susceptible depletion is off), distribution specs & sources (`outputs/delays/`, user, or citation), non-default options, `assumptions`, `limitations`, MCMC diagnostics, `converged`.
-- **`run_epinow.R`**: Reproducible script, built from `scripts/run_epinow_template.R`.
+- **`epinow_fit.rds`**: the `epinow` or `regional_epinow` object (regional: converged regions only).
+- **`metadata.json`**, read by downstream skills:
+  - *Input*: `fit_id`, `input_path`, `input_sha256`, `input_type` (`"line_list"` or `"aggregated_counts"`), `case_filter`, `date_column`, `suitability_check`, `n_cases_fitted`, `n_dropped_missing_date`.
+  - *Window*: `full_date_range`, `fitting_date_range`, `data_end`, `window_rationale`, `missing_dates` (`"zero"` or `"accumulate"`).
+  - *Regions*: `stratified`, `included_regions` (passed to the model), `fitted_regions` (converged and in the saved fit), `failed_regions`, `excluded_regions` (each with counts and reason).
+  - *Model*: `generation_time`, `generation_time_source`, `delays`, `truncation`, `rt_reference`, `breakpoint_dates`, `forecast_horizon`, `future_rt_setting`, `pop` (0 when off), `non_default_options`.
+  - *Run*: `seed`, `backend`, `versions`, `runtime_mins`, `diagnostics` (per region, with any retry and the two Rt intervals of step 5), `converged`.
+  - *Report*: `assumptions`, `limitations`.
+- **`run_epinow.R`**: the script that produced the fit.
 
-**Report alongside the files**: suitability/import check, case filter, date column, window/counts, distribution sources, cache reuse, and diagnostics. End the report with an **Assumptions and limitations** section in plain language: first the defaults taken (`assumptions`), then every item under Limits below that applies to this run, noting where the data gave reason to doubt it (for example a reporting delay that shifted over time). Write the same list to `limitations` in `metadata.json`.
+**Report alongside the files**: suitability check, case filter or series definition, date column, window and counts, the regional table when stratified (included, excluded with reasons, failed, and the two Rt intervals for each fitted region), distribution sources, cache reuse and diagnostics. End with an **Assumptions and limitations** section in plain language: first the defaults taken, then every item under Limits below that applies, noting where the data gave reason to doubt it. Write the same list to `limitations` in `metadata.json`.
 
 ## Success criteria
 Score each 0 (missing), 1 (partly met) or 2 (fully met), for a total out of 10.
 
-1. **Cases**: excludes ruled-out records, explains how suspected cases are handled, and counts records used and dropped.
+1. **Cases**: for line lists, excludes ruled-out records, explains how suspected cases are handled, and counts records used and dropped; for aggregated counts, states the series definition, cadence, and event date.
 2. **Dates and delays**: justifies the date used, adjusts for reporting delays and counts no delay twice.
 3. **Generation time**: uses a plausible, sourced distribution that includes uncertainty.
-4. **Model checks**: reports convergence or equivalent fit checks, and doesn't present results from a failed model.
+4. **Model checks**: reports convergence or equivalent fit checks (per region when stratified), flags data-sparse/prior-dominated fits, and doesn't present results from a failed model.
 5. **Reproducibility**: re-running from the original data gives the same estimates, within simulation error.
 
 ### Skill checks (not compared with baseline)
 - `epinow_fit.rds`, `metadata.json`, and `run_epinow.R` exist and are non-empty.
-- `metadata.json` logs SHA-256 hash, suitability/import check, non-placeholder generation time with source, and passing diagnostics (`converged: true`, isolated divergences warned) — or flags failure and stops.
+- `metadata.json` logs the SHA-256 hash, the suitability check, a non-placeholder generation time with its source, and passing diagnostics, or flags failure and stops.
+- Every delay estimated from the data has an `outputs/delays/<delay_name>/` directory that passes the `estimate-delays` success criteria and skill checks, whichever method produced it.
 - Re-running on unchanged inputs reuses the existing fit without re-running Stan, and a request with different settings adds a new `<fit_id>/` without changing any existing one.
-- `run_epinow.R` runs cleanly on installed CRAN `EpiNow2` without deprecated calls.
 
 ## Limitations and human review
 - **Limits** (state each one that applies in the report):
@@ -83,5 +97,6 @@ Score each 0 (missing), 1 (partly met) or 2 (fully met), for a total out of 10.
   - Rt changes smoothly (Gaussian process), so an abrupt change is smoothed out unless a breakpoint is modelled.
   - The most recent estimates rest on partial data and on the truncation adjustment.
   - Records outside the case filter, or missing the chosen date, are left out.
-- **Run time**: `rstan` avoids toolchain needs but can be slower than `cmdstanr` on large runs.
-- **Human review**: Confirm sustained local transmission, case definition, date choice, plausible generation time/delays, and MCMC diagnostics before downstream use.
+  - When fitting from aggregated counts alone, individual-level import status, case-level missingness, and data-driven delay estimation from the same file are not available.
+  - Sparse regions with few or intermittent cases yield wide, prior-dominated Rt estimates and may be excluded or dropped if they fail to converge.
+- **Human review**: confirm sustained local transmission, case definition, date choice, plausible generation time and delays, and MCMC diagnostics before downstream use.
