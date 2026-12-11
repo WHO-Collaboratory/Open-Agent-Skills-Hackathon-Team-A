@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>End-to-end workflow review — scenario B run — 2026-12-11</title>
+<style>
+ body { font-family: Helvetica, Arial, sans-serif; margin: 0; color:#1f2937; background:#fff; }
+ header { background:#0f172a; color:#fff; padding:28px 40px; }
+ header h1 { margin:0 0 6px; font-size:24px; } header p { margin:0; color:#cbd5e1; font-size:13px; }
+ main { padding: 10px 40px 60px; max-width: 1600px; }
+ h2 { margin-top:44px; border-bottom:2px solid #e2e8f0; padding-bottom:6px; font-size:20px; }
+ h3 { font-size:15px; margin-top:26px; }
+ table { border-collapse: collapse; width:100%; font-size:12.5px; margin:14px 0; }
+ th { background:#f1f5f9; text-align:left; padding:7px 9px; border:1px solid #d8dee6; position:sticky; top:0; }
+ td { padding:6px 9px; border:1px solid #e2e8f0; vertical-align:top; }
+ tr:nth-child(even) td { background:#fafbfc; }
+ .mono { font-family: ui-monospace, Menlo, monospace; font-size:11px; color:#475569; }
+ .small { font-size:10.5px; }
+ .mapwrap { border:1px solid #e2e8f0; overflow:auto; max-height:1050px; background:#fcfcfd; }
+ .legend { display:flex; flex-wrap:wrap; gap:14px; font-size:12px; margin:10px 0 6px; align-items:center; }
+ .legend span { display:inline-flex; align-items:center; gap:5px; }
+ .sw { display:inline-block; width:22px; height:13px; border-radius:3px; border:1.5px solid #555; }
+ .ln { display:inline-block; width:28px; height:0; border-top:3px solid #888; }
+ .kpi { display:flex; gap:16px; flex-wrap:wrap; margin:18px 0; }
+ .kpi div { background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:12px 18px; }
+ .kpi b { display:block; font-size:24px; color:#0f172a; }
+ .kpi small { color:#64748b; }
+ .note { background:#fffbeb; border-left:4px solid #d97706; padding:10px 14px; font-size:13px; margin:12px 0; }
+ .good { background:#f0fdf4; border-left:4px solid #16a34a; padding:10px 14px; font-size:13px; margin:12px 0; }
+ .bad  { background:#fef2f2; border-left:4px solid #dc2626; padding:10px 14px; font-size:13px; margin:12px 0; }
+ ul { line-height:1.55; } li { margin-bottom:6px; }
+ a { color:#1d4ed8; text-decoration:none; } a:hover { text-decoration:underline; }
+</style></head><body>
+<header>
+ <h1>End-to-end workflow review — scenario B run (branch <code>scenario-swap</code>)</h1>
+ <p>Review date 2026-12-11 · skill: e2e-workflow-review · scope: commits d6f7477 (Stage 1) → 9756555 (Stage 8b) · influenza A(H5N12), Kirmi City, extract 2026-04-29.
+ Path override per project-organisation: this report lives in <code>outputs/review/</code> (skill default <code>outputs/e2e-workflow-review/</code>), file names unchanged.</p>
+</header>
+<main>
+
+<h2 id="summary">1 · Summary</h2>
+<div class="kpi">
+ <div><b>25</b><small>skills executed (incl. the cleaning orchestrator; +1 skipped)</small></div>
+ <div><b>58</b><small>artefact nodes (files or grouped patterns; 253 run files)</small></div>
+ <div><b>126</b><small>flow edges (69 reads / 57 writes)</small></div>
+ <div><b>63 / 6 / 0</b><small>hand-offs verified / assumed / broken</small></div>
+ <div><b>11</b><small>pipeline depth (skills, raw export → dashboard)</small></div>
+ <div><b>15</b><small>consumers of the hub workbook</small></div>
+</div>
+<div class="good"><b>What works.</b> The run behaves like one pipeline, not 25 islands. A single hub artefact
+(<code>data-scenario-B/processed/outbreak_data_2026-04-29_clean_anon.xlsx</code>) feeds all fifteen analysis skills, and five
+independent metadata files record the <i>same</i> sha256 for it — the strongest possible evidence the hand-offs really carried
+the same data. Expensive fits are cached once and reused: three EpiNow2 delay fits feed calibration (and the nowcast
+cross-check), and one calibrated Stan fit (0.9&nbsp;min) is reused without refitting by estimate-transmission, forecast-cases and
+estimate-intervention-impact (<code>reused_cached_fit: true</code> in all three). The project-organisation path override held:
+every modelling metadata.json and both reporting READMEs record the skill-default → project-layout mapping. No broken
+hand-off was found; the four model table producers even converged on one tidy quantile schema, so a single dashboard module
+reads them all.</div>
+<div class="bad"><b>Main risks.</b> (1)&nbsp;Everything downstream of one unversioned Excel hub: a cleaning error propagates to
+all 15 consumers (mitigated by sha256 provenance, but only five consumers record it). (2)&nbsp;Eight analysis scripts live
+<i>inside</i> <code>outputs/</code>, breaching the layout rule they cite. (3)&nbsp;The dashboard shows <i>copies</i> of 13 CSVs — stale after
+any model re-run unless prepare_data.R is re-run. (4)&nbsp;Skipping imputation pushed two inconsistent ad-hoc missing-date rules
+into the severity skills. (5)&nbsp;A third of descriptive output (34+ tables) has no consumer, and a stale pre-run sitrep tree
+(<code>outputs/daily-sitrep/</code>) still reads the scenario's unused workbook.</div>
+<h3>Top five recommendations</h3>
+<ol>
+ <li><b>Move the eight run scripts out of <code>outputs/modelling/**</code> into <code>scripts/modelling/</code></b> (or amend project-organisation to bless cache-side scripts) — rule 3 is currently violated by the run's own most important scripts.</li>
+ <li><b>Make hospital-severity-burden ingest the delay-distributions JSONs</b> (add <code>--delay-json</code> to <code>hospital_burden.py</code>, the contract severity-cfr already uses) instead of refitting LOS and cross-checking by prose.</li>
+ <li><b>Extend the delay JSON schema with an unadjusted block</b> in <code>fit_delays.py</code>, so severity-cfr's no-truncation sensitivity no longer needs a companion refit.</li>
+ <li><b>Guard the dashboard's <code>data/extra/</code> copies against staleness</b> — app.R should compare the stored source mtimes in meta.rds with the live files (or read in place).</li>
+ <li><b>Delete/archive <code>outputs/daily-sitrep/</code></b> and close the dedup review loop (99 flagged ids re-warned by every severity skill).</li>
+</ol>
+
+<h2 id="metadata">2 · Workflow metadata</h2>
+<p>Library: 33 skills. Executed in this run: 25 (8 cleaning incl. orchestrator + 17 analysis/reporting); skipped by user
+choice: missing-value-imputation. Excluded as meta/tooling: <b>skill-template, ai-hackathon-testing, e2e-workflow-review,
+skill-quality-review</b> (review tooling, not pipeline members) and <b>project-organisation</b> (path governance — it shaped every
+write location but reads/writes no data). Not triggered: <b>data-exploration, ope-epi</b> (overlap with data-profiling and the
+four descriptive skills). Pipeline stages: 8 (cleaning → priors → descriptive → delay parameters → severity → calibration →
+nowcast/forecast/intervention → reporting). Longest dependency chain, 11 skills: raw export → input-validation →
+data-profiling → schema-standardization → geolocation-validation → date-cleaning → linelist-deduplication →
+data-anonymisation → estimate-delays → calibrate-epinow2 → forecast-cases → build-epi-dashboard.
+Entry point: input-validation (raw data only). Terminal skills: build-epi-dashboard, daily-sitrep.
+Hubs: the anonymised workbook (15 consumer skills), daily-sitrep (11 input artefacts), build-epi-dashboard (12 + its own 2),
+calibrate-epinow2 (sole producer of the shared fit). Scripts: 14 in <code>scripts/</code>, 8 stored beside outputs, 12 skill-bundled
+invoked in place; 253 output files from this run.</p>
+<table>
+<tr><th>Skill</th><th>Stage</th><th>SKILL.md lines</th><th>Bundled scripts</th><th>Script(s) used in this run</th><th>Inputs</th><th>Outputs</th><th>Purpose / note</th></tr>
+<tr id="s-lcp"><td><b>linelist-cleaning-pipeline</b></td><td>cleaning</td><td>321</td><td>1</td><td>pipeline_checks.py (skill-bundled)</td><td style="text-align:center">3</td><td style="text-align:center">1</td><td>Orchestrates the cleaning stages, reconciles totals, produces the pipeline report <i>Ran via `python .agents/skills/linelist-cleaning-pipeline/scripts/pipeline_checks.py --scenario data-scenario-B`</i></td></tr>
+<tr id="s-iv"><td><b>input-validation</b></td><td>cleaning</td><td>239</td><td>1</td><td>validate_inputs.py (skill-bundled)</td><td style="text-align:center">1</td><td style="text-align:center">2</td><td>Pre-flight file check; collects run parameters into run_config.yaml</td></tr>
+<tr id="s-dp"><td><b>data-profiling</b></td><td>cleaning</td><td>179</td><td>1</td><td>profile_data.py (skill-bundled)</td><td style="text-align:center">2</td><td style="text-align:center">1</td><td>Profiles every table/column before cleaning; routes issues to cleaning skills</td></tr>
+<tr id="s-ss"><td><b>schema-standardization</b></td><td>cleaning</td><td>112</td><td>1</td><td>standardize_schema.py (skill-bundled)</td><td style="text-align:center">3</td><td style="text-align:center">2</td><td>Harmonises headers, vocabularies, IDs; writes data dictionary</td></tr>
+<tr id="s-gv"><td><b>geolocation-validation</b></td><td>cleaning</td><td>103</td><td>1</td><td>validate_geolocation.py (skill-bundled)</td><td style="text-align:center">3</td><td style="text-align:center">2</td><td>Validates place names and coordinates against the boundary GeoJSONs</td></tr>
+<tr id="s-dc"><td><b>date-cleaning</b></td><td>cleaning</td><td>101</td><td>1</td><td>clean_dates.py (skill-bundled)</td><td style="text-align:center">2</td><td style="text-align:center">2</td><td>Cleans and audits date columns; fixes typos and certain swaps</td></tr>
+<tr id="s-dd"><td><b>linelist-deduplication</b></td><td>cleaning</td><td>106</td><td>1</td><td>deduplicate.py (skill-bundled)</td><td style="text-align:center">1</td><td style="text-align:center">2</td><td>Removes exact duplicates; flags conflicting IDs for review <i>Left 99 repeated ids in needs_review.csv; every downstream skill re-warns</i></td></tr>
+<tr id="s-mvi"><td><b>missing-value-imputation</b></td><td>cleaning</td><td>107</td><td>1</td><td>impute_missing.py (not run)</td><td style="text-align:center">0</td><td style="text-align:center">0</td><td>(SKIPPED by user choice) copy-based filling of missing values <i>Skipped: downstream skills each improvised their own missing-date rules</i></td></tr>
+<tr id="s-da"><td><b>data-anonymisation</b></td><td>cleaning</td><td>200</td><td>1</td><td>anonymise.py (skill-bundled)</td><td style="text-align:center">1</td><td style="text-align:center">3</td><td>Removes/pseudonymises identifiers; produces the shareable workbook</td></tr>
+<tr id="s-lp"><td><b>literature-priors</b></td><td>priors</td><td>163</td><td>0</td><td>scripts/modelling/literature-priors/compare.py</td><td style="text-align:center">1</td><td style="text-align:center">2</td><td>Literature priors for the disease; comparison with the data</td></tr>
+<tr id="s-tds"><td><b>temporal-date-series</b></td><td>descriptive</td><td>143</td><td>0</td><td>scripts/descriptive/generate_temporal_series.R</td><td style="text-align:center">1</td><td style="text-align:center">2</td><td>Zero-filled daily/weekly time-series count tables</td></tr>
+<tr id="s-sc"><td><b>spatial-counts</b></td><td>descriptive</td><td>198</td><td>0</td><td>scripts/descriptive/spatial_counts.R</td><td style="text-align:center">3</td><td style="text-align:center">3</td><td>Counts and attack rates by ward and health zone; map-ready GeoJSON</td></tr>
+<tr id="s-ag"><td><b>aggregate</b></td><td>descriptive</td><td>33</td><td>0</td><td>scripts/descriptive/aggregate.R</td><td style="text-align:center">1</td><td style="text-align:center">2</td><td>Summary tables (and figures) from every sheet of the workbook</td></tr>
+<tr id="s-ind"><td><b>indicators</b></td><td>descriptive</td><td>45</td><td>0</td><td>scripts/descriptive/indicators.R</td><td style="text-align:center">1</td><td style="text-align:center">2</td><td>Composite indicators: severity, rates, delays, timeliness, performance</td></tr>
+<tr id="s-ed"><td><b>estimate-delays</b></td><td>parameters</td><td>69</td><td>0</td><td>run_estimate_dist.R (x3, stored beside each cache dir)</td><td style="text-align:center">1</td><td style="text-align:center">3</td><td>EpiNow2 delay fits (incubation, onset-to-report, serial interval) into the shared cache <i>Run scripts live under outputs/modelling/cache/delays/&lt;name&gt;/</i></td></tr>
+<tr id="s-ddist"><td><b>delay-distributions</b></td><td>parameters</td><td>123</td><td>2</td><td>fit_delays.py (skill-bundled)</td><td style="text-align:center">1</td><td style="text-align:center">3</td><td>Severity delay fits (onset-to-death/-recovery/-admission, LOS) as JSON + audit tables</td></tr>
+<tr id="s-cal"><td><b>calibrate-epinow2</b></td><td>transmission</td><td>87</td><td>1</td><td>run_epinow.R (stored in the cache dir)</td><td style="text-align:center">4</td><td style="text-align:center">1</td><td>Calibrates and caches the shared EpiNow2 Bayesian fit</td></tr>
+<tr id="s-nc"><td><b>nowcast-cases</b></td><td>transmission</td><td>68</td><td>0</td><td>run_nowcast.R (stored beside outputs)</td><td style="text-align:center">3</td><td style="text-align:center">2</td><td>Truncation-corrected recent counts via EpiNow2::estimate_truncation <i>Deliberately fits its own truncation dist; cross-checks the cached onset-to-report fit (7.48 vs 6.03 d, flagged)</i></td></tr>
+<tr id="s-cfr"><td><b>severity-cfr</b></td><td>severity</td><td>164</td><td>3</td><td>cfr.py (skill-bundled)</td><td style="text-align:center">2</td><td style="text-align:center">5</td><td>Competing-outcomes / Nishiura / naive CFR with delay adjustment</td></tr>
+<tr id="s-hosp"><td><b>hospital-severity-burden</b></td><td>severity</td><td>123</td><td>2</td><td>hospital_burden.py (skill-bundled)</td><td style="text-align:center">2</td><td style="text-align:center">3</td><td>CHR, HFR, LOS, bed occupancy vs capacity <i>Refits LOS in-script; delay-distributions JSONs used as prose cross-check only</i></td></tr>
+<tr id="s-et"><td><b>estimate-transmission</b></td><td>transmission</td><td>63</td><td>0</td><td>extract_transmission.R (stored beside outputs)</td><td style="text-align:center">1</td><td style="text-align:center">2</td><td>Rt, growth rate, doubling time from the cached fit</td></tr>
+<tr id="s-fcs"><td><b>forecast-cases</b></td><td>transmission</td><td>58</td><td>0</td><td>extract_forecast.R (stored beside outputs)</td><td style="text-align:center">1</td><td style="text-align:center">2</td><td>14-day projection from the cached fit</td></tr>
+<tr id="s-ivi"><td><b>estimate-intervention-impact</b></td><td>transmission</td><td>66</td><td>1</td><td>assess_intervention.R (stored beside outputs)</td><td style="text-align:center">3</td><td style="text-align:center">2</td><td>Pre/post vaccination-campaign Rt comparison from paired draws</td></tr>
+<tr id="s-sero"><td><b>infection-severity-serosurvey</b></td><td>severity</td><td>177</td><td>2</td><td>sero_ifr.py (skill-bundled)</td><td style="text-align:center">3</td><td style="text-align:center">3</td><td>Ascertainment and IFR from the serosurvey, linked to the line list and CFR</td></tr>
+<tr id="s-dash"><td><b>build-epi-dashboard</b></td><td>reporting</td><td>191</td><td>5</td><td>scripts/reporting/dashboard/{prepare_data.R, app.R, R/*.R}</td><td style="text-align:center">14</td><td style="text-align:center">4</td><td>Interactive epishiny dashboard with extra model tabs <i>prepare_data.R copies 13 CSVs into data/extra/ rather than reading in place</i></td></tr>
+<tr id="s-sitrep"><td><b>daily-sitrep</b></td><td>reporting</td><td>600</td><td>0</td><td>scripts/reporting/daily_sitrep.qmd</td><td style="text-align:center">11</td><td style="text-align:center">1</td><td>Neutral-branded taskforce sitrep PDF (Quarto/Typst)</td></tr>
+</table>
+
+<h2 id="map">3 · End-to-end workflow map</h2>
+<p>Bipartite flow: rounded nodes are skills (coloured by stage), rectangles are artefacts. Every hand-off passes through the
+artefact that carries it. Hover any node or edge for details; click to jump to its table row. Scroll right — the map spans the
+full chain from raw export to deliverables.</p>
+<div class="legend">
+ <span><span class="sw" style="background:#dbeafe;border-color:#2563eb;border-radius:8px"></span>cleaning</span>
+ <span><span class="sw" style="background:#fde9f3;border-color:#db2777;border-radius:8px"></span>priors</span>
+ <span><span class="sw" style="background:#dcfce7;border-color:#16a34a;border-radius:8px"></span>descriptive</span>
+ <span><span class="sw" style="background:#fef3c7;border-color:#d97706;border-radius:8px"></span>delay parameters</span>
+ <span><span class="sw" style="background:#ffe4e6;border-color:#e11d48;border-radius:8px"></span>severity</span>
+ <span><span class="sw" style="background:#ede9fe;border-color:#7c3aed;border-radius:8px"></span>transmission</span>
+ <span><span class="sw" style="background:#cffafe;border-color:#0891b2;border-radius:8px"></span>reporting</span>
+</div>
+<div class="legend">
+ <span><span class="sw" style="background:#fff3e0;border-color:#e65100;border-width:3px"></span>hub artefact</span>
+ <span><span class="sw" style="background:#f3e8fd;border-color:#7c3aed"></span>shared cache</span>
+ <span><span class="sw" style="background:#eef6ee;border-color:#4d7c0f"></span>consumed table</span>
+ <span><span class="sw" style="background:#e6f4ea;border-color:#1a7f37"></span>terminal deliverable</span>
+ <span><span class="sw" style="background:#f1f3f5;border-color:#868e96;border-style:dashed"></span>audit trail</span>
+ <span><span class="sw" style="background:#fdecea;border-color:#c62828;border-style:dashed"></span>dead end (orphan)</span>
+ <span><span class="sw" style="background:#fff5f5;border-color:#c62828;border-style:dashed"></span>unused external input</span>
+ <span><span class="sw" style="background:#ffffff;border-color:#c62828;border-style:dotted"></span>gap placeholder</span>
+ <span><span class="ln" style="border-color:#1a7f37"></span>read — verified</span>
+ <span><span class="ln" style="border-top:3px dashed #c08a00"></span>read — assumed</span>
+ <span><span class="ln" style="border-top:3px dashed #c62828"></span>read — broken (none found)</span>
+ <span><span class="ln" style="border-color:#90a4ae"></span>write</span>
+</div>
+<div class="mapwrap"><svg xmlns="http://www.w3.org/2000/svg" width="3720" height="1164" viewBox="0 0 3720 1164" font-family="Helvetica,Arial,sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker></defs>
+<rect width="3720" height="1164" fill="#fcfcfd"/>
+<text x="165.0" y="28" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">External data</text>
+<line x1="165.0" y1="36" x2="165.0" y2="44" stroke="#cbd5e1"/>
+<text x="455.0" y="28" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">Cleaning skills (Stage 1)</text>
+<line x1="455.0" y1="36" x2="455.0" y2="44" stroke="#cbd5e1"/>
+<text x="775.0" y="28" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">Cleaning artefacts</text>
+<line x1="775.0" y1="36" x2="775.0" y2="44" stroke="#cbd5e1"/>
+<text x="1135.0" y="28" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">Priors · descriptive · delay skills (Stages 2-4)</text>
+<line x1="1135.0" y1="36" x2="1135.0" y2="44" stroke="#cbd5e1"/>
+<text x="1445.0" y="28" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">Descriptive tables &amp; delay caches</text>
+<line x1="1445.0" y1="36" x2="1445.0" y2="44" stroke="#cbd5e1"/>
+<text x="1855.0" y="28" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">Calibration · nowcast · severity skills (Stages 5-7a)</text>
+<line x1="1855.0" y1="36" x2="1855.0" y2="44" stroke="#cbd5e1"/>
+<text x="2145.0" y="28" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">Fits, CFR &amp; hospital artefacts</text>
+<line x1="2145.0" y1="36" x2="2145.0" y2="44" stroke="#cbd5e1"/>
+<text x="2525.0" y="28" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">Rt · forecast · intervention · sero skills (Stages 5c-7c)</text>
+<line x1="2525.0" y1="36" x2="2525.0" y2="44" stroke="#cbd5e1"/>
+<text x="2815.0" y="28" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">Transmission &amp; severity tables</text>
+<line x1="2815.0" y1="36" x2="2815.0" y2="44" stroke="#cbd5e1"/>
+<text x="3205.0" y="28" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">Reporting skills (Stage 8)</text>
+<line x1="3205.0" y1="36" x2="3205.0" y2="44" stroke="#cbd5e1"/>
+<text x="3515.0" y="28" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">Deliverables &amp; final artefacts</text>
+<line x1="3515.0" y1="36" x2="3515.0" y2="44" stroke="#cbd5e1"/>
+<path d="M300,93 C315,93 315,155 330,155" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>input-validation reads Raw export workbook — verified: outputs/data-management/cleaning/20261211_scenarioB/input-validation/validation_report.md + manifest.json list the raw files checked</title></path>
+<path d="M580,155 C610,155 610,93 640,93" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>input-validation writes run_config.yaml (run parameters) (validate_inputs.py)</title></path>
+<path d="M580,155 C610,155 610,589 640,589" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>input-validation writes Per-stage cleaning reports, configs &amp; change logs (validate_inputs.py)</title></path>
+<path d="M300,93 C315,93 315,217 330,217" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>data-profiling reads Raw export workbook — verified: data-profiling profile_report.md profiles the raw workbook before cleaning</title></path>
+<path d="M640,93 C610,93 610,217 580,217" fill="none" stroke="#c08a00" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.55" marker-end="url(#arr)"><title>data-profiling reads run_config.yaml (run parameters) — assumed: input-validation SKILL.md declares later skills read run_config.yaml; profiling run_command.txt invokes profile_data.py on the scenario folder</title></path>
+<path d="M580,217 C610,217 610,155 640,155" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>data-profiling writes Profiling outputs (issues.csv, profile_report.md, …) (profile_data.py)</title></path>
+<path d="M300,93 C315,93 315,279 330,279" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>schema-standardization reads Raw export workbook — verified: schema-standardization is the first transforming stage; its timestamped folder (20261211_134826) holds the standardised copy of the raw workbook</title></path>
+<path d="M640,93 C610,93 610,279 580,279" fill="none" stroke="#c08a00" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.55" marker-end="url(#arr)"><title>schema-standardization reads run_config.yaml (run parameters) — assumed: run parameters (schema targets, security settings) come from run_config.yaml per input-validation SKILL.md</title></path>
+<path d="M640,155 C610,155 610,279 580,279" fill="none" stroke="#c08a00" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.55" marker-end="url(#arr)"><title>schema-standardization reads Profiling outputs (issues.csv, profile_report.md, …) — assumed: data-profiling SKILL.md routes each suspected issue to the cleaning skill that fixes it; no programmatic read visible</title></path>
+<path d="M580,279 C610,279 610,217 640,217" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>schema-standardization writes Schema-standardised workbook (standardize_schema.py)</title></path>
+<path d="M580,279 C610,279 610,589 640,589" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>schema-standardization writes Per-stage cleaning reports, configs &amp; change logs (standardize_schema.py)</title></path>
+<path d="M640,217 C610,217 610,341 580,341" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>geolocation-validation reads Schema-standardised workbook — verified: stage timestamps chain: schema 13:48:26 → geolocation 13:59:59; geolocation folder holds the next workbook</title></path>
+<path d="M300,155 C315,155 315,341 330,341" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>geolocation-validation reads Ward boundaries — verified: geolocation_config.yaml / boundary_checks.csv validate against the boundary GeoJSON</title></path>
+<path d="M300,217 C315,217 315,341 330,341" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>geolocation-validation reads Health-zone boundaries — verified: boundary_checks.csv covers both admin levels</title></path>
+<path d="M580,341 C610,341 610,279 640,279" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>geolocation-validation writes Geo-validated workbook (validate_geolocation.py)</title></path>
+<path d="M580,341 C610,341 610,589 640,589" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>geolocation-validation writes Per-stage cleaning reports, configs &amp; change logs (validate_geolocation.py)</title></path>
+<path d="M640,279 C610,279 610,403 580,403" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>date-cleaning reads Geo-validated workbook — verified: stage timestamps chain: geolocation 13:59:59 → date-cleaning 14:01:11</title></path>
+<path d="M640,93 C610,93 610,403 580,403" fill="none" stroke="#c08a00" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.55" marker-end="url(#arr)"><title>date-cleaning reads run_config.yaml (run parameters) — assumed: valid year window and extract date come from the run parameters</title></path>
+<path d="M580,403 C610,403 610,341 640,341" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>date-cleaning writes Date-cleaned workbook (clean_dates.py)</title></path>
+<path d="M580,403 C610,403 610,589 640,589" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>date-cleaning writes Per-stage cleaning reports, configs &amp; change logs (clean_dates.py)</title></path>
+<path d="M640,341 C610,341 610,465 580,465" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>linelist-deduplication reads Date-cleaned workbook — verified: stage timestamps chain: date-cleaning 14:01:11 → dedup 14:01:53</title></path>
+<path d="M580,465 C610,465 610,403 640,403" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>linelist-deduplication writes Deduplicated clean workbook (deduplicate.py)</title></path>
+<path d="M580,465 C610,465 610,589 640,589" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>linelist-deduplication writes Per-stage cleaning reports, configs &amp; change logs (deduplicate.py)</title></path>
+<path d="M640,403 C610,403 610,589 580,589" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>data-anonymisation reads Deduplicated clean workbook — verified: anonymisation transformation_log.csv + anonymisation_report.md describe transforming the clean workbook</title></path>
+<path d="M580,589 C610,589 610,465 640,465" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>data-anonymisation writes Cleaned + anonymised workbook — THE HUB (15 consumers) (anonymise.py)</title></path>
+<path d="M580,589 C610,589 610,527 640,527" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>data-anonymisation writes Pseudonym key (secure, git-ignored) (anonymise.py)</title></path>
+<path d="M580,589 C610,589 610,589 640,589" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>data-anonymisation writes Per-stage cleaning reports, configs &amp; change logs (anonymise.py)</title></path>
+<path d="M300,93 C315,93 315,93 330,93" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>linelist-cleaning-pipeline reads Raw export workbook — verified: run_command.txt: pipeline_checks.py --scenario data-scenario-B reconciles raw vs cleaned totals</title></path>
+<path d="M640,403 C610,403 610,93 580,93" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>linelist-cleaning-pipeline reads Deduplicated clean workbook — verified: pipeline_report.md reconciles stage totals</title></path>
+<path d="M640,465 C610,465 610,93 580,93" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>linelist-cleaning-pipeline reads Cleaned + anonymised workbook — THE HUB (15 consumers) — verified: pipeline_checks.yaml covers the anonymised output</title></path>
+<path d="M580,93 C610,93 610,651 640,651" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>linelist-cleaning-pipeline writes Pipeline report, checks, state, combined cleaning log, unresolved issues (pipeline_checks.py)</title></path>
+<path d="M910,465 C960,465 960,93 1010,93" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>literature-priors reads Cleaned + anonymised workbook — THE HUB (15 consumers) — verified: compare.py:12-17 reads the anonymised workbook (linelist, serosurvey sheets)</title></path>
+<path d="M1260,93 C1285,93 1285,93 1310,93" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>literature-priors writes priors.csv + recommended_priors.csv ((agent-compiled))</title></path>
+<path d="M1260,93 C1285,93 1285,155 1310,155" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>literature-priors writes literature_summary.md, model_structure.md, data_vs_literature.csv (compare.py (data_vs_literature.csv); summary/model docs agent-written)</title></path>
+<path d="M910,465 C960,465 960,155 1010,155" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>temporal-date-series reads Cleaned + anonymised workbook — THE HUB (15 consumers) — verified: generate_temporal_series.R:24,34,45 reads linelist + population sheets</title></path>
+<path d="M1260,155 C1285,155 1285,217 1310,217" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>temporal-date-series writes Temporal series used by the sitrep (5 of 26) (generate_temporal_series.R)</title></path>
+<path d="M1260,155 C1285,155 1285,279 1310,279" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>temporal-date-series writes Other temporal series (21 files) (generate_temporal_series.R)</title></path>
+<path d="M910,465 C960,465 960,217 1010,217" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>spatial-counts reads Cleaned + anonymised workbook — THE HUB (15 consumers) — verified: spatial_counts.R:26,55 reads all sheets of the workbook</title></path>
+<path d="M300,155 C655,155 655,217 1010,217" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>spatial-counts reads Ward boundaries — verified: spatial_counts.R:27,41 st_read of raw/areas.geojson</title></path>
+<path d="M300,217 C655,217 655,217 1010,217" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>spatial-counts reads Health-zone boundaries — verified: spatial_counts.R:28,42 st_read of raw/health_zones.geojson</title></path>
+<path d="M1260,217 C1285,217 1285,341 1310,341" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>spatial-counts writes linelist_counts_by_health_zone.csv (spatial_counts.R)</title></path>
+<path d="M1260,217 C1285,217 1285,403 1310,403" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>spatial-counts writes spatial_counts_by_ward.geojson (spatial_counts.R)</title></path>
+<path d="M1260,217 C1285,217 1285,465 1310,465" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>spatial-counts writes Other spatial tables (13 csv + 1 geojson) (spatial_counts.R)</title></path>
+<path d="M910,465 C960,465 960,279 1010,279" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>aggregate reads Cleaned + anonymised workbook — THE HUB (15 consumers) — verified: aggregate.R:14,20-26 reads all seven sheets</title></path>
+<path d="M1260,279 C1285,279 1285,527 1310,527" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>aggregate writes Age-sex pyramid + attack-rate-by-age tables (aggregate.R)</title></path>
+<path d="M1260,279 C1285,279 1285,589 1310,589" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>aggregate writes Other aggregate tables + figures (12 csv + 13 png) (aggregate.R)</title></path>
+<path d="M910,465 C960,465 960,341 1010,341" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>indicators reads Cleaned + anonymised workbook — THE HUB (15 consumers) — verified: indicators.R:20,27-32 reads six sheets</title></path>
+<path d="M1260,341 C1285,341 1285,651 1310,651" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>indicators writes indicators.csv (tidy composite indicators) (indicators.R)</title></path>
+<path d="M1260,341 C1285,341 1285,713 1310,713" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>indicators writes Indicator detail tables (5 csv + report) (indicators.R)</title></path>
+<path d="M910,465 C960,465 960,403 1010,403" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>estimate-delays reads Cleaned + anonymised workbook — THE HUB (15 consumers) — verified: run_estimate_dist.R:25 read_excel; all three cache metadata.json record input_path + sha256 fa94dcbc…</title></path>
+<path d="M1260,403 C1285,403 1285,837 1310,837" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>estimate-delays writes CACHE: incubation fit (run_estimate_dist.R)</title></path>
+<path d="M1260,403 C1285,403 1285,899 1310,899" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>estimate-delays writes CACHE: onset-to-report fit (run_estimate_dist.R)</title></path>
+<path d="M1260,403 C1285,403 1285,775 1310,775" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>estimate-delays writes CACHE: serial-interval fit (run_estimate_dist.R)</title></path>
+<path d="M910,465 C960,465 960,465 1010,465" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>delay-distributions reads Cleaned + anonymised workbook — THE HUB (15 consumers) — verified: outputs/modelling/delays/severity_config.json data.path; five fits produced from the workbook</title></path>
+<path d="M1260,465 C1285,465 1285,961 1310,961" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>delay-distributions writes onset_to_death.json + onset_to_recovery.json (fit_delays.py)</title></path>
+<path d="M1260,465 C1285,465 1285,1023 1310,1023" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>delay-distributions writes onset_to_admission.json, admission_to_death.json, admission_to_discharge.json (fit_delays.py)</title></path>
+<path d="M1260,465 C1285,465 1285,1085 1310,1085" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>delay-distributions writes Delay-fit audit tables, figures, report (fit_delays.py)</title></path>
+<path d="M910,465 C1320,465 1320,93 1730,93" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>calibrate-epinow2 reads Cleaned + anonymised workbook — THE HUB (15 consumers) — verified: run_epinow.R:92 read_excel(config$input_path, sheet=&#x27;linelist&#x27;); metadata sha256 matches the hub</title></path>
+<path d="M1580,775 C1655,775 1655,93 1730,93" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>calibrate-epinow2 reads CACHE: serial-interval fit — verified: run_epinow.R:80-82 readRDS(&#x27;outputs/modelling/cache/delays/serial_interval/dist_spec.rds&#x27;) as generation time</title></path>
+<path d="M1580,837 C1655,837 1655,93 1730,93" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>calibrate-epinow2 reads CACHE: incubation fit — verified: run_epinow.R:83-85 readRDS incubation dist_spec.rds as delay</title></path>
+<path d="M1580,899 C1655,899 1655,93 1730,93" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>calibrate-epinow2 reads CACHE: onset-to-report fit — verified: run_epinow.R:86-88 readRDS onset_to_report dist_spec.rds as truncation</title></path>
+<path d="M1980,93 C1995,93 1995,93 2010,93" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>calibrate-epinow2 writes CACHE: calibrated EpiNow2 fit (run_epinow.R)</title></path>
+<path d="M910,465 C1320,465 1320,155 1730,155" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>nowcast-cases reads Cleaned + anonymised workbook — THE HUB (15 consumers) — verified: run_nowcast.R:32 read_excel; metadata input_sha256 matches the hub</title></path>
+<path d="M1580,899 C1655,899 1655,155 1730,155" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>nowcast-cases reads CACHE: onset-to-report fit — verified: run_nowcast.R:284-285 readRDS dist_spec.rds + read.csv summary.csv — CROSS-CHECK ONLY: the skill deliberately fits its own truncation dist from snapshots (metadata.cached_estimate_delays_comparison: 7.48 vs 6.03 d, flag_gt_1day=true, reason documented)</title></path>
+<path d="M2010,217 C1995,217 1995,155 1980,155" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>nowcast-cases reads Nowcast self-cache (draws, truncation fit/dist, metadata) — verified: run_nowcast.R:94-110 globs outputs/modelling/nowcast/*/metadata.json and reuses a matching converged cached nowcast (self-cache)</title></path>
+<path d="M1980,155 C1995,155 1995,155 2010,155" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>nowcast-cases writes nowcast.csv (run_nowcast.R)</title></path>
+<path d="M1980,155 C1995,155 1995,217 2010,217" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>nowcast-cases writes Nowcast self-cache (draws, truncation fit/dist, metadata) (run_nowcast.R)</title></path>
+<path d="M910,465 C1320,465 1320,217 1730,217" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>severity-cfr reads Cleaned + anonymised workbook — THE HUB (15 consumers) — verified: severity_config.json data.path = processed/outbreak_data_2026-04-29_clean_anon.xlsx</title></path>
+<path d="M1580,961 C1655,961 1655,217 1730,217" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>severity-cfr reads onset_to_death.json + onset_to_recovery.json — verified: cfr_log.txt: &#x27;Delay anchor-&gt;death from outputs/modelling/delays/onset_to_death.json: gamma mean 13.04&#x27; and the recovery JSON likewise. Gap: the JSON carries only the truncation-adjusted fit, so the no-truncation sensitivity needed a companion run with the delay refitted internally (cfr_report.md:54)</title></path>
+<path d="M1980,217 C1995,217 1995,279 2010,279" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>severity-cfr writes cfr_summary.csv (cfr.py)</title></path>
+<path d="M1980,217 C1995,217 1995,341 2010,341" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>severity-cfr writes cfr_by_stratum.csv (cfr.py)</title></path>
+<path d="M1980,217 C1995,217 1995,403 2010,403" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>severity-cfr writes cfr_by_period.csv (cfr.py)</title></path>
+<path d="M1980,217 C1995,217 1995,465 2010,465" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>severity-cfr writes severity_config.json (shared column/code mapping) ((agent-written config))</title></path>
+<path d="M1980,217 C1995,217 1995,527 2010,527" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>severity-cfr writes CFR report, log, figure, delay_used JSONs (cfr.py)</title></path>
+<path d="M910,465 C1320,465 1320,279 1730,279" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>hospital-severity-burden reads Cleaned + anonymised workbook — THE HUB (15 consumers) — verified: hospital severity_config.json reads linelist + facilities (beds) + population sheets of the hub workbook</title></path>
+<path d="M1580,1023 C1655,1023 1655,279 1730,279" fill="none" stroke="#c08a00" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.55" marker-end="url(#arr)"><title>hospital-severity-burden reads onset_to_admission.json, admission_to_death.json, admission_to_discharge.json — assumed: hospital_report.md:38: LOS fitted in-script; &#x27;These match the delay-distributions fits … the script fits its own, so the JSONs serve as a cross-check&#x27; — prose comparison, no programmatic read in hospital_burden.py</title></path>
+<path d="M1980,279 C1995,279 1995,589 2010,589" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>hospital-severity-burden writes occupancy_daily.csv + capacity.csv (hospital_burden.py)</title></path>
+<path d="M1980,279 C1995,279 1995,651 2010,651" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>hospital-severity-burden writes hospital_ratios, hospital_by_stratum, length_of_stay, admission_flows, weekly_admissions_by_class (hospital_burden.py)</title></path>
+<path d="M1980,279 C1995,279 1995,713 2010,713" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>hospital-severity-burden writes Hospital report, log, figures, config (hospital_burden.py)</title></path>
+<path d="M2280,93 C2340,93 2340,93 2400,93" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>estimate-transmission reads CACHE: calibrated EpiNow2 fit — verified: extract_transmission.R:25-27 read_json(metadata.json) + readRDS(epinow_fit.rds); metadata reused_cached_fit=true</title></path>
+<path d="M2650,93 C2665,93 2665,93 2680,93" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>estimate-transmission writes Transmission timeseries.csv + summary.csv (extract_transmission.R)</title></path>
+<path d="M2650,93 C2665,93 2665,155 2680,155" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>estimate-transmission writes Transmission metadata.json (+ extract_transmission.R) (extract_transmission.R)</title></path>
+<path d="M2280,93 C2340,93 2340,155 2400,155" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>forecast-cases reads CACHE: calibrated EpiNow2 fit — verified: extract_forecast.R:28-30 reads metadata + fit; reused without refitting (cache_note)</title></path>
+<path d="M2650,155 C2665,155 2665,217 2680,217" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>forecast-cases writes forecast_timeseries.csv + forecast_summary.csv (extract_forecast.R)</title></path>
+<path d="M2650,155 C2665,155 2665,279 2680,279" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>forecast-cases writes Forecast metadata.json (+ extract_forecast.R) (extract_forecast.R)</title></path>
+<path d="M2280,93 C2340,93 2340,217 2400,217" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>estimate-intervention-impact reads CACHE: calibrated EpiNow2 fit — verified: assess_intervention.R:41-44 reads metadata + epinow_fit.rds</title></path>
+<path d="M910,465 C1655,465 1655,217 2400,217" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>estimate-intervention-impact reads Cleaned + anonymised workbook — THE HUB (15 consumers) — verified: assess_intervention.R:144 read_xlsx(input_path, sheet=&#x27;vaccinations&#x27;)</title></path>
+<path d="M1580,93 C1990,93 1990,217 2400,217" fill="none" stroke="#c08a00" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.55" marker-end="url(#arr)"><title>estimate-intervention-impact reads priors.csv + recommended_priors.csv — assumed: values transcribed by hand, not read: assess_intervention.R:5-6,48 hard-codes the 14-21 d protection lag citing outputs/modelling/literature-priors/recommended_priors.csv; metadata.effect_date_rationale repeats the citation</title></path>
+<path d="M2650,217 C2665,217 2665,341 2680,341" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>estimate-intervention-impact writes intervention_timeseries.csv + intervention_summary.csv (assess_intervention.R)</title></path>
+<path d="M2650,217 C2665,217 2665,403 2680,403" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>estimate-intervention-impact writes Intervention metadata.json (+ assess_intervention.R) (assess_intervention.R)</title></path>
+<path d="M910,465 C1655,465 1655,279 2400,279" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>infection-severity-serosurvey reads Cleaned + anonymised workbook — THE HUB (15 consumers) — verified: sero_config.json reads serosurvey + contacts + linelist sheets of the hub workbook</title></path>
+<path d="M2280,279 C2340,279 2340,279 2400,279" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>infection-severity-serosurvey reads cfr_summary.csv — verified: sero_ifr.py:58-309 --cfr-summary; sero_report.md:12 cites outputs/modelling/severity/cfr_summary.csv for IFR = CFR × ascertainment</title></path>
+<path d="M2280,465 C2340,465 2340,279 2400,279" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>infection-severity-serosurvey reads severity_config.json (shared column/code mapping) — verified: sero_config.json: linelist_config = outputs/modelling/severity/severity_config.json (reuses the CFR column/code mapping)</title></path>
+<path d="M2650,279 C2665,279 2665,465 2680,465" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>infection-severity-serosurvey writes ascertainment_ifr.csv (sero_ifr.py)</title></path>
+<path d="M2650,279 C2665,279 2665,527 2680,527" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>infection-severity-serosurvey writes seroprevalence.csv, seropositivity_by_days_since_{exposure,onset}.csv, seroprevalence.png (sero_ifr.py)</title></path>
+<path d="M2650,279 C2665,279 2665,589 2680,589" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>infection-severity-serosurvey writes Sero report, log, config (sero_ifr.py)</title></path>
+<path d="M910,465 C1995,465 1995,93 3080,93" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>build-epi-dashboard reads Cleaned + anonymised workbook — THE HUB (15 consumers) — verified: prepare_data.R:28 linelist_file = processed/outbreak_data_2026-04-29_clean_anon.xlsx</title></path>
+<path d="M300,155 C1690,155 1690,93 3080,93" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>build-epi-dashboard reads Ward boundaries — verified: prepare_data.R:31 geo_file = raw/areas.geojson</title></path>
+<path d="M300,217 C1690,217 1690,93 3080,93" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>build-epi-dashboard reads Health-zone boundaries — verified: prepare_data.R:34 geo2_file = raw/health_zones.geojson</title></path>
+<path d="M2950,93 C3015,93 3015,93 3080,93" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>build-epi-dashboard reads Transmission timeseries.csv + summary.csv — verified: prepare_data.R extra_outputs: transmission(+_summary) copied to data/extra/</title></path>
+<path d="M2280,155 C2680,155 2680,93 3080,93" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>build-epi-dashboard reads nowcast.csv — verified: prepare_data.R extra_outputs: nowcast</title></path>
+<path d="M2950,217 C3015,217 3015,93 3080,93" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>build-epi-dashboard reads forecast_timeseries.csv + forecast_summary.csv — verified: prepare_data.R extra_outputs: forecast(+_summary)</title></path>
+<path d="M2280,279 C2680,279 2680,93 3080,93" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>build-epi-dashboard reads cfr_summary.csv — verified: prepare_data.R extra_outputs: cfr_summary</title></path>
+<path d="M2280,341 C2680,341 2680,93 3080,93" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>build-epi-dashboard reads cfr_by_stratum.csv — verified: prepare_data.R extra_outputs: cfr_by_stratum</title></path>
+<path d="M2950,465 C3015,465 3015,93 3080,93" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>build-epi-dashboard reads ascertainment_ifr.csv — verified: prepare_data.R extra_outputs: ascertainment_ifr</title></path>
+<path d="M2280,589 C2680,589 2680,93 3080,93" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>build-epi-dashboard reads occupancy_daily.csv + capacity.csv — verified: prepare_data.R extra_outputs: occupancy + capacity</title></path>
+<path d="M1580,651 C2330,651 2330,93 3080,93" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>build-epi-dashboard reads indicators.csv (tidy composite indicators) — verified: prepare_data.R extra_outputs: indicators</title></path>
+<path d="M2950,341 C3015,341 3015,93 3080,93" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>build-epi-dashboard reads intervention_timeseries.csv + intervention_summary.csv — verified: prepare_data.R extra_outputs: intervention(+_summary)</title></path>
+<path d="M3330,93 C3355,93 3355,93 3380,93" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>build-epi-dashboard writes Dashboard data (linelist/areas/zones/meta .rds) (prepare_data.R)</title></path>
+<path d="M3330,93 C3355,93 3355,155 3380,155" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>build-epi-dashboard writes Dashboard extra/ COPIES of 13 analysis CSVs (prepare_data.R)</title></path>
+<path d="M3330,93 C3355,93 3355,217 3380,217" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>build-epi-dashboard writes data_checks.csv (prepare_data.R)</title></path>
+<path d="M3380,93 C3355,93 3355,93 3330,93" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>build-epi-dashboard reads Dashboard data (linelist/areas/zones/meta .rds) — verified: app.R:48-51 readRDS linelist/areas/zones/meta.rds</title></path>
+<path d="M3380,155 C3355,155 3355,93 3330,93" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>build-epi-dashboard reads Dashboard extra/ COPIES of 13 analysis CSVs — verified: app.R:46 extra_path(); modules read transmission, nowcast, forecast(+summary), cfr_summary, cfr_by_stratum, ascertainment_ifr, occupancy, capacity, indicators, intervention(+summary)</title></path>
+<path d="M3330,93 C3355,93 3355,279 3380,279" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>build-epi-dashboard writes Interactive Shiny dashboard (deliverable) (app.R + R/*.R modules)</title></path>
+<path d="M910,465 C1995,465 1995,155 3080,155" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>daily-sitrep reads Cleaned + anonymised workbook — THE HUB (15 consumers) — verified: daily_sitrep.qmd:131-136 reads linelist, alerts, contacts sheets</title></path>
+<path d="M300,217 C1690,217 1690,155 3080,155" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>daily-sitrep reads Health-zone boundaries — verified: daily_sitrep.qmd:146 st_read(raw/health_zones.geojson)</title></path>
+<path d="M1580,217 C2330,217 2330,155 3080,155" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>daily-sitrep reads Temporal series used by the sitrep (5 of 26) — verified: daily_sitrep.qmd:138-142 reads 5 temporal series CSVs</title></path>
+<path d="M1580,341 C2330,341 2330,155 3080,155" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>daily-sitrep reads linelist_counts_by_health_zone.csv — verified: daily_sitrep.qmd:144</title></path>
+<path d="M1580,403 C2330,403 2330,155 3080,155" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>daily-sitrep reads spatial_counts_by_ward.geojson — verified: daily_sitrep.qmd:145</title></path>
+<path d="M2280,155 C2680,155 2680,155 3080,155" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>daily-sitrep reads nowcast.csv — verified: daily_sitrep.qmd:148</title></path>
+<path d="M2950,93 C3015,93 3015,155 3080,155" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>daily-sitrep reads Transmission timeseries.csv + summary.csv — verified: daily_sitrep.qmd:149-150 (timeseries + summary)</title></path>
+<path d="M2950,217 C3015,217 3015,155 3080,155" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>daily-sitrep reads forecast_timeseries.csv + forecast_summary.csv — verified: daily_sitrep.qmd:151-152</title></path>
+<path d="M2280,589 C2680,589 2680,155 3080,155" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>daily-sitrep reads occupancy_daily.csv + capacity.csv — verified: daily_sitrep.qmd:153-154 (occupancy_daily + capacity)</title></path>
+<path d="M1580,527 C2330,527 2330,155 3080,155" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>daily-sitrep reads Age-sex pyramid + attack-rate-by-age tables — verified: daily_sitrep.qmd:155-156 (pyramid + attack rate by age)</title></path>
+<path d="M2280,341 C2680,341 2680,155 3080,155" fill="none" stroke="#1a7f37" stroke-width="2.0" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>daily-sitrep reads cfr_by_stratum.csv — verified: daily_sitrep.qmd:157</title></path>
+<path d="M3330,155 C3355,155 3355,341 3380,341" fill="none" stroke="#90a4ae" stroke-width="1.3" stroke-dasharray="" opacity="0.55" marker-end="url(#arr)"><title>daily-sitrep writes daily_sitrep.pdf + rendered figures (deliverable) (daily_sitrep.qmd (Quarto/Typst render))</title></path>
+<a href="#a-raw_wb"><g><title>Raw export workbook
+data-scenario-B/raw/outbreak_data_2026-04-29.xlsx
+format: xlsx
+produced by: — (external)
+consumed by: data-profiling, input-validation, linelist-cleaning-pipeline, schema-standardization</title>
+<rect x="30" y="70" width="270" height="46" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="38" y="97.0" font-size="10.5" fill="#1f2937">Raw export workbook</text>
+</g></a>
+<a href="#a-areas_gj"><g><title>Ward boundaries
+data-scenario-B/raw/areas.geojson
+format: geojson
+produced by: — (external)
+consumed by: build-epi-dashboard, geolocation-validation, spatial-counts</title>
+<rect x="30" y="132" width="270" height="46" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="38" y="159.0" font-size="10.5" fill="#1f2937">Ward boundaries</text>
+</g></a>
+<a href="#a-zones_gj"><g><title>Health-zone boundaries
+data-scenario-B/raw/health_zones.geojson
+format: geojson
+produced by: — (external)
+consumed by: build-epi-dashboard, daily-sitrep, geolocation-validation, spatial-counts</title>
+<rect x="30" y="194" width="270" height="46" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="38" y="221.0" font-size="10.5" fill="#1f2937">Health-zone boundaries</text>
+</g></a>
+<a href="#a-proc_wb"><g><title>Scenario &#x27;processed&#x27; workbook — UNUSED
+data-scenario-B/processed/outbreak_data_processed_2026-04-29.xlsx
+format: xlsx
+produced by: — (external)
+consumed by: — (none)</title>
+<rect x="30" y="256" width="270" height="46" rx="4" fill="#fff5f5" stroke="#c62828" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="38" y="283.0" font-size="10.5" fill="#1f2937">Scenario &#x27;processed&#x27; workbook — UNUSED</text>
+<text x="294" y="267" text-anchor="end" font-size="8" font-weight="bold" fill="#c62828">UNUSED</text>
+</g></a>
+<a href="#a-proc_gj"><g><title>Scenario &#x27;processed&#x27; geojsons — UNUSED
+data-scenario-B/processed/{areas,health_zones}.geojson
+format: geojson
+produced by: — (external)
+consumed by: — (none)</title>
+<rect x="30" y="318" width="270" height="46" rx="4" fill="#fff5f5" stroke="#c62828" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="38" y="345.0" font-size="10.5" fill="#1f2937">Scenario &#x27;processed&#x27; geojsons — UNUSED</text>
+<text x="294" y="329" text-anchor="end" font-size="8" font-weight="bold" fill="#c62828">UNUSED</text>
+</g></a>
+<a href="#a-run_config"><g><title>run_config.yaml (run parameters)
+data-scenario-B/cleaned/run_config.yaml (copy in outputs/data-management/cleaning/20261211_scenarioB/)
+format: yaml
+produced by: input-validation
+consumed by: data-profiling, date-cleaning, schema-standardization</title>
+<rect x="640" y="70" width="270" height="46" rx="4" fill="#fff9db" stroke="#b8860b" stroke-width="1.2" stroke-dasharray=""/>
+<text x="648" y="97.0" font-size="10.5" fill="#1f2937">run_config.yaml (run parameters)</text>
+</g></a>
+<a href="#a-profiling_out"><g><title>Profiling outputs (issues.csv, profile_report.md, …)
+data-scenario-B/cleaned/data-profiling/ + outputs/data-management/cleaning/20261211_scenarioB/data-profiling/
+format: csv/md
+produced by: data-profiling
+consumed by: schema-standardization</title>
+<rect x="640" y="132" width="270" height="46" rx="4" fill="#f1f3f5" stroke="#868e96" stroke-width="1.2" stroke-dasharray="2 2"/>
+<text x="648" y="153.0" font-size="10.5" fill="#1f2937">Profiling outputs (issues.csv,</text>
+<text x="648" y="165.0" font-size="10.5" fill="#1f2937">profile_report.md, …)</text>
+<text x="904" y="143" text-anchor="end" font-size="8" font-weight="bold" fill="#868e96">AUDIT</text>
+</g></a>
+<a href="#a-wb_schema"><g><title>Schema-standardised workbook
+data-scenario-B/cleaned/schema-standardization/20261211_134826/outbreak_data_2026-04-29.xlsx
+format: xlsx
+produced by: schema-standardization
+consumed by: geolocation-validation</title>
+<rect x="640" y="194" width="270" height="46" rx="4" fill="#e8f1fb" stroke="#2563eb" stroke-width="1.2" stroke-dasharray=""/>
+<text x="648" y="221.0" font-size="10.5" fill="#1f2937">Schema-standardised workbook</text>
+</g></a>
+<a href="#a-wb_geo"><g><title>Geo-validated workbook
+data-scenario-B/cleaned/geolocation-validation/20261211_135959/outbreak_data_2026-04-29.xlsx
+format: xlsx
+produced by: geolocation-validation
+consumed by: date-cleaning</title>
+<rect x="640" y="256" width="270" height="46" rx="4" fill="#e8f1fb" stroke="#2563eb" stroke-width="1.2" stroke-dasharray=""/>
+<text x="648" y="283.0" font-size="10.5" fill="#1f2937">Geo-validated workbook</text>
+</g></a>
+<a href="#a-wb_date"><g><title>Date-cleaned workbook
+data-scenario-B/cleaned/date-cleaning/20261211_140111/outbreak_data_2026-04-29.xlsx
+format: xlsx
+produced by: date-cleaning
+consumed by: linelist-deduplication</title>
+<rect x="640" y="318" width="270" height="46" rx="4" fill="#e8f1fb" stroke="#2563eb" stroke-width="1.2" stroke-dasharray=""/>
+<text x="648" y="345.0" font-size="10.5" fill="#1f2937">Date-cleaned workbook</text>
+</g></a>
+<a href="#a-wb_clean"><g><title>Deduplicated clean workbook
+data-scenario-B/cleaned/outbreak_data_2026-04-29_clean.xlsx
+format: xlsx
+produced by: linelist-deduplication
+consumed by: data-anonymisation, linelist-cleaning-pipeline</title>
+<rect x="640" y="380" width="270" height="46" rx="4" fill="#e8f1fb" stroke="#2563eb" stroke-width="1.2" stroke-dasharray=""/>
+<text x="648" y="407.0" font-size="10.5" fill="#1f2937">Deduplicated clean workbook</text>
+</g></a>
+<a href="#a-anon_wb"><g><title>Cleaned + anonymised workbook — THE HUB (15 consumers)
+data-scenario-B/processed/outbreak_data_2026-04-29_clean_anon.xlsx
+format: xlsx
+produced by: data-anonymisation
+consumed by: aggregate, build-epi-dashboard, calibrate-epinow2, daily-sitrep, delay-distributions, estimate-delays, estimate-intervention-impact, hospital-severity-burden, indicators, infection-severity-serosurvey, linelist-cleaning-pipeline, literature-priors, nowcast-cases, severity-cfr, spatial-counts, temporal-date-series</title>
+<rect x="640" y="442" width="270" height="46" rx="4" fill="#fff3e0" stroke="#e65100" stroke-width="3" stroke-dasharray=""/>
+<text x="648" y="463.0" font-size="10.5" fill="#1f2937">Cleaned + anonymised workbook — THE HUB</text>
+<text x="648" y="475.0" font-size="10.5" fill="#1f2937">(15 consumers)</text>
+<text x="904" y="453" text-anchor="end" font-size="8" font-weight="bold" fill="#e65100">HUB</text>
+</g></a>
+<a href="#a-pseud_key"><g><title>Pseudonym key (secure, git-ignored)
+data-scenario-B/secure/pseudonym_key.csv
+format: csv
+produced by: data-anonymisation
+consumed by: — (none)</title>
+<rect x="640" y="504" width="270" height="46" rx="4" fill="#f1f3f5" stroke="#868e96" stroke-width="1.2" stroke-dasharray="2 2"/>
+<text x="648" y="531.0" font-size="10.5" fill="#1f2937">Pseudonym key (secure, git-ignored)</text>
+<text x="904" y="515" text-anchor="end" font-size="8" font-weight="bold" fill="#868e96">AUDIT</text>
+</g></a>
+<a href="#a-clean_reports"><g><title>Per-stage cleaning reports, configs &amp; change logs
+outputs/data-management/cleaning/20261211_scenarioB/** (+ timestamped stage folders under data-scenario-B/cleaned/)
+format: md/csv/yaml/json
+produced by: data-anonymisation, date-cleaning, geolocation-validation, input-validation, linelist-deduplication, schema-standardization
+consumed by: — (none)</title>
+<rect x="640" y="566" width="270" height="46" rx="4" fill="#f1f3f5" stroke="#868e96" stroke-width="1.2" stroke-dasharray="2 2"/>
+<text x="648" y="587.0" font-size="10.5" fill="#1f2937">Per-stage cleaning reports, configs &amp;</text>
+<text x="648" y="599.0" font-size="10.5" fill="#1f2937">change logs</text>
+<text x="904" y="577" text-anchor="end" font-size="8" font-weight="bold" fill="#868e96">AUDIT</text>
+</g></a>
+<a href="#a-pipe_reports"><g><title>Pipeline report, checks, state, combined cleaning log, unresolved issues
+data-scenario-B/cleaned/pipeline_*.{md,yaml,json}, cleaning_log.csv, unresolved_issues.csv (report copies in outputs/data-management/)
+format: md/yaml/json/csv
+produced by: linelist-cleaning-pipeline
+consumed by: — (none)</title>
+<rect x="640" y="628" width="270" height="46" rx="4" fill="#f1f3f5" stroke="#868e96" stroke-width="1.2" stroke-dasharray="2 2"/>
+<text x="648" y="649.0" font-size="10.5" fill="#1f2937">Pipeline report, checks, state, combined</text>
+<text x="648" y="661.0" font-size="10.5" fill="#1f2937">cleaning log, unresolved issues</text>
+<text x="904" y="639" text-anchor="end" font-size="8" font-weight="bold" fill="#868e96">AUDIT</text>
+</g></a>
+<a href="#a-priors_tbl"><g><title>priors.csv + recommended_priors.csv
+outputs/modelling/literature-priors/
+format: csv
+produced by: literature-priors
+consumed by: estimate-intervention-impact</title>
+<rect x="1310" y="70" width="270" height="46" rx="4" fill="#eef6ee" stroke="#4d7c0f" stroke-width="1.2" stroke-dasharray=""/>
+<text x="1318" y="97.0" font-size="10.5" fill="#1f2937">priors.csv + recommended_priors.csv</text>
+</g></a>
+<a href="#a-lit_docs"><g><title>literature_summary.md, model_structure.md, data_vs_literature.csv
+outputs/modelling/literature-priors/
+format: md/csv
+produced by: literature-priors
+consumed by: — (none)</title>
+<rect x="1310" y="132" width="270" height="46" rx="4" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.2" stroke-dasharray=""/>
+<text x="1318" y="153.0" font-size="10.5" fill="#1f2937">literature_summary.md, model_structure.md,</text>
+<text x="1318" y="165.0" font-size="10.5" fill="#1f2937">data_vs_literature.csv</text>
+<text x="1574" y="143" text-anchor="end" font-size="8" font-weight="bold" fill="#1a7f37">DELIVERABLE</text>
+</g></a>
+<a href="#a-ts_sitrep"><g><title>Temporal series used by the sitrep (5 of 26)
+outputs/descriptive/temporal/temporal_series_{overall, onset_confirmed_suspected, by_health_zone, reporting_confirmed, deaths_confirmed}.csv
+format: csv
+produced by: temporal-date-series
+consumed by: daily-sitrep</title>
+<rect x="1310" y="194" width="270" height="46" rx="4" fill="#eef6ee" stroke="#4d7c0f" stroke-width="1.2" stroke-dasharray=""/>
+<text x="1318" y="215.0" font-size="10.5" fill="#1f2937">Temporal series used by the sitrep (5 of</text>
+<text x="1318" y="227.0" font-size="10.5" fill="#1f2937">26)</text>
+</g></a>
+<a href="#a-ts_other"><g><title>Other temporal series (21 files)
+outputs/descriptive/temporal/temporal_series_*.csv
+format: csv
+produced by: temporal-date-series
+consumed by: — (none)</title>
+<rect x="1310" y="256" width="270" height="46" rx="4" fill="#fdecea" stroke="#c62828" stroke-width="1.6" stroke-dasharray="6 3"/>
+<text x="1318" y="283.0" font-size="10.5" fill="#1f2937">Other temporal series (21 files)</text>
+<text x="1574" y="267" text-anchor="end" font-size="8" font-weight="bold" fill="#c62828">DEAD END</text>
+</g></a>
+<a href="#a-sp_zone_counts"><g><title>linelist_counts_by_health_zone.csv
+outputs/descriptive/spatial/
+format: csv
+produced by: spatial-counts
+consumed by: daily-sitrep</title>
+<rect x="1310" y="318" width="270" height="46" rx="4" fill="#eef6ee" stroke="#4d7c0f" stroke-width="1.2" stroke-dasharray=""/>
+<text x="1318" y="345.0" font-size="10.5" fill="#1f2937">linelist_counts_by_health_zone.csv</text>
+</g></a>
+<a href="#a-sp_ward_gj"><g><title>spatial_counts_by_ward.geojson
+outputs/descriptive/spatial/
+format: geojson
+produced by: spatial-counts
+consumed by: daily-sitrep</title>
+<rect x="1310" y="380" width="270" height="46" rx="4" fill="#eef6ee" stroke="#4d7c0f" stroke-width="1.2" stroke-dasharray=""/>
+<text x="1318" y="407.0" font-size="10.5" fill="#1f2937">spatial_counts_by_ward.geojson</text>
+</g></a>
+<a href="#a-sp_other"><g><title>Other spatial tables (13 csv + 1 geojson)
+outputs/descriptive/spatial/*_counts_by_*.csv, spatial_counts_long.csv, checks_spatial_variables.csv, indicator_definitions.csv, spatial_counts_by_health_zone.geojson
+format: csv/geojson
+produced by: spatial-counts
+consumed by: — (none)</title>
+<rect x="1310" y="442" width="270" height="46" rx="4" fill="#fdecea" stroke="#c62828" stroke-width="1.6" stroke-dasharray="6 3"/>
+<text x="1318" y="469.0" font-size="10.5" fill="#1f2937">Other spatial tables (13 csv + 1 geojson)</text>
+<text x="1574" y="453" text-anchor="end" font-size="8" font-weight="bold" fill="#c62828">DEAD END</text>
+</g></a>
+<a href="#a-agg_sitrep"><g><title>Age-sex pyramid + attack-rate-by-age tables
+outputs/descriptive/aggregate/linelist_confirmed_age_sex_pyramid.csv, linelist_confirmed_attack_rate_by_age.csv
+format: csv
+produced by: aggregate
+consumed by: daily-sitrep</title>
+<rect x="1310" y="504" width="270" height="46" rx="4" fill="#eef6ee" stroke="#4d7c0f" stroke-width="1.2" stroke-dasharray=""/>
+<text x="1318" y="525.0" font-size="10.5" fill="#1f2937">Age-sex pyramid + attack-rate-by-age</text>
+<text x="1318" y="537.0" font-size="10.5" fill="#1f2937">tables</text>
+</g></a>
+<a href="#a-agg_other"><g><title>Other aggregate tables + figures (12 csv + 13 png)
+outputs/descriptive/aggregate/
+format: csv/png
+produced by: aggregate
+consumed by: — (none)</title>
+<rect x="1310" y="566" width="270" height="46" rx="4" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.2" stroke-dasharray=""/>
+<text x="1318" y="587.0" font-size="10.5" fill="#1f2937">Other aggregate tables + figures (12 csv +</text>
+<text x="1318" y="599.0" font-size="10.5" fill="#1f2937">13 png)</text>
+<text x="1574" y="577" text-anchor="end" font-size="8" font-weight="bold" fill="#1a7f37">DELIVERABLE</text>
+</g></a>
+<a href="#a-ind_csv"><g><title>indicators.csv (tidy composite indicators)
+outputs/descriptive/indicators/indicators.csv
+format: csv
+produced by: indicators
+consumed by: build-epi-dashboard</title>
+<rect x="1310" y="628" width="270" height="46" rx="4" fill="#eef6ee" stroke="#4d7c0f" stroke-width="1.2" stroke-dasharray=""/>
+<text x="1318" y="655.0" font-size="10.5" fill="#1f2937">indicators.csv (tidy composite indicators)</text>
+</g></a>
+<a href="#a-ind_other"><g><title>Indicator detail tables (5 csv + report)
+outputs/descriptive/indicators/{completeness,delays,population_rates,severity_risk,surveillance_performance}.csv, indicators_report.md
+format: csv/md
+produced by: indicators
+consumed by: — (none)</title>
+<rect x="1310" y="690" width="270" height="46" rx="4" fill="#fdecea" stroke="#c62828" stroke-width="1.6" stroke-dasharray="6 3"/>
+<text x="1318" y="717.0" font-size="10.5" fill="#1f2937">Indicator detail tables (5 csv + report)</text>
+<text x="1574" y="701" text-anchor="end" font-size="8" font-weight="bold" fill="#c62828">DEAD END</text>
+</g></a>
+<a href="#a-cache_si"><g><title>CACHE: serial-interval fit
+outputs/modelling/cache/delays/serial_interval/ (dist_spec.rds, dist_fit.rds, summary.csv, metadata.json)
+format: rds/csv/json
+produced by: estimate-delays
+consumed by: calibrate-epinow2</title>
+<rect x="1310" y="752" width="270" height="46" rx="4" fill="#f3e8fd" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray=""/>
+<text x="1318" y="779.0" font-size="10.5" fill="#1f2937">CACHE: serial-interval fit</text>
+<text x="1574" y="763" text-anchor="end" font-size="8" font-weight="bold" fill="#7c3aed">CACHE</text>
+</g></a>
+<a href="#a-cache_inc"><g><title>CACHE: incubation fit
+outputs/modelling/cache/delays/incubation/ (same layout)
+format: rds/csv/json
+produced by: estimate-delays
+consumed by: calibrate-epinow2</title>
+<rect x="1310" y="814" width="270" height="46" rx="4" fill="#f3e8fd" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray=""/>
+<text x="1318" y="841.0" font-size="10.5" fill="#1f2937">CACHE: incubation fit</text>
+<text x="1574" y="825" text-anchor="end" font-size="8" font-weight="bold" fill="#7c3aed">CACHE</text>
+</g></a>
+<a href="#a-cache_otr"><g><title>CACHE: onset-to-report fit
+outputs/modelling/cache/delays/onset_to_report/ (same layout)
+format: rds/csv/json
+produced by: estimate-delays
+consumed by: calibrate-epinow2, nowcast-cases</title>
+<rect x="1310" y="876" width="270" height="46" rx="4" fill="#f3e8fd" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray=""/>
+<text x="1318" y="903.0" font-size="10.5" fill="#1f2937">CACHE: onset-to-report fit</text>
+<text x="1574" y="887" text-anchor="end" font-size="8" font-weight="bold" fill="#7c3aed">CACHE</text>
+</g></a>
+<a href="#a-dd_sev_json"><g><title>onset_to_death.json + onset_to_recovery.json
+outputs/modelling/delays/
+format: json
+produced by: delay-distributions
+consumed by: severity-cfr</title>
+<rect x="1310" y="938" width="270" height="46" rx="4" fill="#eef6ee" stroke="#4d7c0f" stroke-width="1.2" stroke-dasharray=""/>
+<text x="1318" y="959.0" font-size="10.5" fill="#1f2937">onset_to_death.json +</text>
+<text x="1318" y="971.0" font-size="10.5" fill="#1f2937">onset_to_recovery.json</text>
+</g></a>
+<a href="#a-dd_los_json"><g><title>onset_to_admission.json, admission_to_death.json, admission_to_discharge.json
+outputs/modelling/delays/
+format: json
+produced by: delay-distributions
+consumed by: hospital-severity-burden</title>
+<rect x="1310" y="1000" width="270" height="46" rx="4" fill="#fdecea" stroke="#c62828" stroke-width="1.6" stroke-dasharray="6 3"/>
+<text x="1318" y="1015.0" font-size="10.5" fill="#1f2937">onset_to_admission.json,</text>
+<text x="1318" y="1027.0" font-size="10.5" fill="#1f2937">admission_to_death.json,</text>
+<text x="1318" y="1039.0" font-size="10.5" fill="#1f2937">admission_to_discharge.json</text>
+<text x="1574" y="1011" text-anchor="end" font-size="8" font-weight="bold" fill="#c62828">DEAD END</text>
+</g></a>
+<a href="#a-dd_audit"><g><title>Delay-fit audit tables, figures, report
+outputs/modelling/delays/*_{fits,sensitivity,by_area,exclusions}.csv, *.png, *_log.txt, delays_report.md, severity_config.json
+format: csv/png/md
+produced by: delay-distributions
+consumed by: — (none)</title>
+<rect x="1310" y="1062" width="270" height="46" rx="4" fill="#f1f3f5" stroke="#868e96" stroke-width="1.2" stroke-dasharray="2 2"/>
+<text x="1318" y="1089.0" font-size="10.5" fill="#1f2937">Delay-fit audit tables, figures, report</text>
+<text x="1574" y="1073" text-anchor="end" font-size="8" font-weight="bold" fill="#868e96">AUDIT</text>
+</g></a>
+<a href="#a-epinow_cache"><g><title>CACHE: calibrated EpiNow2 fit
+outputs/modelling/cache/epinow2/main/ (epinow_fit.rds, metadata.json, run_epinow.R, run_epinow.log)
+format: rds/json
+produced by: calibrate-epinow2
+consumed by: estimate-intervention-impact, estimate-transmission, forecast-cases</title>
+<rect x="2010" y="70" width="270" height="46" rx="4" fill="#f3e8fd" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray=""/>
+<text x="2018" y="97.0" font-size="10.5" fill="#1f2937">CACHE: calibrated EpiNow2 fit</text>
+<text x="2274" y="81" text-anchor="end" font-size="8" font-weight="bold" fill="#7c3aed">CACHE</text>
+</g></a>
+<a href="#a-nowcast_csv"><g><title>nowcast.csv
+outputs/modelling/nowcast/main/nowcast.csv
+format: csv
+produced by: nowcast-cases
+consumed by: build-epi-dashboard, daily-sitrep</title>
+<rect x="2010" y="132" width="270" height="46" rx="4" fill="#eef6ee" stroke="#4d7c0f" stroke-width="1.2" stroke-dasharray=""/>
+<text x="2018" y="159.0" font-size="10.5" fill="#1f2937">nowcast.csv</text>
+</g></a>
+<a href="#a-nowcast_cache"><g><title>Nowcast self-cache (draws, truncation fit/dist, metadata)
+outputs/modelling/nowcast/main/{nowcast_draws,truncation_dist,truncation_fit}.rds, metadata.json
+format: rds/json
+produced by: nowcast-cases
+consumed by: nowcast-cases</title>
+<rect x="2010" y="194" width="270" height="46" rx="4" fill="#f1f3f5" stroke="#868e96" stroke-width="1.2" stroke-dasharray="2 2"/>
+<text x="2018" y="215.0" font-size="10.5" fill="#1f2937">Nowcast self-cache (draws, truncation</text>
+<text x="2018" y="227.0" font-size="10.5" fill="#1f2937">fit/dist, metadata)</text>
+<text x="2274" y="205" text-anchor="end" font-size="8" font-weight="bold" fill="#868e96">AUDIT</text>
+</g></a>
+<a href="#a-cfr_summary"><g><title>cfr_summary.csv
+outputs/modelling/severity/cfr_summary.csv
+format: csv
+produced by: severity-cfr
+consumed by: build-epi-dashboard, infection-severity-serosurvey</title>
+<rect x="2010" y="256" width="270" height="46" rx="4" fill="#eef6ee" stroke="#4d7c0f" stroke-width="1.2" stroke-dasharray=""/>
+<text x="2018" y="283.0" font-size="10.5" fill="#1f2937">cfr_summary.csv</text>
+</g></a>
+<a href="#a-cfr_stratum"><g><title>cfr_by_stratum.csv
+outputs/modelling/severity/cfr_by_stratum.csv
+format: csv
+produced by: severity-cfr
+consumed by: build-epi-dashboard, daily-sitrep</title>
+<rect x="2010" y="318" width="270" height="46" rx="4" fill="#eef6ee" stroke="#4d7c0f" stroke-width="1.2" stroke-dasharray=""/>
+<text x="2018" y="345.0" font-size="10.5" fill="#1f2937">cfr_by_stratum.csv</text>
+</g></a>
+<a href="#a-cfr_period"><g><title>cfr_by_period.csv
+outputs/modelling/severity/cfr_by_period.csv
+format: csv
+produced by: severity-cfr
+consumed by: — (none)</title>
+<rect x="2010" y="380" width="270" height="46" rx="4" fill="#fdecea" stroke="#c62828" stroke-width="1.6" stroke-dasharray="6 3"/>
+<text x="2018" y="407.0" font-size="10.5" fill="#1f2937">cfr_by_period.csv</text>
+<text x="2274" y="391" text-anchor="end" font-size="8" font-weight="bold" fill="#c62828">DEAD END</text>
+</g></a>
+<a href="#a-sev_config"><g><title>severity_config.json (shared column/code mapping)
+outputs/modelling/severity/severity_config.json
+format: json
+produced by: severity-cfr
+consumed by: infection-severity-serosurvey</title>
+<rect x="2010" y="442" width="270" height="46" rx="4" fill="#fff9db" stroke="#b8860b" stroke-width="1.2" stroke-dasharray=""/>
+<text x="2018" y="463.0" font-size="10.5" fill="#1f2937">severity_config.json (shared column/code</text>
+<text x="2018" y="475.0" font-size="10.5" fill="#1f2937">mapping)</text>
+</g></a>
+<a href="#a-sev_audit"><g><title>CFR report, log, figure, delay_used JSONs
+outputs/modelling/severity/{cfr_report.md, cfr_log.txt, cfr_figure.png, delay_used.json, recovery_delay_used.json}
+format: md/png/json
+produced by: severity-cfr
+consumed by: — (none)</title>
+<rect x="2010" y="504" width="270" height="46" rx="4" fill="#f1f3f5" stroke="#868e96" stroke-width="1.2" stroke-dasharray="2 2"/>
+<text x="2018" y="531.0" font-size="10.5" fill="#1f2937">CFR report, log, figure, delay_used JSONs</text>
+<text x="2274" y="515" text-anchor="end" font-size="8" font-weight="bold" fill="#868e96">AUDIT</text>
+</g></a>
+<a href="#a-hosp_core"><g><title>occupancy_daily.csv + capacity.csv
+outputs/modelling/hospital/
+format: csv
+produced by: hospital-severity-burden
+consumed by: build-epi-dashboard, daily-sitrep</title>
+<rect x="2010" y="566" width="270" height="46" rx="4" fill="#eef6ee" stroke="#4d7c0f" stroke-width="1.2" stroke-dasharray=""/>
+<text x="2018" y="593.0" font-size="10.5" fill="#1f2937">occupancy_daily.csv + capacity.csv</text>
+</g></a>
+<a href="#a-hosp_other"><g><title>hospital_ratios, hospital_by_stratum, length_of_stay, admission_flows, weekly_admissions_by_class
+outputs/modelling/hospital/*.csv
+format: csv
+produced by: hospital-severity-burden
+consumed by: — (none)</title>
+<rect x="2010" y="628" width="270" height="46" rx="4" fill="#fdecea" stroke="#c62828" stroke-width="1.6" stroke-dasharray="6 3"/>
+<text x="2018" y="643.0" font-size="10.5" fill="#1f2937">hospital_ratios, hospital_by_stratum,</text>
+<text x="2018" y="655.0" font-size="10.5" fill="#1f2937">length_of_stay, admission_flows,</text>
+<text x="2018" y="667.0" font-size="10.5" fill="#1f2937">weekly_admissions_by_class</text>
+<text x="2274" y="639" text-anchor="end" font-size="8" font-weight="bold" fill="#c62828">DEAD END</text>
+</g></a>
+<a href="#a-hosp_audit"><g><title>Hospital report, log, figures, config
+outputs/modelling/hospital/{hospital_report.md, hospital_log.txt, *.png, severity_config.json}
+format: md/png/json
+produced by: hospital-severity-burden
+consumed by: — (none)</title>
+<rect x="2010" y="690" width="270" height="46" rx="4" fill="#f1f3f5" stroke="#868e96" stroke-width="1.2" stroke-dasharray="2 2"/>
+<text x="2018" y="717.0" font-size="10.5" fill="#1f2937">Hospital report, log, figures, config</text>
+<text x="2274" y="701" text-anchor="end" font-size="8" font-weight="bold" fill="#868e96">AUDIT</text>
+</g></a>
+<a href="#a-trans_tbl"><g><title>Transmission timeseries.csv + summary.csv
+outputs/modelling/transmission/main/
+format: csv
+produced by: estimate-transmission
+consumed by: build-epi-dashboard, daily-sitrep</title>
+<rect x="2680" y="70" width="270" height="46" rx="4" fill="#eef6ee" stroke="#4d7c0f" stroke-width="1.2" stroke-dasharray=""/>
+<text x="2688" y="97.0" font-size="10.5" fill="#1f2937">Transmission timeseries.csv + summary.csv</text>
+</g></a>
+<a href="#a-trans_meta"><g><title>Transmission metadata.json (+ extract_transmission.R)
+outputs/modelling/transmission/main/
+format: json/R
+produced by: estimate-transmission
+consumed by: — (none)</title>
+<rect x="2680" y="132" width="270" height="46" rx="4" fill="#f1f3f5" stroke="#868e96" stroke-width="1.2" stroke-dasharray="2 2"/>
+<text x="2688" y="153.0" font-size="10.5" fill="#1f2937">Transmission metadata.json (+</text>
+<text x="2688" y="165.0" font-size="10.5" fill="#1f2937">extract_transmission.R)</text>
+<text x="2944" y="143" text-anchor="end" font-size="8" font-weight="bold" fill="#868e96">AUDIT</text>
+</g></a>
+<a href="#a-fc_tbl"><g><title>forecast_timeseries.csv + forecast_summary.csv
+outputs/modelling/forecast/
+format: csv
+produced by: forecast-cases
+consumed by: build-epi-dashboard, daily-sitrep</title>
+<rect x="2680" y="194" width="270" height="46" rx="4" fill="#eef6ee" stroke="#4d7c0f" stroke-width="1.2" stroke-dasharray=""/>
+<text x="2688" y="215.0" font-size="10.5" fill="#1f2937">forecast_timeseries.csv +</text>
+<text x="2688" y="227.0" font-size="10.5" fill="#1f2937">forecast_summary.csv</text>
+</g></a>
+<a href="#a-fc_meta"><g><title>Forecast metadata.json (+ extract_forecast.R)
+outputs/modelling/forecast/
+format: json/R
+produced by: forecast-cases
+consumed by: — (none)</title>
+<rect x="2680" y="256" width="270" height="46" rx="4" fill="#f1f3f5" stroke="#868e96" stroke-width="1.2" stroke-dasharray="2 2"/>
+<text x="2688" y="277.0" font-size="10.5" fill="#1f2937">Forecast metadata.json (+</text>
+<text x="2688" y="289.0" font-size="10.5" fill="#1f2937">extract_forecast.R)</text>
+<text x="2944" y="267" text-anchor="end" font-size="8" font-weight="bold" fill="#868e96">AUDIT</text>
+</g></a>
+<a href="#a-iv_tbl"><g><title>intervention_timeseries.csv + intervention_summary.csv
+outputs/modelling/intervention/
+format: csv
+produced by: estimate-intervention-impact
+consumed by: build-epi-dashboard</title>
+<rect x="2680" y="318" width="270" height="46" rx="4" fill="#eef6ee" stroke="#4d7c0f" stroke-width="1.2" stroke-dasharray=""/>
+<text x="2688" y="339.0" font-size="10.5" fill="#1f2937">intervention_timeseries.csv +</text>
+<text x="2688" y="351.0" font-size="10.5" fill="#1f2937">intervention_summary.csv</text>
+</g></a>
+<a href="#a-iv_meta"><g><title>Intervention metadata.json (+ assess_intervention.R)
+outputs/modelling/intervention/
+format: json/R
+produced by: estimate-intervention-impact
+consumed by: — (none)</title>
+<rect x="2680" y="380" width="270" height="46" rx="4" fill="#f1f3f5" stroke="#868e96" stroke-width="1.2" stroke-dasharray="2 2"/>
+<text x="2688" y="401.0" font-size="10.5" fill="#1f2937">Intervention metadata.json (+</text>
+<text x="2688" y="413.0" font-size="10.5" fill="#1f2937">assess_intervention.R)</text>
+<text x="2944" y="391" text-anchor="end" font-size="8" font-weight="bold" fill="#868e96">AUDIT</text>
+</g></a>
+<a href="#a-ifr_csv"><g><title>ascertainment_ifr.csv
+outputs/modelling/sero/ascertainment_ifr.csv
+format: csv
+produced by: infection-severity-serosurvey
+consumed by: build-epi-dashboard</title>
+<rect x="2680" y="442" width="270" height="46" rx="4" fill="#eef6ee" stroke="#4d7c0f" stroke-width="1.2" stroke-dasharray=""/>
+<text x="2688" y="469.0" font-size="10.5" fill="#1f2937">ascertainment_ifr.csv</text>
+</g></a>
+<a href="#a-sero_other"><g><title>seroprevalence.csv, seropositivity_by_days_since_{exposure,onset}.csv, seroprevalence.png
+outputs/modelling/sero/
+format: csv/png
+produced by: infection-severity-serosurvey
+consumed by: — (none)</title>
+<rect x="2680" y="504" width="270" height="46" rx="4" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.2" stroke-dasharray=""/>
+<text x="2688" y="519.0" font-size="10.5" fill="#1f2937">seroprevalence.csv,</text>
+<text x="2688" y="531.0" font-size="10.5" fill="#1f2937">seropositivity_by_days_since_{exposure,onset}.csv,</text>
+<text x="2688" y="543.0" font-size="10.5" fill="#1f2937">seroprevalence.png</text>
+<text x="2944" y="515" text-anchor="end" font-size="8" font-weight="bold" fill="#1a7f37">DELIVERABLE</text>
+</g></a>
+<a href="#a-sero_audit"><g><title>Sero report, log, config
+outputs/modelling/sero/{sero_report.md, sero_log.txt, sero_config.json}
+format: md/json
+produced by: infection-severity-serosurvey
+consumed by: — (none)</title>
+<rect x="2680" y="566" width="270" height="46" rx="4" fill="#f1f3f5" stroke="#868e96" stroke-width="1.2" stroke-dasharray="2 2"/>
+<text x="2688" y="593.0" font-size="10.5" fill="#1f2937">Sero report, log, config</text>
+<text x="2944" y="577" text-anchor="end" font-size="8" font-weight="bold" fill="#868e96">AUDIT</text>
+</g></a>
+<a href="#a-dash_rds"><g><title>Dashboard data (linelist/areas/zones/meta .rds)
+outputs/reporting/dashboard/data/
+format: rds
+produced by: build-epi-dashboard
+consumed by: build-epi-dashboard</title>
+<rect x="3380" y="70" width="270" height="46" rx="4" fill="#e8f1fb" stroke="#2563eb" stroke-width="1.2" stroke-dasharray=""/>
+<text x="3388" y="91.0" font-size="10.5" fill="#1f2937">Dashboard data (linelist/areas/zones/meta</text>
+<text x="3388" y="103.0" font-size="10.5" fill="#1f2937">.rds)</text>
+</g></a>
+<a href="#a-dash_extra"><g><title>Dashboard extra/ COPIES of 13 analysis CSVs
+outputs/reporting/dashboard/data/extra/*.csv
+format: csv
+produced by: build-epi-dashboard
+consumed by: build-epi-dashboard</title>
+<rect x="3380" y="132" width="270" height="46" rx="4" fill="#e8f1fb" stroke="#2563eb" stroke-width="1.2" stroke-dasharray=""/>
+<text x="3388" y="153.0" font-size="10.5" fill="#1f2937">Dashboard extra/ COPIES of 13 analysis</text>
+<text x="3388" y="165.0" font-size="10.5" fill="#1f2937">CSVs</text>
+</g></a>
+<a href="#a-dash_checks"><g><title>data_checks.csv
+outputs/reporting/dashboard/data/data_checks.csv
+format: csv
+produced by: build-epi-dashboard
+consumed by: — (none)</title>
+<rect x="3380" y="194" width="270" height="46" rx="4" fill="#f1f3f5" stroke="#868e96" stroke-width="1.2" stroke-dasharray="2 2"/>
+<text x="3388" y="221.0" font-size="10.5" fill="#1f2937">data_checks.csv</text>
+<text x="3644" y="205" text-anchor="end" font-size="8" font-weight="bold" fill="#868e96">AUDIT</text>
+</g></a>
+<a href="#a-dash_app"><g><title>Interactive Shiny dashboard (deliverable)
+scripts/reporting/dashboard/ (app.R + modules; launched with shiny::runApp)
+format: R/shiny
+produced by: build-epi-dashboard
+consumed by: — (none)</title>
+<rect x="3380" y="256" width="270" height="46" rx="4" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.2" stroke-dasharray=""/>
+<text x="3388" y="283.0" font-size="10.5" fill="#1f2937">Interactive Shiny dashboard (deliverable)</text>
+<text x="3644" y="267" text-anchor="end" font-size="8" font-weight="bold" fill="#1a7f37">DELIVERABLE</text>
+</g></a>
+<a href="#a-sitrep_pdf"><g><title>daily_sitrep.pdf + rendered figures (deliverable)
+outputs/reporting/sitrep/daily_sitrep.pdf, daily_sitrep_files/
+format: pdf/png
+produced by: daily-sitrep
+consumed by: — (none)</title>
+<rect x="3380" y="318" width="270" height="46" rx="4" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.2" stroke-dasharray=""/>
+<text x="3388" y="339.0" font-size="10.5" fill="#1f2937">daily_sitrep.pdf + rendered figures</text>
+<text x="3388" y="351.0" font-size="10.5" fill="#1f2937">(deliverable)</text>
+<text x="3644" y="329" text-anchor="end" font-size="8" font-weight="bold" fill="#1a7f37">DELIVERABLE</text>
+</g></a>
+<a href="#a-stale_sitrep"><g><title>STALE pre-run sitrep (scenario-A era layout)
+outputs/daily-sitrep/** (.qmd inside outputs/; reads outbreak_data_processed_2026-04-29.xlsx)
+format: pdf/qmd
+produced by: — (external)
+consumed by: — (none)</title>
+<rect x="3380" y="380" width="270" height="46" rx="4" fill="#f8f9fa" stroke="#c62828" stroke-width="1.2" stroke-dasharray="2 2"/>
+<text x="3388" y="401.0" font-size="10.5" fill="#1f2937">STALE pre-run sitrep (scenario-A era</text>
+<text x="3388" y="413.0" font-size="10.5" fill="#1f2937">layout)</text>
+<text x="3644" y="391" text-anchor="end" font-size="8" font-weight="bold" fill="#c62828">STALE</text>
+</g></a>
+<a href="#a-gap_desc"><g><title>GAP: no consumer for most descriptive / indicator tables (ope-epi + data-exploration not run)
+—
+format: —
+produced by: — (external)
+consumed by: — (none)</title>
+<rect x="3380" y="442" width="270" height="46" rx="4" fill="#ffffff" stroke="#c62828" stroke-width="1.2" stroke-dasharray="1 3"/>
+<text x="3388" y="457.0" font-size="10.5" fill="#1f2937">GAP: no consumer for most descriptive /</text>
+<text x="3388" y="469.0" font-size="10.5" fill="#1f2937">indicator tables (ope-epi +</text>
+<text x="3388" y="481.0" font-size="10.5" fill="#1f2937">data-exploration not run)</text>
+<text x="3644" y="453" text-anchor="end" font-size="8" font-weight="bold" fill="#c62828">GAP</text>
+</g></a>
+<a href="#s-lcp"><g opacity="1"><title>linelist-cleaning-pipeline [cleaning]
+Orchestrates the cleaning stages, reconciles totals, produces the pipeline report
+script: pipeline_checks.py (skill-bundled)
+inputs: 3 | outputs: 1
+Note: Ran via `python .agents/skills/linelist-cleaning-pipeline/scripts/pipeline_checks.py --scenario data-scenario-B`</title>
+<rect x="330" y="70" width="250" height="46" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2" stroke-dasharray=""/>
+<text x="455.0" y="97.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">linelist-cleaning-pipeline</text>
+</g></a>
+<a href="#s-iv"><g opacity="1"><title>input-validation [cleaning]
+Pre-flight file check; collects run parameters into run_config.yaml
+script: validate_inputs.py (skill-bundled)
+inputs: 1 | outputs: 2</title>
+<rect x="330" y="132" width="250" height="46" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2" stroke-dasharray=""/>
+<text x="455.0" y="159.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">input-validation</text>
+</g></a>
+<a href="#s-dp"><g opacity="1"><title>data-profiling [cleaning]
+Profiles every table/column before cleaning; routes issues to cleaning skills
+script: profile_data.py (skill-bundled)
+inputs: 2 | outputs: 1</title>
+<rect x="330" y="194" width="250" height="46" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2" stroke-dasharray=""/>
+<text x="455.0" y="221.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">data-profiling</text>
+</g></a>
+<a href="#s-ss"><g opacity="1"><title>schema-standardization [cleaning]
+Harmonises headers, vocabularies, IDs; writes data dictionary
+script: standardize_schema.py (skill-bundled)
+inputs: 3 | outputs: 2</title>
+<rect x="330" y="256" width="250" height="46" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2" stroke-dasharray=""/>
+<text x="455.0" y="283.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">schema-standardization</text>
+</g></a>
+<a href="#s-gv"><g opacity="1"><title>geolocation-validation [cleaning]
+Validates place names and coordinates against the boundary GeoJSONs
+script: validate_geolocation.py (skill-bundled)
+inputs: 3 | outputs: 2</title>
+<rect x="330" y="318" width="250" height="46" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2" stroke-dasharray=""/>
+<text x="455.0" y="345.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">geolocation-validation</text>
+</g></a>
+<a href="#s-dc"><g opacity="1"><title>date-cleaning [cleaning]
+Cleans and audits date columns; fixes typos and certain swaps
+script: clean_dates.py (skill-bundled)
+inputs: 2 | outputs: 2</title>
+<rect x="330" y="380" width="250" height="46" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2" stroke-dasharray=""/>
+<text x="455.0" y="407.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">date-cleaning</text>
+</g></a>
+<a href="#s-dd"><g opacity="1"><title>linelist-deduplication [cleaning]
+Removes exact duplicates; flags conflicting IDs for review
+script: deduplicate.py (skill-bundled)
+inputs: 1 | outputs: 2
+Note: Left 99 repeated ids in needs_review.csv; every downstream skill re-warns</title>
+<rect x="330" y="442" width="250" height="46" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2" stroke-dasharray=""/>
+<text x="455.0" y="469.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">linelist-deduplication</text>
+</g></a>
+<a href="#s-mvi"><g opacity="0.5"><title>missing-value-imputation [cleaning]
+(SKIPPED by user choice) copy-based filling of missing values
+script: impute_missing.py (not run)
+inputs: 0 | outputs: 0
+Note: Skipped: downstream skills each improvised their own missing-date rules</title>
+<rect x="330" y="504" width="250" height="46" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="455.0" y="525.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">missing-value-imputation</text>
+<text x="455.0" y="537.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">(SKIPPED)</text>
+</g></a>
+<a href="#s-da"><g opacity="1"><title>data-anonymisation [cleaning]
+Removes/pseudonymises identifiers; produces the shareable workbook
+script: anonymise.py (skill-bundled)
+inputs: 1 | outputs: 3</title>
+<rect x="330" y="566" width="250" height="46" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2" stroke-dasharray=""/>
+<text x="455.0" y="593.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">data-anonymisation</text>
+</g></a>
+<a href="#s-lp"><g opacity="1"><title>literature-priors [priors]
+Literature priors for the disease; comparison with the data
+script: scripts/modelling/literature-priors/compare.py
+inputs: 1 | outputs: 2</title>
+<rect x="1010" y="70" width="250" height="46" rx="12" fill="#fde9f3" stroke="#db2777" stroke-width="2" stroke-dasharray=""/>
+<text x="1135.0" y="97.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">literature-priors</text>
+</g></a>
+<a href="#s-tds"><g opacity="1"><title>temporal-date-series [descriptive]
+Zero-filled daily/weekly time-series count tables
+script: scripts/descriptive/generate_temporal_series.R
+inputs: 1 | outputs: 2</title>
+<rect x="1010" y="132" width="250" height="46" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2" stroke-dasharray=""/>
+<text x="1135.0" y="159.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">temporal-date-series</text>
+</g></a>
+<a href="#s-sc"><g opacity="1"><title>spatial-counts [descriptive]
+Counts and attack rates by ward and health zone; map-ready GeoJSON
+script: scripts/descriptive/spatial_counts.R
+inputs: 3 | outputs: 3</title>
+<rect x="1010" y="194" width="250" height="46" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2" stroke-dasharray=""/>
+<text x="1135.0" y="221.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">spatial-counts</text>
+</g></a>
+<a href="#s-ag"><g opacity="1"><title>aggregate [descriptive]
+Summary tables (and figures) from every sheet of the workbook
+script: scripts/descriptive/aggregate.R
+inputs: 1 | outputs: 2</title>
+<rect x="1010" y="256" width="250" height="46" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2" stroke-dasharray=""/>
+<text x="1135.0" y="283.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">aggregate</text>
+</g></a>
+<a href="#s-ind"><g opacity="1"><title>indicators [descriptive]
+Composite indicators: severity, rates, delays, timeliness, performance
+script: scripts/descriptive/indicators.R
+inputs: 1 | outputs: 2</title>
+<rect x="1010" y="318" width="250" height="46" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2" stroke-dasharray=""/>
+<text x="1135.0" y="345.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">indicators</text>
+</g></a>
+<a href="#s-ed"><g opacity="1"><title>estimate-delays [parameters]
+EpiNow2 delay fits (incubation, onset-to-report, serial interval) into the shared cache
+script: run_estimate_dist.R (x3, stored beside each cache dir)
+inputs: 1 | outputs: 3
+Note: Run scripts live under outputs/modelling/cache/delays/&lt;name&gt;/</title>
+<rect x="1010" y="380" width="250" height="46" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-dasharray=""/>
+<text x="1135.0" y="407.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">estimate-delays</text>
+</g></a>
+<a href="#s-ddist"><g opacity="1"><title>delay-distributions [parameters]
+Severity delay fits (onset-to-death/-recovery/-admission, LOS) as JSON + audit tables
+script: fit_delays.py (skill-bundled)
+inputs: 1 | outputs: 3</title>
+<rect x="1010" y="442" width="250" height="46" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-dasharray=""/>
+<text x="1135.0" y="469.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">delay-distributions</text>
+</g></a>
+<a href="#s-cal"><g opacity="1"><title>calibrate-epinow2 [transmission]
+Calibrates and caches the shared EpiNow2 Bayesian fit
+script: run_epinow.R (stored in the cache dir)
+inputs: 4 | outputs: 1</title>
+<rect x="1730" y="70" width="250" height="46" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" stroke-dasharray=""/>
+<text x="1855.0" y="97.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">calibrate-epinow2</text>
+</g></a>
+<a href="#s-nc"><g opacity="1"><title>nowcast-cases [transmission]
+Truncation-corrected recent counts via EpiNow2::estimate_truncation
+script: run_nowcast.R (stored beside outputs)
+inputs: 3 | outputs: 2
+Note: Deliberately fits its own truncation dist; cross-checks the cached onset-to-report fit (7.48 vs 6.03 d, flagged)</title>
+<rect x="1730" y="132" width="250" height="46" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" stroke-dasharray=""/>
+<text x="1855.0" y="159.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">nowcast-cases</text>
+</g></a>
+<a href="#s-cfr"><g opacity="1"><title>severity-cfr [severity]
+Competing-outcomes / Nishiura / naive CFR with delay adjustment
+script: cfr.py (skill-bundled)
+inputs: 2 | outputs: 5</title>
+<rect x="1730" y="194" width="250" height="46" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="2" stroke-dasharray=""/>
+<text x="1855.0" y="221.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">severity-cfr</text>
+</g></a>
+<a href="#s-hosp"><g opacity="1"><title>hospital-severity-burden [severity]
+CHR, HFR, LOS, bed occupancy vs capacity
+script: hospital_burden.py (skill-bundled)
+inputs: 2 | outputs: 3
+Note: Refits LOS in-script; delay-distributions JSONs used as prose cross-check only</title>
+<rect x="1730" y="256" width="250" height="46" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="2" stroke-dasharray=""/>
+<text x="1855.0" y="283.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">hospital-severity-burden</text>
+</g></a>
+<a href="#s-et"><g opacity="1"><title>estimate-transmission [transmission]
+Rt, growth rate, doubling time from the cached fit
+script: extract_transmission.R (stored beside outputs)
+inputs: 1 | outputs: 2</title>
+<rect x="2400" y="70" width="250" height="46" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" stroke-dasharray=""/>
+<text x="2525.0" y="97.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">estimate-transmission</text>
+</g></a>
+<a href="#s-fcs"><g opacity="1"><title>forecast-cases [transmission]
+14-day projection from the cached fit
+script: extract_forecast.R (stored beside outputs)
+inputs: 1 | outputs: 2</title>
+<rect x="2400" y="132" width="250" height="46" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" stroke-dasharray=""/>
+<text x="2525.0" y="159.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">forecast-cases</text>
+</g></a>
+<a href="#s-ivi"><g opacity="1"><title>estimate-intervention-impact [transmission]
+Pre/post vaccination-campaign Rt comparison from paired draws
+script: assess_intervention.R (stored beside outputs)
+inputs: 3 | outputs: 2</title>
+<rect x="2400" y="194" width="250" height="46" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" stroke-dasharray=""/>
+<text x="2525.0" y="221.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">estimate-intervention-impact</text>
+</g></a>
+<a href="#s-sero"><g opacity="1"><title>infection-severity-serosurvey [severity]
+Ascertainment and IFR from the serosurvey, linked to the line list and CFR
+script: sero_ifr.py (skill-bundled)
+inputs: 3 | outputs: 3</title>
+<rect x="2400" y="256" width="250" height="46" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="2" stroke-dasharray=""/>
+<text x="2525.0" y="283.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">infection-severity-serosurvey</text>
+</g></a>
+<a href="#s-dash"><g opacity="1"><title>build-epi-dashboard [reporting]
+Interactive epishiny dashboard with extra model tabs
+script: scripts/reporting/dashboard/{prepare_data.R, app.R, R/*.R}
+inputs: 14 | outputs: 4
+Note: prepare_data.R copies 13 CSVs into data/extra/ rather than reading in place</title>
+<rect x="3080" y="70" width="250" height="46" rx="12" fill="#cffafe" stroke="#0891b2" stroke-width="2" stroke-dasharray=""/>
+<text x="3205.0" y="97.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">build-epi-dashboard</text>
+</g></a>
+<a href="#s-sitrep"><g opacity="1"><title>daily-sitrep [reporting]
+Neutral-branded taskforce sitrep PDF (Quarto/Typst)
+script: scripts/reporting/daily_sitrep.qmd
+inputs: 11 | outputs: 1</title>
+<rect x="3080" y="132" width="250" height="46" rx="12" fill="#cffafe" stroke="#0891b2" stroke-width="2" stroke-dasharray=""/>
+<text x="3205.0" y="159.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">daily-sitrep</text>
+</g></a>
+</svg></div>
+
+<h3>Artefact inventory</h3>
+<table>
+<tr><th>Artefact</th><th>Path / pattern</th><th>Format</th><th>Class</th><th>Produced by</th><th>Consumed by</th></tr>
+<tr id="a-raw_wb"><td><b>Raw export workbook</b></td><td class="mono">data-scenario-B/raw/outbreak_data_2026-04-29.xlsx</td><td>xlsx</td><td>external</td><td>— external</td><td>data-profiling, input-validation, linelist-cleaning-pipeline, schema-standardization</td></tr>
+<tr id="a-areas_gj"><td><b>Ward boundaries</b></td><td class="mono">data-scenario-B/raw/areas.geojson</td><td>geojson</td><td>external</td><td>— external</td><td>build-epi-dashboard, geolocation-validation, spatial-counts</td></tr>
+<tr id="a-zones_gj"><td><b>Health-zone boundaries</b></td><td class="mono">data-scenario-B/raw/health_zones.geojson</td><td>geojson</td><td>external</td><td>— external</td><td>build-epi-dashboard, daily-sitrep, geolocation-validation, spatial-counts</td></tr>
+<tr id="a-proc_wb"><td><b>Scenario &#x27;processed&#x27; workbook — UNUSED</b></td><td class="mono">data-scenario-B/processed/outbreak_data_processed_2026-04-29.xlsx</td><td>xlsx</td><td>external-unused</td><td>— external</td><td>— none</td></tr>
+<tr id="a-proc_gj"><td><b>Scenario &#x27;processed&#x27; geojsons — UNUSED</b></td><td class="mono">data-scenario-B/processed/{areas,health_zones}.geojson</td><td>geojson</td><td>external-unused</td><td>— external</td><td>— none</td></tr>
+<tr id="a-run_config"><td><b>run_config.yaml (run parameters)</b></td><td class="mono">data-scenario-B/cleaned/run_config.yaml (copy in outputs/data-management/cleaning/20261211_scenarioB/)</td><td>yaml</td><td>config</td><td>input-validation</td><td>data-profiling, date-cleaning, schema-standardization</td></tr>
+<tr id="a-profiling_out"><td><b>Profiling outputs (issues.csv, profile_report.md, …)</b></td><td class="mono">data-scenario-B/cleaned/data-profiling/ + outputs/data-management/cleaning/20261211_scenarioB/data-profiling/</td><td>csv/md</td><td>audit</td><td>data-profiling</td><td>schema-standardization</td></tr>
+<tr id="a-wb_schema"><td><b>Schema-standardised workbook</b></td><td class="mono">data-scenario-B/cleaned/schema-standardization/20261211_134826/outbreak_data_2026-04-29.xlsx</td><td>xlsx</td><td>data</td><td>schema-standardization</td><td>geolocation-validation</td></tr>
+<tr id="a-wb_geo"><td><b>Geo-validated workbook</b></td><td class="mono">data-scenario-B/cleaned/geolocation-validation/20261211_135959/outbreak_data_2026-04-29.xlsx</td><td>xlsx</td><td>data</td><td>geolocation-validation</td><td>date-cleaning</td></tr>
+<tr id="a-wb_date"><td><b>Date-cleaned workbook</b></td><td class="mono">data-scenario-B/cleaned/date-cleaning/20261211_140111/outbreak_data_2026-04-29.xlsx</td><td>xlsx</td><td>data</td><td>date-cleaning</td><td>linelist-deduplication</td></tr>
+<tr id="a-wb_clean"><td><b>Deduplicated clean workbook</b></td><td class="mono">data-scenario-B/cleaned/outbreak_data_2026-04-29_clean.xlsx</td><td>xlsx</td><td>data</td><td>linelist-deduplication</td><td>data-anonymisation, linelist-cleaning-pipeline</td></tr>
+<tr id="a-anon_wb"><td><b>Cleaned + anonymised workbook — THE HUB (15 consumers)</b></td><td class="mono">data-scenario-B/processed/outbreak_data_2026-04-29_clean_anon.xlsx</td><td>xlsx</td><td>hub</td><td>data-anonymisation</td><td>aggregate, build-epi-dashboard, calibrate-epinow2, daily-sitrep, delay-distributions, estimate-delays, estimate-intervention-impact, hospital-severity-burden, indicators, infection-severity-serosurvey, linelist-cleaning-pipeline, literature-priors, nowcast-cases, severity-cfr, spatial-counts, temporal-date-series</td></tr>
+<tr id="a-pseud_key"><td><b>Pseudonym key (secure, git-ignored)</b></td><td class="mono">data-scenario-B/secure/pseudonym_key.csv</td><td>csv</td><td>audit</td><td>data-anonymisation</td><td>— none</td></tr>
+<tr id="a-clean_reports"><td><b>Per-stage cleaning reports, configs &amp; change logs</b></td><td class="mono">outputs/data-management/cleaning/20261211_scenarioB/** (+ timestamped stage folders under data-scenario-B/cleaned/)</td><td>md/csv/yaml/json</td><td>audit</td><td>data-anonymisation, date-cleaning, geolocation-validation, input-validation, linelist-deduplication, schema-standardization</td><td>— none</td></tr>
+<tr id="a-pipe_reports"><td><b>Pipeline report, checks, state, combined cleaning log, unresolved issues</b></td><td class="mono">data-scenario-B/cleaned/pipeline_*.{md,yaml,json}, cleaning_log.csv, unresolved_issues.csv (report copies in outputs/data-management/)</td><td>md/yaml/json/csv</td><td>audit</td><td>linelist-cleaning-pipeline</td><td>— none</td></tr>
+<tr id="a-priors_tbl"><td><b>priors.csv + recommended_priors.csv</b></td><td class="mono">outputs/modelling/literature-priors/</td><td>csv</td><td>table</td><td>literature-priors</td><td>estimate-intervention-impact</td></tr>
+<tr id="a-lit_docs"><td><b>literature_summary.md, model_structure.md, data_vs_literature.csv</b></td><td class="mono">outputs/modelling/literature-priors/</td><td>md/csv</td><td>terminal</td><td>literature-priors</td><td>— none</td></tr>
+<tr id="a-ts_sitrep"><td><b>Temporal series used by the sitrep (5 of 26)</b></td><td class="mono">outputs/descriptive/temporal/temporal_series_{overall, onset_confirmed_suspected, by_health_zone, reporting_confirmed, deaths_confirmed}.csv</td><td>csv</td><td>table</td><td>temporal-date-series</td><td>daily-sitrep</td></tr>
+<tr id="a-ts_other"><td><b>Other temporal series (21 files)</b></td><td class="mono">outputs/descriptive/temporal/temporal_series_*.csv</td><td>csv</td><td>deadend</td><td>temporal-date-series</td><td>— none</td></tr>
+<tr id="a-sp_zone_counts"><td><b>linelist_counts_by_health_zone.csv</b></td><td class="mono">outputs/descriptive/spatial/</td><td>csv</td><td>table</td><td>spatial-counts</td><td>daily-sitrep</td></tr>
+<tr id="a-sp_ward_gj"><td><b>spatial_counts_by_ward.geojson</b></td><td class="mono">outputs/descriptive/spatial/</td><td>geojson</td><td>table</td><td>spatial-counts</td><td>daily-sitrep</td></tr>
+<tr id="a-sp_other"><td><b>Other spatial tables (13 csv + 1 geojson)</b></td><td class="mono">outputs/descriptive/spatial/*_counts_by_*.csv, spatial_counts_long.csv, checks_spatial_variables.csv, indicator_definitions.csv, spatial_counts_by_health_zone.geojson</td><td>csv/geojson</td><td>deadend</td><td>spatial-counts</td><td>— none</td></tr>
+<tr id="a-agg_sitrep"><td><b>Age-sex pyramid + attack-rate-by-age tables</b></td><td class="mono">outputs/descriptive/aggregate/linelist_confirmed_age_sex_pyramid.csv, linelist_confirmed_attack_rate_by_age.csv</td><td>csv</td><td>table</td><td>aggregate</td><td>daily-sitrep</td></tr>
+<tr id="a-agg_other"><td><b>Other aggregate tables + figures (12 csv + 13 png)</b></td><td class="mono">outputs/descriptive/aggregate/</td><td>csv/png</td><td>terminal</td><td>aggregate</td><td>— none</td></tr>
+<tr id="a-ind_csv"><td><b>indicators.csv (tidy composite indicators)</b></td><td class="mono">outputs/descriptive/indicators/indicators.csv</td><td>csv</td><td>table</td><td>indicators</td><td>build-epi-dashboard</td></tr>
+<tr id="a-ind_other"><td><b>Indicator detail tables (5 csv + report)</b></td><td class="mono">outputs/descriptive/indicators/{completeness,delays,population_rates,severity_risk,surveillance_performance}.csv, indicators_report.md</td><td>csv/md</td><td>deadend</td><td>indicators</td><td>— none</td></tr>
+<tr id="a-cache_si"><td><b>CACHE: serial-interval fit</b></td><td class="mono">outputs/modelling/cache/delays/serial_interval/ (dist_spec.rds, dist_fit.rds, summary.csv, metadata.json)</td><td>rds/csv/json</td><td>cache</td><td>estimate-delays</td><td>calibrate-epinow2</td></tr>
+<tr id="a-cache_inc"><td><b>CACHE: incubation fit</b></td><td class="mono">outputs/modelling/cache/delays/incubation/ (same layout)</td><td>rds/csv/json</td><td>cache</td><td>estimate-delays</td><td>calibrate-epinow2</td></tr>
+<tr id="a-cache_otr"><td><b>CACHE: onset-to-report fit</b></td><td class="mono">outputs/modelling/cache/delays/onset_to_report/ (same layout)</td><td>rds/csv/json</td><td>cache</td><td>estimate-delays</td><td>calibrate-epinow2, nowcast-cases</td></tr>
+<tr id="a-dd_sev_json"><td><b>onset_to_death.json + onset_to_recovery.json</b></td><td class="mono">outputs/modelling/delays/</td><td>json</td><td>table</td><td>delay-distributions</td><td>severity-cfr</td></tr>
+<tr id="a-dd_los_json"><td><b>onset_to_admission.json, admission_to_death.json, admission_to_discharge.json</b></td><td class="mono">outputs/modelling/delays/</td><td>json</td><td>deadend</td><td>delay-distributions</td><td>hospital-severity-burden</td></tr>
+<tr id="a-dd_audit"><td><b>Delay-fit audit tables, figures, report</b></td><td class="mono">outputs/modelling/delays/*_{fits,sensitivity,by_area,exclusions}.csv, *.png, *_log.txt, delays_report.md, severity_config.json</td><td>csv/png/md</td><td>audit</td><td>delay-distributions</td><td>— none</td></tr>
+<tr id="a-epinow_cache"><td><b>CACHE: calibrated EpiNow2 fit</b></td><td class="mono">outputs/modelling/cache/epinow2/main/ (epinow_fit.rds, metadata.json, run_epinow.R, run_epinow.log)</td><td>rds/json</td><td>cache</td><td>calibrate-epinow2</td><td>estimate-intervention-impact, estimate-transmission, forecast-cases</td></tr>
+<tr id="a-nowcast_csv"><td><b>nowcast.csv</b></td><td class="mono">outputs/modelling/nowcast/main/nowcast.csv</td><td>csv</td><td>table</td><td>nowcast-cases</td><td>build-epi-dashboard, daily-sitrep</td></tr>
+<tr id="a-nowcast_cache"><td><b>Nowcast self-cache (draws, truncation fit/dist, metadata)</b></td><td class="mono">outputs/modelling/nowcast/main/{nowcast_draws,truncation_dist,truncation_fit}.rds, metadata.json</td><td>rds/json</td><td>audit</td><td>nowcast-cases</td><td>nowcast-cases</td></tr>
+<tr id="a-cfr_summary"><td><b>cfr_summary.csv</b></td><td class="mono">outputs/modelling/severity/cfr_summary.csv</td><td>csv</td><td>table</td><td>severity-cfr</td><td>build-epi-dashboard, infection-severity-serosurvey</td></tr>
+<tr id="a-cfr_stratum"><td><b>cfr_by_stratum.csv</b></td><td class="mono">outputs/modelling/severity/cfr_by_stratum.csv</td><td>csv</td><td>table</td><td>severity-cfr</td><td>build-epi-dashboard, daily-sitrep</td></tr>
+<tr id="a-cfr_period"><td><b>cfr_by_period.csv</b></td><td class="mono">outputs/modelling/severity/cfr_by_period.csv</td><td>csv</td><td>deadend</td><td>severity-cfr</td><td>— none</td></tr>
+<tr id="a-sev_config"><td><b>severity_config.json (shared column/code mapping)</b></td><td class="mono">outputs/modelling/severity/severity_config.json</td><td>json</td><td>config</td><td>severity-cfr</td><td>infection-severity-serosurvey</td></tr>
+<tr id="a-sev_audit"><td><b>CFR report, log, figure, delay_used JSONs</b></td><td class="mono">outputs/modelling/severity/{cfr_report.md, cfr_log.txt, cfr_figure.png, delay_used.json, recovery_delay_used.json}</td><td>md/png/json</td><td>audit</td><td>severity-cfr</td><td>— none</td></tr>
+<tr id="a-hosp_core"><td><b>occupancy_daily.csv + capacity.csv</b></td><td class="mono">outputs/modelling/hospital/</td><td>csv</td><td>table</td><td>hospital-severity-burden</td><td>build-epi-dashboard, daily-sitrep</td></tr>
+<tr id="a-hosp_other"><td><b>hospital_ratios, hospital_by_stratum, length_of_stay, admission_flows, weekly_admissions_by_class</b></td><td class="mono">outputs/modelling/hospital/*.csv</td><td>csv</td><td>deadend</td><td>hospital-severity-burden</td><td>— none</td></tr>
+<tr id="a-hosp_audit"><td><b>Hospital report, log, figures, config</b></td><td class="mono">outputs/modelling/hospital/{hospital_report.md, hospital_log.txt, *.png, severity_config.json}</td><td>md/png/json</td><td>audit</td><td>hospital-severity-burden</td><td>— none</td></tr>
+<tr id="a-trans_tbl"><td><b>Transmission timeseries.csv + summary.csv</b></td><td class="mono">outputs/modelling/transmission/main/</td><td>csv</td><td>table</td><td>estimate-transmission</td><td>build-epi-dashboard, daily-sitrep</td></tr>
+<tr id="a-trans_meta"><td><b>Transmission metadata.json (+ extract_transmission.R)</b></td><td class="mono">outputs/modelling/transmission/main/</td><td>json/R</td><td>audit</td><td>estimate-transmission</td><td>— none</td></tr>
+<tr id="a-fc_tbl"><td><b>forecast_timeseries.csv + forecast_summary.csv</b></td><td class="mono">outputs/modelling/forecast/</td><td>csv</td><td>table</td><td>forecast-cases</td><td>build-epi-dashboard, daily-sitrep</td></tr>
+<tr id="a-fc_meta"><td><b>Forecast metadata.json (+ extract_forecast.R)</b></td><td class="mono">outputs/modelling/forecast/</td><td>json/R</td><td>audit</td><td>forecast-cases</td><td>— none</td></tr>
+<tr id="a-iv_tbl"><td><b>intervention_timeseries.csv + intervention_summary.csv</b></td><td class="mono">outputs/modelling/intervention/</td><td>csv</td><td>table</td><td>estimate-intervention-impact</td><td>build-epi-dashboard</td></tr>
+<tr id="a-iv_meta"><td><b>Intervention metadata.json (+ assess_intervention.R)</b></td><td class="mono">outputs/modelling/intervention/</td><td>json/R</td><td>audit</td><td>estimate-intervention-impact</td><td>— none</td></tr>
+<tr id="a-ifr_csv"><td><b>ascertainment_ifr.csv</b></td><td class="mono">outputs/modelling/sero/ascertainment_ifr.csv</td><td>csv</td><td>table</td><td>infection-severity-serosurvey</td><td>build-epi-dashboard</td></tr>
+<tr id="a-sero_other"><td><b>seroprevalence.csv, seropositivity_by_days_since_{exposure,onset}.csv, seroprevalence.png</b></td><td class="mono">outputs/modelling/sero/</td><td>csv/png</td><td>terminal</td><td>infection-severity-serosurvey</td><td>— none</td></tr>
+<tr id="a-sero_audit"><td><b>Sero report, log, config</b></td><td class="mono">outputs/modelling/sero/{sero_report.md, sero_log.txt, sero_config.json}</td><td>md/json</td><td>audit</td><td>infection-severity-serosurvey</td><td>— none</td></tr>
+<tr id="a-dash_rds"><td><b>Dashboard data (linelist/areas/zones/meta .rds)</b></td><td class="mono">outputs/reporting/dashboard/data/</td><td>rds</td><td>data</td><td>build-epi-dashboard</td><td>build-epi-dashboard</td></tr>
+<tr id="a-dash_extra"><td><b>Dashboard extra/ COPIES of 13 analysis CSVs</b></td><td class="mono">outputs/reporting/dashboard/data/extra/*.csv</td><td>csv</td><td>data</td><td>build-epi-dashboard</td><td>build-epi-dashboard</td></tr>
+<tr id="a-dash_checks"><td><b>data_checks.csv</b></td><td class="mono">outputs/reporting/dashboard/data/data_checks.csv</td><td>csv</td><td>audit</td><td>build-epi-dashboard</td><td>— none</td></tr>
+<tr id="a-dash_app"><td><b>Interactive Shiny dashboard (deliverable)</b></td><td class="mono">scripts/reporting/dashboard/ (app.R + modules; launched with shiny::runApp)</td><td>R/shiny</td><td>terminal</td><td>build-epi-dashboard</td><td>— none</td></tr>
+<tr id="a-sitrep_pdf"><td><b>daily_sitrep.pdf + rendered figures (deliverable)</b></td><td class="mono">outputs/reporting/sitrep/daily_sitrep.pdf, daily_sitrep_files/</td><td>pdf/png</td><td>terminal</td><td>daily-sitrep</td><td>— none</td></tr>
+<tr id="a-stale_sitrep"><td><b>STALE pre-run sitrep (scenario-A era layout)</b></td><td class="mono">outputs/daily-sitrep/** (.qmd inside outputs/; reads outbreak_data_processed_2026-04-29.xlsx)</td><td>pdf/qmd</td><td>stale</td><td>— external</td><td>— none</td></tr>
+<tr id="a-gap_desc"><td><b>GAP: no consumer for most descriptive / indicator tables (ope-epi + data-exploration not run)</b></td><td class="mono">—</td><td>—</td><td>gap</td><td>— external</td><td>— none</td></tr>
+</table>
+
+<h2 id="edges">4 · Hand-off compatibility</h2>
+<p>Every consumption edge with its verdict. <b>verified</b> = the consumer's script demonstrably read the producer's file in this
+run (matching path, format and — where recorded — sha256); <b>assumed</b> = declared or transcribed by hand, not programmatically
+read; <b>broken</b> = stated expectations conflict (none found). Spot-checked against source: run_epinow.R:80-92 ⇆ delay caches;
+cfr_log.txt ⇆ onset_to_death.json; app.R:46-132 ⇆ extra/ copies; daily_sitrep.qmd:131-157 ⇆ 13 upstream files.</p>
+<table>
+<tr><th>Producer artefact</th><th></th><th>Consumer skill</th><th>Format</th><th>Verdict</th><th>Evidence</th></tr>
+<tr><td><a href="#a-raw_wb">Raw export workbook</a></td><td>→</td><td><a href="#s-iv">input-validation</a></td><td>xlsx</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>outputs/data-management/cleaning/20261211_scenarioB/input-validation/validation_report.md + manifest.json list the raw files checked</td></tr>
+<tr><td><a href="#a-raw_wb">Raw export workbook</a></td><td>→</td><td><a href="#s-dp">data-profiling</a></td><td>xlsx</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>data-profiling profile_report.md profiles the raw workbook before cleaning</td></tr>
+<tr><td><a href="#a-run_config">run_config.yaml (run parameters)</a></td><td>→</td><td><a href="#s-dp">data-profiling</a></td><td>yaml</td><td style="background:#fff8e1;font-weight:bold">assumed</td><td>input-validation SKILL.md declares later skills read run_config.yaml; profiling run_command.txt invokes profile_data.py on the scenario folder</td></tr>
+<tr><td><a href="#a-raw_wb">Raw export workbook</a></td><td>→</td><td><a href="#s-ss">schema-standardization</a></td><td>xlsx</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>schema-standardization is the first transforming stage; its timestamped folder (20261211_134826) holds the standardised copy of the raw workbook</td></tr>
+<tr><td><a href="#a-run_config">run_config.yaml (run parameters)</a></td><td>→</td><td><a href="#s-ss">schema-standardization</a></td><td>yaml</td><td style="background:#fff8e1;font-weight:bold">assumed</td><td>run parameters (schema targets, security settings) come from run_config.yaml per input-validation SKILL.md</td></tr>
+<tr><td><a href="#a-profiling_out">Profiling outputs (issues.csv, profile_report.md, …)</a></td><td>→</td><td><a href="#s-ss">schema-standardization</a></td><td>csv/md</td><td style="background:#fff8e1;font-weight:bold">assumed</td><td>data-profiling SKILL.md routes each suspected issue to the cleaning skill that fixes it; no programmatic read visible</td></tr>
+<tr><td><a href="#a-wb_schema">Schema-standardised workbook</a></td><td>→</td><td><a href="#s-gv">geolocation-validation</a></td><td>xlsx</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>stage timestamps chain: schema 13:48:26 → geolocation 13:59:59; geolocation folder holds the next workbook</td></tr>
+<tr><td><a href="#a-areas_gj">Ward boundaries</a></td><td>→</td><td><a href="#s-gv">geolocation-validation</a></td><td>geojson</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>geolocation_config.yaml / boundary_checks.csv validate against the boundary GeoJSON</td></tr>
+<tr><td><a href="#a-zones_gj">Health-zone boundaries</a></td><td>→</td><td><a href="#s-gv">geolocation-validation</a></td><td>geojson</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>boundary_checks.csv covers both admin levels</td></tr>
+<tr><td><a href="#a-wb_geo">Geo-validated workbook</a></td><td>→</td><td><a href="#s-dc">date-cleaning</a></td><td>xlsx</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>stage timestamps chain: geolocation 13:59:59 → date-cleaning 14:01:11</td></tr>
+<tr><td><a href="#a-run_config">run_config.yaml (run parameters)</a></td><td>→</td><td><a href="#s-dc">date-cleaning</a></td><td>yaml</td><td style="background:#fff8e1;font-weight:bold">assumed</td><td>valid year window and extract date come from the run parameters</td></tr>
+<tr><td><a href="#a-wb_date">Date-cleaned workbook</a></td><td>→</td><td><a href="#s-dd">linelist-deduplication</a></td><td>xlsx</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>stage timestamps chain: date-cleaning 14:01:11 → dedup 14:01:53</td></tr>
+<tr><td><a href="#a-wb_clean">Deduplicated clean workbook</a></td><td>→</td><td><a href="#s-da">data-anonymisation</a></td><td>xlsx</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>anonymisation transformation_log.csv + anonymisation_report.md describe transforming the clean workbook</td></tr>
+<tr><td><a href="#a-raw_wb">Raw export workbook</a></td><td>→</td><td><a href="#s-lcp">linelist-cleaning-pipeline</a></td><td>xlsx</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>run_command.txt: pipeline_checks.py --scenario data-scenario-B reconciles raw vs cleaned totals</td></tr>
+<tr><td><a href="#a-wb_clean">Deduplicated clean workbook</a></td><td>→</td><td><a href="#s-lcp">linelist-cleaning-pipeline</a></td><td>xlsx</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>pipeline_report.md reconciles stage totals</td></tr>
+<tr><td><a href="#a-anon_wb">Cleaned + anonymised workbook — THE HUB (15 consumers)</a></td><td>→</td><td><a href="#s-lcp">linelist-cleaning-pipeline</a></td><td>xlsx</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>pipeline_checks.yaml covers the anonymised output</td></tr>
+<tr><td><a href="#a-anon_wb">Cleaned + anonymised workbook — THE HUB (15 consumers)</a></td><td>→</td><td><a href="#s-lp">literature-priors</a></td><td>xlsx</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>compare.py:12-17 reads the anonymised workbook (linelist, serosurvey sheets)</td></tr>
+<tr><td><a href="#a-anon_wb">Cleaned + anonymised workbook — THE HUB (15 consumers)</a></td><td>→</td><td><a href="#s-tds">temporal-date-series</a></td><td>xlsx</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>generate_temporal_series.R:24,34,45 reads linelist + population sheets</td></tr>
+<tr><td><a href="#a-anon_wb">Cleaned + anonymised workbook — THE HUB (15 consumers)</a></td><td>→</td><td><a href="#s-sc">spatial-counts</a></td><td>xlsx</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>spatial_counts.R:26,55 reads all sheets of the workbook</td></tr>
+<tr><td><a href="#a-areas_gj">Ward boundaries</a></td><td>→</td><td><a href="#s-sc">spatial-counts</a></td><td>geojson</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>spatial_counts.R:27,41 st_read of raw/areas.geojson</td></tr>
+<tr><td><a href="#a-zones_gj">Health-zone boundaries</a></td><td>→</td><td><a href="#s-sc">spatial-counts</a></td><td>geojson</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>spatial_counts.R:28,42 st_read of raw/health_zones.geojson</td></tr>
+<tr><td><a href="#a-anon_wb">Cleaned + anonymised workbook — THE HUB (15 consumers)</a></td><td>→</td><td><a href="#s-ag">aggregate</a></td><td>xlsx</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>aggregate.R:14,20-26 reads all seven sheets</td></tr>
+<tr><td><a href="#a-anon_wb">Cleaned + anonymised workbook — THE HUB (15 consumers)</a></td><td>→</td><td><a href="#s-ind">indicators</a></td><td>xlsx</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>indicators.R:20,27-32 reads six sheets</td></tr>
+<tr><td><a href="#a-anon_wb">Cleaned + anonymised workbook — THE HUB (15 consumers)</a></td><td>→</td><td><a href="#s-ed">estimate-delays</a></td><td>xlsx</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>run_estimate_dist.R:25 read_excel; all three cache metadata.json record input_path + sha256 fa94dcbc…</td></tr>
+<tr><td><a href="#a-anon_wb">Cleaned + anonymised workbook — THE HUB (15 consumers)</a></td><td>→</td><td><a href="#s-ddist">delay-distributions</a></td><td>xlsx</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>outputs/modelling/delays/severity_config.json data.path; five fits produced from the workbook</td></tr>
+<tr><td><a href="#a-anon_wb">Cleaned + anonymised workbook — THE HUB (15 consumers)</a></td><td>→</td><td><a href="#s-cal">calibrate-epinow2</a></td><td>xlsx</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>run_epinow.R:92 read_excel(config$input_path, sheet=&#x27;linelist&#x27;); metadata sha256 matches the hub</td></tr>
+<tr><td><a href="#a-cache_si">CACHE: serial-interval fit</a></td><td>→</td><td><a href="#s-cal">calibrate-epinow2</a></td><td>rds/csv/json</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>run_epinow.R:80-82 readRDS(&#x27;outputs/modelling/cache/delays/serial_interval/dist_spec.rds&#x27;) as generation time</td></tr>
+<tr><td><a href="#a-cache_inc">CACHE: incubation fit</a></td><td>→</td><td><a href="#s-cal">calibrate-epinow2</a></td><td>rds/csv/json</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>run_epinow.R:83-85 readRDS incubation dist_spec.rds as delay</td></tr>
+<tr><td><a href="#a-cache_otr">CACHE: onset-to-report fit</a></td><td>→</td><td><a href="#s-cal">calibrate-epinow2</a></td><td>rds/csv/json</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>run_epinow.R:86-88 readRDS onset_to_report dist_spec.rds as truncation</td></tr>
+<tr><td><a href="#a-anon_wb">Cleaned + anonymised workbook — THE HUB (15 consumers)</a></td><td>→</td><td><a href="#s-nc">nowcast-cases</a></td><td>xlsx</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>run_nowcast.R:32 read_excel; metadata input_sha256 matches the hub</td></tr>
+<tr><td><a href="#a-cache_otr">CACHE: onset-to-report fit</a></td><td>→</td><td><a href="#s-nc">nowcast-cases</a></td><td>rds/csv/json</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>run_nowcast.R:284-285 readRDS dist_spec.rds + read.csv summary.csv — CROSS-CHECK ONLY: the skill deliberately fits its own truncation dist from snapshots (metadata.cached_estimate_delays_comparison: 7.48 vs 6.03 d, flag_gt_1day=true, reason documented)</td></tr>
+<tr><td><a href="#a-nowcast_cache">Nowcast self-cache (draws, truncation fit/dist, metadata)</a></td><td>→</td><td><a href="#s-nc">nowcast-cases</a></td><td>rds/json</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>run_nowcast.R:94-110 globs outputs/modelling/nowcast/*/metadata.json and reuses a matching converged cached nowcast (self-cache)</td></tr>
+<tr><td><a href="#a-anon_wb">Cleaned + anonymised workbook — THE HUB (15 consumers)</a></td><td>→</td><td><a href="#s-cfr">severity-cfr</a></td><td>xlsx</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>severity_config.json data.path = processed/outbreak_data_2026-04-29_clean_anon.xlsx</td></tr>
+<tr><td><a href="#a-dd_sev_json">onset_to_death.json + onset_to_recovery.json</a></td><td>→</td><td><a href="#s-cfr">severity-cfr</a></td><td>json</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>cfr_log.txt: &#x27;Delay anchor-&gt;death from outputs/modelling/delays/onset_to_death.json: gamma mean 13.04&#x27; and the recovery JSON likewise. Gap: the JSON carries only the truncation-adjusted fit, so the no-truncation sensitivity needed a companion run with the delay refitted internally (cfr_report.md:54)</td></tr>
+<tr><td><a href="#a-anon_wb">Cleaned + anonymised workbook — THE HUB (15 consumers)</a></td><td>→</td><td><a href="#s-hosp">hospital-severity-burden</a></td><td>xlsx</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>hospital severity_config.json reads linelist + facilities (beds) + population sheets of the hub workbook</td></tr>
+<tr><td><a href="#a-dd_los_json">onset_to_admission.json, admission_to_death.json, admission_to_discharge.json</a></td><td>→</td><td><a href="#s-hosp">hospital-severity-burden</a></td><td>json</td><td style="background:#fff8e1;font-weight:bold">assumed</td><td>hospital_report.md:38: LOS fitted in-script; &#x27;These match the delay-distributions fits … the script fits its own, so the JSONs serve as a cross-check&#x27; — prose comparison, no programmatic read in hospital_burden.py</td></tr>
+<tr><td><a href="#a-epinow_cache">CACHE: calibrated EpiNow2 fit</a></td><td>→</td><td><a href="#s-et">estimate-transmission</a></td><td>rds/json</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>extract_transmission.R:25-27 read_json(metadata.json) + readRDS(epinow_fit.rds); metadata reused_cached_fit=true</td></tr>
+<tr><td><a href="#a-epinow_cache">CACHE: calibrated EpiNow2 fit</a></td><td>→</td><td><a href="#s-fcs">forecast-cases</a></td><td>rds/json</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>extract_forecast.R:28-30 reads metadata + fit; reused without refitting (cache_note)</td></tr>
+<tr><td><a href="#a-epinow_cache">CACHE: calibrated EpiNow2 fit</a></td><td>→</td><td><a href="#s-ivi">estimate-intervention-impact</a></td><td>rds/json</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>assess_intervention.R:41-44 reads metadata + epinow_fit.rds</td></tr>
+<tr><td><a href="#a-anon_wb">Cleaned + anonymised workbook — THE HUB (15 consumers)</a></td><td>→</td><td><a href="#s-ivi">estimate-intervention-impact</a></td><td>xlsx</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>assess_intervention.R:144 read_xlsx(input_path, sheet=&#x27;vaccinations&#x27;)</td></tr>
+<tr><td><a href="#a-priors_tbl">priors.csv + recommended_priors.csv</a></td><td>→</td><td><a href="#s-ivi">estimate-intervention-impact</a></td><td>csv</td><td style="background:#fff8e1;font-weight:bold">assumed</td><td>values transcribed by hand, not read: assess_intervention.R:5-6,48 hard-codes the 14-21 d protection lag citing outputs/modelling/literature-priors/recommended_priors.csv; metadata.effect_date_rationale repeats the citation</td></tr>
+<tr><td><a href="#a-anon_wb">Cleaned + anonymised workbook — THE HUB (15 consumers)</a></td><td>→</td><td><a href="#s-sero">infection-severity-serosurvey</a></td><td>xlsx</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>sero_config.json reads serosurvey + contacts + linelist sheets of the hub workbook</td></tr>
+<tr><td><a href="#a-cfr_summary">cfr_summary.csv</a></td><td>→</td><td><a href="#s-sero">infection-severity-serosurvey</a></td><td>csv</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>sero_ifr.py:58-309 --cfr-summary; sero_report.md:12 cites outputs/modelling/severity/cfr_summary.csv for IFR = CFR × ascertainment</td></tr>
+<tr><td><a href="#a-sev_config">severity_config.json (shared column/code mapping)</a></td><td>→</td><td><a href="#s-sero">infection-severity-serosurvey</a></td><td>json</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>sero_config.json: linelist_config = outputs/modelling/severity/severity_config.json (reuses the CFR column/code mapping)</td></tr>
+<tr><td><a href="#a-anon_wb">Cleaned + anonymised workbook — THE HUB (15 consumers)</a></td><td>→</td><td><a href="#s-dash">build-epi-dashboard</a></td><td>xlsx</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>prepare_data.R:28 linelist_file = processed/outbreak_data_2026-04-29_clean_anon.xlsx</td></tr>
+<tr><td><a href="#a-areas_gj">Ward boundaries</a></td><td>→</td><td><a href="#s-dash">build-epi-dashboard</a></td><td>geojson</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>prepare_data.R:31 geo_file = raw/areas.geojson</td></tr>
+<tr><td><a href="#a-zones_gj">Health-zone boundaries</a></td><td>→</td><td><a href="#s-dash">build-epi-dashboard</a></td><td>geojson</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>prepare_data.R:34 geo2_file = raw/health_zones.geojson</td></tr>
+<tr><td><a href="#a-trans_tbl">Transmission timeseries.csv + summary.csv</a></td><td>→</td><td><a href="#s-dash">build-epi-dashboard</a></td><td>csv</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>prepare_data.R extra_outputs: transmission(+_summary) copied to data/extra/</td></tr>
+<tr><td><a href="#a-nowcast_csv">nowcast.csv</a></td><td>→</td><td><a href="#s-dash">build-epi-dashboard</a></td><td>csv</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>prepare_data.R extra_outputs: nowcast</td></tr>
+<tr><td><a href="#a-fc_tbl">forecast_timeseries.csv + forecast_summary.csv</a></td><td>→</td><td><a href="#s-dash">build-epi-dashboard</a></td><td>csv</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>prepare_data.R extra_outputs: forecast(+_summary)</td></tr>
+<tr><td><a href="#a-cfr_summary">cfr_summary.csv</a></td><td>→</td><td><a href="#s-dash">build-epi-dashboard</a></td><td>csv</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>prepare_data.R extra_outputs: cfr_summary</td></tr>
+<tr><td><a href="#a-cfr_stratum">cfr_by_stratum.csv</a></td><td>→</td><td><a href="#s-dash">build-epi-dashboard</a></td><td>csv</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>prepare_data.R extra_outputs: cfr_by_stratum</td></tr>
+<tr><td><a href="#a-ifr_csv">ascertainment_ifr.csv</a></td><td>→</td><td><a href="#s-dash">build-epi-dashboard</a></td><td>csv</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>prepare_data.R extra_outputs: ascertainment_ifr</td></tr>
+<tr><td><a href="#a-hosp_core">occupancy_daily.csv + capacity.csv</a></td><td>→</td><td><a href="#s-dash">build-epi-dashboard</a></td><td>csv</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>prepare_data.R extra_outputs: occupancy + capacity</td></tr>
+<tr><td><a href="#a-ind_csv">indicators.csv (tidy composite indicators)</a></td><td>→</td><td><a href="#s-dash">build-epi-dashboard</a></td><td>csv</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>prepare_data.R extra_outputs: indicators</td></tr>
+<tr><td><a href="#a-iv_tbl">intervention_timeseries.csv + intervention_summary.csv</a></td><td>→</td><td><a href="#s-dash">build-epi-dashboard</a></td><td>csv</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>prepare_data.R extra_outputs: intervention(+_summary)</td></tr>
+<tr><td><a href="#a-dash_rds">Dashboard data (linelist/areas/zones/meta .rds)</a></td><td>→</td><td><a href="#s-dash">build-epi-dashboard</a></td><td>rds</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>app.R:48-51 readRDS linelist/areas/zones/meta.rds</td></tr>
+<tr><td><a href="#a-dash_extra">Dashboard extra/ COPIES of 13 analysis CSVs</a></td><td>→</td><td><a href="#s-dash">build-epi-dashboard</a></td><td>csv</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>app.R:46 extra_path(); modules read transmission, nowcast, forecast(+summary), cfr_summary, cfr_by_stratum, ascertainment_ifr, occupancy, capacity, indicators, intervention(+summary)</td></tr>
+<tr><td><a href="#a-anon_wb">Cleaned + anonymised workbook — THE HUB (15 consumers)</a></td><td>→</td><td><a href="#s-sitrep">daily-sitrep</a></td><td>xlsx</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>daily_sitrep.qmd:131-136 reads linelist, alerts, contacts sheets</td></tr>
+<tr><td><a href="#a-zones_gj">Health-zone boundaries</a></td><td>→</td><td><a href="#s-sitrep">daily-sitrep</a></td><td>geojson</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>daily_sitrep.qmd:146 st_read(raw/health_zones.geojson)</td></tr>
+<tr><td><a href="#a-ts_sitrep">Temporal series used by the sitrep (5 of 26)</a></td><td>→</td><td><a href="#s-sitrep">daily-sitrep</a></td><td>csv</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>daily_sitrep.qmd:138-142 reads 5 temporal series CSVs</td></tr>
+<tr><td><a href="#a-sp_zone_counts">linelist_counts_by_health_zone.csv</a></td><td>→</td><td><a href="#s-sitrep">daily-sitrep</a></td><td>csv</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>daily_sitrep.qmd:144</td></tr>
+<tr><td><a href="#a-sp_ward_gj">spatial_counts_by_ward.geojson</a></td><td>→</td><td><a href="#s-sitrep">daily-sitrep</a></td><td>geojson</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>daily_sitrep.qmd:145</td></tr>
+<tr><td><a href="#a-nowcast_csv">nowcast.csv</a></td><td>→</td><td><a href="#s-sitrep">daily-sitrep</a></td><td>csv</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>daily_sitrep.qmd:148</td></tr>
+<tr><td><a href="#a-trans_tbl">Transmission timeseries.csv + summary.csv</a></td><td>→</td><td><a href="#s-sitrep">daily-sitrep</a></td><td>csv</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>daily_sitrep.qmd:149-150 (timeseries + summary)</td></tr>
+<tr><td><a href="#a-fc_tbl">forecast_timeseries.csv + forecast_summary.csv</a></td><td>→</td><td><a href="#s-sitrep">daily-sitrep</a></td><td>csv</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>daily_sitrep.qmd:151-152</td></tr>
+<tr><td><a href="#a-hosp_core">occupancy_daily.csv + capacity.csv</a></td><td>→</td><td><a href="#s-sitrep">daily-sitrep</a></td><td>csv</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>daily_sitrep.qmd:153-154 (occupancy_daily + capacity)</td></tr>
+<tr><td><a href="#a-agg_sitrep">Age-sex pyramid + attack-rate-by-age tables</a></td><td>→</td><td><a href="#s-sitrep">daily-sitrep</a></td><td>csv</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>daily_sitrep.qmd:155-156 (pyramid + attack rate by age)</td></tr>
+<tr><td><a href="#a-cfr_stratum">cfr_by_stratum.csv</a></td><td>→</td><td><a href="#s-sitrep">daily-sitrep</a></td><td>csv</td><td style="background:#e6f4ea;font-weight:bold">verified</td><td>daily_sitrep.qmd:157</td></tr>
+</table>
+
+<h2 id="orphans">5 · Orphaned outputs</h2>
+<p>Every output artefact with no skill consumer, classified. Dead ends are also marked on the map (red dashed).</p>
+<table>
+<tr><th>Artefact</th><th>Producer</th><th>Classification</th><th>Recommended action</th></tr>
+<tr><td><a href="#a-ts_other">Other temporal series (21 files)</a><br><span class="mono small">outputs/descriptive/temporal/temporal_series_*.csv</span></td><td>temporal-date-series</td><td style="background:#fdecea">dead end (partial)</td><td>21 of 26 temporal series CSVs have no reader. The dashboard re-aggregates the linelist itself and the sitrep uses only 5. Either point dashboard/report code at these analysis-ready series or accept them as on-demand epi-curve tables and say so in the README.</td></tr>
+<tr><td><a href="#a-sp_other">Other spatial tables (13 csv + 1 geojson)</a><br><span class="mono small">outputs/descriptive/spatial/*_counts_by_*.csv, spatial_counts_long.csv, checks_spatial_variables.csv, indicator_definitions.csv, spatial_counts_by_health_zone.geojson</span></td><td>spatial-counts</td><td style="background:#fdecea">dead end (partial)</td><td>13 CSVs + spatial_counts_by_health_zone.geojson unread. The sitrep maps wards only; the zone GeoJSON and attack-rate tables could feed its map section or the dashboard&#x27;s place tab.</td></tr>
+<tr><td><a href="#a-agg_other">Other aggregate tables + figures (12 csv + 13 png)</a><br><span class="mono small">outputs/descriptive/aggregate/</span></td><td>aggregate</td><td style="background:#e6f4ea">terminal deliverable</td><td>CSV+PNG pairs made for humans (each table ships its own figure). Keep; no action.</td></tr>
+<tr><td><a href="#a-ind_other">Indicator detail tables (5 csv + report)</a><br><span class="mono small">outputs/descriptive/indicators/{completeness,delays,population_rates,severity_risk,surveillance_performance}.csv, indicators_report.md</span></td><td>indicators</td><td style="background:#fdecea">dead end</td><td>completeness, delays, population_rates, severity_risk, surveillance_performance are recomputed nowhere else and read nowhere. The sitrep&#x27;s surveillance section re-derives similar numbers from the workbook — point it at surveillance_performance.csv instead.</td></tr>
+<tr><td><a href="#a-dd_los_json">onset_to_admission.json, admission_to_death.json, admission_to_discharge.json</a><br><span class="mono small">outputs/modelling/delays/</span></td><td>delay-distributions</td><td style="background:#fdecea">dead end (manual cross-check only)</td><td>onset_to_admission / admission_to_death / admission_to_discharge JSONs are only compared by prose in hospital_report.md. Add --delay-json ingestion to hospital_burden.py (mirroring severity-cfr) or stop writing them.</td></tr>
+<tr><td><a href="#a-cfr_period">cfr_by_period.csv</a><br><span class="mono small">outputs/modelling/severity/cfr_by_period.csv</span></td><td>severity-cfr</td><td style="background:#fdecea">dead end</td><td>CFR-over-time table no one reads; the sitrep or dashboard severity tab could plot it.</td></tr>
+<tr><td><a href="#a-hosp_other">hospital_ratios, hospital_by_stratum, length_of_stay, admission_flows, weekly_admissions_by_class</a><br><span class="mono small">outputs/modelling/hospital/*.csv</span></td><td>hospital-severity-burden</td><td style="background:#fdecea">dead end</td><td>hospital_ratios, hospital_by_stratum, length_of_stay, admission_flows, weekly_admissions_by_class unread; sitrep hospital section could ingest weekly_admissions_by_class and hospital_ratios.</td></tr>
+<tr><td><a href="#a-sero_other">seroprevalence.csv, seropositivity_by_days_since_{exposure,onset}.csv, seroprevalence.png</a><br><span class="mono small">outputs/modelling/sero/</span></td><td>infection-severity-serosurvey</td><td style="background:#e6f4ea">terminal deliverable</td><td>Seroprevalence tables/figure support the sero report; fine as report evidence.</td></tr>
+<tr><td><a href="#a-lit_docs">literature_summary.md, model_structure.md, data_vs_literature.csv</a><br><span class="mono small">outputs/modelling/literature-priors/</span></td><td>literature-priors</td><td style="background:#e6f4ea">terminal deliverable</td><td>Summary, model-structure advice and data-vs-literature comparison are for the analyst; recommended_priors.csv is the machine-facing file.</td></tr>
+<tr><td><a href="#a-nowcast_cache">Nowcast self-cache (draws, truncation fit/dist, metadata)</a><br><span class="mono small">outputs/modelling/nowcast/main/{nowcast_draws,truncation_dist,truncation_fit}.rds, metadata.json</span></td><td>nowcast-cases</td><td style="background:#f1f3f5">audit trail / self-cache</td><td>run_nowcast.R itself globs these metadata+rds to reuse a matching converged nowcast; keep.</td></tr>
+<tr><td><a href="#a-pseud_key">Pseudonym key (secure, git-ignored)</a><br><span class="mono small">data-scenario-B/secure/pseudonym_key.csv</span></td><td>data-anonymisation</td><td style="background:#f1f3f5">audit trail</td><td>Re-identification key, git-ignored by design; keep secured.</td></tr>
+<tr><td><a href="#a-clean_reports">Per-stage cleaning reports, configs &amp; change logs</a><br><span class="mono small">outputs/data-management/cleaning/20261211_scenarioB/** (+ timestamped stage folders under data-scenario-B/cleaned/)</span></td><td>cleaning stages</td><td style="background:#f1f3f5">audit trail</td><td>Per-stage reports, configs, change logs; the pipeline&#x27;s undo/audit record. Keep.</td></tr>
+<tr><td><a href="#a-pipe_reports">Pipeline report, checks, state, combined cleaning log, unresolved issues</a><br><span class="mono small">data-scenario-B/cleaned/pipeline_*.{md,yaml,json}, cleaning_log.csv, unresolved_issues.csv (report copies in outputs/data-management/)</span></td><td>linelist-cleaning-pipeline</td><td style="background:#f1f3f5">audit trail</td><td>Pipeline reconciliation and unresolved issues (incl. the 99 flagged ids). Keep — but resolve needs_review before the next extract.</td></tr>
+<tr><td><a href="#a-sev_audit">CFR report, log, figure, delay_used JSONs</a><br><span class="mono small">outputs/modelling/severity/{cfr_report.md, cfr_log.txt, cfr_figure.png, delay_used.json, recovery_delay_used.json}</span></td><td>severity-cfr</td><td style="background:#f1f3f5">audit trail</td><td>delay_used.json / recovery_delay_used.json record exactly which delay was applied; good provenance.</td></tr>
+<tr><td><a href="#a-hosp_audit">Hospital report, log, figures, config</a><br><span class="mono small">outputs/modelling/hospital/{hospital_report.md, hospital_log.txt, *.png, severity_config.json}</span></td><td>hospital-severity-burden</td><td style="background:#f1f3f5">audit trail</td><td>Report, log, figures; keep.</td></tr>
+<tr><td><a href="#a-sero_audit">Sero report, log, config</a><br><span class="mono small">outputs/modelling/sero/{sero_report.md, sero_log.txt, sero_config.json}</span></td><td>infection-severity-serosurvey</td><td style="background:#f1f3f5">audit trail</td><td>Report, log, config; keep.</td></tr>
+<tr><td><a href="#a-dd_audit">Delay-fit audit tables, figures, report</a><br><span class="mono small">outputs/modelling/delays/*_{fits,sensitivity,by_area,exclusions}.csv, *.png, *_log.txt, delays_report.md, severity_config.json</span></td><td>delay-distributions</td><td style="background:#f1f3f5">audit trail</td><td>Fit comparisons, sensitivity analyses, exclusions; keep.</td></tr>
+<tr><td><a href="#a-trans_meta">Transmission metadata.json (+ extract_transmission.R)</a><br><span class="mono small">outputs/modelling/transmission/main/</span></td><td>estimate-transmission</td><td style="background:#f1f3f5">audit trail</td><td>Provenance metadata (+ the extract script, which should move to scripts/).</td></tr>
+<tr><td><a href="#a-fc_meta">Forecast metadata.json (+ extract_forecast.R)</a><br><span class="mono small">outputs/modelling/forecast/</span></td><td>forecast-cases</td><td style="background:#f1f3f5">audit trail</td><td>Same.</td></tr>
+<tr><td><a href="#a-iv_meta">Intervention metadata.json (+ assess_intervention.R)</a><br><span class="mono small">outputs/modelling/intervention/</span></td><td>estimate-intervention-impact</td><td style="background:#f1f3f5">audit trail</td><td>Same.</td></tr>
+<tr><td><a href="#a-dash_checks">data_checks.csv</a><br><span class="mono small">outputs/reporting/dashboard/data/data_checks.csv</span></td><td>build-epi-dashboard</td><td style="background:#f1f3f5">audit trail</td><td>Pre-flight data checks for the app; keep.</td></tr>
+<tr><td><a href="#a-dash_app">Interactive Shiny dashboard (deliverable)</a><br><span class="mono small">scripts/reporting/dashboard/ (app.R + modules; launched with shiny::runApp)</span></td><td>build-epi-dashboard</td><td style="background:#e6f4ea">terminal deliverable</td><td>The interactive product; keep.</td></tr>
+<tr><td><a href="#a-sitrep_pdf">daily_sitrep.pdf + rendered figures (deliverable)</a><br><span class="mono small">outputs/reporting/sitrep/daily_sitrep.pdf, daily_sitrep_files/</span></td><td>daily-sitrep</td><td style="background:#e6f4ea">terminal deliverable</td><td>The decision-maker product; keep.</td></tr>
+<tr><td><a href="#a-proc_wb">Scenario &#x27;processed&#x27; workbook — UNUSED</a><br><span class="mono small">data-scenario-B/processed/outbreak_data_processed_2026-04-29.xlsx</span></td><td>— scenario-provided (external)</td><td style="background:#fdecea">unused external input</td><td>The scenario&#x27;s own pre-processed workbook was deliberately not used: the team cleaned the raw export themselves (Domain-1 exercise). Note it in README so no one analyses the wrong workbook.</td></tr>
+<tr><td><a href="#a-proc_gj">Scenario &#x27;processed&#x27; geojsons — UNUSED</a><br><span class="mono small">data-scenario-B/processed/{areas,health_zones}.geojson</span></td><td>— scenario-provided (external)</td><td style="background:#fdecea">unused external input</td><td>Processed GeoJSON copies unused; all skills read raw/*.geojson (read-only, acceptable). Pick one canonical copy and document it.</td></tr>
+<tr><td><a href="#a-stale_sitrep">STALE pre-run sitrep (scenario-A era layout)</a><br><span class="mono small">outputs/daily-sitrep/** (.qmd inside outputs/; reads outbreak_data_processed_2026-04-29.xlsx)</span></td><td>(pre-run leftover, commit 956bfc0)</td><td style="background:#fdecea">dead end / stale</td><td>Pre-scenario-B sitrep tree with a .qmd INSIDE outputs/ reading outbreak_data_processed_2026-04-29.xlsx — superseded by outputs/reporting/sitrep/. Archive or delete; it violates project-organisation rule 3.</td></tr>
+</table>
+
+<h2 id="findings">6 · System findings</h2>
+<h3>Coverage and gaps</h3>
+<ul>
+<li>All classic outbreak-analytics stages are covered: cleaning (8 skills), priors, descriptive (4), delay estimation (2, correctly split between EpiNow2-facing and severity-facing), severity (3), transmission/nowcast/forecast/intervention (5), reporting (2).</li>
+<li><b>Gap — descriptive consumption:</b> most descriptive/indicator output (34+ tables) feeds nothing; the skills that would consume it (<code>ope-epi</code>, <code>data-exploration</code>) were not run, and the reporting skills re-derive much of it from the workbook. Marked as a placeholder node on the map.</li>
+<li><b>Gap — imputation:</b> missing-value-imputation was skipped by user choice; the consequence was not neutral (see caching/consistency below).</li>
+<li><b>Gap — sitrep breadth:</b> intervention impact, IFR/ascertainment and surveillance-performance results exist but never reach the sitrep, the one document decision-makers read.</li>
+<li>No skill produces population denominators, boundary files, assay characteristics or the intervention date — all come from outside (see missing inputs).</li>
+</ul>
+<h3>Missing inputs (produced by no skill — must come from outside)</h3>
+<ul>
+<li><code>data-scenario-B/raw/outbreak_data_2026-04-29.xlsx</code> — the surveillance export (7 sheets incl. population and facilities/beds).</li>
+<li><code>raw/areas.geojson</code>, <code>raw/health_zones.geojson</code> — boundaries + census populations.</li>
+<li>Assay sensitivity/specificity (0.873/0.989) — from the scenario data dictionary, hand-entered into sero_config.json.</li>
+<li>Intervention date and nature (2026-03-24 vaccination campaign) — scenario briefing, hand-entered into assess_intervention.R.</li>
+<li>Literature parameter values — web literature via literature-priors (external by design).</li>
+</ul>
+<h3>Shared steps and caching</h3>
+<ul>
+<li><b>Exemplary:</b> one EpiNow2 calibration in <code>outputs/modelling/cache/epinow2/main/</code> serves three downstream skills without refitting; three delay fits in <code>outputs/modelling/cache/delays/</code> serve calibration. Cache-matching is content-aware (input sha256, settings, convergence) in both estimate-delays and nowcast-cases.</li>
+<li><b>Deliberate divergence, documented:</b> nowcast-cases fits its own truncation distribution from reporting snapshots rather than reusing the cached onset-to-report fit, then cross-checks it (7.48 vs 6.03 d mean, flagged with a reasoned note in metadata). Methodologically defensible — different estimand (reporting CMF from snapshots vs censored pairwise delays) — and the comparison is automated. Good pattern.</li>
+<li><b>Duplicate fitting:</b> hospital-severity-burden refits onset→admission and LOS in-script although delay-distributions had just fitted and serialised the same delays as JSON; the JSONs are compared only in prose. One of the two should own these fits.</li>
+<li><b>Interface shortfall:</b> the delay JSON carries only the truncation-adjusted fit, so severity-cfr's no-truncation sensitivity required a companion internal refit (cfr_report.md:54).</li>
+<li><b>Copy-caching:</b> the dashboard duplicates 13 CSVs into <code>data/extra/</code> (with recorded source mtimes) instead of reading in place — a deliberate packaging choice for app deployment, but a staleness risk inside this repo.</li>
+<li><b>Inconsistent fallbacks:</b> with imputation skipped, severity-cfr imputes missing onset as report−4 d while hospital imputes missing admission as onset+2 d — two rules invented independently in one run.</li>
+</ul>
+<h3>Bottlenecks and robustness</h3>
+<ul>
+<li><b>The hub workbook</b> is the single point of failure: 15 consumers, no versioning beyond the date in its name. Five consumers (the EpiNow2-family metadata) record its sha256 — extend that habit to the descriptive and reporting scripts.</li>
+<li><b>The calibrated fit</b> is the second bottleneck: transmission, forecast and intervention all die (or silently reuse a stale fit) if <code>cache/epinow2/main/</code> is wrong. Mitigated well: metadata records convergence diagnostics and consumers check them.</li>
+<li><b>Degradation is graceful and loud:</b> dedup's 99 unresolved ids are re-warned by severity, hospital and sero logs; app.R tolerates missing extras (modules hide); the nowcast flags its divergence from the cached delay. No silent-assumption failure was found.</li>
+<li><b>Reporting is dual-pathway:</b> the sitrep reads canonical paths, the dashboard reads copies — a model re-run updates the next sitrep render automatically but not the dashboard.</li>
+</ul>
+<h3>Ordering</h3>
+<ul>
+<li>A valid topological order exists and is exactly the order run (Stage 1 → 8b); the only cross-branch dependencies are severity-cfr → infection-severity-serosurvey (cfr_summary.csv + severity_config.json) and estimate-delays → {calibrate, nowcast}. The git history shows stage 5c ran after 7c — legal, since sero needs only 5b.</li>
+<li>No circular dependencies. One <b>hidden dependency</b>: sero reuses severity-cfr's config file (fragile if the CFR run is reconfigured); one <b>hidden hand-off</b>: literature-priors → intervention happens by hand-transcription, invisible to any dependency scan of file reads.</li>
+<li>The orchestrated cleaning chain is fully ordered by its timestamped stage folders (13:48:26 → 14:01:53).</li>
+</ul>
+<h3>Path-override system (project-organisation)</h3>
+<ul>
+<li><b>Held almost everywhere, with a written record each time:</b> all six EpiNow2-family metadata.json files carry explicit <code>path_overrides</code>; the dashboard and sitrep READMEs each contain a default→actual mapping table; cleaning reports were copied to <code>outputs/data-management/</code> while personal-data working files stayed git-ignored under <code>data-scenario-B/cleaned/</code>.</li>
+<li><b>Two breaches:</b> eight run scripts live under <code>outputs/modelling/**</code> (rule 3: scripts never in outputs) — ironically the same files whose metadata documents the override; and the stale pre-run <code>outputs/daily-sitrep/</code> tree keeps a .qmd inside outputs/. <code>scripts/data-management/</code> is empty (cleaning used skill-bundled scripts in place — acceptable, record is in run_command.txt files).</li>
+</ul>
+
+<h2 id="recs">7 · Recommendations</h2>
+<p>Quick fixes are path/format/naming changes; structural items change a contract shared by several skills.</p>
+<table>
+<tr><th>#</th><th>Type</th><th>Fix</th><th>File and change</th></tr>
+<tr><td>1</td><td>Quick fix</td><td><b>Move the eight run scripts out of outputs/</b></td><td>run_epinow.R, run_nowcast.R, 3× run_estimate_dist.R, extract_transmission.R, extract_forecast.R, assess_intervention.R all live under outputs/modelling/**. project-organisation rule 3 says scripts never live in outputs/. Move them to scripts/modelling/ (keeping a pointer in each metadata.json), or amend .agents/skills/project-organisation/SKILL.md to bless reproduction scripts stored beside a cache.</td></tr>
+<tr><td>2</td><td>Quick fix</td><td><b>Delete or archive outputs/daily-sitrep/</b></td><td>Stale pre-run tree (commit 956bfc0) with a .qmd inside outputs/ that reads the scenario&#x27;s unused processed workbook; it will confuse anyone looking for the current sitrep (outputs/reporting/sitrep/).</td></tr>
+<tr><td>3</td><td>Structural</td><td><b>Hospital skill should ingest the delay-distributions JSONs</b></td><td>hospital_burden.py refits onset→admission and LOS internally; the five JSONs delay-distributions produced for it are only eyeballed in hospital_report.md. Add --delay-json arguments (the exact contract severity-cfr already uses) in .agents/skills/hospital-severity-burden/scripts/hospital_burden.py, so delays are fitted once.</td></tr>
+<tr><td>4</td><td>Structural</td><td><b>Carry the no-truncation fit in the delay JSON schema</b></td><td>severity-cfr needed a companion run with the delay refitted internally because onset_to_death.json holds only the truncation-adjusted fit (cfr_report.md:54). Add an &#x27;unadjusted&#x27; block to the JSON written by .agents/skills/delay-distributions/scripts/fit_delays.py.</td></tr>
+<tr><td>5</td><td>Quick fix</td><td><b>Add a staleness guard to the dashboard extras</b></td><td>prepare_data.R copies 13 CSVs into outputs/reporting/dashboard/data/extra/; if any model is re-run without re-running prepare_data.R the app shows stale numbers. meta.rds already stores each copy&#x27;s source mtime — make app.R compare it against the live file and show a banner, or read the canonical paths directly.</td></tr>
+<tr><td>6</td><td>Medium</td><td><b>Feed the sitrep from what the run already produced</b></td><td>scripts/reporting/daily_sitrep.qmd omits three finished analyses: intervention_summary.csv (campaign effect), ascertainment_ifr.csv (IFR), surveillance_performance.csv (timeliness). Add three readers; also prefer surveillance tables over recomputing from the workbook.</td></tr>
+<tr><td>7</td><td>Structural</td><td><b>Write down the de-facto tidy-quantile schema</b></td><td>transmission, forecast, nowcast and intervention all emit region/date/variable/type/mean/sd/median/lower_*/upper_* — which is why one generic dashboard module reads all four. Document it (e.g. a references/output-schema.md in project-organisation) so future skills comply instead of converging by luck.</td></tr>
+<tr><td>8</td><td>Structural</td><td><b>One rule for missing event dates</b></td><td>With missing-value-imputation skipped, severity-cfr imputed missing onsets as report−4 d while hospital-severity-burden imputed missing admissions as onset+2 d — two ad-hoc rules in one run. Either run the imputation stage or centralise the fallback in the shared epi_common.py.</td></tr>
+<tr><td>9</td><td>Quick fix</td><td><b>Close the dedup review loop</b></td><td>linelist-deduplication left 99 repeated ids in needs_review.csv; severity, hospital and sero logs each re-warn about them. Resolve the review file (or record acceptance in run_config.yaml) before the next modelling pass.</td></tr>
+<tr><td>10</td><td>Medium</td><td><b>Make the literature-priors → intervention hand-off machine-readable</b></td><td>assess_intervention.R hard-codes the 14-21 d protection lag with a comment citing recommended_priors.csv. Read the CSV (parameter, value columns) so a priors update propagates.</td></tr>
+</table>
+<p class="small" style="color:#64748b">Static review of scripts, metadata, logs and run outputs on branch scenario-swap (d6f7477..9756555); no skill code was executed.
+Edge list: <code>outputs/review/workflow_edges_2026-12-11.csv</code> (126 rows, one per read/write, matching this map exactly).
+Limitations: verdicts for hand-transcribed values rest on prose; 'verified' means the run's artefacts and scripts agree, not that a re-run cannot break.
+Pair with skill-quality-review for per-skill quality.</p>
+</main></body></html>
