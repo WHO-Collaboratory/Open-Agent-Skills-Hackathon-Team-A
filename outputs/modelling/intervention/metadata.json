@@ -1,0 +1,88 @@
+{
+  "skill": "estimate-intervention-impact",
+  "fit_id": "main",
+  "calibration_dir": "outputs/modelling/cache/epinow2/main",
+  "calibration_metadata": "outputs/modelling/cache/epinow2/main/metadata.json",
+  "reused_cached_fit": true,
+  "rt_reference": "infection",
+  "input_path": "data-scenario-B/processed/outbreak_data_2026-04-29_clean_anon.xlsx",
+  "intervention_dates": [
+    {
+      "date": "2026-03-24",
+      "label": "Reactive single-dose vaccination campaign, ward-by-ward rollout in wards with notified cases",
+      "source": "scenario briefing / task instruction; vaccinations sheet first dose date 2026-03-24"
+    }
+  ],
+  "effect_date": "2026-04-07",
+  "effect_date_rationale": "campaign start + 14 days, the minimum single-dose protection lag from the literature priors (protection ~14-21 d after dose, VE 0.56-0.72; outputs/modelling/literature-priors/recommended_priors.csv); infections before this date cannot be reduced by vaccine protection",
+  "protection_lag_days": [14, 21],
+  "generation_time_mean_days": 2.8012058914922,
+  "buffer_days": 3,
+  "windows": {
+    "primary": {
+      "label": "primary: effect 2026-04-07 (campaign + 14d protection lag), 3d generation-time buffer",
+      "pre": ["2026-03-24", "2026-04-06"],
+      "post": ["2026-04-10", "2026-04-11"]
+    },
+    "sensitivity_no_buffer": {
+      "label": "sensitivity: no extra buffer (14d protection lag treated as the ramp)",
+      "pre": ["2026-03-24", "2026-04-06"],
+      "post": ["2026-04-07", "2026-04-11"]
+    },
+    "sensitivity_precampaign_baseline": {
+      "label": "sensitivity: pre-campaign baseline (14d before campaign start)",
+      "pre": ["2026-03-10", "2026-03-23"],
+      "post": ["2026-04-10", "2026-04-11"]
+    }
+  },
+  "last_full_estimate_day": "2026-04-11",
+  "breakpoint_model": false,
+  "counterfactual_projection": false,
+  "optional_extras_note": "Breakpoint refit and counterfactual projection not requested; skill default is the smooth posterior pre/post comparison only. A breakpoint refit would go to a NEW fit_id (e.g. outputs/modelling/cache/epinow2/breakpoint-2026-04-07/), leaving 'main' untouched.",
+  "vaccination_exposure": {
+    "total_doses": 154440,
+    "total_population": 857900,
+    "doses_per_100_pop": 18.0020981466371,
+    "n_wards_with_doses": 30,
+    "first_dose_date": "2026-03-24",
+    "last_dose_date": "2026-04-28",
+    "dose_weighted_mean_dose_date": "2026-04-11",
+    "dose_weighted_mean_protection_onset": "2026-04-25",
+    "share_of_doses_protective_by_post_window_end": 0.138888888888889,
+    "note": "Ward-by-ward staggered rollout: only doses given on or before 2026-03-28 could confer protection within the measurable post window ending 2026-04-11 - the post-window estimate captures only the leading edge of the campaign's effect; the dose-weighted comparison is limited to this exposure summary because the city-level fit cannot resolve ward-level timing."
+  },
+  "surveillance_shift_checks": {
+    "testing_volume": {
+      "pre_weekly_tests": 5795,
+      "post_weekly_tests": 7013
+    },
+    "prop_suspected": {
+      "pre": 0,
+      "post": 0
+    },
+    "case_mix_note": "Suspected (pending-confirmation) cases sit almost entirely in the final reporting week before data_end, consistent with confirmation lag, not a mid-series case-finding change; 'Not a case' (ruled-out alert) volume is broadly stable across the comparison weeks.",
+    "onset_to_report_median_days": {
+      "pre": 5,
+      "post": 4.32376357056695
+    },
+    "ascertainment_note": "Weekly testing volume rose ~20% from the pre to the post comparison weeks and the onset-to-report delay shortened slightly (5.0 to 4.3 d median). Rising ascertainment and shortening delays inflate apparent late-series growth under the constant-ascertainment, constant-delay model, so if anything they bias the measured Rt decline towards zero (the reduction is, in that respect, conservative). They cannot manufacture the observed decline."
+  },
+  "path_overrides": {
+    "fits_cache": "outputs/modelling/cache/epinow2/<fit_id>/ (instead of outputs/epinow2/<fit_id>/)",
+    "delay_cache": "outputs/modelling/cache/delays/<name>/ (instead of outputs/delays/<name>/)",
+    "outputs": "outputs/modelling/intervention/ (instead of outputs/intervention/)"
+  },
+  "headline": {
+    "R_pre": 1.53297593928571,
+    "R_post": 1.412006625,
+    "delta_R": -0.120569864285714,
+    "rel_change_pct": -7.86895526967848,
+    "prob_reduced": 1,
+    "prob_post_below_1": 0
+  },
+  "seed": 20260429,
+  "versions": {
+    "R": "R version 4.6.2 (2026-10-29)",
+    "EpiNow2": "1.9.0.9000"
+  }
+}
