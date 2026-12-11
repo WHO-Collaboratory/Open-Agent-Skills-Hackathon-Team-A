@@ -21,6 +21,7 @@ config <- list(
   date_column = "<event date column>",
   case_filter = "<plain-language description of the filter applied>",
   suitability_check = "<result of the import and suitability check in step 2>",
+  data_end = NULL, # as.Date(); last day the data cover (the extract date)
   window_start = NULL, # as.Date(); NULL keeps the full series
   window_rationale = "<why this window>",
   region_column = NULL, # set for regional_epinow()
@@ -68,6 +69,23 @@ by_cols <- if (stratified) "region" else NULL
 
 full_range <- range(cases$date)
 counts <- cases[, .(confirm = .N), by = c(by_cols, "date")]
+# The series runs to the last day the data cover. Ending it at the last case
+# date would drop trailing days without cases and misplace the truncation.
+if (is.null(config$data_end)) {
+  stop("Set config$data_end to the last day the data cover")
+}
+if (any(counts$date > config$data_end)) {
+  stop("Some cases are dated after config$data_end")
+}
+end_rows <- if (stratified) {
+  counts[, .(date = config$data_end, confirm = 0L), by = "region"]
+} else {
+  data.table(date = config$data_end, confirm = 0L)
+}
+counts <- rbind(
+  counts, end_rows[!counts, on = c(by_cols, "date")],
+  use.names = TRUE
+)
 if (!is.null(config$window_start)) {
   counts <- counts[date >= config$window_start]
 }
@@ -209,6 +227,7 @@ metadata <- list(
   suitability_check = config$suitability_check,
   date_column = config$date_column,
   full_date_range = format(full_range),
+  data_end = format(config$data_end),
   fitting_date_range = format(range(counts$date)),
   window_rationale = config$window_rationale,
   n_cases_fitted = sum(counts$confirm, na.rm = TRUE),

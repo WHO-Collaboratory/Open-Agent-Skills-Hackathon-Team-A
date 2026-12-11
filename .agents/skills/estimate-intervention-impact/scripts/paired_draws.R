@@ -31,6 +31,14 @@ window_draws <- function(samples, variable, window) {
   if (nrow(x) == 0) {
     stop("No ", variable, " samples between ", window[1], " and ", window[2])
   }
+  days <- seq(window[1], window[2], by = "day")
+  if (!all(days %in% x$date)) {
+    stop(
+      "The fit has no ", variable, " for part of the window ", window[1],
+      " to ", window[2], "; its first day is ",
+      min(samples$date[samples$variable == variable])
+    )
+  }
   if (any(x$type != "estimate")) {
     stop(
       "Window ", window[1], " to ", window[2], " includes days that are not ",
