@@ -1,0 +1,74 @@
+{
+  "fit_id": "main",
+  "input_path": "data-scenario-B/processed/outbreak_data_2026-04-29_clean_anon.xlsx",
+  "input_sha256": "fa94dcbc415100f0bf8029bd467d499280fd6d9c97ce4528541ec7463715e8d2",
+  "case_filter": "Confirmed cases only (case_type == 'Confirmed case'); 'Not a case' excluded as ruled out; suspected cases treated as not yet reported, handled by right truncation on the onset-to-report delay",
+  "suitability_check": "Suitable: sustained local transmission of influenza A(H5N12) in a closed city population (Kirmi City, ~858,000), no indication of import dominance; continuous daily onset series 2026-03-06 to 2026-04-28 with 8,322 dated confirmed cases and no gaps",
+  "date_column": "date_onset",
+  "full_date_range": ["2026-03-06", "2026-04-28"],
+  "data_end": "2026-04-28",
+  "fitting_date_range": ["2026-03-06", "2026-04-28"],
+  "window_rationale": "Full series from first onset (2026-03-06): a full-outbreak trajectory is wanted and the intervention of 2026-03-24 falls early in the series, so the default 8-12 generation-time window would cut it off",
+  "n_cases_fitted": 8322,
+  "n_dropped_missing_date": 468,
+  "stratified": false,
+  "breakpoint_dates": null,
+  "forecast_horizon": 14,
+  "future_rt_setting": "latest",
+  "pop": 0,
+  "rt_reference": "infection",
+  "generation_time": "- lognormal distribution (max: 17):\n  meanlog:\n    - normal distribution:\n      mean:\n        0.91\n      sd:\n        0.025\n  sdlog:\n    - normal distribution:\n      mean:\n        0.49\n      sd:\n        0.021",
+  "generation_time_source": "serial interval estimated from linked pairs in this line list by estimate-delays (outputs/modelling/cache/delays/serial_interval/), used as a stand-in for the generation time",
+  "delays": "- lognormal distribution (max: 14):\n  meanlog:\n    - normal distribution:\n      mean:\n        1\n      sd:\n        0.029\n  sdlog:\n    - normal distribution:\n      mean:\n        0.34\n      sd:\n        0.023",
+  "delays_source": "incubation period from estimate-delays (outputs/modelling/cache/delays/incubation/)",
+  "truncation": "- gamma distribution (max: 24):\n  shape:\n    - normal distribution:\n      mean:\n        2.3\n      sd:\n        0.036\n  rate:\n    - normal distribution:\n      mean:\n        0.38\n      sd:\n        0.0087",
+  "truncation_source": "onset-to-report delay from estimate-delays (outputs/modelling/cache/delays/onset_to_report/)",
+  "path_overrides": {
+    "fits_cache": "outputs/modelling/cache/epinow2/<fit_id>/ (instead of outputs/epinow2/<fit_id>/)",
+    "delay_cache": "outputs/modelling/cache/delays/<name>/ (instead of outputs/delays/<name>/)"
+  },
+  "non_default_options": [],
+  "assumptions": [
+    "Case inclusion: confirmed cases only; 'Not a case' excluded; suspected cases treated as confirmed-but-not-yet-reported, handled by right truncation (skill default when a test/confirmation date exists).",
+    "Event date: date_onset (closest to infection); 5.3% of confirmed cases missing it (468/8,790), under the 20% fallback bar, dropped and counted.",
+    "Right truncation: onset-to-report gamma delay (mean ~6.0 d) from estimate-delays applied via trunc_opts(); raw observed counts fitted, not nowcasted estimates.",
+    "Generation time: serial interval (lognormal, mean ~2.8 d) from estimate-delays used as the generation time (generation_time_source = 'serial interval').",
+    "Delays: incubation period only (lognormal, mean ~2.9 d) in delay_opts(), covering infection to onset; no delay counted twice; rt_reference = 'infection'.",
+    "Fitting window: full series from first onset 2026-03-06 to data_end 2026-04-28 (full-outbreak trajectory wanted; intervention on 2026-03-24 falls early).",
+    "Forecast horizon: 14 days; future Rt = 'latest' (default).",
+    "No population adjustment (pop = 0): susceptible depletion not modelled.",
+    "Smooth Rt via the default Gaussian process; no breakpoints; overall (unstratified) fit; EpiNow2 defaults for all other options; seed 20260429, cmdstanr backend, 4 cores."
+  ],
+  "limitations": [
+    "One well-mixed, closed population: no interaction between age groups, wards or health zones is modelled, and no importations.",
+    "Delays (incubation, onset-to-report truncation) are assumed constant over time and the same for every case.",
+    "The generation time is assumed constant over time and comes from the serial interval, which is a stand-in for the true generation time.",
+    "Ascertainment is assumed constant: a change in testing, alert investigation or case definition appears as a change in Rt.",
+    "Rt changes smoothly (Gaussian process), so an abrupt change - including any effect of the 2026-03-24 vaccination campaign - is smoothed out; no breakpoint is modelled.",
+    "The most recent estimates rest on partial data and on the truncation adjustment.",
+    "Records outside the case filter (suspected, not-a-case) or missing date_onset are left out.",
+    "Susceptible depletion is not modelled (pop = 0) although cumulative infections may be a non-trivial share of the ~858,000 population; late-series Rt may be slightly overstated as a transmission-potential measure."
+  ],
+  "seed": 20260429,
+  "backend": "cmdstanr",
+  "versions": {
+    "R": "R version 4.6.2 (2026-10-29)",
+    "EpiNow2": "1.9.0.9000",
+    "stan": "2.40.0"
+  },
+  "runtime_mins": 0.90539976755778,
+  "diagnostics": {
+    "overall": {
+      "max_rhat": 1.00959326491843,
+      "min_ess_bulk": 919.303843211087,
+      "min_ess_tail": 459.606448391391,
+      "divergences": 3,
+      "divergence_fraction": 0.0015,
+      "max_treedepth_hits": 0,
+      "post_warmup_draws": 2000,
+      "chains": 4,
+      "converged": true
+    }
+  },
+  "converged": true
+}

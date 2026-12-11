@@ -1,0 +1,25 @@
+{
+  "fit_id": "main",
+  "calibration_dir": "outputs/modelling/cache/epinow2/main",
+  "calibration_metadata": "outputs/modelling/cache/epinow2/main/metadata.json",
+  "target_date": "2026-04-28",
+  "CrIs": [0.2, 0.5, 0.9],
+  "reused_cached_fit": true,
+  "cache_note": "Fit calibrated by calibrate-epinow2 in this session and reused here without refitting",
+  "rt_reference": "infection",
+  "intervention_dates": [
+    {
+      "date": "2026-03-24",
+      "label": "Vaccination campaign start",
+      "modelled_as_breakpoint": false
+    }
+  ],
+  "path_overrides": {
+    "calibration": "outputs/modelling/cache/epinow2/<fit_id>/ (instead of outputs/epinow2/<fit_id>/)",
+    "outputs": "outputs/modelling/transmission/<fit_id>/ (instead of outputs/transmission/<fit_id>/)"
+  },
+  "versions": {
+    "R": "R version 4.6.2 (2026-10-29)",
+    "EpiNow2": "1.9.0.9000"
+  }
+}

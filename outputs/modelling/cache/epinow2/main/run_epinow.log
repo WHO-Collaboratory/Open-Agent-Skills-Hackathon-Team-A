@@ -1,0 +1,426 @@
+Logging threshold set at INFO for the name logger
+Writing EpiNow2 logs to the console and:
+'/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T//RtmpHH44sP/regional-epinow/2026-04-28.log'.
+Logging threshold set at INFO for the name logger
+Writing EpiNow2.epinow logs to the console and:
+'/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T//RtmpHH44sP/epinow/2026-04-28.log'.
+Running MCMC with 4 parallel chains...
+
+Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 1 Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: lognormal_lcdf: Scale parameter is inf, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 192, column 2, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 335, column 4, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 353, column 4, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 710, column 4, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 747, column 2, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 822, column 2, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/pmfs.stan', line 36, column 2, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 4, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/delays.stan', line 119, column 6, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 5, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 116, column 6 to line 121, column 8)
+Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 1 
+Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 1 Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: lognormal_lcdf: Scale parameter is inf, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 192, column 2, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 335, column 4, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 353, column 4, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 710, column 4, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 747, column 2, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 822, column 2, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/pmfs.stan', line 36, column 2, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 4, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/delays.stan', line 119, column 6, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 5, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 116, column 6 to line 121, column 8)
+Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 1 
+Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 1 Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: lognormal_lcdf: Scale parameter is inf, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 192, column 2, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 335, column 4, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 353, column 4, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 710, column 4, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 747, column 2, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 822, column 2, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/pmfs.stan', line 36, column 2, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 4, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/delays.stan', line 119, column 6, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 5, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 116, column 6 to line 121, column 8)
+Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 1 
+Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: lognormal_lcdf: Scale parameter is inf, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 192, column 2, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 335, column 4, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 353, column 4, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 710, column 4, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 747, column 2, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 822, column 2, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/pmfs.stan', line 36, column 2, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 4, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/delays.stan', line 119, column 6, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 5, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 116, column 6 to line 121, column 8)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: lognormal_lcdf: Scale parameter is inf, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 192, column 2, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 335, column 4, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 353, column 4, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 710, column 4, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 747, column 2, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 822, column 2, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/pmfs.stan', line 36, column 2, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 4, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/delays.stan', line 119, column 6, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 5, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 116, column 6 to line 121, column 8)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: lognormal_lcdf: Scale parameter is inf, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 192, column 2, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 335, column 4, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 353, column 4, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 710, column 4, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 747, column 2, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 822, column 2, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/pmfs.stan', line 36, column 2, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 4, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/delays.stan', line 119, column 6, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 5, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 116, column 6 to line 121, column 8)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 3 Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: lognormal_lcdf: Scale parameter is inf, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 192, column 2, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 335, column 4, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 353, column 4, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 710, column 4, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 747, column 2, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 822, column 2, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/pmfs.stan', line 36, column 2, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 4, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/delays.stan', line 119, column 6, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 5, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 116, column 6 to line 121, column 8)
+Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 3 
+Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 3 Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: lognormal_lcdf: Scale parameter is inf, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 192, column 2, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 335, column 4, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 353, column 4, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 710, column 4, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 747, column 2, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 822, column 2, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/pmfs.stan', line 36, column 2, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 4, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/delays.stan', line 119, column 6, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 5, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 116, column 6 to line 121, column 8)
+Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 3 
+Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 3 Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: lognormal_lcdf: Scale parameter is inf, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 192, column 2, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 335, column 4, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 353, column 4, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 710, column 4, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 747, column 2, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 822, column 2, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/pmfs.stan', line 36, column 2, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 4, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/delays.stan', line 119, column 6, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 5, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 116, column 6 to line 121, column 8)
+Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 3 
+Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 4 Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: lognormal_lcdf: Scale parameter is inf, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 192, column 2, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 335, column 4, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 353, column 4, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 710, column 4, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 747, column 2, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 822, column 2, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/pmfs.stan', line 36, column 2, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 4, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/delays.stan', line 119, column 6, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 5, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 116, column 6 to line 121, column 8)
+Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 4 
+Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 4 Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: lognormal_lcdf: Scale parameter is inf, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 192, column 2, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 335, column 4, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 353, column 4, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 710, column 4, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 747, column 2, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 822, column 2, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/pmfs.stan', line 36, column 2, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 4, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/delays.stan', line 119, column 6, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 5, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 116, column 6 to line 121, column 8)
+Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 4 
+Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 4 Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: lognormal_lcdf: Scale parameter is inf, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 192, column 2, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 335, column 4, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 353, column 4, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 710, column 4, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 747, column 2, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 822, column 2, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/pmfs.stan', line 36, column 2, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 4, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/delays.stan', line 119, column 6, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 5, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 116, column 6 to line 121, column 8)
+Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 4 
+Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 1 Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: lognormal_lcdf: Scale parameter is inf, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 192, column 2, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 335, column 4, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 353, column 4, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 710, column 4, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 747, column 2, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 822, column 2, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/pmfs.stan', line 36, column 2, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 4, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/delays.stan', line 119, column 6, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 5, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 116, column 6 to line 121, column 8)
+Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 1 
+Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 1 Exception: Exception: neg_binomial_2_lpmf: Location parameter[1] is nan, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/observation_model.stan', line 171, column 6, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 9, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 260, column 6 to line 262, column 8)
+Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 1 
+Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 1 Exception: Exception: neg_binomial_2_lpmf: Location parameter[1] is nan, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/observation_model.stan', line 171, column 6, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 9, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 260, column 6 to line 262, column 8)
+Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 1 
+Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 1 Exception: Exception: neg_binomial_2_lpmf: Location parameter[19] is inf, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/observation_model.stan', line 171, column 6, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 9, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 260, column 6 to line 262, column 8)
+Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 1 
+Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 1 Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: lognormal_lcdf: Scale parameter is 0, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 192, column 2, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 335, column 4, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 353, column 4, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 710, column 4, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 747, column 2, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 822, column 2, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/pmfs.stan', line 36, column 2, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 4, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/delays.stan', line 119, column 6, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 5, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 116, column 6 to line 121, column 8)
+Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 1 
+Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: lognormal_lcdf: Scale parameter is inf, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 192, column 2, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 335, column 4, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 353, column 4, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 710, column 4, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 747, column 2, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 822, column 2, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/pmfs.stan', line 36, column 2, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 4, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/delays.stan', line 119, column 6, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 5, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 116, column 6 to line 121, column 8)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: Exception: neg_binomial_2_lpmf: Location parameter[1] is nan, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/observation_model.stan', line 171, column 6, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 9, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 260, column 6 to line 262, column 8)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: Exception: neg_binomial_2_lpmf: Location parameter[1] is nan, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/observation_model.stan', line 171, column 6, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 9, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 260, column 6 to line 262, column 8)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: Exception: neg_binomial_2_lpmf: Location parameter[19] is inf, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/observation_model.stan', line 171, column 6, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 9, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 260, column 6 to line 262, column 8)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: Exception: neg_binomial_2_lpmf: Location parameter[1] is nan, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/observation_model.stan', line 171, column 6, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 9, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 260, column 6 to line 262, column 8)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: lognormal_lcdf: Scale parameter is 0, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 192, column 2, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 335, column 4, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 353, column 4, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 710, column 4, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 747, column 2, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 822, column 2, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/pmfs.stan', line 36, column 2, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 4, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/delays.stan', line 119, column 6, included from
+Chain 3 Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: lognormal_lcdf: Scale parameter is inf, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 192, column 2, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 335, column 4, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 353, column 4, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 710, column 4, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 747, column 2, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 822, column 2, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/pmfs.stan', line 36, column 2, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 4, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/delays.stan', line 119, column 6, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 5, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 116, column 6 to line 121, column 8)
+Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 3 
+Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 3 Exception: Exception: neg_binomial_2_lpmf: Location parameter[1] is nan, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/observation_model.stan', line 171, column 6, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 9, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 260, column 6 to line 262, column 8)
+Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 3 
+Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 3 Exception: Exception: neg_binomial_2_lpmf: Location parameter[1] is nan, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/observation_model.stan', line 171, column 6, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 9, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 260, column 6 to line 262, column 8)
+Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 3 
+Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 3 Exception: Exception: neg_binomial_2_lpmf: Location parameter[1] is nan, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/observation_model.stan', line 171, column 6, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 9, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 260, column 6 to line 262, column 8)
+Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 3 
+Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 3 Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: lognormal_lcdf: Scale parameter is 0, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 192, column 2, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 335, column 4, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 353, column 4, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 710, column 4, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 747, column 2, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 822, column 2, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/pmfs.stan', line 36, column 2, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 4, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/delays.stan', line 119, column 6, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 5, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 116, column 6 to line 121, column 8)
+Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 3 
+Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 4 Exception: Exception: neg_binomial_2_lpmf: Location parameter[1] is nan, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/observation_model.stan', line 171, column 6, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 9, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 260, column 6 to line 262, column 8)
+Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 4 
+Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 4 Exception: Exception: neg_binomial_2_lpmf: Location parameter[1] is nan, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/observation_model.stan', line 171, column 6, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 9, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 260, column 6 to line 262, column 8)
+Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 4 
+Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 4 Exception: Exception: neg_binomial_2_lpmf: Location parameter[1] is nan, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/observation_model.stan', line 171, column 6, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 9, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 260, column 6 to line 262, column 8)
+Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 4 
+Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 4 Exception: Exception: neg_binomial_2_lpmf: Location parameter[1] is 0, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/observation_model.stan', line 171, column 6, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 9, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 260, column 6 to line 262, column 8)
+Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 4 
+Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 4 Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: lognormal_lcdf: Scale parameter is 0, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 192, column 2, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 335, column 4, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 353, column 4, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 710, column 4, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 747, column 2, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 822, column 2, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/pmfs.stan', line 36, column 2, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 4, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/delays.stan', line 119, column 6, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 5, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 116, column 6 to line 121, column 8)
+Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 4 
+Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 4 Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: lognormal_lcdf: Scale parameter is 0, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 192, column 2, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 335, column 4, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 353, column 4, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 710, column 4, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 747, column 2, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 822, column 2, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/pmfs.stan', line 36, column 2, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 4, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/delays.stan', line 119, column 6, included from
+Chain 1 Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: lognormal_lcdf: Scale parameter is 0, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 192, column 2, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 335, column 4, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 353, column 4, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 710, column 4, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 747, column 2, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 822, column 2, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/pmfs.stan', line 36, column 2, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 4, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/delays.stan', line 119, column 6, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 5, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 116, column 6 to line 121, column 8)
+Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 1 
+Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 1 Exception: Exception: neg_binomial_2_lpmf: Location parameter[1] is nan, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/observation_model.stan', line 171, column 6, included from
+Chain 1 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 9, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 260, column 6 to line 262, column 8)
+Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 1 
+Chain 3 Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: Exception: lognormal_lcdf: Scale parameter is 0, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 192, column 2, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 335, column 4, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 353, column 4, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 710, column 4, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 747, column 2, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/primarycensored.stan', line 822, column 2, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 2, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/pmfs.stan', line 36, column 2, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 4, column 0) (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/delays.stan', line 119, column 6, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 5, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 116, column 6 to line 121, column 8)
+Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 3 
+Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 3 Exception: Exception: neg_binomial_2_lpmf: Location parameter[1] is nan, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/observation_model.stan', line 171, column 6, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 9, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 260, column 6 to line 262, column 8)
+Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 3 
+Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 3 Exception: Exception: neg_binomial_2_lpmf: Location parameter[1] is nan, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/observation_model.stan', line 171, column 6, included from
+Chain 3 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 9, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 260, column 6 to line 262, column 8)
+Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 3 
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 5, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 158, column 6 to line 163, column 8)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: Exception: neg_binomial_2_lpmf: Location parameter[1] is nan, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/observation_model.stan', line 171, column 6, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 9, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 260, column 6 to line 262, column 8)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: Exception: neg_binomial_2_lpmf: Location parameter[1] is nan, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/observation_model.stan', line 171, column 6, included from
+Chain 2 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 9, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 260, column 6 to line 262, column 8)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 5, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 116, column 6 to line 121, column 8)
+Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 4 
+Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 4 Exception: Exception: neg_binomial_2_lpmf: Location parameter[1] is nan, but must be positive finite! (in '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/EpiNow2/stan/functions/observation_model.stan', line 171, column 6, included from
+Chain 4 '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 9, column 0) (in '/var/folders/v2/jxbmf0_n7jqfxvt4fs4cvy600000gn/T/RtmpHH44sP/model-1079b4962735a.stan', line 260, column 6 to line 262, column 8)
+Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 4 
+Chain 1 finished in 32.3 seconds.
+Chain 3 finished in 34.4 seconds.
+Chain 2 finished in 38.6 seconds.
+Chain 4 finished in 38.8 seconds.
+
+All 4 chains finished successfully.
+Mean chain execution time: 36.0 seconds.
+Total execution time: 39.1 seconds.
+
+Warning: 3 of 2000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
