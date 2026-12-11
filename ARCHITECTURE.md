@@ -1,71 +1,71 @@
-# Skill architecture — end-to-end epidemiological workflow
+# Skill architecture — end-to-end epidemiological workflow (v2)
 
 **Status:** proposal for fine-tuning (branch `new-architecture`, 2026-12-11).
-**Sources:** the four SME flipcharts in `flipcharts-A/` (data cleaning, descriptive
-epi, modelling, presentations), the README scenario briefing, the skill quality
-review of 2026-12-11 (`outputs/review/skill_quality_review_2026-12-11.md`), and
-the current 31 skill folders on `main`.
-
-This document defines **one cohesive, incremental pipeline**: six sequential
-stages, each skill consuming artefacts published by earlier skills through a
-small set of named contracts. It replaces overlap with ownership — every
-artefact has exactly one producing skill, and every skill that needs it reads
-that copy.
+**Sources:** the four SME flipcharts in `flipcharts-A/`, the README scenario
+briefing, the skill quality review of 2026-12-11
+(`outputs/review/skill_quality_review_2026-12-11.md`), and the 31 skill
+folders on `main`.
+**v2 change:** designed from first principles, not as a migration of the
+existing folders. Skills are merged, renamed, retired and added freely; the
+existing library is treated as raw material (its scripts, references and
+safety rails are reused inside the new skills).
 
 ---
 
 ## 1. Design principles
 
-1. **Contracts first.** Skills communicate only through the shared artefacts in
-   §3 (a run config, a cleaned workbook + change log, a priors file, tidy
-   descriptive tables, one modelling cache, tidy modelling summaries, a figure
-   library). A skill never recomputes what an upstream contract already
-   provides; it states which contracts it consumes and which it publishes.
-2. **One artefact, one owner.** Each job (deduplication, pseudonymisation, date
-   repair, delay fitting, counting by time/place/person, figure styling) is done
-   by exactly one skill. Everyone else routes to it by name.
-3. **`project-organisation` is the path authority.** All paths below follow its
-   layout (`scripts/<domain>/`, `outputs/<domain>/`, raw data read-only, one
-   modelling cache). No skill keeps a private copy of a shared intermediate.
-4. **Sequential but resumable.** Every stage checks whether its upstream
-   artefacts exist (and match the input fingerprints in the run config) before
-   recomputing. Caches (delay fits, EpiNow2 calibration, figure library) make
+1. **A skill per question or per gate, not per technique.** Downstream of
+   cleaning, every skill answers one question a decision-maker asks (how fast
+   is it spreading? how deadly? can hospitals cope? is the intervention
+   working?). Upstream, every skill is one gate in the data chain (intake →
+   clean → share). Techniques (censoring corrections, zero-filling, fuzzy
+   matching) are modules *inside* skills, never skills of their own.
+2. **Contracts first.** Skills communicate only through the named artefacts in
+   §3. A skill never recomputes what an upstream contract provides, and every
+   artefact has exactly one producing skill.
+3. **Merge where the seams caused the bugs.** The quality review's worst
+   findings were *seam* failures between fine-grained skills (naming splits
+   breaking stage routing, enum drift in change logs, caches written by one
+   skill and misread by another, four re-implementations of dedupe). Where a
+   seam exists only for historical authorship, the skills are fused and the
+   seam becomes an internal module boundary with one config and one confirm
+   gate.
+4. **`project-organisation` is the path authority.** All paths follow its
+   layout; one modelling cache; raw data read-only.
+5. **Sequential but resumable.** Every skill checks its upstream artefacts
+   (existence + SHA-256 fingerprint match) before recomputing. Caches make
    re-runs incremental.
-5. **Safety rails stay.** The conventions the strongest skills already share are
-   made library-wide: config template + `confirmed_by_user` gate before any
-   change, SHA-256 input fingerprints, timestamped outputs, verification
-   re-reads, honest limitation sections, no silent statistical defaults.
-6. **Portable by default.** No skill hard-codes `data-scenario-A`, Kentrovirus,
-   Ante District, scenario dates, sheet names or column names. Everything
-   dataset-specific enters through the run config or a skill config the user
-   confirms.
+6. **Safety rails are library-wide.** Config + single consolidated
+   `confirmed_by_user` gate, fingerprints, timestamped outputs, verification
+   re-reads, no silent statistical defaults, honest limitations. The strongest
+   existing skills define the house style; the new skills inherit their text
+   and scripts.
+7. **Portable by default.** No scenario residue (dataset names, diseases,
+   places, dates, sheet/column names) anywhere in normative text, defaults or
+   scripts; everything dataset-specific enters through a confirmed config.
 
 ---
 
-## 2. The pipeline at a glance
+## 2. The proposal at a glance
+
+**18 pipeline skills** (down from 29 analysis skills on `main`) **+ 4 meta
+skills** = 22 folders (down from 31). Six sequential stages over eight
+contracts.
 
 ```mermaid
 flowchart TD
+    OW[outbreak-workflow] -. routes & checks prerequisites .-> S1 & S3 & S5 & S6
+
     subgraph S1 [Stage 1 — Data management]
-        IV[input-validation] --> DP[data-profiling]
-        DP --> SS[schema-standardization]
-        SS --> GV[geolocation-validation]
-        GV --> DC[date-cleaning]
-        DC --> DD[linelist-deduplication]
-        DD --> MI[missing-value-imputation]
-        MI --> AN[data-anonymisation]
-        PIPE[linelist-cleaning-pipeline] -. orchestrates .-> IV
+        DI[data-intake] --> CL[clean-linelist] --> ADX[anonymise-data]
     end
 
     subgraph S2 [Stage 2 — Context and priors]
-        LP[literature-priors]
+        OP[outbreak-priors]
     end
 
     subgraph S3 [Stage 3 — Descriptive epidemiology]
-        TS[temporal-date-series]
-        SC[spatial-counts]
-        PA[person-aggregates]
-        SI[surveillance-indicators]
+        DA[descriptive-aggregates] --> SI[surveillance-indicators]
     end
 
     subgraph S4 [Stage 4 — Delay estimation]
@@ -73,331 +73,380 @@ flowchart TD
     end
 
     subgraph S5 [Stage 5 — Modelling]
-        CAL[calibrate-epinow2]
-        ET[estimate-transmission]
-        NC[nowcast-cases]
-        FC[forecast-cases]
-        II[estimate-intervention-impact]
-        CFR[severity-cfr]
-        HSB[hospital-severity-burden]
-        SERO[infection-severity-serosurvey]
+        MT[model-transmission]
+        PI[project-incidence]
+        IM[intervention-impact]
+        ES[estimate-severity]
+        HB[hospital-burden]
     end
 
     subgraph S6 [Stage 6 — Reporting and visualisation]
-        FIG[epi-figures]
-        SIT[daily-sitrep]
-        DASH[build-epi-dashboard]
-        PRES[outbreak-presentation]
+        FIG[epi-figures] --> SIT[daily-sitrep]
+        FIG --> DASH[outbreak-dashboard]
+        FIG --> PRES[outbreak-presentation]
     end
 
-    AN -- C3 analysis-ready data --> S3
-    AN -- C3 --> S4
-    IV -- C1 run_config.yaml --> S2
-    LP -- C4 priors --> CAL
-    LP -- C4 priors --> ED
-    S3 -- C5 tidy tables --> FIG
-    TS -- C5 counts --> CAL
-    ED -- C6 delay cache --> CAL
-    ED -- C6 --> CFR
-    ED -- C6 --> HSB
-    CAL -- C6 fit cache --> ET
-    CAL -- C6 --> FC
-    CAL -- C6 --> II
-    CAL -- C6 --> NC
-    CFR -- C7 --> SERO
-    S5 -- C7 tidy summaries --> FIG
-    FIG -- C8 figure library --> SIT
-    FIG -- C8 --> DASH
-    FIG -- C8 --> PRES
-    LP -- C4 disease facts --> SIT
+    DI -- C1 run config --> OP
+    CL -- C3 analysis-ready data --> DA & ED & ES & HB
+    OP -- C4 priors --> ED & MT & ES
+    DA -- C5 count tables --> MT & FIG
+    SI -- C5 --> FIG
+    ED -- C6 delay cache --> MT & ES & HB
+    MT -- C6 fit cache --> PI & IM
+    MT & PI & IM & ES & HB -- C7 tidy summaries --> FIG
+    OP -- C4 disease facts --> SIT & PRES
 ```
 
-| Stage | Hackathon domain | Skills | Entry condition | Exit artefacts |
+| Stage | Domain | Skills | Consumes | Publishes |
 |---|---|---|---|---|
-| 1. Data management | 1 | 9 | raw export + data dictionary + boundary file | C1, C2, C3 |
-| 2. Context and priors | 2 | 1 | C1 (disease, place, dates) | C4 |
-| 3. Descriptive epi | 2 | 4 | C3 | C5 |
-| 4. Delay estimation | 3 | 1 | C3 (+ C4 for priors) | C6 (delays) |
-| 5. Modelling | 3 | 8 | C3, C5 counts, C6 delays | C6 (fits), C7 |
-| 6. Reporting | 4 | 4 | any of C4–C7 | C8 + rendered products |
+| 0. Glue | — | `project-organisation`, `outbreak-workflow` | — | paths, routing |
+| 1. Data management | 1 | `data-intake`, `clean-linelist`, `anonymise-data` | raw export, dictionary, GeoJSON | C1, C2, C3 |
+| 2. Context & priors | 2 | `outbreak-priors` | C1 | C4 |
+| 3. Descriptive epi | 2 | `descriptive-aggregates`, `surveillance-indicators` | C3 | C5 |
+| 4. Delay estimation | 3 | `estimate-delays` | C3, C4 | C6 (delays) |
+| 5. Modelling | 3 | `model-transmission`, `project-incidence`, `intervention-impact`, `estimate-severity`, `hospital-burden` | C3, C4, C5, C6 | C6 (fits), C7 |
+| 6. Reporting | 4 | `epi-figures`, `daily-sitrep`, `outbreak-dashboard`, `outbreak-presentation` | C4, C5, C7 | C8, rendered products |
 
-Meta skills sit outside the pipeline: `project-organisation` (path authority,
-stage 0), `skill-template`, `ai-hackathon-testing`, `skill-quality-review`,
-`e2e-workflow-review`.
+Meta (outside the pipeline): `skill-template`, `ai-hackathon-testing`,
+`skill-quality-review`, `e2e-workflow-review`.
 
 ---
 
 ## 3. Shared contracts
 
-The architecture stands on eight named artefacts. Each lists its single owner;
-consumers must read, never rewrite.
+**C1 — Run config.** `run_config.yaml` from `data-intake`
+(`outputs/data-management/intake/<timestamp>/`): context (disease,
+country/admin levels, study period, extract date, languages), cleaning rules,
+security settings, SHA-256 fingerprints of every input. Later skills read
+context here instead of re-asking, and compare fingerprints before trusting
+any cache.
 
-**C1 — Run config.** `run_config.yaml`, written by `input-validation` at
-`outputs/data-management/input-validation/<timestamp>/`. Holds context
-(disease, country/admin levels, study period, extract date, languages),
-cleaning rules, security settings, and SHA-256 fingerprints of every input
-file. Every later skill reads context from here instead of asking again, and
-compares fingerprints before trusting a cache.
+**C2 — Change log.** One format for every change any skill makes to data:
+`changes.csv` (`row_id`, table, column, old, new, `action` from a single
+documented enum, personal values masked) plus a per-module report.
+Owned by `clean-linelist`; `anonymise-data` writes the same format.
 
-**C2 — Cleaning stage contract.** Each stage-1 skill writes a new timestamped
-workbook (never edits in place), a `changes.csv` in the shared format
-(`row_id`, column, old, new, `action` from the single enum defined in
-`linelist-cleaning-pipeline/references/`, personal values masked), and a short
-report. `linelist-cleaning-pipeline` owns the enum, the stage order and the
-reconciliation of totals.
+**C3 — Analysis-ready dataset.** In `data-scenario-*/processed/`: the
+timestamped cleaned workbook (internal), the anonymised workbook (sharing),
+the updated data dictionary, combined change log and unresolved-issues list
+(`outputs/data-management/`). Stages 3–6 read the cleaned (or anonymised, per
+C1 security settings) workbook and nothing earlier. **Downstream never
+re-cleans** — no re-dedupe, date repair or place matching on C3 data.
 
-**C3 — Analysis-ready dataset.** The pipeline's final products in
-`data-scenario-*/processed/`: the cleaned workbook (internal use), the
-anonymised workbook (sharing), the updated data dictionary, the combined
-cleaning log and the unresolved-issues list in
-`outputs/data-management/`. Stages 3–6 read the cleaned (or anonymised,
-per security settings in C1) workbook and nothing earlier. **Downstream skills
-do not re-clean**: no re-deduplication, no date repair, no fuzzy place matching
-on C3 data (dedupe steps in analysis scripts default to off when C3 exists).
+**C4 — Disease facts and priors.** From `outbreak-priors`:
+`outputs/modelling/priors/disease_facts.md` (pathogen, natural history,
+latest reports, analogous outbreaks) and `recommended_priors.csv` (parameter,
+value, uncertainty, source, confidence). The named literature fallback for
+`estimate-delays` and `model-transmission` (`gt_opts`/`delay_opts`); external
+comparison for `estimate-severity`; background text for reporting.
 
-**C4 — Disease facts and priors.** From `literature-priors`:
-`outputs/modelling/priors/disease_facts.md` (contextualisation: pathogen,
-natural history, latest situation reports, analogous outbreaks) and
-`recommended_priors.csv` (parameter, value, uncertainty, source, confidence —
-incubation, generation/serial interval, delays, R0, severity, intervention
-effects). `calibrate-epinow2` and `estimate-delays` consume it as their
-literature fallback instead of improvising web searches; `severity-*` skills
-cite it for external comparison; `daily-sitrep` uses it for background text.
+**C5 — Descriptive tables.** Fixed-schema, zero-filled CSVs under
+`outputs/descriptive/`: time series (daily/weekly, overall + stratified),
+place (counts/attack rates by admin unit + join-checked GeoJSON), person
+(age × sex, status, outcome, crosstabs), surveillance performance tables.
+The only count tables in the project: modelling reads its incidence here, and
+every figure, dashboard, sitrep and slide is drawn from these files.
 
-**C5 — Descriptive tidy tables.** Fixed-schema, zero-filled CSVs under
-`outputs/descriptive/<analysis>/`: daily/weekly case series overall and
-stratified (`temporal-date-series`), counts/attack rates by geographic unit
-plus a join-checked GeoJSON (`spatial-counts`), person-level aggregates —
-age-group × sex, status, outcome, matrix-ready crosstabs
-(`person-aggregates`), surveillance performance tables
-(`surveillance-indicators`). These are the only count tables in the project:
-modelling reads its incidence series from here, and every figure, dashboard,
-sitrep and slide is drawn from these files rather than re-aggregating the
-line list.
+**C6 — Modelling cache.** `outputs/modelling/cache/`, the single shared
+store. `delays/<delay_id>/`: each accepted delay fit in both formats —
+`dist_spec.rds` (EpiNow2) and `delay_params.json` (severity family) — with
+diagnostics and data fingerprint. `epinow2/<fit_id>/`: the calibrated fit
+with complete `metadata.json` (`rt_reference`, `future_rt_setting`, `pop`,
+settings, fingerprints). Fingerprint mismatch = recompute, never silent
+reuse.
 
-**C6 — Modelling cache.** `outputs/modelling/cache/`, the one shared store
-(project-organisation rule 6). `delays/<delay_id>/` holds each fitted delay
-both ways: `dist_spec.rds` (EpiNow2 consumption) and `delay_params.json`
-(frequentist parameters for the severity family), plus fit diagnostics and the
-data fingerprint. `epinow2/<fit_id>/` holds the calibrated fit with a complete
-`metadata.json` (including `rt_reference`, `future_rt_setting`, `pop`, data
-fingerprint, settings) so consumers can match or extend it. Skills check the
-cache before refitting; a fingerprint mismatch invalidates, never silently
-reuses.
+**C7 — Modelling summaries.** Fixed-schema tidy CSVs under
+`outputs/modelling/<analysis>/`: transmission (Rt, growth, doubling time,
+P(growth)), incidence (nowcast + forecast, daily and weekly), intervention
+(pre/post + effect size), severity (all estimators labelled, IFR +
+ascertainment), hospital burden. Reporting reads these; it never re-derives
+an estimate.
 
-**C7 — Modelling summary tables.** Fixed-schema tidy CSVs under
-`outputs/modelling/<analysis>/` (transmission: Rt/growth/doubling time;
-nowcast; forecast daily + weekly; intervention: pre/post + effect; severity:
-CFR table with all four estimators labelled, hospital burden, IFR +
-ascertainment). Columns are specified in each skill's Outputs section
-(`estimate-transmission`'s column-by-column contract is the template).
-Reporting reads these; it never re-derives an estimate.
-
-**C8 — Figure library and style.** `epi-figures` renders parameterised figures
-from C5/C7 into `outputs/reporting/figures/` with a `figures_manifest.json`
-(figure id, type, parameters, source table, caption, file). Its
-`references/style-guide.md` + theme assets (palette, fonts, `theme_epi()`,
-static and interactive variants, neutral branding by default) are the single
-styling source for sitrep, dashboard and presentation.
+**C8 — Figure library and style.** From `epi-figures`:
+`outputs/reporting/figures/` + `figures_manifest.json` (id, type, parameters,
+source table, caption, file), and `references/style-guide.md` + theme assets
+(palette, `theme_epi()`, static and interactive variants, neutral branding by
+default, WHO branding opt-in) — the single styling source for all products.
 
 ---
 
-## 4. Stage-by-stage skill set
+## 4. The 18 skills
 
-Legend — **keep**: as on `main` (possibly with the review's quick fixes);
-**rework**: same name, substantial change; **rescope**: narrowed/renamed;
-**merge**: absorbed into another skill; **new**: to be authored.
+### Stage 0 — Glue
 
-### Stage 1 — Data management (flipchart 1)
+**`project-organisation`** *(keep as is)*. Path authority; supersedes every
+skill's file paths; one modelling cache; raw read-only.
 
-| # | Skill | Fate | Role in the chain |
-|---|---|---|---|
-| 1.1 | `input-validation` | keep | Entry point. Collects context (disease, country, period — the flipchart's inputs), checks files vs the data dictionary both ways, fingerprints inputs, writes **C1**. |
-| 1.2 | `data-profiling` | **rework (absorbs `data-exploration`)** | Read-only profile of every table/column *plus* the analysis-readiness verdict the SMEs asked for (flipchart 2 §I): summary, missingness **with explanations and implications**, and the explicit full-dataset-vs-subset decision. Routes each suspected issue to the owning cleaning skill. |
-| 1.3 | `schema-standardization` | rework | Pipeline mode only (per PR #13): config-driven column/vocabulary/ID mapping to the data dictionary and standards. Dedup, pseudonymisation, date repair and place-name fixing are **carved out** to their owning skills (review redundancy 4). |
-| 1.4 | `geolocation-validation` | keep | Place names vs boundary GeoJSON, coordinate checks, boundary checks. |
-| 1.5 | `date-cleaning` | keep (+ multilingual month names per C1 `data_languages`) | All date repair. |
-| 1.6 | `linelist-deduplication` | keep | The only skill that removes duplicates, anywhere. |
-| 1.7 | `missing-value-imputation` | keep | Copy-only filling with `_imputed` markers; never estimates. |
-| 1.8 | `data-anonymisation` | keep | The only pseudonymisation/sharing-prep skill; HMAC key kept separate. |
-| 1.9 | `linelist-cleaning-pipeline` | keep | Orchestrates 1.1–1.8 in order, owns the C2 change-log enum, reconciles totals, writes C3. |
+**`outbreak-workflow`** *(new, thin)*. The cohesion layer: given any request
+("estimate severity", "produce a sitrep"), it checks which contracts exist
+and are current (fingerprints vs C1), states what is missing, and runs — or
+proposes — the minimal upstream chain first. Also the full end-to-end runner
+("analyse this outbreak"): stages 1→6 in order with one consolidated
+confirmation per stage. Contains no analysis logic of its own.
 
-Retired: **`data-exploration`** (near-duplicate of data-profiling; its unique
-part — the readiness verdict — moves into 1.2).
+### Stage 1 — Data management *(flipchart 1; 9 skills → 3)*
 
-### Stage 2 — Context and priors (flipchart 2 §II)
+**`data-intake`** *(merges `input-validation` + `data-profiling` +
+`data-exploration`)*. One read-only pass over the delivered files:
+collect context (disease, country, period — the flipchart's input list),
+verify files against the data dictionary both ways, check the boundary file,
+fingerprint everything, write **C1**; then profile every table/column
+(types, missingness with explanations and implications, value variants,
+identifier problems, cross-table links) and deliver the SMEs'
+analysis-readiness verdict (full dataset vs subset, flipchart 2 §I). Ends by
+**proposing the cleaning config** for `clean-linelist`, each suspected issue
+routed to the module that would fix it. STOP/WARN/PASS gate semantics and the
+one-question budget carry over from `input-validation`.
 
-| # | Skill | Fate | Role |
-|---|---|---|---|
-| 2.1 | `literature-priors` | keep (loop closed) | Contextualise the outbreak (latest updates/reports, analogous outbreaks) and extract parameter priors with sources and confidence. Publishes **C4**; SKILL.md states exactly how `recommended_priors.csv` feeds `calibrate-epinow2`'s `gt_opts`/`delay_opts` and `estimate-delays`' priors, and both consumers name it as their literature fallback. |
+**`clean-linelist`** *(merges `schema-standardization` +
+`geolocation-validation` + `date-cleaning` + `linelist-deduplication` +
+`missing-value-imputation` + `linelist-cleaning-pipeline`)*. The cleaning
+engine: five ordered modules behind one confirmed config, one C2 change log,
+one timestamped output chain, one final reconciliation of totals:
 
-Runs as soon as C1 exists — in parallel with the rest of stage 1 — so priors
-are ready when modelling starts.
+1. *schema* — column/vocabulary/ID mapping to the dictionary and standards
+   (pipeline-mode contract from PR #13; never removes rows or touches dates,
+   places, identities);
+2. *places* — names vs boundary GeoJSON, coordinate checks (confirm-first
+   loop, `confirmed_by_user` gate);
+3. *dates* — format repair, year typos, proven swaps, multilingual month
+   names per C1 `data_languages`;
+4. *duplicates* — exact removal only, undo file, conflicts flagged (never
+   merged);
+5. *missingness* — copy-only filling from agreeing rows, `_imputed` markers,
+   never estimated.
 
-### Stage 3 — Descriptive epidemiology (flipchart 2 §III)
+Modules are individually invocable ("just fix the dates") but share the
+config, log and verification re-reads. Each module's rules, scripts and
+safety text come from its source skill — the merge removes the seams (one
+config instead of five, one ask-gate instead of many, no inter-stage naming
+or enum drift), not the rails. Publishes **C3** (with `anonymise-data`).
 
-Time, place, person, performance — four narrow skills over C3, each publishing
-part of **C5**. All four decide what to tabulate from the data (the flipchart's
-"needs to decide what to plot based on data"), with stratification options and
-small-cell disclosure rules shared across them.
+**`anonymise-data`** *(= `data-anonymisation`, kept separate deliberately)*.
+The sharing gate: pseudonymisation (HMAC, key stored apart), generalisation
+to the chosen sharing level, k-anonymity/small-cell checks,
+leak-scan-to-zero. Separate from `clean-linelist` because it is a security
+decision with its own reviewer and runs only when data leaves the team.
 
-| # | Skill | Fate | Role |
-|---|---|---|---|
-| 3.1 | `temporal-date-series` | keep | Time: complete zero-filled daily/weekly series, overall + stratified; feeds the epicurve and EpiNow2's incidence input. |
-| 3.2 | `spatial-counts` | keep | Place: counts/attack rates by admin unit, map-ready joins. |
-| 3.3 | `person-aggregates` | **rescope of `aggregate`** | Person: age-group × sex (pyramid-ready), status, outcome, occupation/exposure strata, matrix-ready crosstabs. Narrow trigger; defers time to 3.1 and place to 3.2 by name. |
-| 3.4 | `surveillance-indicators` | **rescope of `indicators`** | Surveillance-system performance (the domain-2 brief): timeliness (reporting delays over time, crude summary), completeness, investigation/testing coverage by area, response performance. Defers severity to `severity-cfr`, formal delay *fitting* to `estimate-delays`, hospital burden to `hospital-severity-burden` — composite indicators built *from C5 tables* stay here. |
+### Stage 2 — Context and priors *(flipchart 2 §II; 1 skill)*
 
-Flagged gap, not built now: **contact structure** (network, phylogenetics) —
-on the flipchart with a "?"; no data contract for it in the current scenario.
-Reserve the name `contact-structure` and a C5 extension if contact-network
-analysis becomes a requirement.
+**`outbreak-priors`** *(= `literature-priors`, loop closed)*. Contextualise
+the outbreak (latest updates/reports, analogous outbreaks) and extract
+parameter priors with citation discipline (two independent sources,
+confidence levels). Publishes **C4**; states exactly how
+`recommended_priors.csv` feeds `estimate-delays` and `model-transmission`.
+Runs as soon as C1 exists, in parallel with cleaning.
 
-### Stage 4 — Delay estimation (bridge to modelling; flipchart 2 "delays", flipchart 3 inputs)
+### Stage 3 — Descriptive epidemiology *(flipchart 2 §III; 4–5 skills → 2)*
 
-| # | Skill | Fate | Role |
-|---|---|---|---|
-| 4.1 | `estimate-delays` | **merge of `estimate-delays` + `delay-distributions`** | The single delay-fitting skill: incubation, onset→report/admission/death/recovery, serial interval, length of stay; double interval censoring + right truncation; gamma/lognormal/Weibull comparison, diagnostics, sensitivity analyses (the union of both parents' method content). Publishes every accepted fit to the **C6** delay cache in both formats — `dist_spec.rds` for EpiNow2 and `delay_params.json` for the severity family — so one fit serves both consumers and the frequentist/Bayesian split stops being a user-facing routing problem. Uses C4 priors where data are thin and says so. |
+**`descriptive-aggregates`** *(merges `temporal-date-series` +
+`spatial-counts` + `aggregate`)*. Time, place and person in one skill — the
+flipchart's "DATA ANALYSIS" block (a) temporal series, (b) spatial counts,
+(c) aggregated/stratified tables — because the three shared all their
+machinery anyway (validation gates, zero-filling, stratification, small-cell
+disclosure, NA discipline, join-loss checks) and reporting consumes them
+together. Decides what to tabulate from the data; produces the complete **C5**
+count layer: epicurve-ready series, map-ready area tables + GeoJSON,
+pyramid-ready age×sex, status/outcome/crosstab tables.
 
-### Stage 5 — Modelling (flipchart 3)
+**`surveillance-indicators`** *(rescope of `indicators`)*. The domain-2
+evaluation brief: surveillance performance from C5 + C3 — timeliness
+(reporting delays over time, crude summaries), completeness, investigation
+and testing coverage by area, response performance (alert→isolation,
+contact-tracing coverage), composite indicators. Defers severity to
+`estimate-severity`, formal delay fitting to `estimate-delays`, burden to
+`hospital-burden` — by name.
 
-The flipchart's four questions — level of transmission, severity, forecast,
-intervention impact — map one-to-one onto the transmission family plus the
-severity family. All transmission-family skills share the calibration hub.
+*Flagged gap, not built:* contact structure (network, phylogenetics) — "?" on
+the flipchart, no data contract in the current scenario. Reserve
+`contact-structure` and a C5 extension.
 
-| # | Skill | Fate | Flipchart question → role |
-|---|---|---|---|
-| 5.1 | `calibrate-epinow2` | keep (contract fixes + bundled template script) | Shared hub: fit/validate/cache the EpiNow2 model from C5 counts + C6 delays + C4 generation-interval priors. Always writes `rt_reference`; metadata lists `future_rt_setting` and `pop`. |
-| 5.2 | `estimate-transmission` | keep | *Level of transmission*: Rt, growth rate, doubling time, P(growth). |
-| 5.3 | `nowcast-cases` | keep (YAML frontmatter fixed) | Right-truncation-adjusted recent counts; shares truncation artefacts with the C6 cache instead of refitting. |
-| 5.4 | `forecast-cases` | keep | *Forecast*: projected incidence, daily + weekly. |
-| 5.5 | `estimate-intervention-impact` | keep (+ bundled paired-draw extraction template) | *Intervention impact*: pre/post transmission by infection date, counterfactuals. |
-| 5.6 | `severity-cfr` | keep | *Severity*: CFR — competing-outcomes headline + naive/resolved/delay-adjusted, using C6 delay fits. |
-| 5.7 | `hospital-severity-burden` | keep | *Severity/burden*: CHR, HFR, length of stay, bed occupancy, using C6 delays. |
-| 5.8 | `infection-severity-serosurvey` | keep | *Severity*: IFR = CFR × ascertainment from serosurvey data, consuming 5.6's summary via C7. |
+### Stage 4 — Delay estimation *(1 skill)*
 
-### Stage 6 — Reporting and visualisation (flipchart 4)
+**`estimate-delays`** *(merges `estimate-delays` + `delay-distributions`)*.
+The single delay-fitting skill: incubation, onset→report/admission/death/
+recovery, serial interval, length of stay; double interval censoring, right
+truncation; gamma/lognormal/Weibull comparison, diagnostics, sensitivity
+analyses — the union of both parents' methods. Every accepted fit lands in
+the **C6** delay cache in both formats, so one fit serves EpiNow2 and the
+severity family alike and the Bayesian/frequentist split stops being a
+user-facing routing problem. Uses C4 priors where data are thin and says so.
 
-The SMEs' three-layer design — figure generation, style guide, output products
-— with the style guide folded into the figure skill so there is one styling
-source, not a fourth skill.
+### Stage 5 — Modelling *(flipchart 3; 8 skills → 5, one per question)*
 
-| # | Skill | Fate | Role |
-|---|---|---|---|
-| 6.1 | `epi-figures` | **new** | Figure generation layer: parameterised figures (entity, date variable, grouping variable, time interval, indicator type — the flipchart's parameter list) rendered **from C5/C7 tables only**: epicurve, maps (point/choropleth/attack-rate), age–sex pyramid, indicator-over-time, matrix/heatmap, plus modelling panels (Rt ribbon, forecast fan, CFR over time). Ships `references/style-guide.md` + theme assets (static and interactive variants, neutral branding, WHO branding opt-in). Publishes **C8**. |
-| 6.2 | `daily-sitrep` | rework | Thin assembly: layout + narrative over C5/C7 numbers and C8 figures (its 414-line inline spec moves to `templates/sitrep.qmd` + references). Headline severity comes from `severity-cfr`'s competing-outcomes estimate, properly caveated. Audience-aware; branding via 6.1's style guide. |
-| 6.3 | `build-epi-dashboard` | keep (quick fixes) | Interactive (dynamic) product: epishiny time/place/person dashboard reading C3 + C5; shares the style guide. |
-| 6.4 | `outbreak-presentation` | **new** | The flipchart's "create pres": a slide deck for a named audience (national taskforce, partners, community), assembled from C8 figures and C5/C7 key numbers, with an audience → content-selection rule (what decision-makers need first). |
+**`model-transmission`** — *"How fast is it spreading?"* *(merges
+`calibrate-epinow2` + `estimate-transmission`)*. Owns the EpiNow2
+calibration: fit/validate/cache from C5 counts + C6 delays + C4
+generation-interval priors (all of calibrate's rails: convergence thresholds,
+single-retry, never `Fixed(1)`, never an unconverged fit downstream, install
+discipline), publishing the **C6** fit cache with complete metadata; then
+reports Rt, growth rate, doubling/halving time and P(growth) to **C7**.
+Ships a calibration template script.
 
-### Meta (outside the pipeline)
+**`project-incidence`** — *"How many cases now, and in the coming weeks?"*
+*(merges `nowcast-cases` + `forecast-cases`)*. Both halves correct/extend
+the same incidence series from the same fit: the nowcast window (reporting
+right-truncation adjustment of recent counts) and the forecast horizon
+(posterior-predictive projections, daily + weekly, never summed quantiles).
+Reads the C6 fit (extends or triggers `model-transmission` if absent/stale);
+truncation artefacts live in the C6 cache, fitted once.
 
-`project-organisation` (path authority — every skill above defers to it),
+**`intervention-impact`** — *"Is the intervention working?"* *(=
+`estimate-intervention-impact`)*. Pre/post transmission by infection date
+with paired posterior draws (bundled extraction template), breakpoints,
+counterfactuals; the association-not-causation and ascertainment-shift
+warnings kept verbatim.
+
+**`estimate-severity`** — *"How deadly is it?"* *(merges `severity-cfr` +
+`infection-severity-serosurvey`)*. Module A (always): CFR — competing-
+outcomes headline plus naive/resolved/delay-adjusted with stated biases,
+C6 delay fits, stop conditions, subgroup/time breakdowns. Module B (when
+serosurvey data exist): seroprevalence → ascertainment → IFR = CFR ×
+ascertainment, test-performance corrections, cluster bootstrap. One skill
+because B consumes A and the flipchart treats CFR/IFR as one question.
+
+**`hospital-burden`** — *"Can hospitals cope?"* *(= 
+`hospital-severity-burden`)*. CHR, HFR (four methods), onset-to-admission,
+length of stay, bed occupancy vs capacity in scenarios, referral flows.
+Kept separate: an operational-capacity question on hospital data, not a
+severity re-estimate.
+
+### Stage 6 — Reporting and visualisation *(flipchart 4; 3 layers, 4 skills)*
+
+**`epi-figures`** *(new — the flipchart's figure-generation + style-guide
+layers)*. Parameterised figure generation from **C5/C7 tables only** (entity,
+date variable, grouping variable, time interval, indicator type): epicurve,
+maps (point/choropleth/attack-rate), age–sex pyramid, indicator-over-time,
+matrix/heatmap, Rt ribbon, forecast fan, severity-over-time. Ships the
+style guide (`references/style-guide.md` + theme assets, static and
+interactive, neutral branding default). Publishes **C8**.
+
+**`daily-sitrep`** *(rework)*. Thin assembly: `templates/sitrep.qmd` + layout
+and narrative over C5/C7 numbers and C8 figures; headline severity is
+`estimate-severity`'s competing-outcomes estimate, caveated; audience-aware;
+branding via the style guide (WHO opt-in only).
+
+**`outbreak-dashboard`** *(= `build-epi-dashboard`)*. The dynamic product:
+epishiny time/place/person dashboard on C3 + C5, styled by the style guide;
+config block holds every dataset-specific value.
+
+**`outbreak-presentation`** *(new — the flipchart's "create pres")*. Slide
+deck for a named audience (taskforce, partners, community), assembled from
+C8 figures and C5/C7 key numbers, with an explicit audience → content
+selection rule.
+
+### Meta *(4 skills, unchanged)*
+
 `skill-template`, `ai-hackathon-testing`, `skill-quality-review`,
-`e2e-workflow-review`: keep all five as they are.
+`e2e-workflow-review`. (`project-organisation` counted in stage 0.)
 
 ---
 
-## 5. Migration map (every current folder)
+## 5. Migration map (all 31 current folders)
 
-| Current skill | Fate in new architecture |
+| Current folder | Fate |
 |---|---|
-| aggregate | → rescoped as `person-aggregates` (3.3); generic "aggregate anything" trigger retired |
-| build-epi-dashboard | keep (6.3), quick fixes (scenario residue out of templates, config block) |
-| calibrate-epinow2 | keep (5.1), contract fixes + bundled calibration template |
-| daily-sitrep | rework (6.2): split into SKILL.md + references + `templates/sitrep.qmd`; consume C5/C7/C8 |
-| data-anonymisation | keep (1.8) |
-| data-exploration | **retire**; readiness verdict absorbed by `data-profiling` (1.2) |
-| data-profiling | rework (1.2): absorb exploration, fix CSV reading + routing names |
-| date-cleaning | keep (1.5) + multilingual months |
-| delay-distributions | **merge into `estimate-delays`** (4.1); frequentist methods + JSON output carried over |
-| estimate-delays | merged skill (4.1), dual-format cache output |
-| estimate-intervention-impact | keep (5.5) + paired-draw template |
-| estimate-transmission | keep (5.2) |
-| forecast-cases | keep (5.4) |
-| geolocation-validation | keep (1.4) |
-| hospital-severity-burden | keep (5.7) |
-| indicators | → rescoped as `surveillance-indicators` (3.4) |
-| infection-severity-serosurvey | keep (5.8) |
-| input-validation | keep (1.1) |
-| linelist-cleaning-pipeline | keep (1.9), owns C2 enum |
-| linelist-deduplication | keep (1.6) |
-| literature-priors | keep (2.1), priors loop closed into 5.1/4.1 |
-| missing-value-imputation | keep (1.7) |
-| nowcast-cases | keep (5.3), YAML frontmatter fix (urgent) |
-| schema-standardization | rework (1.3): pipeline contract only, carve-outs |
-| severity-cfr | keep (5.6) |
-| spatial-counts | keep (3.1/3.2 family) |
-| temporal-date-series | keep (3.1) |
-| — (new) | `epi-figures` (6.1) |
-| — (new) | `outbreak-presentation` (6.4) |
-| skill-template, ai-hackathon-testing, skill-quality-review, e2e-workflow-review, project-organisation | keep (meta) |
+| input-validation | → merged into **data-intake** (gate semantics, run config, manifest) |
+| data-profiling | → merged into **data-intake** (profiling pass, issue routing) |
+| data-exploration | → merged into **data-intake** (readiness verdict); folder retired |
+| schema-standardization | → **clean-linelist** module 1 (pipeline-mode contract; standalone scripts retired) |
+| geolocation-validation | → **clean-linelist** module 2 |
+| date-cleaning | → **clean-linelist** module 3 (+ multilingual months) |
+| linelist-deduplication | → **clean-linelist** module 4 |
+| missing-value-imputation | → **clean-linelist** module 5 |
+| linelist-cleaning-pipeline | → **clean-linelist** orchestration + C2 enum + reconciliation |
+| data-anonymisation | → **anonymise-data** (rename only) |
+| literature-priors | → **outbreak-priors** (rename; priors loop closed) |
+| temporal-date-series | → **descriptive-aggregates** (time module) |
+| spatial-counts | → **descriptive-aggregates** (place module) |
+| aggregate | → **descriptive-aggregates** (person module); generic trigger retired |
+| indicators | → **surveillance-indicators** (rescope to performance) |
+| estimate-delays | → **estimate-delays** (absorbs delay-distributions) |
+| delay-distributions | → merged into **estimate-delays**; folder retired |
+| calibrate-epinow2 | → **model-transmission** (calibration module + C6 cache) |
+| estimate-transmission | → **model-transmission** (reporting module) |
+| nowcast-cases | → **project-incidence** (nowcast module; YAML fix moot) |
+| forecast-cases | → **project-incidence** (forecast module) |
+| estimate-intervention-impact | → **intervention-impact** (rename; + paired-draw template) |
+| severity-cfr | → **estimate-severity** module A |
+| infection-severity-serosurvey | → **estimate-severity** module B |
+| hospital-severity-burden | → **hospital-burden** (rename) |
+| build-epi-dashboard | → **outbreak-dashboard** (rename + quick fixes) |
+| daily-sitrep | → **daily-sitrep** (rework: template + references + C8) |
+| project-organisation | keep |
+| skill-template, ai-hackathon-testing, skill-quality-review, e2e-workflow-review | keep (meta) |
+| — | **outbreak-workflow** (new) |
+| — | **epi-figures** (new) |
+| — | **outbreak-presentation** (new) |
 
-Net: 27 pipeline skills + 5 meta (31 folders today → 31 after: −2 retired/merged,
-+2 new), with every functional duplication removed.
-
----
-
-## 6. How this resolves the review's redundancy findings
-
-| Review finding | Resolution here |
-|---|---|
-| 1. data-exploration vs data-profiling | Merged (1.2); exploration retired |
-| 2. aggregate vs spatial/temporal/indicators | aggregate rescoped to person-only (3.3); time/place canonical |
-| 3. estimate-delays vs delay-distributions | Merged into one skill with dual-format cache output (4.1) |
-| 4. schema-standardization re-doing four jobs | Carved out; pipeline-mode contract only (1.3) |
-| 5. indicators poaching severity/delays | Rescoped to surveillance performance with named deferrals (3.4) |
-| 6. calibrate-epinow2 vs literature-priors | C4 contract: priors CSV is the named fallback, loop closed (2.1/5.1) |
-| 7. Dedupe re-implemented in 4+ places | C3 rule: downstream dedupe off by default on pipeline-cleaned data |
-| 8. daily-sitrep recomputing descriptive tables | C5/C7/C8 rule: reporting reads tables and figures, never re-aggregates (6.2) |
-| 9. nowcast vs calibrate truncation | Shared truncation artefact in the C6 cache; scope guard loads once YAML is fixed |
-| 10. `-isation`/`-ization` naming split | One spelling (`schema-standardization`) everywhere; PR #13's dual-accept kept as a tolerance |
+**29 analysis skills → 18** (11 merged away, 2 retired as folders, 3 new).
+Every merge reuses the source skills' scripts, references and safety text;
+nothing graded Strong in the review is discarded, only re-housed.
 
 ---
 
-## 7. Library-wide conventions (every skill adopts)
+## 6. Why these merges (and why not more)
 
-1. **Frontmatter**: valid YAML (quote descriptions containing colons), a
-   what-it-does sentence before "Use when…", `compatibility:` declaring the
-   runtime (R, Python, either).
-2. **Paths**: outputs under `outputs/<domain>/<analysis>/`, scripts under
-   `scripts/<domain>/`, per `project-organisation`; every skill names its
-   output directory and every file it writes.
-3. **Config + confirm**: anything dataset-specific (column roles, sheet names,
-   codes) enters through a config the user confirms; one consolidated
-   confirmation message per skill, not per step.
-4. **Fingerprints and caches**: SHA-256 of inputs recorded; caches keyed on
-   fingerprint + settings; mismatch = recompute, never silent reuse.
-5. **No scenario residue**: `data-scenario-A`, Kentrovirus, Ante District,
-   scenario dates and sheet names appear nowhere in normative text, defaults or
-   scripts — only generic placeholders.
-6. **Bundled templates over improvised code**: skills whose output is a script
-   ship a skeleton (`templates/`), especially the EpiNow2 family and reporting.
-7. **One shared helper source**: `epi_common.py` (and any shared R helpers)
-   exist once, with a drift check, not as synced copies.
-8. **Honesty rails carried forward**: stop conditions, estimator-bias
-   labelling, small-cell disclosure limits, "association is not causation",
-   capped report lengths.
+**Merged** where skills shared a config, a consumer, or caused seam bugs:
+intake (validation/profiling/exploration were one read-only pass split three
+ways), cleaning (the stage contract was violated *between* skills — naming
+splits, enum drift — and five ask-gates annoyed users where one suffices),
+descriptive counts (identical machinery, consumed together), delays (two
+skills fitting the same distributions for different consumers), calibration +
+Rt (Rt is free once calibrated; the hub's consumers now read a contract, not
+a sibling's internals), nowcast + forecast (same fit, same series, adjacent
+horizons), CFR + IFR (B consumes A; one SME question).
+
+**Kept separate** where the boundary is real: `anonymise-data` (security
+gate, own reviewer, optional), `hospital-burden` (operational question,
+distinct data), `intervention-impact` (distinct causal method and warnings),
+`surveillance-indicators` (evaluation brief, not counting), the four
+reporting products (different tech stacks and audiences), `outbreak-priors`
+(no data needed, runs in parallel), `estimate-delays` (parameter estimation
+used by two families).
+
+**Risks to watch in fine-tuning:** merged skills must keep SKILL.md thin
+(progressive disclosure: module docs in `references/`, code in `scripts/`,
+skeletons in `templates/`); individually-invocable modules need the trigger
+description to name them ("fix the dates", "deduplicate") so routing still
+works; `model-transmission` owning the shared fit cache means
+`project-incidence`/`intervention-impact` must fail loudly when the cache is
+missing or stale rather than refitting divergently.
 
 ---
 
-## 8. Fine-tuning backlog (suggested order)
+## 7. Library-wide conventions
 
-1. **Urgent one-liners**: fix `nowcast-cases` YAML frontmatter; unify the
-   standardization spelling in remaining references.
-2. **Contracts**: write the C2 enum reference in `linelist-cleaning-pipeline`;
-   add `rt_reference`/`future_rt_setting`/`pop` to `calibrate-epinow2`
-   metadata; document the C6 cache layout in `project-organisation`.
-3. **Merges/rescopes**: data-exploration → data-profiling;
-   delay-distributions + estimate-delays → `estimate-delays`;
-   aggregate → `person-aggregates`; indicators → `surveillance-indicators`.
-4. **Reworks**: schema-standardization carve-out (standalone scripts);
-   daily-sitrep split into template + references.
-5. **New skills**: `epi-figures` (with the style guide extracted from
-   daily-sitrep's inline spec), then `outbreak-presentation`.
-6. **Residue sweep**: scenario defaults/examples out of all skills (review
-   §5 quick fix 3).
-7. **Templates for the EpiNow2 family**: calibration skeleton and paired-draw
-   extraction.
-8. Re-run `e2e-workflow-review` against this architecture to verify the
-   contracts hold end to end, then `ai-hackathon-testing` runs per reworked
-   skill.
+1. Valid YAML frontmatter; what-it-does sentence before "Use when…";
+   `compatibility:` declares the runtime (R, Python, either).
+2. Paths per `project-organisation`; every skill names its output directory
+   and files.
+3. One confirmed config per skill run; one consolidated confirmation message.
+4. SHA-256 fingerprints recorded; caches keyed on fingerprint + settings;
+   mismatch = recompute.
+5. No scenario residue anywhere (names, places, dates, sheets, columns).
+6. Bundled `templates/` skeletons wherever the output is a script (EpiNow2,
+   reporting) — no improvising 400 lines against a moving API.
+7. Shared helpers (`epi_common.py`, R equivalents) exist once with a drift
+   check, not as synced copies.
+8. Honesty rails: stop conditions, estimator-bias labels, small-cell
+   disclosure limits, "association is not causation", capped report lengths.
+
+---
+
+## 8. Build order
+
+1. **Contracts first:** C2 enum + C6 cache layout written down (in
+   `clean-linelist/references/` and `project-organisation`).
+2. **`data-intake`** and **`clean-linelist`** (the pipeline's foundation;
+   mostly re-housing Strong-graded material, deleting the seams).
+3. **`descriptive-aggregates`** + **`surveillance-indicators`** (unblocks
+   reporting and modelling inputs).
+4. **`estimate-delays`**, then **`model-transmission`** (cache + template),
+   then **`project-incidence`**, **`intervention-impact`**,
+   **`estimate-severity`**, **`hospital-burden`**.
+5. **`epi-figures`** (extract the style guide from daily-sitrep), then the
+   three products, then **`outbreak-workflow`** last (it routes to what by
+   then exists).
+6. Scenario-residue sweep across everything; re-run `e2e-workflow-review`
+   against the new library; `ai-hackathon-testing` runs per new skill.
