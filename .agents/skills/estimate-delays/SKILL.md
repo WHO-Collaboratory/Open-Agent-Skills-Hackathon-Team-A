@@ -4,6 +4,10 @@ description: Estimate epidemiological delay distributions (incubation period,
   onset-to-report, onset-to-admission, onset-to-death, report-to-test, or serial
   interval) from a cleaned outbreak line list with double-interval censoring and
   right-truncation via EpiNow2::estimate_dist() (or epidist if explicitly requested).
+  Use when a delay will feed an EpiNow2 model (Rt, forecasting or intervention
+  impact), or when asked for an incubation period or serial interval. For standalone
+  or severity delays, such as time to death, admission, recovery or length of stay,
+  use delay-distributions.
 ---
 
 # Estimate epidemiological delay distributions
