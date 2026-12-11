@@ -1,0 +1,40 @@
+{
+  "dist": "lognormal",
+  "param1": {
+    "est": 2.457,
+    "lo": 2.386,
+    "hi": 2.526
+  },
+  "param2": {
+    "est": 0.491,
+    "lo": 0.437,
+    "hi": 0.557
+  },
+  "param_names": ["meanlog", "sdlog"],
+  "mean": {
+    "est": 13.171,
+    "lo": 12.223,
+    "hi": 14.271
+  },
+  "sd": {
+    "est": 6.856,
+    "lo": 5.81,
+    "hi": 8.403
+  },
+  "median": {
+    "est": 11.666,
+    "lo": 10.87,
+    "hi": 12.498
+  },
+  "p95": {
+    "est": 26.128,
+    "lo": 23.383,
+    "hi": 29.998
+  },
+  "n": 242,
+  "truncation_adjusted": true,
+  "censoring": "double_interval",
+  "reference_date": "2027-01-08",
+  "input_sha256": "a58616ae25dc9831fc36b27fa1d4e36a8fc3e862665ee9253253c6457920395d",
+  "engine": "bayesian_epinow2"
+}

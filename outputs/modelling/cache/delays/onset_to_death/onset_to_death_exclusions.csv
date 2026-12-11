@@ -1,0 +1,7 @@
+category,records
+usable,290
+missing both dates,1
+missing onset only,28
+missing outcome_date only,30
+negative delay (end before start),3
+TOTAL eligible,352

@@ -1,0 +1,36 @@
+{
+  "input": "data-scenario-A/processed/outbreak_data_2027-01-09_clean_20261211_113312.xlsx",
+  "input_sha256": "a58616ae25dc9831fc36b27fa1d4e36a8fc3e862665ee9253253c6457920395d",
+  "delay": "onset_to_report",
+  "columns": "onset_date -> date_notified",
+  "obs_date": "2027-01-09",
+  "case_filter": "classification in (confirmed, suspected)",
+  "n_pairs": 664,
+  "dropped_negative": 14,
+  "note": "gamma chosen: lognormal truncation-corrected mean (31.6d) diverged from frequentist (8.7d); unstable tail",
+  "options": {
+    "dist": "gamma",
+    "samples": 4000,
+    "warmup": 500,
+    "seed": 20261211,
+    "censoring": "double_interval_daily",
+    "right_truncation": true
+  },
+  "prior_source": "estimate_dist defaults (weakly informative)",
+  "packages": {
+    "EpiNow2": "1.9.0.9000",
+    "rstan": "2.32.7"
+  },
+  "seed": 20261211,
+  "reused_cached_fit": false,
+  "mcmc": {
+    "max_rhat": 1.0026,
+    "min_ess": 1242,
+    "divergences": 0,
+    "div_pct": 0,
+    "runtime_s": 19.2
+  },
+  "converged": true,
+  "engines": "bayesian (estimate_dist); frequentist cross-check where applicable",
+  "citations": ["EpiNow2", "primarycensored", "Park et al. 2024 doi:10.1101/2024.01.12.24301247", "Charniga et al. 2024 doi:10.1371/journal.pcbi.1012520"]
+}
