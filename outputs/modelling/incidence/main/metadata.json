@@ -1,0 +1,29 @@
+{
+  "calibration_dir": "outputs/modelling/cache/epinow2/main",
+  "fit_id": "main",
+  "truncation_delay_id": "onset_to_report",
+  "truncation_delay_source": "C6 cache, the same artefact the calibration consumed (reuse rule 2); not refitted here",
+  "nowcast_engine": "calibrated EpiNow2 fit's truncation-adjusted reported_cases posterior",
+  "dist_has_uncertainty": true,
+  "target_date": "2027-01-08",
+  "nowcast_window": ["2026-12-11", "2027-01-08"],
+  "nowcast_window_rationale": "p95 of the onset_to_report delay (28.7 d)",
+  "horizon_days": 14,
+  "horizon_generation_times": 1.19,
+  "horizon_rationale": "The user asked for a short forecast and the cached fit carries a 14-day horizon (1.19 generation times), below the 2-generation-time default. Kept deliberately: it stays inside the reliability limit and lets the whole pipeline run off one fit rather than a second calibration.",
+  "scenarios": "central (future Rt = latest, from the calibration)",
+  "pop": 350000,
+  "future_rt_setting": "latest",
+  "reused_cached_fit": true,
+  "converged": true,
+  "diagnostics": {
+    "max_rhat": 1.0103,
+    "min_ess_bulk": 659.9172,
+    "min_ess_tail": 447.4545,
+    "divergences": 3,
+    "divergence_share": 0.0015,
+    "runtime_min": 0.9
+  },
+  "assumptions": ["Case filter: confirmed + suspected (suspected = untested alerts, not ruled out). Confirmed-only was not used because a negative test is what defines not-a-case here, so suspected cases are genuinely undiagnosed cases, not pending reports.", "Event date: onset (closest to infection; 10% of cases lack it and are excluded by the C5 series).", "Generation time: the data-fitted serial interval stands in for the generation time.", "Right truncation: onset-to-notification delay, so recent onsets are inflated back up.", "Susceptible depletion on, population 350,000.", "Forecast: 14 days, future Rt held at the latest estimate."],
+  "limitations": ["One well-mixed closed population; no importations modelled.", "Delays and generation time constant over time and across cases.", "A serial interval used as the generation time is more variable than the true generation time, which pulls Rt toward 1 for a given growth rate.", "Constant ascertainment assumed: the testing-coverage gap in Surte would appear as a change in Rt.", "Rt changes smoothly; no breakpoint was modelled in this fit.", "The most recent estimates rest on partial data and the truncation adjustment.", "Doubling/halving time is unstable when the growth rate is near zero."]
+}

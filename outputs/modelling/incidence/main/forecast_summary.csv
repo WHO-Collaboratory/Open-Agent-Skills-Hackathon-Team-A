@@ -1,0 +1,8 @@
+variable,week,mean,lower_90,lower_50,median,upper_50,upper_90,region,scenario,notes
+reported_cases,week_1,220.725,159,192,218,246,292,Ante District,central,
+reported_cases,week_2,272.06100000000004,180,229,268,308,378.04999999999995,Ante District,central,horizon 1.2 generation times; reliable
+infections,week_1,320.44173660805,200.00181295000002,269.89980475,314.39671250000004,363.215788,448.3709787,Ante District,central,
+infections,week_2,397.94255264205,220.50268469999997,320.2163205,385.83820849999995,456.17191975000003,593.3699150499999,Ante District,central,horizon 1.2 generation times; reliable
+reported_cases,cumulative_14d,492.78599999999994,345,426,486,551,660,Ante District,central,horizon 1.2 generation times; reliable
+infections,cumulative_14d,718.3842892501,419.4087489500001,590.9069885000001,700.1515790000001,819.525059,1040.8475664999999,Ante District,central,horizon 1.2 generation times; reliable
+reported_cases,P(week2 > latest nowcast week),0.961,NA,NA,0.961,NA,NA,Ante District,central,latest nowcast week total 174
