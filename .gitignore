@@ -17,3 +17,6 @@ cleaned/
 data-scenario-A/cleaned*/
 data-scenario-A/secure/
 .venv-pipeline/
+
+/.quarto/
+**/*.quarto_ipynb

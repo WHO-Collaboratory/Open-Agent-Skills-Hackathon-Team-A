@@ -18,6 +18,7 @@ suppressPackageStartupMessages({
   library(readr)
   library(jsonlite)
   library(tidyr)
+  library(lubridate)
   library(sf)
 })
 
@@ -74,12 +75,75 @@ figure_specs <- list(
     type    = "map_attack_rate",
     source  = "outputs/descriptive/place/linelist_counts_by_sub_county.csv",
     geo     = "outputs/descriptive/place/spatial_counts_by_sub_county.geojson",
-    params  = list(area_var = "sub_county", value_var = "confirmed_suspected_rate_per_10k",
-                   join_by = "sub_county", legend_title = "Cases per 10,000",
+    params  = list(area_var = "sub_county", value_var = "confirmed_rate_per_10k",
+                   join_by = "sub_county", legend_title = "Confirmed cases\nper 10,000",
                    label_var = "sub_county"),
-    title   = "Surte carries the highest attack rate in the district",
-    caption = CAP("descriptive-aggregates place tables (C5)"),
+    title   = "Confirmed cases per 10,000",
+    caption = "C5 place tables, to 8 Jan 2027",
     target  = "page_half", interactive = FALSE
+  ),
+  list(
+    id      = "map_cases",
+    type    = "map_choropleth",
+    source  = "outputs/descriptive/place/linelist_counts_by_sub_county.csv",
+    geo     = "outputs/descriptive/place/spatial_counts_by_sub_county.geojson",
+    params  = list(area_var = "sub_county", value_var = "confirmed",
+                   join_by = "sub_county", legend_title = "Confirmed cases",
+                   label_var = "sub_county"),
+    title   = "Confirmed cases",
+    caption = "C5 place tables, to 8 Jan 2027",
+    target  = "page_half", interactive = FALSE
+  ),
+  list(
+    id      = "map_deaths",
+    type    = "map_choropleth",
+    source  = "outputs/descriptive/place/linelist_counts_by_sub_county.csv",
+    geo     = "outputs/descriptive/place/spatial_counts_by_sub_county.geojson",
+    params  = list(area_var = "sub_county", value_var = "deaths_confirmed",
+                   join_by = "sub_county", legend_title = "Deaths",
+                   label_var = "sub_county",
+                   palette = c("#F5DBD9", "#F8908B", "#DA484A", "#A00016")),
+    title   = "Deaths among confirmed cases",
+    caption = "C5 place tables, to 8 Jan 2027",
+    target  = "page_half", interactive = FALSE
+  ),
+  list(
+    id      = "epicurve_by_area",
+    type    = "epicurve_facets",
+    source  = "outputs/descriptive/time/temporal_series_by_sub_county.csv",
+    params  = list(date_var = "date", count_var = "count",
+                   facet_var = "sub_county", ncol = 3,
+                   date_label = "symptom onset"),
+    title   = "Surte drives the district curve; the other sub-counties are flatter",
+    caption = CAP("descriptive-aggregates time series (C5)"),
+    target  = "page", interactive = FALSE
+  ),
+  list(
+    id      = "alerts_validation",
+    type    = "stacked_time",
+    source  = "outputs/descriptive/time/alerts_daily.csv",
+    params  = list(date_var = "date", bottom_var = "validated",
+                   top_var = "not_validated", bottom_label = "Validated",
+                   top_label = "Not validated", interval = "week",
+                   count_lab = "Alerts raised", pct_lab = "% validated",
+                   x_lab = "Week of alert (shaded: partial week to 8 Jan)"),
+    title   = "Alert volume has doubled since tracing began; nearly half now validate",
+    caption = CAP("descriptive-aggregates alerts daily series (C5)"),
+    target  = "page", interactive = FALSE
+  ),
+  list(
+    id      = "test_positivity",
+    type    = "stacked_time",
+    source  = "outputs/descriptive/time/testing_daily.csv",
+    params  = list(date_var = "date", bottom_var = "positive",
+                   top_var = "negative", bottom_label = "Positive",
+                   top_label = "Negative", interval = "week",
+                   top_colour = "#CCCCCC",
+                   count_lab = "Samples tested", pct_lab = "% positive",
+                   x_lab = "Week of sample (shaded: partial week to 8 Jan)"),
+    title   = "Test positivity has climbed above 70%: testing is not keeping up",
+    caption = CAP("descriptive-aggregates testing daily series (C5)"),
+    target  = "page", interactive = FALSE
   ),
   list(
     id      = "pyramid_age_sex",
@@ -87,8 +151,8 @@ figure_specs <- list(
     source  = "outputs/descriptive/person/person_age_sex.csv",
     params  = list(age_var = "age_group", sex_var = "sex", count_var = "count",
                    left_level = "female"),
-    title   = "Cases are concentrated in working-age adults, with no sex imbalance",
-    caption = CAP("descriptive-aggregates person tables (C5)"),
+    title   = "Cases concentrate in working-age adults",
+    caption = "C5 person tables, to 8 Jan 2027",
     target  = "page_half", interactive = FALSE
   ),
   list(
@@ -98,8 +162,8 @@ figure_specs <- list(
     params  = list(indicator = "onset_to_notification_days", strata_var = "strata",
                    value_var = "estimate", lower_var = "ci_low", upper_var = "ci_high",
                    y_lab = "Days from onset to notification (median, IQR)"),
-    title   = "Notification slowed to 7 days by November, then improved as tracing scaled up",
-    caption = CAP("surveillance-indicators timeliness table (C5)"),
+    title   = "Notification slowed to 7 days, then improved",
+    caption = "C5 timeliness table, to 8 Jan 2027",
     target  = "page_half", interactive = FALSE
   ),
   list(
@@ -136,8 +200,8 @@ figure_specs <- list(
                    lower_var = "co_lo", upper_var = "co_hi",
                    reliable_var = "reliable",
                    estimator = "Competing-outcomes CFR, by month of onset"),
-    title   = "Case fatality has held near 60% throughout the outbreak",
-    caption = CAP("estimate-severity CFR by period (C7)"),
+    title   = "Case fatality has held near 60%",
+    caption = "C7 severity by period, to 8 Jan 2027",
     target  = "page_half", interactive = FALSE
   ),
   list(
@@ -167,7 +231,18 @@ pal_seq <- c("#D7E6F3", "#75B6D6", "#0582BB", "#1A2E4A")
 pal_red <- c("#F5DBD9", "#F8908B", "#DA484A", "#A00016")
 pal_div <- c("#A00016", "#D9777D", "#D6DAE5", "#53ABD0", "#1A2E4A")
 
-theme_epi <- function(base_size = 8.5, base_family = branding$font %||% "") {
+`%||%` <- function(a, b) if (is.null(a)) b else a
+
+# Document font: the style guide's stack, first one installed wins; a branding
+# font override wins over all of them.
+font_stack <- c("Source Sans 3", "Noto Sans", "Arial", "Helvetica")
+doc_font <- branding$font %||% {
+  installed <- tryCatch(unique(systemfonts::system_fonts()$family),
+                        error = function(e) character())
+  c(intersect(font_stack, installed), "")[1]
+}
+
+theme_epi <- function(base_size = 8.5, base_family = doc_font) {
   theme_minimal(base_size = base_size, base_family = base_family) +
     theme(
       plot.title.position = "plot",
@@ -185,7 +260,6 @@ theme_epi <- function(base_size = 8.5, base_family = branding$font %||% "") {
       plot.margin   = margin(2, 4, 2, 2)
     )
 }
-`%||%` <- function(a, b) if (is.null(a)) b else a
 
 # Sizing per target (see the style guide's sizing table)
 sizes <- list(
@@ -228,9 +302,14 @@ spec_fingerprint <- function(spec) {
   )
 }
 
+# Parameters come back from JSON as lists, so compare their JSON form rather
+# than the R objects (a character vector and a list of strings are the same
+# specification but are not `identical`).
+norm_params <- function(x) as.character(jsonlite::toJSON(x, auto_unbox = TRUE, digits = NA))
+
 is_current <- function(entry, fp) {
   !is.null(entry) &&
-    identical(entry$parameters, fp$params) &&
+    identical(norm_params(entry$parameters), norm_params(fp$params)) &&
     identical(unlist(entry$source_sha256), unname(fp$source_sha256)) &&
     all(file.exists(unlist(entry$file)))
 }
@@ -270,6 +349,72 @@ fig_epicurve <- function(data, p) {
   g +
     scale_x_date(date_breaks = "2 weeks", date_labels = "%d %b") +
     scale_y_continuous(expand = expansion(mult = c(0, 0.1))) +
+    labs(x = paste0("Date of ", p$date_label %||% "symptom onset"),
+         y = "Number of cases") +
+    theme_epi()
+}
+
+fig_stacked_time <- function(data, p) {
+  # Stacked activity bars (never dodged) with the completion/positivity
+  # percentage as a thin line in a panel underneath (sitrep-spec.md).
+  d <- data
+  d[[p$date_var]] <- as.Date(d[[p$date_var]])
+  d$.date <- if (identical(p$interval, "week"))
+    lubridate::floor_date(d[[p$date_var]], "week", week_start = 1) else d[[p$date_var]]
+  if (!is.null(p$from_date)) d <- d[d$.date >= as.Date(p$from_date), ]
+  agg <- d |> group_by(.date) |>
+    summarise(bottom = sum(.data[[p$bottom_var]], na.rm = TRUE),
+              top    = sum(.data[[p$top_var]],    na.rm = TRUE), .groups = "drop") |>
+    mutate(total = bottom + top,
+           pct   = ifelse(total > 0, 100 * bottom / total, NA_real_))
+  # the final calendar week is usually partial at the extract date: shade it
+  last_obs   <- max(d[[p$date_var]], na.rm = TRUE)
+  last_start <- max(agg$.date, na.rm = TRUE)
+  partial    <- identical(p$interval, "week") &&
+    as.integer(last_obs - last_start) < 6
+  bars <- agg |> select(.date, bottom, top) |>
+    tidyr::pivot_longer(c(bottom, top), names_to = "part", values_to = "n") |>
+    mutate(part  = factor(ifelse(part == "bottom", p$bottom_label, p$top_label),
+                          levels = c(p$top_label, p$bottom_label)),
+           panel = factor(p$count_lab, levels = c(p$count_lab, p$pct_lab)))
+  line <- agg |> mutate(panel = factor(p$pct_lab, levels = c(p$count_lab, p$pct_lab)))
+  g <- ggplot()
+  if (partial) g <- g +
+    annotate("rect", xmin = last_start - 3.5, xmax = last_start + 3.5,
+             ymin = -Inf, ymax = Inf, fill = pal$grid, alpha = 0.35)
+  g +
+    geom_col(data = bars, aes(.data$.date, .data$n, fill = .data$part),
+             width = if (identical(p$interval, "week")) 6 else 1) +
+    geom_line(data = line, aes(.data$.date, .data$pct), colour = pal$dark,
+              linewidth = 0.4, na.rm = TRUE) +
+    scale_fill_manual(values = setNames(c(pal$primary, p$top_colour %||% pal$light),
+                                        c(p$bottom_label, p$top_label)),
+                      breaks = c(p$bottom_label, p$top_label)) +
+    facet_grid(rows = vars(.data$panel), scales = "free_y", switch = "y") +
+    scale_x_date(date_breaks = "1 month", date_labels = "%b %y") +
+    scale_y_continuous(expand = expansion(mult = c(0, 0.08))) +
+    labs(x = p$x_lab %||% "Date", y = NULL) +
+    theme_epi() +
+    theme(strip.placement = "outside", strip.text.y.left = element_text(angle = 90))
+}
+
+fig_epicurve_facets <- function(data, p) {
+  # Per-area epicurve with the district curve behind in light grey.
+  d <- data
+  d[[p$date_var]] <- as.Date(d[[p$date_var]])
+  if (!is.null(p$from_date)) d <- d[d[[p$date_var]] >= as.Date(p$from_date), ]
+  overall <- d |> group_by(.date = .data[[p$date_var]]) |>
+    summarise(count = sum(.data[[p$count_var]], na.rm = TRUE), .groups = "drop")
+  back <- tidyr::crossing(overall, facet = sort(unique(d[[p$facet_var]])))
+  names(back)[names(back) == "facet"] <- p$facet_var
+  ggplot() +
+    geom_col(data = back, aes(.data$.date, .data$count), fill = pal$grid,
+             width = 1, alpha = 0.7) +
+    geom_col(data = d, aes(.data[[p$date_var]], .data[[p$count_var]]),
+             fill = pal$primary, width = 1) +
+    facet_wrap(vars(.data[[p$facet_var]]), ncol = p$ncol %||% 3) +
+    scale_x_date(date_breaks = "2 months", date_labels = "%b %y") +
+    scale_y_continuous(expand = expansion(mult = c(0, 0.08))) +
     labs(x = paste0("Date of ", p$date_label %||% "symptom onset"),
          y = "Number of cases") +
     theme_epi()
@@ -444,6 +589,8 @@ figure_fns <- list(
   map_attack_rate = fig_map_attack_rate,
   pyramid         = fig_pyramid,
   indicator_time  = fig_indicator_time,
+  stacked_time    = fig_stacked_time,
+  epicurve_facets = fig_epicurve_facets,
   matrix          = fig_matrix,
   rt_ribbon       = fig_rt_ribbon,
   forecast_fan    = fig_forecast_fan,
@@ -475,6 +622,14 @@ make_figure <- function(spec, manifest) {
   g <- fn(data, spec$params) +
     labs(title = spec$title, caption = spec$caption) +
     theme_epi(base_size = size$base)
+  # theme_epi() is applied last so every figure shares one look; the few types
+  # that must switch parts of it off re-apply those settings here.
+  if (spec$type %in% c("map_point", "map_choropleth", "map_attack_rate")) {
+    g <- g + theme(axis.text = element_blank(), axis.title = element_blank(),
+                   axis.ticks = element_blank(), panel.grid = element_blank())
+  } else if (identical(spec$type, "matrix")) {
+    g <- g + theme(panel.grid = element_blank())
+  }
 
   png_file <- file.path(fig_dir, paste0(spec$id, ".png"))
   ggsave(png_file, g, width = size$w, height = size$h, dpi = size$dpi,

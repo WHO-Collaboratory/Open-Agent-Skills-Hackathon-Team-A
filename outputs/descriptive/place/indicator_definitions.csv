@@ -4,13 +4,16 @@ linelist,confirmed,count,classification == confirmed,,,,
 linelist,suspected,count,classification == suspected,,,,untested alerts
 linelist,not_a_case,count,classification == not_a_case,,,,tested negative
 linelist,class_missing,count,classification missing,,,,
-linelist,deaths,count,outcome == died among records not ruled out,,,,
+linelist,deaths,count,outcome == died among records not ruled out,,,,confirmed + suspected
+linelist,deaths_confirmed,count,outcome == died among confirmed cases,,,,sitrep headline deaths
+linelist,deaths_suspected,count,outcome == died among suspected cases,,,,
 linelist,recovered,count,outcome == recovered among records not ruled out,,,,
 linelist,outcome_pending,count,outcome blank among records not ruled out,,,,pending at extract
 linelist,hospitalised,count,non-missing admission_date among confirmed+suspected,,,,definition: admission date present
 linelist,confirmed_rate_per_10k,rate,confirmed,population,10000,1 dp,
 linelist,confirmed_suspected_rate_per_10k,rate,confirmed + suspected,population,10000,1 dp,attack rate
 linelist,deaths_rate_per_10k,rate,deaths,population,10000,1 dp,
+linelist,deaths_confirmed_rate_per_10k,rate,deaths_confirmed,population,10000,1 dp,
 alerts,raised,count,sum of Alerts,,,,aggregated table
 alerts,investigated,count,sum of Investigated,,,,
 alerts,validated,count,sum of Validated,,,,

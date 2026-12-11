@@ -77,6 +77,100 @@ chk <- function(long, nm) {
 }
 chk(bys, "sex"); chk(bya, "age_group"); chk(byg, "sub_county"); chk(byc, "classification")
 
+# ----- TIME: daily operational series (sitrep "today / last 7 days") ------
+# The epicurve uses date of ONSET. A sitrep's "today" means activity recorded
+# today, so these series use the operational date of each event instead:
+# alerts and tests by their own date, cases by date_notified, deaths by
+# outcome_date. Every series is zero-filled to 2027-01-08.
+tdir <- "outputs/descriptive/time"
+zero_fill <- function(df, from, to, groups = NULL) {
+  grid <- if (is.null(groups)) tibble(date = seq(from, to, by = "day")) else
+    crossing(date = seq(from, to, by = "day"),
+             !!sym(groups) := sort(unique(df[[groups]])))
+  grid |> left_join(df, by = c("date", groups)) |>
+    mutate(across(where(is.numeric), ~replace_na(., 0))) |> arrange(across(everything()))
+}
+
+# 1. Alerts raised / investigated / validated, by day (and by sub-county)
+al_from <- min(alerts$date, na.rm = TRUE)
+al_day <- alerts |> group_by(date) |> summarise(raised = sum(alerts),
+    investigated = sum(investigated), validated = sum(validated), .groups = "drop") |>
+  zero_fill(al_from, series_end) |>
+  mutate(not_investigated = raised - investigated, not_validated = raised - validated,
+         pct_investigated = ifelse(raised > 0, round(100*investigated/raised, 1), NA_real_),
+         pct_validated    = ifelse(raised > 0, round(100*validated/raised, 1), NA_real_))
+write_csv(al_day, file.path(tdir, "alerts_daily.csv"))
+al_day_sc <- alerts |> group_by(date, sub_county) |> summarise(raised = sum(alerts),
+    investigated = sum(investigated), validated = sum(validated), .groups = "drop") |>
+  zero_fill(al_from, series_end, "sub_county")
+write_csv(al_day_sc, file.path(tdir, "alerts_daily_by_sub_county.csv"))
+
+# 2. Samples tested by day: positive = confirmed, negative = not_a_case
+tested <- ll |> filter(!is.na(date_test), classification %in% c("confirmed", "not_a_case"))
+te_from <- min(tested$date_test, na.rm = TRUE)
+te_day <- tested |> group_by(date = date_test) |> summarise(tested = n(),
+    positive = sum(classification == "confirmed"),
+    negative = sum(classification == "not_a_case"), .groups = "drop") |>
+  zero_fill(te_from, series_end) |>
+  mutate(pct_positive = ifelse(tested > 0, round(100*positive/tested, 1), NA_real_))
+write_csv(te_day, file.path(tdir, "testing_daily.csv"))
+te_day_sc <- tested |> group_by(date = date_test, sub_county) |> summarise(tested = n(),
+    positive = sum(classification == "confirmed"),
+    negative = sum(classification == "not_a_case"), .groups = "drop") |>
+  zero_fill(te_from, series_end, "sub_county")
+write_csv(te_day_sc, file.path(tdir, "testing_daily_by_sub_county.csv"))
+
+# 3. Cases by date of notification (the sitrep's reporting clock)
+rep_cases <- cases |> filter(!is.na(date_notified))
+rp_from <- min(rep_cases$date_notified, na.rm = TRUE)
+rp_day <- rep_cases |> count(date = date_notified, classification, name = "count") |>
+  zero_fill(rp_from, series_end, "classification")
+write_csv(rp_day, file.path(tdir, "reported_daily_by_classification.csv"))
+rp_day_sc <- rep_cases |> count(date = date_notified, sub_county, classification, name = "count") |>
+  complete(date, sub_county, classification, fill = list(count = 0L)) |>
+  filter(date >= rp_from, date <= series_end) |> arrange(date, sub_county, classification)
+write_csv(rp_day_sc, file.path(tdir, "reported_daily_by_sub_county.csv"))
+
+# 4. Deaths by date of outcome (cases only)
+died <- cases |> filter(outcome == "died", !is.na(outcome_date))
+dd_from <- min(died$outcome_date, na.rm = TRUE)
+dd_day <- died |> group_by(date = outcome_date) |>
+  summarise(deaths = n(), deaths_confirmed = sum(classification == "confirmed"),
+            deaths_suspected = sum(classification == "suspected"), .groups = "drop") |>
+  zero_fill(dd_from, series_end)
+write_csv(dd_day, file.path(tdir, "deaths_daily.csv"))
+dd_day_sc <- died |> group_by(date = outcome_date, sub_county) |>
+  summarise(deaths = n(), deaths_confirmed = sum(classification == "confirmed"),
+            deaths_suspected = sum(classification == "suspected"), .groups = "drop") |>
+  zero_fill(dd_from, series_end, "sub_county")
+write_csv(dd_day_sc, file.path(tdir, "deaths_daily_by_sub_county.csv"))
+
+# 5. Contacts traced by day (date_traced is the only contact-activity date;
+#    there is no "due for follow-up" date in the source, so a follow-up
+#    completion series cannot be built - recorded in the sitrep footer).
+traced <- cts |> filter(!is.na(date_traced)) |> mutate(status = coalesce(status, "Missing"))
+ct_from <- min(traced$date_traced, na.rm = TRUE)
+ct_day <- traced |> group_by(date = date_traced) |> summarise(traced = n(),
+    became_case = sum(became_case %in% TRUE),
+    lost_to_followup = sum(status == "lost_to_followup"),
+    under_followup = sum(status == "under_followup"), .groups = "drop") |>
+  zero_fill(ct_from, series_end)
+write_csv(ct_day, file.path(tdir, "contacts_daily.csv"))
+
+# checks: daily series reconcile with the totals already written
+stopifnot(sum(al_day$raised) == sum(alerts$alerts),
+          sum(al_day_sc$raised) == sum(alerts$alerts),
+          sum(te_day$tested) == nrow(tested),
+          sum(te_day_sc$tested) == nrow(tested),
+          sum(rp_day$count) == nrow(rep_cases),
+          sum(rp_day_sc$count) == nrow(rep_cases),
+          sum(dd_day$deaths) == nrow(died),
+          sum(dd_day_sc$deaths) == nrow(died),
+          sum(ct_day$traced) == nrow(traced))
+cat("daily operational series ok: alerts", sum(al_day$raised), "| tested", sum(te_day$tested),
+    "| notified cases", sum(rp_day$count), "| deaths", sum(dd_day$deaths),
+    "| contacts traced", sum(ct_day$traced), "\n")
+
 # ----- PERSON -------------------------------------------------------------
 pdir <- "outputs/descriptive/person"
 age_sex <- cases |> count(age_group, sex, name = "count") |>
@@ -137,6 +231,8 @@ ll_cnt <- ll |> group_by(sub_county) |> summarise(
   not_a_case   = sum(classification == "not_a_case"),
   class_missing= sum(classification == "Missing"),
   deaths       = sum(outcome == "died"       & classification != "not_a_case"),
+  deaths_confirmed = sum(outcome == "died" & classification == "confirmed"),
+  deaths_suspected = sum(outcome == "died" & classification == "suspected"),
   recovered    = sum(outcome == "recovered"  & classification != "not_a_case"),
   outcome_pending = sum(outcome == "pending" & classification != "not_a_case"),
   hospitalised = sum(hospitalised & classification %in% c("confirmed","suspected")), .groups = "drop") |>
@@ -147,13 +243,16 @@ ll_cnt <- ll |> group_by(sub_county) |> summarise(
     suspected = sum(classification=="suspected"), not_a_case = sum(classification=="not_a_case"),
     class_missing = sum(classification=="Missing"),
     deaths = sum(outcome=="died" & classification!="not_a_case"),
+    deaths_confirmed = sum(outcome=="died" & classification=="confirmed"),
+    deaths_suspected = sum(outcome=="died" & classification=="suspected"),
     recovered = sum(outcome=="recovered" & classification!="not_a_case"),
     outcome_pending = sum(outcome=="pending" & classification!="not_a_case"),
     hospitalised = sum(hospitalised & classification %in% c("confirmed","suspected")))) |>
   left_join(bind_rows(pop, tibble(sub_county = "Ante District (total)", population = sum(pop$population))), by = "sub_county") |>
   mutate(confirmed_rate_per_10k = round(1e4 * confirmed / population, 1),
          confirmed_suspected_rate_per_10k = round(1e4 * (confirmed + suspected) / population, 1),
-         deaths_rate_per_10k = round(1e4 * deaths / population, 1))
+         deaths_rate_per_10k = round(1e4 * deaths / population, 1),
+         deaths_confirmed_rate_per_10k = round(1e4 * deaths_confirmed / population, 1))
 write_csv(ll_cnt, file.path(gdir, "linelist_counts_by_sub_county.csv"))
 
 al_cnt <- alerts |> group_by(sub_county) |> summarise(
@@ -207,13 +306,16 @@ defs <- tribble(
   "linelist","suspected","count","classification == suspected","","","","untested alerts",
   "linelist","not_a_case","count","classification == not_a_case","","","","tested negative",
   "linelist","class_missing","count","classification missing","","","","",
-  "linelist","deaths","count","outcome == died among records not ruled out","","","","",
+  "linelist","deaths","count","outcome == died among records not ruled out","","","","confirmed + suspected",
+  "linelist","deaths_confirmed","count","outcome == died among confirmed cases","","","","sitrep headline deaths",
+  "linelist","deaths_suspected","count","outcome == died among suspected cases","","","","",
   "linelist","recovered","count","outcome == recovered among records not ruled out","","","","",
   "linelist","outcome_pending","count","outcome blank among records not ruled out","","","","pending at extract",
   "linelist","hospitalised","count","non-missing admission_date among confirmed+suspected","","","","definition: admission date present",
   "linelist","confirmed_rate_per_10k","rate","confirmed","population","10000","1 dp","",
   "linelist","confirmed_suspected_rate_per_10k","rate","confirmed + suspected","population","10000","1 dp","attack rate",
   "linelist","deaths_rate_per_10k","rate","deaths","population","10000","1 dp","",
+  "linelist","deaths_confirmed_rate_per_10k","rate","deaths_confirmed","population","10000","1 dp","",
   "alerts","raised","count","sum of Alerts","","","","aggregated table",
   "alerts","investigated","count","sum of Investigated","","","","",
   "alerts","validated","count","sum of Validated","","","","",
@@ -248,6 +350,30 @@ readme <- c(
   paste(rep("---", ncol(defs)), collapse = " | "),
   apply(defs, 1, paste, collapse = " | "))
 writeLines(readme, file.path(gdir, "README.md"))
+
+time_readme <- c(
+  "# Descriptive time series", "",
+  paste0("Source: `", c3, "`. Extract 2027-01-09, data complete through 2027-01-08."),
+  "All series are zero-filled daily counts; cases = confirmed + suspected.", "",
+  "## By date of symptom onset (epidemic curve)", "",
+  "| file | columns | definition |", "| --- | --- | --- |",
+  "| temporal_series_overall.csv | date, count | cases by onset date |",
+  "| temporal_series_by_sex.csv | date, sex, count | as above, by sex ('Missing' kept) |",
+  "| temporal_series_by_age_group.csv | date, age_group, count | 10-year bands to 70+ |",
+  "| temporal_series_by_sub_county.csv | date, sub_county, count | residence |",
+  "| temporal_series_by_classification.csv | date, classification, count | confirmed / suspected |",
+  "", "## By operational date (situation-report 'today' and 'last 7 days')", "",
+  "| file | columns | definition |", "| --- | --- | --- |",
+  "| alerts_daily.csv | date, raised, investigated, validated, not_investigated, not_validated, pct_investigated, pct_validated | Alerts sheet, by alert date; percentages of alerts raised that day |",
+  "| alerts_daily_by_sub_county.csv | date, sub_county, raised, investigated, validated | as above, by sub-county |",
+  "| testing_daily.csv | date, tested, positive, negative, pct_positive | linelist records with a test date; positive = confirmed, negative = not_a_case (untested suspected cases have no test date) |",
+  "| testing_daily_by_sub_county.csv | date, sub_county, tested, positive, negative | as above, by sub-county |",
+  "| reported_daily_by_classification.csv | date, classification, count | cases by date_notified |",
+  "| reported_daily_by_sub_county.csv | date, sub_county, classification, count | as above, by sub-county |",
+  "| deaths_daily.csv | date, deaths, deaths_confirmed, deaths_suspected | cases with outcome = died, by outcome_date |",
+  "| deaths_daily_by_sub_county.csv | date, sub_county, deaths, deaths_confirmed, deaths_suspected | as above, by sub-county |",
+  "| contacts_daily.csv | date, traced, became_case, lost_to_followup, under_followup | contacts by date_traced; there is no 'due for follow-up' date in the source, so follow-up completion per day cannot be derived |")
+writeLines(time_readme, file.path(tdir, "README.md"))
 
 cat("included cases:", n_cases, "of", nrow(ll), "records; missing onset among cases:",
     n_missing_onset, sprintf("(%.1f%%)", 100*n_missing_onset/n_cases), "\n")

@@ -1,0 +1,10 @@
+# Minimal Quarto project file.
+# Its only job is to make the repository root the render/sandbox root, so a
+# report in scripts/reporting/ may reference figures in outputs/reporting/
+# (Typst refuses paths that escape the project root).
+# Rendered documents are moved to outputs/reporting/<product>/ per
+# project-organisation; nothing analysis-related is written to the root.
+project:
+  type: default
+  render:
+    - scripts/reporting/*.qmd

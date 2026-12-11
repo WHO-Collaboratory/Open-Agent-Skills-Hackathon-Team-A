@@ -1,0 +1,672 @@
+---
+# Daily situation report — kentrovirus disease, Ante District, Kirriia.
+# Built from the daily-sitrep template (.agents/skills/daily-sitrep/templates/
+# sitrep.qmd); contract: .agents/skills/daily-sitrep/references/sitrep-spec.md.
+# Per project-organisation the .qmd lives in scripts/reporting/ and renders to
+# outputs/reporting/sitrep/<date>/.
+#   quarto render scripts/reporting/sitrep_2027-01-08.qmd \
+#     --output-dir ../../outputs/reporting/sitrep/2027-01-08
+# No `title:`/`subtitle:` here on purpose: the title block is built by hand
+# below so there is no large gap before the first content.
+format:
+  typst:
+    papersize: a4
+    margin: {x: 1.6cm, y: 1.4cm}
+    fontsize: 9.5pt
+    fig-width: 7
+    fig-height: 3.2
+    fig-dpi: 300
+    include-in-header:
+      text: |
+        // Sans serif everywhere (epi-figures style guide): the first family
+        // installed wins. Figures use the same stack via theme_epi().
+        #set text(font: ("Source Sans 3", "Noto Sans", "Arial", "Helvetica"),
+                  hyphenate: false)
+        #show raw: set text(font: ("Source Sans 3", "Noto Sans", "Arial", "Helvetica"),
+                            size: 0.93em)
+        #set block(spacing: 1em)
+        #set par(spacing: 0.9em, leading: 0.6em)
+        #show figure: set block(above: 1em, below: 1.2em)
+        #show heading: set text(fill: rgb("#0072B2"), size: 11pt)
+        #show heading: it => block(above: 1.8em, below: 0.8em, width: 100%,
+          sticky: true,
+          stroke: (bottom: 0.5pt + rgb("#0072B2")), inset: (bottom: 3pt), it.body)
+execute: {echo: false, warning: false, message: false}
+knitr:
+  opts_knit:
+    root.dir: "../.."
+  opts_chunk:
+    # cairo/X11 are not available here; ragg renders the (few) R graphics
+    dev: "ragg_png"
+---
+
+```{r config}
+# ---- CONFIGURATION ----------------------------------------------------------
+# Role mapping: which C5/C7 table feeds each block. Every number in this report
+# comes from one of these files; none is computed from the line list here.
+cfg <- list(
+  disease      = "Kentrovirus disease",
+  area         = "Ante District, Kirriia",
+  sitrep_no    = NA_integer_,              # none supplied; omitted from the subtitle
+  extract_date = as.Date("2027-01-08"),    # data complete through this date
+  report_date  = as.Date("2027-01-09"),    # export taken on the morning of the 9th
+  area_label   = "sub-county",
+  population   = 350000,
+
+  tables = list(
+    # C5 — descriptive counts (descriptive-aggregates, surveillance-indicators)
+    onset_by_class  = "outputs/descriptive/time/temporal_series_by_classification.csv",
+    reported_daily  = "outputs/descriptive/time/reported_daily_by_classification.csv",
+    reported_area   = "outputs/descriptive/time/reported_daily_by_sub_county.csv",
+    alerts_daily    = "outputs/descriptive/time/alerts_daily.csv",
+    alerts_area     = "outputs/descriptive/time/alerts_daily_by_sub_county.csv",
+    testing_daily   = "outputs/descriptive/time/testing_daily.csv",
+    testing_area    = "outputs/descriptive/time/testing_daily_by_sub_county.csv",
+    deaths_daily    = "outputs/descriptive/time/deaths_daily.csv",
+    deaths_area     = "outputs/descriptive/time/deaths_daily_by_sub_county.csv",
+    place_counts    = "outputs/descriptive/place/linelist_counts_by_sub_county.csv",
+    contacts_place  = "outputs/descriptive/place/contacts_counts_by_sub_county.csv",
+    person_agesex   = "outputs/descriptive/person/person_age_sex.csv",
+    coverage        = "outputs/descriptive/indicators/coverage_by_area.csv",
+    completeness    = "outputs/descriptive/indicators/completeness.csv",
+    timeliness      = "outputs/descriptive/indicators/timeliness.csv",
+    response        = "outputs/descriptive/indicators/response_performance.csv",
+    composite       = "outputs/descriptive/indicators/composite_indicators.csv",
+    # C7 — modelling summaries
+    severity        = "outputs/modelling/severity/cfr_summary.csv",
+    transmission    = "outputs/modelling/transmission/main/summary.csv",
+    nowcast         = "outputs/modelling/incidence/main/nowcast.csv",
+    forecast        = "outputs/modelling/incidence/main/forecast_summary.csv",
+    capacity        = "outputs/modelling/hospital/capacity.csv",
+    hosp_ratios     = "outputs/modelling/hospital/hospital_ratios.csv",
+    intervention    = "outputs/modelling/intervention/main/intervention_summary.csv"
+  ),
+
+  # Figure ids in the epi-figures manifest (C8).
+  figures = list(
+    epicurve        = "epicurve_overall",
+    epicurve_facets = "epicurve_by_area",
+    alerts          = "alerts_validation",
+    testing         = "test_positivity",
+    map_cases       = "map_cases",
+    map_deaths      = "map_deaths",
+    map_attack_rate = "map_attack_rate",
+    pyramid         = "pyramid_age_sex",
+    timeliness      = "indicator_timeliness",
+    rt              = "rt_ribbon",
+    forecast        = "forecast_fan",
+    severity        = "severity_time",
+    occupancy       = "hospital_occupancy"
+  ),
+
+  # Branding: NEUTRAL — no organisation, no logo (explicitly requested).
+  branding = list(organisation = NULL, logo_path = NULL, logo_width = "3.5cm")
+)
+
+suppressPackageStartupMessages({library(dplyr); library(tidyr); library(readr)})
+
+# Palette from epi-figures/references/style-guide.md (tables and cards only;
+# figures arrive pre-styled from the manifest).
+pal <- list(primary = "#0072B2", dark = "#1A2E4A", light = "#9BCDEE",
+            text_weak = "#595959", grid = "#CCCCCC", bg_card = "#F7F7F7",
+            na = "#B2B2B2", red = "#A00016")
+
+has_logo <- FALSE   # neutral branding
+
+# Resolve manifest figure ids -> files, relative to this .qmd.
+manifest <- jsonlite::fromJSON("outputs/reporting/figures/figures_manifest.json",
+                               simplifyVector = FALSE)
+fig_file <- function(key) {
+  id <- cfg$figures[[key]]
+  e  <- manifest[[id]]
+  if (is.null(e)) stop("Figure '", id, "' is not in the manifest: ",
+                       "request it from epi-figures first.")
+  file.path("../..", unlist(e$file)[1])
+}
+
+title    <- sprintf("%s outbreak, %s: daily situation report", cfg$disease, cfg$area)
+subtitle <- sprintf("%sdata to 23:59 on %s · extract taken %s",
+                    if (!is.na(cfg$sitrep_no)) sprintf("Sitrep no. %d · ", cfg$sitrep_no) else "",
+                    format(cfg$extract_date, "%d %B %Y"),
+                    format(cfg$report_date, "%d %B %Y"))
+
+# ---- Read the tables --------------------------------------------------------
+tb <- lapply(cfg$tables, read_csv, show_col_types = FALSE)
+
+D   <- cfg$extract_date
+w1  <- seq(D - 6, D, by = "day")        # last 7 days
+w0  <- seq(D - 13, D - 7, by = "day")   # previous 7 days
+
+# Today / last 7 days / % change / total, from one daily series.
+per <- function(df, col, total = NULL) {
+  v <- function(dates) sum(df[[col]][df$date %in% dates], na.rm = TRUE)
+  a <- v(w1); b <- v(w0)
+  list(today = v(D), last7 = a, prev7 = b,
+       pct = if (b > 0) 100 * (a - b) / b else NA_real_,
+       total = total %||% sum(df[[col]], na.rm = TRUE))
+}
+`%||%` <- function(a, b) if (is.null(a)) b else a
+num  <- function(x) formatC(x, format = "d", big.mark = ",")
+pc   <- function(x, d = 1) if (is.na(x)) "n/a" else sprintf("%+.*f%%", d, x)
+pct1 <- function(x, d = 1) sprintf("%.*f%%", d, 100 * x)
+
+# C5 place totals (the authoritative cumulative figures).
+pl    <- tb$place_counts
+tot   <- pl[pl$sub_county == "Ante District (total)", ]
+areas <- pl[pl$sub_county != "Ante District (total)", ]
+
+conf_d <- tb$reported_daily |> filter(classification == "confirmed") |>
+  select(date, n = count)
+susp_d <- tb$reported_daily |> filter(classification == "suspected") |>
+  select(date, n = count)
+deaths_d <- tb$deaths_daily |> select(date, n = deaths_confirmed)
+
+s_alerts <- per(tb$alerts_daily,  "raised")
+s_tested <- per(tb$testing_daily, "tested")
+s_susp   <- per(susp_d,   "n", total = tot$suspected)
+s_conf   <- per(conf_d,   "n", total = tot$confirmed)
+s_death  <- per(deaths_d, "n", total = tot$deaths_confirmed)
+
+yest_conf  <- conf_d$n[conf_d$date == D - 1]
+yest_death <- deaths_d$n[deaths_d$date == D - 1]
+
+# ---- Severity: competing-outcomes CFR (the headline; never naive alone) -----
+sv   <- tb$severity
+prim <- sv[sv$analysis == "Primary: confirmed", ]
+co_cfr <- pct1(prim$co_cfr); co_lo <- pct1(prim$co_lo); co_hi <- pct1(prim$co_hi)
+co_rng <- sprintf("%s-%s", pct1(prim$range_lo), pct1(prim$range_hi))
+
+# ---- Transmission, nowcast, forecast ---------------------------------------
+tr  <- tb$transmission
+trv <- function(m, f = \(x) sprintf("%.2f", x)) {
+  r <- tr[tr$measure == m, ]
+  sprintf("%s (90%% CrI %s-%s)", f(r$median), f(r$lower_90), f(r$upper_90))
+}
+rt_txt   <- trv("R")
+gr_txt   <- trv("growth_rate", \(x) sprintf("%.3f", x))
+dt_txt   <- trv("doubling_time", \(x) sprintf("%.0f", x))
+p_grow   <- sprintf("%.3f", tr$median[tr$measure == "prob_growing"])
+nw       <- tb$nowcast |> filter(is_nowcast_window)
+nw_obs   <- sum(nw$observed_confirm); nw_exp <- sum(nw$median)
+nw_gap   <- nw_exp - nw_obs; nw_days <- nrow(nw)
+fc <- tb$forecast
+fcv <- function(v, w) {
+  r <- fc[fc$variable == v & fc$week == w, ]
+  sprintf("%s (90%% CrI %s-%s)", num(r$median), num(r$lower_90), num(r$upper_90))
+}
+
+# ---- Hospital burden --------------------------------------------------------
+cap     <- tb$capacity |> filter(scenario == "main")
+cap_tot <- cap |> filter(hospital == "Total")
+cap_hsp <- cap |> filter(hospital != "Total")
+worst   <- cap_hsp |> mutate(load = current / beds) |> slice_max(load, n = 1)
+hr <- tb$hosp_ratios
+hrv <- function(pat) hr[grepl(pat, hr$measure, fixed = TRUE), ][1, ]
+chr   <- hrv("CHR (cases past p95")
+hfr_r <- hrv("HFR headline range")
+no_adm <- hrv("Share of deaths that occurred without admission")
+
+# ---- Intervention -----------------------------------------------------------
+iv  <- tb$intervention |> filter(grepl("^main", analysis))
+ivv <- function(m) iv[iv$measure == m, ]
+dR  <- ivv("delta_R"); pr <- ivv("prob_reduced")
+
+# ---- Indicator helpers ------------------------------------------------------
+ind <- function(tbl, indicator, strata) {
+  r <- tbl[tbl$indicator == indicator & tbl$strata == strata, ]
+  if (nrow(r) == 0) return(NULL)
+  r[1, ]
+}
+ind_pct <- function(tbl, indicator, strata) {
+  r <- ind(tbl, indicator, strata)
+  if (is.null(r)) return("not available")
+  sprintf("%s (95%% CI %s-%s)", pct1(r$estimate), pct1(r$ci_low), pct1(r$ci_high))
+}
+
+# ---- Typst helpers ----------------------------------------------------------
+ty_card <- function(value, label, note) {
+  sprintf(paste0(
+    'block(fill: rgb("%s"), inset: 7pt, radius: 3pt, width: 100%%)[',
+    '#set par(justify: false)\n',
+    '#text(size: 17pt, weight: "bold", fill: rgb("%s"))[%s] \\\n',
+    '#text(size: 8pt)[%s] \\\n',
+    '#text(size: 7pt, fill: rgb("%s"))[%s]]'),
+    pal$bg_card, pal$dark, value, label, pal$text_weak, note)
+}
+# groups: named vector of column spans for the top header row (name "" = blank)
+# cols:   second-row header labels; body: character data.frame
+ty_table <- function(groups, cols, body, align, size = "8pt", rule_before_last = TRUE,
+                     two_rows = TRUE) {
+  cell <- function(x) sprintf("[%s]", x)
+  hdr1 <- vapply(seq_along(groups), function(i) {
+    nm <- names(groups)[i]
+    if (groups[i] == 1) cell(sprintf("*%s*", nm))
+    else sprintf("table.cell(colspan: %d, align: center)[*%s*]", groups[i], nm)
+  }, character(1))
+  hdr2 <- vapply(cols, function(x) cell(sprintf("_%s_", x)), character(1))
+  rows <- apply(body, 1, function(r) paste(vapply(r, cell, character(1)), collapse = ", "))
+  n <- length(cols)
+  header <- if (two_rows)
+    c(sprintf("  table.header(%s,", paste(hdr1, collapse = ", ")),
+      sprintf("    %s),", paste(hdr2, collapse = ", ")))
+  else
+    sprintf("  table.header(%s),",
+            paste(vapply(cols, function(x) sprintf("[*%s*]", x), character(1)),
+                  collapse = ", "))
+  out <- c(sprintf("#text(size: %s)[#table(", size),
+    sprintf("  columns: %d,", n),
+    sprintf("  align: (%s),", paste(align, collapse = ", ")),
+    sprintf("  stroke: none, inset: (x: %s, y: 3pt),", if (n > 11) "2.5pt" else "3.5pt"),
+    sprintf('  fill: (x, y) => if y < %d { rgb("%s") },', if (two_rows) 2 else 1, pal$bg_card),
+    header,
+    sprintf('  table.hline(stroke: 0.4pt + rgb("%s")),', pal$text_weak))
+  if (rule_before_last && length(rows) > 1) {
+    out <- c(out, paste0("  ", rows[-length(rows)], ","),
+             sprintf('  table.hline(stroke: 0.4pt + rgb("%s")),', pal$grid),
+             paste0("  ", rows[length(rows)], ","))
+  } else {
+    out <- c(out, paste0("  ", rows, ","))
+  }
+  c(out, ")]")
+}
+ty_figrow <- function(keys, gutter = "0.4cm") {
+  c(sprintf("#grid(columns: (%s), column-gutter: %s,",
+            paste(rep("1fr", length(keys)), collapse = ", "), gutter),
+    paste0("  ", sprintf('image("%s", width: 100%%)', vapply(keys, fig_file, character(1))),
+           collapse = ",\n"),
+    ")")
+}
+emit <- function(x) cat("```{=typst}\n", paste(x, collapse = "\n"), "\n```\n", sep = "")
+```
+
+```{r titleblock, results='asis'}
+cat("```{=typst}\n")
+cat(sprintf(paste0(
+  '#text(size: 15pt, weight: "bold", fill: rgb("%s"))[%s] \\\n',
+  '#text(size: 10pt, fill: rgb("%s"))[%s]\n'),
+  pal$dark, title, pal$text_weak, subtitle))
+cat("#v(0.3em)\n```\n")
+```
+
+```{r valueboxes, results='asis'}
+cards <- c(
+  ty_card(num(s_conf$total),  "Total cases", "Confirmed cases only"),
+  ty_card(num(s_conf$today),  "New cases (24 hr)",
+          sprintf("Confirmed only; %s yesterday", num(yest_conf))),
+  ty_card(num(s_death$total), "Total deaths", "Among confirmed cases"),
+  ty_card(num(s_death$today), "New deaths (24 hr)",
+          sprintf("Confirmed only; %s yesterday", num(yest_death))),
+  ty_card(co_cfr, "Case fatality ratio",
+          sprintf("Competing-outcomes, 95%% CI %s-%s", co_lo, co_hi))
+)
+emit(c("#grid(columns: (1fr, 1fr, 1fr, 1fr, 1fr), column-gutter: 0.3cm,",
+       paste0("  ", cards, collapse = ",\n"), ")"))
+```
+
+## Situation summary
+
+Transmission is **not controlled**: the reproduction number is `r rt_txt`, the
+epidemic is growing at `r gr_txt` per day (doubling every `r dt_txt` days) and
+the probability that transmission is growing is `r p_grow`. Since the first
+onset on 6 July 2026 the district has recorded `r num(s_conf$total)` confirmed
+and `r num(s_susp$total)` suspected cases and `r num(s_death$total)` deaths
+among confirmed cases. Surte holds
+`r sprintf("%.0f%%", 100 * areas$confirmed[areas$sub_county == "Surte"] / tot$confirmed)`
+of all confirmed cases and the highest attack rate in the district.
+
+```{r summary-table, results='asis'}
+row <- function(label, s) c(label, num(s$today), num(s$last7), pc(s$pct, 0), num(s$total))
+body <- as.data.frame(rbind(
+  row("Alerts raised",   s_alerts),
+  row("Samples tested",  s_tested),
+  row("Suspected cases", s_susp),
+  row("Confirmed cases", s_conf),
+  row("Deaths",          s_death)), stringsAsFactors = FALSE)
+emit(ty_table(
+  groups = c(" " = 1, "Today" = 1, "Last 7 days" = 1,
+             "Change on previous week" = 1, "Total" = 1),
+  cols   = c("Indicator", "8 Jan", "2-8 Jan", "vs 26 Dec-1 Jan", "since 6 Jul 2026"),
+  body   = body,
+  align  = c("left", "right", "right", "right", "right"),
+  rule_before_last = FALSE))
+```
+
+Alerts and samples are counted on the day of the activity; cases on the day
+they were notified and deaths on the date of outcome. Cumulative totals come
+from the C5 place table and count every record, including the
+`r num(tot$confirmed + tot$suspected - sum(conf_d$n) - sum(susp_d$n))` cases
+with no notification date and the `r num(tot$deaths_confirmed - sum(deaths_d$n))`
+confirmed deaths with no outcome date, so they exceed the sum of the daily
+columns.
+
+## Alert validation and testing
+
+Alert volume has roughly doubled since contact tracing began on 2 December and
+the share of alerts that validate has risen from about 17% to nearly half.
+Test positivity has climbed above 70%: testing is not keeping pace with
+transmission, and district testing coverage is
+`r ind_pct(tb$coverage, "testing_coverage", "Ante District (total)")` of all
+alerts investigated.
+
+```{r alerts-testing, results='asis'}
+emit(ty_figrow(c("alerts", "testing"), gutter = "0.5cm"))
+```
+
+## Epidemic curve
+
+Both curves use **date of symptom onset**. Cases rose steeply through
+December. The fall over the last four weeks is reporting lag, not control: the
+nowcast expects about `r num(nw_gap)` more cases with onset in the last
+`r nw_days` days still to be reported (`r num(nw_obs)` reported so far against
+`r num(nw_exp)` expected).
+
+```{r epicurve, results='asis'}
+emit(sprintf('#image("%s", width: 100%%)', fig_file("epicurve")))
+emit(sprintf('#image("%s", width: 100%%)', fig_file("epicurve_facets")))
+```
+
+## Distribution by `r cfg$area_label`
+
+Surte carries `r areas$confirmed[areas$sub_county == "Surte"]` of
+`r tot$confirmed` confirmed cases and
+`r areas$deaths_confirmed[areas$sub_county == "Surte"]` of
+`r tot$deaths_confirmed` deaths, and is the least-tested sub-county
+(`r ind_pct(tb$coverage, "testing_coverage", "Surte")` coverage against
+`r ind_pct(tb$coverage, "testing_coverage", "Ante District (total)")` for the
+district) with the highest positivity, `r ind_pct(tb$coverage, "test_positivity", "Surte")`.
+Under-testing there means its case count is a floor, not a ceiling.
+
+```{r area-tables, results='asis'}
+blk <- function(df, col, area) {
+  d <- df[df$sub_county == area, c("date", col)]
+  names(d)[2] <- "v"; per(d, "v")
+}
+units <- sort(areas$sub_county)
+
+# Table 1 — alerts and testing by area
+t1 <- do.call(rbind, lapply(units, function(a) {
+  al <- blk(tb$alerts_area, "raised", a)
+  va <- sum(tb$alerts_area$validated[tb$alerts_area$sub_county == a &
+                                       tb$alerts_area$date %in% w1])
+  te <- blk(tb$testing_area, "tested", a)
+  po <- sum(tb$testing_area$positive[tb$testing_area$sub_county == a &
+                                       tb$testing_area$date %in% w1])
+  data.frame(a, num(al$today), num(al$last7), pc(al$pct, 0), num(al$total),
+             if (al$last7 > 0) pct1(va / al$last7, 0) else "n/a",
+             num(te$today), num(te$last7), pc(te$pct, 0), num(te$total),
+             if (te$last7 > 0) pct1(po / te$last7, 0) else "n/a")
+}))
+alr <- per(tb$alerts_daily, "raised"); ter <- per(tb$testing_daily, "tested")
+va_t <- sum(tb$alerts_daily$validated[tb$alerts_daily$date %in% w1])
+po_t <- sum(tb$testing_daily$positive[tb$testing_daily$date %in% w1])
+t1 <- rbind(setNames(t1, paste0("V", 1:11)), setNames(data.frame(
+  "Ante District", num(alr$today), num(alr$last7), pc(alr$pct, 0), num(alr$total),
+  pct1(va_t / alr$last7, 0), num(ter$today), num(ter$last7), pc(ter$pct, 0),
+  num(ter$total), pct1(po_t / ter$last7, 0)), paste0("V", 1:11)))
+emit(ty_table(
+  groups = c(" " = 1, "Alerts raised" = 5, "Samples tested" = 5),
+  cols   = c("Sub-county", "Today", "7 days", "Change", "Total", "% valid. (7d)",
+             "Today", "7 days", "Change", "Total", "% pos. (7d)"),
+  body   = t1, size = "7.5pt",
+  align  = c("left", rep("right", 10))))
+emit("#v(0.4em)")
+
+# Table 2 — cases and deaths by area
+rp <- tb$reported_area
+t2 <- do.call(rbind, lapply(units, function(a) {
+  su <- rp[rp$sub_county == a & rp$classification == "suspected", c("date", "count")]
+  co <- rp[rp$sub_county == a & rp$classification == "confirmed", c("date", "count")]
+  names(su)[2] <- names(co)[2] <- "v"
+  s <- per(su, "v", total = areas$suspected[areas$sub_county == a])
+  c2 <- per(co, "v", total = areas$confirmed[areas$sub_county == a])
+  dv <- blk(tb$deaths_area, "deaths_confirmed", a)
+  dv$total <- areas$deaths_confirmed[areas$sub_county == a]
+  data.frame(a, num(s$today), num(s$last7), pc(s$pct, 0), num(s$total),
+             num(c2$today), num(c2$last7), pc(c2$pct, 0), num(c2$total),
+             num(dv$today), num(dv$last7), pc(dv$pct, 0), num(dv$total),
+             sprintf("%.1f", areas$confirmed_rate_per_10k[areas$sub_county == a]))
+}))
+t2 <- rbind(setNames(t2, paste0("V", 1:14)), setNames(data.frame(
+  "Ante District", num(s_susp$today), num(s_susp$last7), pc(s_susp$pct, 0), num(s_susp$total),
+  num(s_conf$today), num(s_conf$last7), pc(s_conf$pct, 0), num(s_conf$total),
+  num(s_death$today), num(s_death$last7), pc(s_death$pct, 0), num(s_death$total),
+  sprintf("%.1f", tot$confirmed_rate_per_10k)), paste0("V", 1:14)))
+emit(ty_table(
+  groups = c(" " = 1, "Suspected cases" = 4, "Confirmed cases" = 4,
+             "Deaths (confirmed)" = 4, " " = 1),
+  cols   = c("Sub-county", "Today", "7 d", "Chg", "Total",
+             "Today", "7 d", "Chg", "Total",
+             "Today", "7 d", "Chg", "Total", "AR /10k"),
+  body   = t2, size = "7pt",
+  align  = c("left", rep("right", 13))))
+```
+
+```{r area-maps, results='asis'}
+emit(ty_figrow(c("map_cases", "map_deaths", "map_attack_rate")))
+```
+
+Attack rate is confirmed cases per 10,000 residents; population denominators
+come from the sub-county boundary file (`data-scenario-A/raw/areas.geojson`,
+district total `r num(cfg$population)`).
+
+## Demographics
+
+```{r pyramid, results='asis'}
+ag <- tb$person_agesex
+adults <- sum(ag$count[ag$age_group %in% c("20-29", "30-39", "40-49")])
+fem <- sum(ag$count[ag$sex == "female"]); mal <- sum(ag$count[ag$sex == "male"])
+emit(c('#grid(columns: (1fr, 1fr), column-gutter: 0.5cm, align: horizon,',
+       sprintf('  image("%s", width: 100%%),', fig_file("pyramid")),
+       sprintf(paste0('  [#text(size: 9pt)[Cases are concentrated in working-age ',
+                      'adults: %s of %s cases (%s) are aged 20-49. The sex ',
+                      'distribution is balanced (%s female, %s male, %s with sex ',
+                      'not recorded). Age is missing for %s cases and these are ',
+                      'kept as an explicit "Missing" band rather than dropped.]]'),
+               num(adults), num(sum(ag$count)),
+               sprintf("%.0f%%", 100 * adults / sum(ag$count)),
+               num(fem), num(mal), num(sum(ag$count) - fem - mal),
+               num(sum(ag$count[ag$age_group == "Missing"]))),
+       ")"))
+```
+
+## Contact tracing
+
+`r num(sum(tb$contacts_place$named[tb$contacts_place$sub_county != "Ante District (total)"]))`
+contacts have been listed and
+`r ind_pct(tb$response, "contacts_traced", "overall")` traced overall, rising to
+`r ind_pct(tb$response, "contacts_traced", "tracing_era")` since tracing began.
+`r ind_pct(tb$response, "secondary_attack_rate_among_contacts", "all contacts")`
+of listed contacts went on to become cases, and
+`r ind_pct(tb$response, "contacts_lost_to_followup", "overall")` were lost to
+follow-up — the largest single weakness in the tracing system.
+
+```{r contacts, results='asis'}
+cp <- tb$contacts_place
+ct <- do.call(rbind, lapply(c(sort(setdiff(cp$sub_county, "Ante District (total)")),
+                              "Ante District (total)"), function(a) {
+  r <- cp[cp$sub_county == a, ]
+  data.frame(ifelse(a == "Ante District (total)", "Ante District", a),
+             num(r$status_under_followup), num(r$traced),
+             sprintf("%.1f%%", 100 * r$traced / r$named),
+             num(r$became_case), sprintf("%.1f%%", 100 * r$became_case / r$named),
+             num(r$status_lost), sprintf("%.1f%%", 100 * r$status_lost / r$named))
+}))
+emit(ty_table(
+  groups = c(" " = 1, "Active" = 1, "Followed up" = 2, "Became cases" = 2,
+             "Lost to follow-up" = 2),
+  cols   = c("Sub-county", "n", "n", "%", "n", "%", "n", "%"),
+  body   = setNames(ct, paste0("V", 1:8)), size = "8pt",
+  align  = c("left", rep("right", 7))))
+```
+
+## Key response indicators
+
+```{r response-indicators, results='asis'}
+tl <- function(i, s) {
+  r <- ind(tb$timeliness, i, s)
+  if (is.null(r)) "not available" else
+    sprintf("%s days (IQR %s-%s; n = %s)", r$estimate, r$ci_low, r$ci_high, r$denominator)
+}
+last_conf <- max(conf_d$date[conf_d$n > 0])
+active <- sum(vapply(units, function(a)
+  as.integer(any(rp$count[rp$sub_county == a & rp$date >= D - 20] > 0)), integer(1)))
+ki <- as.data.frame(rbind(
+  c("Cases hospitalised (admission recorded)",
+    sprintf("%s of %s cases (%.1f%%)", num(tot$hospitalised),
+            num(tot$confirmed + tot$suspected),
+            100 * tot$hospitalised / (tot$confirmed + tot$suspected))),
+  c("Cases recovered / outcome still pending",
+    sprintf("%s recovered, %s pending", num(tot$recovered), num(tot$outcome_pending))),
+  c("New confirmed cases already on a contact list (since 2 Dec)",
+    ind_pct(tb$completeness, "cases_already_on_contact_list", "tracing_era")),
+  c("Recent cases (last 14 days) from a known contact list",
+    ind_pct(tb$composite, "recent_cases_from_known_contacts_14d",
+            "onset 2026-12-26..2027-01-08")),
+  c("Cases with at least one contact listed (since 2 Dec)",
+    ind_pct(tb$response, "tracing_coverage_cases_with_contacts", "onset>=2026-12-02")),
+  c("Median onset to notification", tl("onset_to_notification_days", "overall")),
+  c("Median onset to test", tl("onset_to_test_days", "overall")),
+  c("Median onset to admission", tl("onset_to_admission_days", "overall")),
+  c("Median case notification to contact traced",
+    tl2 <- {r <- ind(tb$response, "notification_to_traced_days", "traced contacts")
+            sprintf("%s day (IQR %s-%s; n = %s)", r$estimate, r$ci_low, r$ci_high,
+                    r$denominator)}),
+  c("Detection-to-response time (composite)",
+    sprintf("%s days", ind(tb$composite, "detection_to_response_days",
+                           "median onset->notif + notif->traced")$estimate)),
+  c("Alerts investigated", ind_pct(tb$coverage, "alerts_investigated",
+                                   "Ante District (total)")),
+  c("Lab test positivity, last 7 days",
+    sprintf("%s (%s of %s samples)", pct1(po_t / ter$last7), num(po_t), num(ter$last7))),
+  c("Deaths that occurred without admission (community deaths)",
+    sprintf("%s (95%% CI %s-%s)", pct1(no_adm$estimate), pct1(no_adm$lo), pct1(no_adm$hi))),
+  c("Affected sub-counties (total / with a case in the last 21 days)",
+    sprintf("%d of %d / %d", sum(areas$confirmed > 0), nrow(areas), active)),
+  c("Days since the last confirmed case was notified",
+    sprintf("%d (last notification %s)", as.integer(D - last_conf),
+            format(last_conf, "%d %b %Y")))))
+emit(ty_table(groups = c("Indicator" = 1, "Value" = 1),
+              cols = c("Response indicator", "Estimate (95% CI or IQR)"),
+              body = ki, size = "8pt", align = c("left", "left"),
+              rule_before_last = FALSE, two_rows = FALSE))
+```
+
+## Severity
+
+The headline case fatality ratio is the **competing-outcomes** estimate,
+**`r co_cfr` (95% CI `r co_lo`-`r co_hi`)** among `r num(prim$cases)` confirmed
+cases with `r num(prim$deaths)` deaths. It models the delays to death and to
+recovery together, so it uses cases whose outcome is still unknown instead of
+discarding them. Its main caveat is the `r prim$co_untyped_dated` records that
+carry an outcome date but no outcome type: counting them all as deaths or all
+as recoveries moves the estimate across `r co_rng`.
+
+For comparison only, and never on their own: the naive ratio
+(deaths ÷ all cases) is `r pct1(prim$naive_cfr)` and is **biased low** while
+cases are still unresolved; the resolved ratio (deaths ÷ deaths + recoveries)
+is `r pct1(prim$resolved_cfr)` and is **biased high** because deaths are
+recorded sooner than recoveries; the delay-adjusted Nishiura estimate is
+`r pct1(prim$adjusted_cfr)`. The infection fatality ratio could **not** be
+estimated reliably from the 600-person serosurvey — most linked participants
+were sampled before they would have seroconverted (see
+`outputs/modelling/severity/sero_report.md`).
+
+```{r severity, results='asis'}
+emit(c('#grid(columns: (1fr, 1fr), column-gutter: 0.5cm, align: horizon,',
+       sprintf('  image("%s", width: 100%%),', fig_file("severity")),
+       sprintf('  image("%s", width: 100%%)', fig_file("timeliness")),
+       ")"))
+```
+
+## Transmission and projections
+
+Transmission has not been brought under control: Rt is `r rt_txt` at
+8 January, the growth rate is `r gr_txt` per day and doubling time
+`r dt_txt` days. Over the next fortnight the model projects
+**`r fcv("reported_cases", "cumulative_14d")` reported cases** and
+`r fcv("infections", "cumulative_14d")` infections, with
+`r fcv("reported_cases", "week_1")` reported in week 1 and
+`r fcv("reported_cases", "week_2")` in week 2. These projections assume
+transmission, reporting and testing continue as they are now.
+
+```{r transmission, results='asis'}
+emit(sprintf('#image("%s", width: 100%%)', fig_file("rt")))
+emit(sprintf('#image("%s", width: 100%%)', fig_file("forecast")))
+```
+
+**Has contact tracing worked?** It is **too early to tell**. Comparing paired
+posterior draws by date of infection, Rt changed by
+`r sprintf("%.2f (90%% CrI %.2f to %+.2f)", dR$median, dR$lower_90, dR$upper_90)`
+after 2 December, and the probability that transmission fell at all is
+`r sprintf("%.2f", pr$median)` — an interval that spans no change in either
+direction. The last infection date informed by complete data falls only days
+after the intervention's ramp-up, so the comparison has little power. What did
+change sharply is **case-finding**: cases already on a contact list rose from
+`r ind_pct(tb$completeness, "cases_already_on_contact_list", "pre_tracing")` to
+`r ind_pct(tb$completeness, "cases_already_on_contact_list", "tracing_era")`.
+Better ascertainment inflates measured transmission, so any real reduction is
+partly masked.
+
+## Hospital burden
+
+District bed capacity is `r cap_tot$beds` beds. Under the main scenario
+(confirmed plus unconfirmed admitted patients) occupancy peaked at
+`r cap_tot$peak` on `r format(as.Date(cap_tot$peak_date), "%d %B")`, stands at
+`r cap_tot$current` now, and has exceeded capacity on
+`r cap_tot$days_over_capacity` days including `r cap_tot$over_in_last_7_days`
+of the last 7. `r worst$hospital` is worst placed: `r worst$current` patients
+against `r worst$beds` beds, over capacity on all
+`r worst$over_in_last_7_days` of the last 7 days. The current figure is
+uncertain **in both directions** — admissions not yet reported push it up,
+patients who have left without a recorded outcome push it down — and only a
+hospital census can settle it.
+
+`r sprintf("%.1f%%", 100*chr$estimate)` (95% CI
+`r sprintf("%.1f-%.1f%%", 100*chr$lo, 100*chr$hi)`) of cases past the 95th
+percentile of the onset-to-admission delay were admitted, and the hospital
+fatality ratio lies between
+`r sprintf("%.1f%% and %.1f%%", 100 * hfr_r$range_lo, 100 * hfr_r$range_hi)`
+depending on the method (Nishiura to Aalen-Johansen); the widest confidence
+interval across the two is
+`r sprintf("%.1f-%.1f%%", 100 * hfr_r$lo, 100 * hfr_r$hi)`.
+
+```{r hospital, results='asis'}
+emit(sprintf('#image("%s", width: 100%%)', fig_file("occupancy")))
+```
+
+## Data notes and gaps
+
+```{r footer, results='asis'}
+srcs <- paste(sprintf("`%s`", unlist(cfg$tables)), collapse = ", ")
+gaps <- c(
+  "**Contact follow-up chart** (stacked, followed up vs not, per day) - the contact list records a tracing date but no follow-up due date, so daily follow-up completion cannot be derived. The per-area contact table above is given instead.",
+  "**Health workers among cases** - the line list has no occupation column.",
+  "**Cases isolated within 24 hours / onset-to-isolation delay** - no isolation date is recorded; onset to admission is given as the closest available measure.",
+  "**Safe and dignified burials** - not recorded in any source table.",
+  "**Sample-to-result turnaround** - only a test date is recorded, not a result date; onset to test is given instead.",
+  "**Infection fatality ratio** - not reliably estimable (serosurvey sampling preceded seroconversion for most linked participants); seroprevalence and ascertainment are reported in `outputs/modelling/severity/sero_report.md`.",
+  sprintf("**Cumulative vs daily totals** - %s cases and %s confirmed deaths carry no notification or outcome date, so they appear in the Total column but in no daily column.",
+          num(tot$confirmed + tot$suspected - sum(conf_d$n) - sum(susp_d$n)),
+          num(tot$deaths_confirmed - sum(deaths_d$n))),
+  sprintf("**Recent counts are incomplete.** Counts by onset for the last 29 days (the 95th percentile of the fitted onset-to-report delay) are still filling in; about %s cases are still to be reported. Do not read the recent fall in the epidemic curve as control.", num(nw_gap)))
+cat(sprintf(paste0(
+  "**Sources.** All figures come from the project's descriptive count tables ",
+  "(C5) and modelling summaries (C7): %s. Figures come from the `epi-figures` ",
+  "library (`outputs/reporting/figures/figures_manifest.json`); none was ",
+  "re-plotted here.\n\n"), srcs))
+cat(sprintf(paste0(
+  "**Extract and provenance.** Data extracted %s, complete through %s. The ",
+  "line list was cleaned by `clean-linelist` (five modules: schema, places, ",
+  "dates, duplicates, missingness) from `data-scenario-A/raw/",
+  "outbreak_data_2027-01-09.xlsx`; the change log is at ",
+  "`outputs/data-management/cleaning/`.\n\n"),
+  format(cfg$report_date, "%d %B %Y"), format(cfg$extract_date, "%d %B %Y")))
+cat("**Indicators in the sitrep specification that could not be filled:**\n\n")
+cat(paste0("- ", gaps, collapse = "\n"), "\n\n")
+cat(paste0(
+  "**Review before circulation.** The takeaway sentences above are editorial ",
+  "judgements drawn from the tables and need a human epidemiologist's review, ",
+  "as does the case fatality caveat. Small cell counts in the area and ",
+  "demographic tables should be checked before this report is shared outside ",
+  "the response team. Branding is deliberately neutral.\n"))
+```

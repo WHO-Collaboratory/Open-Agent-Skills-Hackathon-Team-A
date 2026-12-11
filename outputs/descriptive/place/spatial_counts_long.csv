@@ -5,72 +5,90 @@ sub_county,Bartebar,linelist,suspected,11
 sub_county,Bartebar,linelist,not_a_case,161
 sub_county,Bartebar,linelist,class_missing,0
 sub_county,Bartebar,linelist,deaths,30
+sub_county,Bartebar,linelist,deaths_confirmed,28
+sub_county,Bartebar,linelist,deaths_suspected,2
 sub_county,Bartebar,linelist,recovered,20
 sub_county,Bartebar,linelist,outcome_pending,37
 sub_county,Bartebar,linelist,hospitalised,42
 sub_county,Bartebar,linelist,confirmed_rate_per_10k,11.2
 sub_county,Bartebar,linelist,confirmed_suspected_rate_per_10k,12.8
 sub_county,Bartebar,linelist,deaths_rate_per_10k,4.4
+sub_county,Bartebar,linelist,deaths_confirmed_rate_per_10k,4.1
 sub_county,Lova,linelist,records,352
 sub_county,Lova,linelist,confirmed,109
 sub_county,Lova,linelist,suspected,5
 sub_county,Lova,linelist,not_a_case,238
 sub_county,Lova,linelist,class_missing,0
 sub_county,Lova,linelist,deaths,53
+sub_county,Lova,linelist,deaths_confirmed,53
+sub_county,Lova,linelist,deaths_suspected,0
 sub_county,Lova,linelist,recovered,28
 sub_county,Lova,linelist,outcome_pending,33
 sub_county,Lova,linelist,hospitalised,75
 sub_county,Lova,linelist,confirmed_rate_per_10k,12.4
 sub_county,Lova,linelist,confirmed_suspected_rate_per_10k,13
 sub_county,Lova,linelist,deaths_rate_per_10k,6
+sub_county,Lova,linelist,deaths_confirmed_rate_per_10k,6
 sub_county,Selteli,linelist,records,198
 sub_county,Selteli,linelist,confirmed,78
 sub_county,Selteli,linelist,suspected,6
 sub_county,Selteli,linelist,not_a_case,114
 sub_county,Selteli,linelist,class_missing,0
 sub_county,Selteli,linelist,deaths,33
+sub_county,Selteli,linelist,deaths_confirmed,33
+sub_county,Selteli,linelist,deaths_suspected,0
 sub_county,Selteli,linelist,recovered,13
 sub_county,Selteli,linelist,outcome_pending,38
 sub_county,Selteli,linelist,hospitalised,42
 sub_county,Selteli,linelist,confirmed_rate_per_10k,22.3
 sub_county,Selteli,linelist,confirmed_suspected_rate_per_10k,24
 sub_county,Selteli,linelist,deaths_rate_per_10k,9.4
+sub_county,Selteli,linelist,deaths_confirmed_rate_per_10k,9.4
 sub_county,Surte,linelist,records,549
 sub_county,Surte,linelist,confirmed,313
 sub_county,Surte,linelist,suspected,103
 sub_county,Surte,linelist,not_a_case,133
 sub_county,Surte,linelist,class_missing,0
 sub_county,Surte,linelist,deaths,208
+sub_county,Surte,linelist,deaths_confirmed,180
+sub_county,Surte,linelist,deaths_suspected,28
 sub_county,Surte,linelist,recovered,116
 sub_county,Surte,linelist,outcome_pending,92
 sub_county,Surte,linelist,hospitalised,232
 sub_county,Surte,linelist,confirmed_rate_per_10k,55.5
 sub_county,Surte,linelist,confirmed_suspected_rate_per_10k,73.8
 sub_county,Surte,linelist,deaths_rate_per_10k,36.9
+sub_county,Surte,linelist,deaths_confirmed_rate_per_10k,31.9
 sub_county,Tesasa,linelist,records,431
 sub_county,Tesasa,linelist,confirmed,118
 sub_county,Tesasa,linelist,suspected,5
 sub_county,Tesasa,linelist,not_a_case,308
 sub_county,Tesasa,linelist,class_missing,0
 sub_county,Tesasa,linelist,deaths,58
+sub_county,Tesasa,linelist,deaths_confirmed,58
+sub_county,Tesasa,linelist,deaths_suspected,0
 sub_county,Tesasa,linelist,recovered,27
 sub_county,Tesasa,linelist,outcome_pending,38
 sub_county,Tesasa,linelist,hospitalised,68
 sub_county,Tesasa,linelist,confirmed_rate_per_10k,11.5
 sub_county,Tesasa,linelist,confirmed_suspected_rate_per_10k,12
 sub_county,Tesasa,linelist,deaths_rate_per_10k,5.7
+sub_county,Tesasa,linelist,deaths_confirmed_rate_per_10k,5.7
 sub_county,Ante District (total),linelist,records,1778
 sub_county,Ante District (total),linelist,confirmed,694
 sub_county,Ante District (total),linelist,suspected,130
 sub_county,Ante District (total),linelist,not_a_case,954
 sub_county,Ante District (total),linelist,class_missing,0
 sub_county,Ante District (total),linelist,deaths,382
+sub_county,Ante District (total),linelist,deaths_confirmed,352
+sub_county,Ante District (total),linelist,deaths_suspected,30
 sub_county,Ante District (total),linelist,recovered,204
 sub_county,Ante District (total),linelist,outcome_pending,238
 sub_county,Ante District (total),linelist,hospitalised,459
 sub_county,Ante District (total),linelist,confirmed_rate_per_10k,19.8
 sub_county,Ante District (total),linelist,confirmed_suspected_rate_per_10k,23.5
 sub_county,Ante District (total),linelist,deaths_rate_per_10k,10.9
+sub_county,Ante District (total),linelist,deaths_confirmed_rate_per_10k,10.1
 sub_county,Bartebar,alerts,raised,1219
 sub_county,Bartebar,alerts,investigated,965
 sub_county,Bartebar,alerts,validated,282
