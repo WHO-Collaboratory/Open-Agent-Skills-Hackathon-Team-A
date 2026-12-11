@@ -17,6 +17,7 @@ description: Assess whether a past outbreak intervention reduced transmission (a
 
 ## Tools and resources
 - **Upstream calibration skill**: `calibrate-epinow2` (`.agents/skills/calibrate-epinow2/SKILL.md`).
+- **Bundled script**: `scripts/paired_draws.R` — `paired_comparison()` computes the pre/post measures within each posterior draw from `EpiNow2::get_samples(fit)` and refuses a window that includes partial-data or forecast days. Written against `EpiNow2` 1.9.0.
 - **R packages**: Installed `EpiNow2` (inspect current summary, sample, breakpoint, and `forecast_infections()` / `simulate_infections()` docs at runtime; use package defaults unless overridden), `data.table` or `dplyr`, `readr`, `jsonlite`.
 
 ## Instructions
@@ -31,7 +32,7 @@ description: Assess whether a past outbreak intervention reduced transmission (a
 
 3. **Compute paired posterior comparisons by date of infection.**
    - Read `rt_reference` from the calibration `metadata.json` and align comparisons to **date of infection** (never raw report date). If `rt_reference == "onset"` (no incubation delay was fitted), do not claim infection-date alignment: warn prominently that pre/post windows around `intervention_date` are shifted by one incubation period and record `rt_reference` in `metadata.json`.
-   - From paired posterior draws (preserving cross-date correlation), compute R_pre, R_post, r_pre, r_post, absolute change R_post − R_pre, relative % change (R_post − R_pre) / R_pre, P(R_post < R_pre), and P(R_post < 1).
+   - Source `scripts/paired_draws.R` from `assess_intervention.R` and call `paired_comparison()` once per region; check `names(get_samples(fit))` against the installed version first. Window values are the mean over the window's days within a draw. From paired posterior draws (preserving cross-date correlation), compute R_pre, R_post, r_pre, r_post, absolute change R_post − R_pre, relative % change (R_post − R_pre) / R_pre, P(R_post < R_pre), and P(R_post < 1).
    - Extract the breakpoint/step-change posterior if fitted, and if requested project a counterfactual holding R_pre constant from `intervention_date` (`forecast_infections()` / `simulate_infections()`) to estimate infections averted with CrIs.
 
 4. **Check for surveillance shifts and write outputs.** Inspect whether alert investigation, testing volume, pending suspected cases, or reporting delays shifted around `intervention_date` (contact tracing often *raises* ascertainment initially, inflating naive Rt). Save `intervention_summary.csv`, `intervention_timeseries.csv`, `metadata.json`, and `assess_intervention.R` to `outputs/intervention/`, reporting estimates alongside explicit non-causal and surveillance caveats. End the report with an **Assumptions and limitations** section in plain language: repeat the `assumptions` and `limitations` from the calibration fit's `metadata.json`, then add each item under Limits below that applies.
