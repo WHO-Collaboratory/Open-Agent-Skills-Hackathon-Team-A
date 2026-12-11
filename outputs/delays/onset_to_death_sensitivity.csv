@@ -1,7 +1,0 @@
-analysis,n,dist,mean,mean_lo,mean_hi,median,p95,note
-Main,290,gamma,8.425829803108805,7.97981975232513,8.917298463160092,7.748640734785591,16.245668085844958,
-No right-truncation correction,290,gamma,8.144603485639012,,,7.504792242642946,15.60800988379485,correction changes the mean by +0.3 d
-"Observed, start >= 45 d before reference date",103,empirical,8.78640776699029,8.019417475728156,9.68106796116505,8.0,17.0,long follow-up: little truncation; compare with Main
-"Observed, start >= 60 d before reference date",68,empirical,8.588235294117647,7.687867647058824,9.676838235294117,8.0,17.0,long follow-up: little truncation; compare with Main
-"Observed, start >= 75 d before reference date",43,empirical,9.255813953488373,8.184883720930232,10.744186046511627,9.0,17.0,long follow-up: little truncation; compare with Main
-Classes confirmed+suspected,313,gamma,8.39752314188163,8.003243077103722,8.910396154907696,7.734261740869341,16.1159120179139,

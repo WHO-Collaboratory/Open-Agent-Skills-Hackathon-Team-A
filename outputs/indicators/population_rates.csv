@@ -1,8 +1,0 @@
-indicator,strata,numerator,denominator,estimate,ci_low,ci_high
-cumulative_attack_rate_per_100k,study area,694,350000,198.3,183.8,213.6
-mortality_rate_per_100k,study area,352,350000,100.6,90.3,111.6
-cumulative_attack_rate_per_100k,Bartebar,76,68100,111.6,87.9,139.7
-cumulative_attack_rate_per_100k,Lova,109,87900,124,101.8,149.6
-cumulative_attack_rate_per_100k,Selteli,78,35000,222.9,176.2,278.1
-cumulative_attack_rate_per_100k,Surte,313,56400,555,495.2,620
-cumulative_attack_rate_per_100k,Tesasa,118,102600,115,95.2,137.7

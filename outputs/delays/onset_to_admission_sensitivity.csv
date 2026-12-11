@@ -1,7 +1,0 @@
-analysis,n,dist,mean,mean_lo,mean_hi,median,p95,note
-Main,378,weibull,3.8220008135575454,3.5923047629539084,4.090133802185879,3.5946993627410433,7.441570935562683,
-No right-truncation correction,378,weibull,3.793761922220985,,,3.5650760131712342,7.403406727010015,correction changes the mean by +0.0 d
-"Observed, start >= 45 d before reference date",127,empirical,3.8897637795275593,3.5431102362204725,4.291732283464567,4.0,7.0,long follow-up: little truncation; compare with Main
-"Observed, start >= 60 d before reference date",79,empirical,3.962025316455696,3.556012658227848,4.481012658227848,4.0,7.0,long follow-up: little truncation; compare with Main
-"Observed, start >= 75 d before reference date",48,empirical,4.104166666666667,3.6041666666666665,4.667187500000001,4.0,7.0,long follow-up: little truncation; compare with Main
-Classes confirmed+suspected,416,weibull,3.844459290844391,3.6427294718635266,3.999086437915521,3.626931394461856,7.4237832907911185,
