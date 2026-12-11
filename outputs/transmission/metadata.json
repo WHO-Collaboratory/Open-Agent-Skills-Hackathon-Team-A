@@ -1,0 +1,7 @@
+{
+  "calibration_dir": "outputs/epinow2/main",
+  "target_date": "2026-12-08",
+  "CrIs": [0.2, 0.5, 0.9],
+  "reused_cached_fit": true,
+  "intervention_dates": []
+}

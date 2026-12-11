@@ -1,0 +1,9 @@
+region,target_date,measure,estimate_formatted,median,mean,sd,lower_90,lower_50,lower_20,upper_20,upper_50,upper_90,unit,notes
+overall,2026-12-08,R,1.21 (90% CrI 1.11 to 1.30),1.2075196,1.2073991188574995,0.05803420336369651,1.11399582,1.16949945,1.19248838,1.22234618,1.246413025,1.30248791,ratio,
+overall,2026-12-08,growth_rate,0.01 (90% CrI 0.00 to 0.02),0.0138985975,0.013699186190332968,0.0057708848654005355,0.004143636754999998,0.010059575250000001,0.0124725992,0.015416314600000001,0.017661937750000002,0.022690609349999998,per day,
+overall,2026-12-08,doubling_time,50 (90% CrI 31 to 167),49.87173565965525,NA,NA,30.54775523513851,39.24525102348666,44.96192498302709,55.57359532245254,68.90421944603926,167.27990930275104,days,
+overall,2026-12-08,prob_growing,100%,0.9995,0.9995,NA,NA,NA,NA,NA,NA,NA,probability,P(Rt > 1) from posterior samples at target date
+overall,2026-12-08,prob_control,0%,4.999999999999449e-4,4.999999999999449e-4,NA,NA,NA,NA,NA,NA,NA,probability,P(Rt <= 1) from posterior samples at target date
+overall,2026-12-08,expected_change,Increasing,NA,NA,NA,NA,NA,NA,NA,NA,NA,category,EpiNow2::map_prob_change on P(Rt <= 1)
+overall,2026-12-08,infections,12.27 (90% CrI 10.96 to 13.77),12.2666665,12.305820405024985,0.844507052366217,10.960465,11.7496875,12.071829,12.477959199999999,12.8181205,13.7727998,per day,estimate based on partial data near target date
+overall,2026-12-08,reported_cases,9.00 (90% CrI 4.00 to 16.00),9,9.18575,3.820981145167806,4,6,8,10,11,16,per day,estimate based on partial data near target date

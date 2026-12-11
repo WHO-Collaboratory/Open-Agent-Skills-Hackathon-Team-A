@@ -1,0 +1,7 @@
+indicator,strata,numerator,denominator,estimate,ci_low,ci_high
+pct_alerts_investigated,all,5967,7226,0.8258,0.8168,0.8343
+pct_investigated_validated,all,1965,5967,0.3293,0.3175,0.3413
+pct_contacts_traced,all,1721,3561,0.4833,0.4669,0.4997
+pct_contacts_lost_to_followup,all,873,3561,0.2452,0.2313,0.2596
+pct_cases_already_on_contact_list,confirmed with name,314,618,0.5081,0.4687,0.5473
+alerts_per_10k_population,study area,7226,350000,206.46,201.72,211.27

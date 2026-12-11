@@ -1,0 +1,7 @@
+category,records
+usable,378
+missing both dates,34
+missing onset only,32
+missing admission only,247
+negative delay (end before start),3
+TOTAL eligible,694

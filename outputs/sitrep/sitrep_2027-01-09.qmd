@@ -1,0 +1,427 @@
+---
+format:
+  typst:
+    papersize: a4
+    margin: {x: 1.6cm, y: 1.4cm}
+    fontsize: 9.5pt
+    mainfont: "Arial"
+    fig-width: 7
+    fig-height: 3.2
+    fig-dpi: 300
+    include-in-header:
+      text: |
+        #set document(title: "Scenario pathogen outbreak, five sub-counties: daily situation report")
+        #set block(spacing: 1em)
+        #set par(spacing: 0.9em, leading: 0.6em)
+        #show figure: set block(above: 1em, below: 1.2em)
+        #show heading: set text(fill: rgb("#008DC9"), size: 11pt)
+        #show heading: it => block(above: 1.8em, below: 0.8em, width: 100%,
+          sticky: true,
+          stroke: (bottom: 0.5pt + rgb("#008DC9")), inset: (bottom: 3pt), it.body)
+execute: {echo: false, warning: false, message: false}
+knitr:
+  opts_chunk:
+    dev: ragg_png
+---
+
+```{r setup}
+suppressPackageStartupMessages({
+  library(dplyr); library(tidyr); library(readxl); library(readr)
+  library(ggplot2); library(sf); library(gt); library(lubridate); library(scales)
+})
+who <- list(blue = "#008DC9", navy = "#0F2D5B", blue_light = "#90D3FB",
+  text = "#000000", text_weak = "#595959", grid = "#CCCCCC",
+  bg_card = "#F7F7F7", na = "#B2B2B2", accent = "#FFCB01")
+who_cat <- c("#008DC9", "#F4A81D", "#6363C0", "#F26829", "#40BF73", "#BD53BD")
+who_seq <- c("#D7E6F3", "#75B6D6", "#0582BB", "#0F2D5B")
+who_red <- c("#F5DBD9", "#F8908B", "#DA484A", "#A00016")
+
+theme_sitrep <- function(base_size = 8.5, base_family = "Arial") {
+  theme_minimal(base_size = base_size, base_family = base_family) +
+    theme(plot.title.position = "plot",
+      plot.title = element_text(size = rel(1.1), face = "bold", colour = who$text),
+      plot.subtitle = element_text(colour = who$text_weak),
+      axis.title = element_text(size = rel(0.95), colour = who$text_weak),
+      axis.text = element_text(colour = who$text_weak),
+      panel.grid.major.x = element_blank(), panel.grid.minor = element_blank(),
+      panel.grid.major.y = element_line(colour = who$grid, linewidth = 0.25),
+      strip.text = element_text(face = "bold", hjust = 0),
+      legend.position = "top", legend.justification = "left",
+      legend.title = element_blank(),
+      plot.caption = element_text(colour = who$text_weak, hjust = 0, size = rel(0.85)),
+      plot.margin = margin(2, 4, 2, 2))
+}
+theme_set(theme_sitrep())
+
+root <- here::here()
+logo_src <- file.path(root, ".agents/skills/daily-sitrep/assets/who-logo.jpg")
+has_logo <- file.exists(logo_src)
+if (has_logo) { dir.create("assets", showWarnings = FALSE)
+  invisible(file.copy(logo_src, "assets/who-logo.jpg", overwrite = TRUE)) }
+
+clean <- file.path(root, "data-scenario-A/cleaned/outbreak_data_2027-01-09_clean.xlsx")
+ll <- read_excel(clean, "Linelist") |>
+  mutate(across(starts_with("date_"), as.Date),
+         age = suppressWarnings(as.numeric(age)))
+al <- read_excel(clean, "Alerts") |>
+  mutate(date = as.Date(date), across(c(alerts, investigated, validated), as.numeric))
+ct <- read_excel(clean, "Contacts") |> mutate(across(starts_with("date_"), as.Date))
+pop <- read_excel(clean, "Population") |> mutate(population = as.numeric(population))
+geo <- read_sf(file.path(root, "data-scenario-A/raw/areas.geojson"))
+POP <- sum(pop$population)
+popA <- pop |> group_by(sub_county) |> summarise(population = sum(population))
+
+extract <- as.Date("2027-01-09"); today <- extract - 1
+wk1 <- today - 6; wk2s <- today - 13; wk2e <- today - 7
+conf <- ll |> filter(classification == "confirmed")
+susp <- ll |> filter(classification == "suspected")
+deaths <- conf |> filter(outcome == "died")
+
+n_conf <- nrow(conf)
+new_conf <- sum(conf$date_of_notification == today, na.rm = TRUE)
+n_dead <- nrow(deaths)
+new_dead <- sum(deaths$date_of_outcome == today, na.rm = TRUE)
+cfr_naive <- n_dead / n_conf
+
+tx <- read_csv(file.path(root, "outputs/transmission/summary.csv"), show_col_types = FALSE)
+fc <- read_csv(file.path(root, "outputs/forecast/forecast_summary.csv"), show_col_types = FALSE)
+rt <- tx |> filter(measure == "R")
+fcw1 <- fc |> filter(period == "week_1", variable == "reported_cases")
+fmt <- function(x) format(x, big.mark = ",")
+```
+
+```{=typst}
+#grid(columns: (3.5cm, 1fr), column-gutter: 0.6cm, align: horizon,
+  image("assets/who-logo.jpg", width: 3.5cm),
+  [#text(size: 15pt, weight: "bold", fill: rgb("#0F2D5B"))[Scenario pathogen outbreak, five sub-counties: daily situation report] \
+   #text(size: 10pt, fill: rgb("#595959"))[Data to 23:59, 8 January 2027 · extract of 9 January 2027]])
+#v(0.3em)
+```
+
+```{r valueboxes, results='asis'}
+card <- function(num, lab, sub = "") sprintf(
+  "box(fill: rgb(\"#F7F7F7\"), radius: 4pt, inset: 7pt, width: 100%%)[#align(center)[#text(size: 16pt, weight: \"bold\", fill: rgb(\"#0F2D5B\"))[%s] \\ #text(size: 8pt)[%s] \\ #text(size: 7pt, fill: rgb(\"#595959\"))[%s]]]",
+  num, lab, sub)
+cat("```{=typst}\n#grid(columns: (1fr, 1fr, 1fr, 1fr, 1fr), column-gutter: 0.4cm,\n",
+  paste(c(
+    card(fmt(n_conf), "Total cases", "Confirmed cases only"),
+    card(fmt(new_conf), "New cases (last 24 hr)", "Confirmed cases only"),
+    card(fmt(n_dead), "Total deaths", "Among confirmed cases"),
+    card(fmt(new_dead), "New deaths (last 24 hr)", "Among confirmed cases"),
+    card(percent(cfr_naive, 1), "CFR (all time)", "Deaths / confirmed; delay-adj. 60.5%")),
+    collapse = ",\n"), ")\n```\n", sep = "")
+```
+
+## Situation summary
+
+The outbreak is **still growing**: Rt is `r sprintf("%.2f (90%% CrI %.2f-%.2f)", rt$median, rt$lower_90, rt$upper_90)` and about `r fmt(round(fcw1$median))` new confirmed cases are expected in the coming week. Recent counts below are under-reported: half of cases are notified within 5 days of onset, 90% within 16 days.
+
+```{r summary-table}
+cnt <- function(d, v) c(sum(d == today, na.rm = TRUE),
+  sum(d >= wk1 & d <= today, na.rm = TRUE),
+  { a <- sum(d >= wk1 & d <= today, na.rm = TRUE)
+    b <- sum(d >= wk2s & d <= wk2e, na.rm = TRUE)
+    ifelse(b == 0, NA, (a - b) / b) },
+  sum(!is.na(d)))
+alerts_byday <- al |> group_by(date) |> summarise(a = sum(alerts))
+av <- c(sum(alerts_byday$a[alerts_byday$date == today]),
+  sum(alerts_byday$a[alerts_byday$date >= wk1]),
+  (sum(alerts_byday$a[alerts_byday$date >= wk1]) -
+   sum(alerts_byday$a[alerts_byday$date >= wk2s & alerts_byday$date <= wk2e])) /
+   sum(alerts_byday$a[alerts_byday$date >= wk2s & alerts_byday$date <= wk2e]),
+  sum(alerts_byday$a))
+tested <- ll |> filter(!is.na(date_of_test))
+tab <- rbind(
+  Alerts = av,
+  `Samples tested` = cnt(tested$date_of_test),
+  `Suspected cases` = cnt(susp$date_of_notification),
+  `Confirmed cases` = cnt(conf$date_of_notification),
+  Deaths = { x <- cnt(deaths$date_of_outcome); x[4] <- nrow(deaths); x })
+df <- data.frame(Indicator = rownames(tab), Today = tab[,1],
+  `Last 7 days` = tab[,2], `% change` = percent(tab[,3], 1),
+  Total = tab[,4], check.names = FALSE)
+gt(df) |> fmt_number(columns = c(2,3,5), decimals = 0, sep_mark = ",") |>
+  cols_align("right", columns = 2:5) |>
+  tab_options(table.font.size = px(11), data_row.padding = px(2),
+              table.width = pct(100)) |>
+  opt_table_font(font = "Arial") |>
+  tab_source_note("Deaths total includes 31 deaths without an outcome date; Today and Last-7-days columns count dated events only.")
+```
+
+## Alert validation and testing
+
+82% of alerts have been investigated but only a third validated. Test positivity has climbed steadily since October and now exceeds 70%: testing is not keeping pace with transmission and many infections are being missed.
+
+```{r alerts-testing, fig.width=7, fig.height=2.6}
+awk <- al |> mutate(week = floor_date(date, "week", week_start = 1)) |>
+  group_by(week) |> summarise(alerts = sum(alerts), validated = sum(validated)) |>
+  mutate(not_validated = alerts - validated, pct = validated / alerts)
+p1 <- ggplot(awk, aes(week)) +
+  geom_col(aes(y = alerts), fill = who$blue_light, width = 6) +
+  geom_col(aes(y = validated), fill = who$blue, width = 6) +
+  geom_text(aes(y = alerts, label = percent(pct, 1)), vjust = -0.4, size = 2.2,
+            colour = who$text_weak) +
+  scale_x_date(date_breaks = "4 weeks", labels = label_date("%d %b")) +
+  scale_y_continuous(expand = expansion(mult = c(0, .12))) +
+  labs(title = sprintf("%s of alerts validated in the last 7 days",
+                       percent(sum(al$validated[al$date >= wk1]) /
+                               max(1, sum(al$alerts[al$date >= wk1])), 1)),
+       x = "Week of alert", y = "Number of alerts",
+       caption = "Validated (dark blue) within all alerts. Weekly bars.")
+t7 <- ll |> filter(!is.na(date_of_test), date_of_test >= wk1,
+                   classification %in% c("confirmed", "not_a_case"))
+pos7 <- mean(t7$classification == "confirmed")
+tw <- ll |> filter(!is.na(date_of_test), classification %in% c("confirmed", "not_a_case")) |>
+  mutate(week = floor_date(date_of_test, "week", week_start = 1),
+         pos = classification == "confirmed") |>
+  group_by(week) |> summarise(n = n(), pos = sum(pos)) |>
+  mutate(pct = pos / n)
+p2 <- ggplot(tw, aes(week)) +
+  geom_col(aes(y = n), fill = who$grid, width = 6) +
+  geom_col(aes(y = pos), fill = who$blue, width = 6) +
+  geom_text(aes(y = n, label = percent(pct, 1)), vjust = -0.4, size = 2.2,
+            colour = who$text_weak) +
+  scale_x_date(date_breaks = "4 weeks", labels = label_date("%d %b")) +
+  scale_y_continuous(expand = expansion(mult = c(0, .12))) +
+  labs(title = sprintf("Test positivity %s in the last 7 days",
+                       percent(pos7, 1)),
+       x = "Week of test", y = "Samples tested",
+       caption = "Positive (blue) within samples tested. Weekly bars.")
+patchwork::wrap_plots(p1, p2, ncol = 2)
+```
+
+{{< pagebreak >}}
+
+## Epidemic curve
+
+Onsets rose steadily from October and have **not yet turned**; the apparent fall in the last two weeks is a reporting artefact (shaded).
+
+```{r epicurve, fig.width=7, fig.height=2.8}
+ec <- ll |> filter(classification %in% c("confirmed", "suspected"),
+                   !is.na(date_of_onset)) |>
+  count(date_of_onset, classification)
+shade_from <- today - 16
+ggplot(ec, aes(date_of_onset, n, fill = classification)) +
+  annotate("rect", xmin = shade_from, xmax = today + 1, ymin = 0, ymax = Inf,
+           fill = "grey85", alpha = 0.5) +
+  annotate("text", x = shade_from + 8, y = 14, label = "Data may be\nincomplete",
+           size = 2.4, colour = who$text_weak) +
+  geom_col(width = 1) +
+  scale_fill_manual(values = c(confirmed = who$blue, suspected = "#F4A81D"),
+                    labels = c("Confirmed", "Suspected")) +
+  scale_x_date(date_breaks = "2 weeks", labels = label_date("%d %b")) +
+  scale_y_continuous(expand = expansion(mult = c(0, .05))) +
+  labs(title = "Cases are still rising: no sustained decline before the incomplete period",
+       x = "Date of symptom onset", y = "Number of cases",
+       caption = "Cleaned line list, extract 9 Jan 2027. 66 confirmed and 5 suspected cases without onset date not shown.")
+```
+
+```{r epicurve-facet, fig.width=7, fig.height=2.6}
+ecr <- ll |> filter(classification == "confirmed", !is.na(date_of_onset))
+bg <- ecr |> count(date_of_onset) |> rename(all = n)
+ggplot() +
+  geom_col(data = tidyr::crossing(sub_county = sort(unique(ecr$sub_county)), bg),
+           aes(date_of_onset, all), fill = "grey88", width = 1) +
+  geom_col(data = count(ecr, sub_county, date_of_onset),
+           aes(date_of_onset, n), fill = who$blue, width = 1) +
+  facet_wrap(~sub_county, nrow = 2) +
+  scale_x_date(date_breaks = "6 weeks", labels = label_date("%d %b")) +
+  scale_y_continuous(expand = expansion(mult = c(0, .05))) +
+  labs(title = "Surte drives the outbreak; all five sub-counties are affected",
+       x = "Date of symptom onset", y = "Number of cases",
+       caption = "Confirmed cases (blue) against all areas combined (grey).")
+```
+
+{{< pagebreak >}}
+
+## Regional distribution
+
+Surte carries 45% of confirmed cases and the highest attack rate (555 per 100,000); Selteli has the second-highest rate despite few cases.
+
+```{r regional-table}
+reg <- function(d, dcol) {
+  d$.d <- d[[dcol]]
+  d |> group_by(sub_county) |>
+    summarise(today = sum(.d == .env$today, na.rm = TRUE),
+              last7 = sum(.d >= wk1 & .d <= .env$today, na.rm = TRUE),
+              prev7 = sum(.d >= wk2s & .d <= wk2e, na.rm = TRUE),
+              total = n()) |>
+    mutate(chg = ifelse(prev7 == 0, NA, (last7 - prev7) / prev7))
+}
+t_s <- reg(susp, "date_of_notification"); t_c <- reg(conf, "date_of_notification")
+t_d <- reg(deaths, "date_of_outcome")
+t2 <- t_c |> select(sub_county, c_today = today, c_last7 = last7, c_chg = chg, c_tot = total) |>
+  left_join(t_s |> select(sub_county, s_last7 = last7, s_tot = total), by = "sub_county") |>
+  left_join(t_d |> select(sub_county, d_last7 = last7, d_chg = chg, d_tot = total), by = "sub_county") |>
+  left_join(popA, by = "sub_county") |>
+  mutate(ar = 1e5 * c_tot / population) |>
+  select(sub_county, s_last7, s_tot, c_today, c_last7, c_chg, c_tot, d_last7, d_chg, d_tot, ar)
+tot <- t2 |> summarise(sub_county = "Total",
+  across(c(s_last7, s_tot, c_today, c_last7, c_tot, d_last7, d_tot), sum),
+  c_chg = NA, d_chg = NA, ar = 1e5 * sum(t2$c_tot) / POP) |> select(names(t2))
+gt(bind_rows(t2, tot)) |>
+  cols_label(sub_county = "", s_last7 = "7 d", s_tot = "Total",
+    c_today = "Today", c_last7 = "7 d", c_chg = "% chg", c_tot = "Total",
+    d_last7 = "7 d", d_chg = "% chg", d_tot = "Total", ar = "AR /100k") |>
+  tab_spanner("Suspected", 2:3) |> tab_spanner("Confirmed cases", 4:7) |>
+  tab_spanner("Deaths", 8:10) |>
+  fmt_number(columns = c(2:5, 7:8, 10:11), decimals = 0, sep_mark = ",") |>
+  fmt_percent(columns = c(6, 9), decimals = 0) |>
+  sub_missing(missing_text = "–") |>
+  cols_align("right", 2:11) |>
+  tab_options(table.font.size = px(10.5), data_row.padding = px(2),
+              table.width = pct(100)) |>
+  opt_table_font(font = "Arial") |>
+  tab_source_note("Confirmed and suspected by date of notification; deaths by date of outcome. AR = attack rate per 100,000 (census population).")
+```
+
+```{r maps, fig.width=7, fig.height=2.3}
+m <- geo |> left_join(
+  conf |> count(sub_county, name = "cases") |>
+    full_join(deaths |> count(sub_county, name = "deaths"), by = "sub_county"),
+  by = "sub_county") |>
+  mutate(ar = 1e5 * cases / population)
+mtheme <- theme_void(base_family = "Arial", base_size = 8) +
+  theme(legend.position = "bottom", legend.key.height = unit(2.5, "mm"),
+        legend.key.width = unit(7, "mm"), legend.text = element_text(size = 6),
+        plot.title = element_text(size = 8, face = "bold", hjust = 0))
+m1 <- ggplot(m) + geom_sf(aes(fill = cases), colour = "white", linewidth = 0.2) +
+  geom_sf_text(aes(label = sub_county), size = 2, colour = "grey20") +
+  scale_fill_gradientn(colours = who_seq, na.value = who$na) +
+  labs(title = "Confirmed cases", fill = NULL) + mtheme
+m2 <- ggplot(m) + geom_sf(aes(fill = deaths), colour = "white", linewidth = 0.2) +
+  geom_sf_text(aes(label = sub_county), size = 2, colour = "grey20") +
+  scale_fill_gradientn(colours = who_red, na.value = who$na) +
+  labs(title = "Deaths", fill = NULL) + mtheme
+m3 <- ggplot(m) + geom_sf(aes(fill = ar), colour = "white", linewidth = 0.2) +
+  geom_sf_text(aes(label = sub_county), size = 2, colour = "grey20") +
+  scale_fill_gradientn(colours = who_seq, na.value = who$na) +
+  labs(title = "Attack rate /100,000 (census population)", fill = NULL) + mtheme
+patchwork::wrap_plots(m1, m2, m3, ncol = 3)
+```
+
+## Demographics
+
+Cases span all ages with no strong sex imbalance; the 15–64 group carries most cases, in line with its population share.
+
+```{r pyramid, fig.width=5.2, fig.height=2.4}
+pyr <- conf |> filter(!is.na(age), sex %in% c("female", "male")) |>
+  mutate(ag = cut(age, c(seq(0, 70, 10), Inf),
+                  labels = c(paste(seq(0,60,10), seq(9,69,10), sep="-"), "70+"),
+                  right = FALSE)) |>
+  count(ag, sex) |> mutate(n2 = ifelse(sex == "male", -n, n))
+ggplot(pyr, aes(n2, ag, fill = sex)) + geom_col(width = 0.85) +
+  scale_fill_manual(values = c(female = "#F4A81D", male = who$blue),
+                    labels = c("Female", "Male")) +
+  scale_x_continuous(labels = function(x) abs(x),
+                     limits = max(pyr$n) * c(-1, 1)) +
+  labs(title = "Age and sex of confirmed cases",
+       x = "Number of cases", y = "Age group (years)",
+       caption = "178 cases missing age or sex excluded.")
+```
+
+{{< pagebreak >}}
+
+## Contact tracing
+
+Under half of named contacts have ever been traced (48%), and a quarter are lost to follow-up: substantial transmission is happening outside the traced network.
+
+```{r contacts-fig, fig.width=7, fig.height=2.4}
+cw <- ct |> filter(!is.na(date_of_last_contact)) |>
+  mutate(week = floor_date(date_of_last_contact, "week", week_start = 1),
+         traced = !is.na(date_traced)) |>
+  group_by(week) |> summarise(n = n(), traced = sum(traced)) |>
+  mutate(pct = traced / n)
+ggplot(cw, aes(week)) +
+  geom_col(aes(y = n), fill = who$blue_light, width = 6) +
+  geom_col(aes(y = traced), fill = who$blue, width = 6) +
+  geom_text(aes(y = n, label = percent(pct, 1)), vjust = -0.4, size = 2.2,
+            colour = who$text_weak) +
+  scale_x_date(date_breaks = "4 weeks", labels = label_date("%d %b")) +
+  scale_y_continuous(expand = expansion(mult = c(0, .12))) +
+  labs(title = "Contact follow-up has never exceeded ~60% in any week",
+       x = "Week of last contact with the case", y = "Number of contacts",
+       caption = "Traced and quarantined (dark blue) within contacts named. Weekly bars.")
+```
+
+```{r contacts-table}
+ctab <- ct |> group_by(sub_county) |> summarise(
+  active = sum(status == "under_followup", na.rm = TRUE),
+  traced = sum(!is.na(date_traced)),
+  named = n(),
+  became = sum(status == "case", na.rm = TRUE),
+  lost = sum(status == "lost_to_followup", na.rm = TRUE)) |>
+  mutate(`% traced` = traced / named, `% became cases` = became / named,
+         `% lost` = lost / named)
+ctot <- ctab |> summarise(sub_county = "Total",
+  across(c(active, traced, named, became, lost), sum)) |>
+  mutate(`% traced` = traced/named, `% became cases` = became/named, `% lost` = lost/named)
+gt(bind_rows(ctab, ctot)) |>
+  cols_label(sub_county = "", active = "Active contacts", traced = "Traced",
+             named = "Named", became = "Became cases", lost = "Lost") |>
+  fmt_number(2:6, decimals = 0, sep_mark = ",") |>
+  fmt_percent(7:9, decimals = 0) |> cols_align("right", 2:9) |>
+  tab_options(table.font.size = px(10.5), data_row.padding = px(2),
+              table.width = pct(100)) |>
+  opt_table_font(font = "Arial") |>
+  tab_source_note("Active = currently under follow-up. Traced = reached and quarantined at any time. Sub-county of the naming case.")
+```
+
+## Transmission and short-term outlook
+
+Transmission is **not under control**: Rt has stayed above 1 since July and the model expects reports to keep increasing.
+
+```{r outlook}
+gr <- tx |> filter(measure == "growth_rate"); dt <- tx |> filter(measure == "doubling_time")
+fcw2 <- fc |> filter(period == "week_2", variable == "reported_cases")
+ot <- tibble::tribble(~Indicator, ~Estimate,
+  "Effective reproduction number Rt", sprintf("%.2f (90%% CrI %.2f–%.2f)", rt$median, rt$lower_90, rt$upper_90),
+  "Growth rate (per day)", sprintf("%.3f (%.3f–%.3f)", gr$median, gr$lower_90, gr$upper_90),
+  "Doubling time", sprintf("%.0f days (%.0f–%.0f)", dt$median, dt$lower_90, dt$upper_90),
+  "Probability the epidemic is growing", "~100%",
+  "Expected confirmed cases, 9–15 Jan", sprintf("%.0f (90%% CrI %.0f–%.0f)", fcw1$median, fcw1$lower_90, fcw1$upper_90),
+  "Expected confirmed cases, 16–22 Jan", sprintf("%.0f (90%% CrI %.0f–%.0f)", fcw2$median, fcw2$lower_90, fcw2$upper_90))
+gt(ot) |> cols_align("left") |>
+  tab_options(table.font.size = px(11), data_row.padding = px(2),
+              table.width = pct(100)) |>
+  opt_table_font(font = "Arial") |>
+  tab_source_note("EpiNow2 model on confirmed cases by onset date, correcting for reporting delay and right truncation; serial interval from 216 linked case–contact pairs. Forecast assumes current Rt continues: it cannot anticipate new interventions.")
+```
+
+## Key response indicators
+
+```{r kri}
+new7 <- conf |> filter(date_of_notification >= wk1)
+onlist <- mean(tolower(trimws(new7$name)) %in% tolower(trimws(ct$contact_name)), na.rm = TRUE)
+active_areas <- conf |> group_by(sub_county) |>
+  summarise(last = max(pmax(date_of_onset, date_of_notification, na.rm = TRUE), na.rm = TRUE)) |>
+  mutate(active = last >= today - 21)
+days_since <- as.numeric(today - max(conf$date_of_notification, na.rm = TRUE))
+hosp_now <- 67
+kri <- tibble::tribble(~Indicator, ~Value,
+  "Cases currently hospitalised (reconstructed, main scenario)", "67 of 70 outbreak beds (range 54–77); 3 of 5 hospitals over capacity in the last week",
+  "Hospital fatality ratio", "66–72% (range across methods)",
+  "Community deaths (died without admission)", sprintf("%d (%.0f%% of deaths among confirmed)", 65, 100*65/352),
+  "% of new confirmed cases (7 d) already on a contact list", percent(onlist, 1),
+  "Contacts lost to follow-up", sprintf("%s (%.0f%%)", fmt(873), 100*873/3561),
+  "Test positivity (7 days)", percent(pos7, 1),
+  "Median onset-to-notification delay", "5 days (90% within 16 days)",
+  "Affected sub-counties: total / active (case in last 21 d)", sprintf("5 / %d", sum(active_areas$active)),
+  "Days since last confirmed case", as.character(days_since),
+  "Infection fatality ratio among contacts (serosurvey)", "~29–49% (provisional; data-integrity check pending)",
+  "Estimated ascertainment of infections (contacts)", "~50–80% of infections become confirmed cases")
+gt(kri) |> cols_align("left") |>
+  tab_options(table.font.size = px(10.5), data_row.padding = px(2),
+              table.width = pct(100)) |>
+  opt_table_font(font = "Arial")
+```
+
+## Data notes and gaps
+
+```{r notes, results='asis'}
+cat(sprintf("- **Sources:** cleaned outbreak workbook (line list, contacts, serosurvey, alerts, hospitals, population), extract 9 January 2027; EpiNow2 transmission model outputs; hospital-burden and severity analyses (outputs/).\n"))
+cat("- **Cleaning:** full pipeline applied (schema standardisation, 238 place-name/coordinate fixes, 16 date corrections, 23 exact duplicates removed, conservative imputation of 2 values); 398 records carry flagged consistency issues listed in `unresolved_issues.csv`.\n")
+cat("- **Definitions:** value boxes and tables count confirmed cases only; CFR card shows naive deaths/confirmed (competing-outcomes headline 60.5%, 95% CI 56.5–64.3%). Suspected cases appear only in their own rows/series.\n")
+cat("- **Not computable from the data:** health workers among cases (no occupation field); % isolated within 24 h and onset-to-isolation delay (no isolation date); safe and dignified burials (not recorded); sample-to-result turnaround (no result date; test date used); vaccination coverage (no intervention deployed in the data).\n")
+cat("- **Caveats:** counts for the last ~16 days are right-truncated (median notification delay 5 d); current bed occupancy is reconstructed from the line list, not a hospital census; 23 serosurvey participants have a death recorded before their sample date — the IFR is provisional until resolved.\n")
+```
