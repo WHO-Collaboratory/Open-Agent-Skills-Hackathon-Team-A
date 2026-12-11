@@ -1,0 +1,24 @@
+{
+  "serosurvey": {
+    "path": "data-scenario-A/processed/outbreak_data_2027-01-09_clean_20261211_113312.xlsx",
+    "sheet": "Serosurvey",
+    "columns": {"result": "result", "sampled": "date_sampled",
+                "cluster": "named_by", "case_flag": null,
+                "area": "sub_county", "age": "age_years", "sex": "sex"},
+    "positive": ["positive"], "negative": ["negative"],
+    "dedupe_on": null,
+    "strata": ["area", "age_group"]
+  },
+  "assay": {"sensitivity": 0.967, "specificity": 0.977,
+            "sensitivity_n": 30, "specificity_n": 132,
+            "source": "No assay performance was supplied with the kentrovirus data. Analogue adopted: anti-glycoprotein IgG ELISA validated in the Sierra Leone Ebola hotspot serosurvey, cutoff 4.7 U/mL, sensitivity 96.7% (30 PCR-confirmed survivors), specificity 97.7% (132 low-exposure controls). Glynn JR et al., PLOS Negl Trop Dis 2016 (https://pmc.ncbi.nlm.nih.gov/articles/PMC5112953).",
+            "grid": {"sensitivity": [0.92, 0.967, 1.0], "specificity": [0.95, 0.977, 1.0]}},
+  "linelist_config": "outputs/modelling/severity/severity_config.json",
+  "link": {"sero_on": ["contact_name"], "linelist_on": ["name"]},
+  "extra_links": [],
+  "notified_flag": null,
+  "sensitivity_excludes": [],
+  "seroconversion_days": 21,
+  "cfr": null,
+  "seed": 1
+}

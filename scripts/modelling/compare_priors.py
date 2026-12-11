@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""compare_priors.py — data-based parameter values for the outbreak-priors skill.
+"""compare_priors.py - data-based parameter values for the outbreak-priors skill.
 
 Computes, from the cleaned workbook (clean-linelist output, contract C3),
 the aggregate values that are compared with literature priors in
@@ -20,6 +20,7 @@ outputs/modelling/priors/data_vs_literature.csv:
 - serosurvey positivity: raw, Rogan-Gladen corrected (sens 92.7 %, spec 98.5 %
   from the data dictionary), and restricted to samples taken >= 14 days after
   the participant's last contact (antibodies appear ~2 weeks after infection)
+- epidemic growth rate, doubling time and the R it implies
 - contact-tracing performance after its start on 2026-12-02
 
 Privacy: name columns are used only as join keys inside this process; no
@@ -28,7 +29,7 @@ All outputs are aggregates.
 
 Usage:
   python compare_priors.py \
-      --workbook data-scenario-A/cleaned/outbreak_data_2027-01-09_clean.xlsx \
+      --workbook data-scenario-A/processed/outbreak_data_2027-01-09_clean_20261211_113312.xlsx \
       --out outputs/modelling/priors/data_derived_values.csv
 """
 
@@ -46,7 +47,6 @@ TRACING_START = pd.Timestamp("2026-12-02")
 SERO_SENS = 0.927  # from the data dictionary (test validation)
 SERO_SPEC = 0.985  # from the data dictionary (test validation)
 SEROCONVERSION_DAYS = 14  # antibodies appear ~2 weeks after infection (dictionary)
-
 
 # clean-linelist's schema module has used two column vocabularies across runs;
 # map both to the canonical names this script uses.
@@ -101,9 +101,8 @@ def summarise_delay(name: str, days: pd.Series, rows: list[dict]) -> None:
         # gamma by method of moments
         out["gamma_shape"] = round((mean / sd) ** 2, 3)
         out["gamma_rate"] = round(mean / sd**2, 3)
-        # lognormal by method of moments (on positive delays, shift 0.5 for zeros)
-        pos = d + 0.5
-        logd = np.log(pos)
+        # lognormal by method of moments (shift 0.5 so zero delays are usable)
+        logd = np.log(d + 0.5)
         out["lognormal_meanlog"] = round(float(logd.mean()), 3)
         out["lognormal_sdlog"] = round(float(logd.std()), 3)
     rows.append(out)
@@ -134,7 +133,7 @@ def main() -> None:
     rows.append({"parameter": "n_confirmed", "n": len(confirmed)})
     rows.append({"parameter": "n_confirmed_or_suspected", "n": len(cases)})
 
-    # ---- delays (confirmed + suspected cases; "Not a case" rows excluded) ----
+    # ---- delays (confirmed + suspected cases; "not a case" rows excluded) ----
     summarise_delay(
         "onset_to_report",
         (cases["date_of_notification"] - cases["date_of_onset"]).dt.days,
@@ -362,16 +361,17 @@ def main() -> None:
         }
     )
     # overlap between the serosurvey and contacts who became cases
-    case_contacts = set(
-        contacts.loc[bc, "contact_name"].dropna().astype(str)
-    )
+    case_contacts = set(contacts.loc[bc, "contact_name"].dropna().astype(str))
     in_sero = sero["contact_name"].astype(str).isin(case_contacts)
     rows.append(
         {
             "parameter": "share_serosurvey_participants_who_became_cases",
             "n": len(sero),
             "mean": round(float(in_sero.mean()), 4),
-            "note": "if ~0 the serosurvey samples non-case contacts only; seroprevalence then measures subclinical/undetected infection",
+            "note": (
+                "if ~0 the serosurvey samples non-case contacts only; seroprevalence then "
+                "measures subclinical/undetected infection"
+            ),
         }
     )
 
@@ -432,7 +432,10 @@ def main() -> None:
                 "parameter": f"weekly_confirmed_{label}_mean",
                 "n": len(sel),
                 "mean": round(float(sel.mean()), 1) if len(sel) else None,
-                "note": f"weeks {lo.date()} to {hi.date()}; counts still rising, so this is NOT an intervention effect",
+                "note": (
+                    f"weeks {lo.date()} to {hi.date()}; counts still rising, so this is "
+                    "NOT an intervention effect"
+                ),
             }
         )
 

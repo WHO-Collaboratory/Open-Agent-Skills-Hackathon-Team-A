@@ -1,0 +1,38 @@
+Participants: 600, seropositive 49. Assay Se=0.967, Sp=0.977 (source: No assay performance was supplied with the kentrovirus data. Analogue adopted: anti-glycoprotein IgG ELISA validated in the Sierra Leone Ebola hotspot serosurvey, cutoff 4.7 U/mL, sensitivity 96.7% (30 PCR-confirmed survivors), specificity 97.7% (132 low-exposure controls). Glynn JR et al., PLOS Negl Trop Dis 2016 (https://pmc.ncbi.nlm.nih.gov/articles/PMC5112953).)
+
+Line list: Read 1778 rows from data-scenario-A/processed/outbreak_data_2027-01-09_clean_20261211_113312.xlsx [Linelist]; WARNING: 5 repeated ids remain after de-duplication (records differ in other fields). Check with data management.
+
+CHECK: 12 line-list records share a linkage key with another record: links for those keys are ambiguous.
+
+CHECK sample date vs death date (41 participants linked to a recorded death; keys never printed):
+col_0      death BEFORE sampling (impossible)  death date or sample date missing  died after sampling  died on the sampling day
+class_std                                                                                                                      
+confirmed                                  23                                  2                   12                         3
+suspected                                   0                                  0                    1                         0
+
+CHECK: 23 participants have a death date BEFORE their sample date. Report this as a data-integrity problem (wrong link, wrong date, or sample from another person). It must be resolved before the IFR is used. Do NOT conclude that survivor bias is limited.
+
+Participants linked to the line list (keys never printed):
+pos               sero+  sero-
+class_std                     
+confirmed            26     48
+not in line list     20    496
+suspected             3      7
+
+Confirmed participants: 74; seronegative 48 (about 2 expected from assay sensitivity).
+
+Seropositivity among confirmed participants by days from onset to sampling:
+        n  positive  share_positive
+bin                                
+<7     12       0.0        0.000000
+7-13   33       2.0        0.060606
+14-20  18      17.0        0.944444
+21-27   4       4.0        1.000000
+28+     0       0.0             NaN
+63 confirmed participants were sampled less than 21 days after onset, before antibodies are expected.
+
+CFR used: 0.605 (0.565-0.639); source: outputs/modelling/severity/cfr_summary.csv (Primary: confirmed, competing-outcomes headline)
+
+Bootstrap resamples whole clusters (320 clusters by 'named_by').
+
+CHECK: some rows hit the cap of 100% ascertainment: corrected infections among confirmed exceed those among all participants.
