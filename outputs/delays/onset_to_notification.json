@@ -1,0 +1,33 @@
+{
+  "dist": "gamma",
+  "param1": 0.7538822323251756,
+  "param2": 11.482781059964454,
+  "param_names": "shape,scale",
+  "n": 566,
+  "truncation_adjusted": true,
+  "censoring": "double interval (both dates to the day)",
+  "mean": 8.656664618787248,
+  "sd": 9.970084479435197,
+  "median": 5.257000149574778,
+  "p05": 0.19516864733951905,
+  "p95": 28.687859594488284,
+  "loglik": -1666.066480085311,
+  "aic": 3336.132960170622,
+  "converged": true,
+  "mean_lo": 7.76575435197636,
+  "mean_hi": 9.864624143693394,
+  "median_lo": 4.654504543914778,
+  "median_hi": 6.061077056671905,
+  "p95_lo": 25.08594043556171,
+  "p95_hi": 33.21199651559756,
+  "name": "onset_to_notification",
+  "start": "onset",
+  "end": "report",
+  "outcome": null,
+  "classes": [
+    "confirmed"
+  ],
+  "reference_date": "2027-01-08",
+  "empirical_mean": 6.8674911660777385,
+  "empirical_median": 5.0
+}

@@ -283,7 +283,7 @@ def main() -> None:
     def resample(g):
         if not clus:
             return g.iloc[rng.integers(0, len(g), len(g))]
-        key = id(g)
+        key = (id(g), len(g), g.index[0] if len(g) else None, g.index[-1] if len(g) else None)
         if key not in _groups:  # positions of each cluster, computed once per frame
             codes = pd.factorize(g[clus])[0]
             order = np.argsort(codes, kind="stable")
