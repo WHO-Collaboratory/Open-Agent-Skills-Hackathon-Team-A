@@ -77,6 +77,15 @@ not either number, is the honest result.
   numbers; worth a look alongside its low alert-investigation rate (70.6%).
 - Sampling ran from July, i.e. from early in the outbreak, so many samples
   predate most transmission.
+- **Independent check from `outbreak-priors`**: 17% of serosurvey
+  participants name-match a contact recorded as having become a case, yet
+  only 8.2% tested positive (6.2% corrected). Either the name links are
+  noisy — intake flagged 47% of `Serosurvey.named_by` values as unmatched
+  to `Contacts.Contact` — or the survey deliberately sampled contacts who
+  did not become cases. Both readings undermine the "serology in confirmed"
+  numerator that the main ascertainment row depends on, and both point the
+  same way as the 23 impossible death dates: the linkage, not the assay, is
+  the weak link here.
 
 ## Assumptions and limitations
 
