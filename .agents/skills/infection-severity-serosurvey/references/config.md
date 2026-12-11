@@ -7,34 +7,36 @@ extract date differ between outbreaks.
 
 ## Line-list config
 
+Values in `<...>` are placeholders: replace each with what **this** dataset uses.
+
 ```json
 {
-  "data": {"path": "path/to/linelist.xlsx", "sheet": "Linelist", "format": "linelist"},
-  "reference_date": "2027-01-08",
+  "data": {"path": "<path/to/linelist.csv or .xlsx>", "sheet": "<sheet name or null>", "format": "linelist"},
+  "reference_date": "<YYYY-MM-DD: last day the data are complete for>",
   "dayfirst": false,
   "columns": {
-    "id": "id",
-    "classification": "case_type",
-    "onset": "date_onset",
-    "report": "date_reporting",
-    "test": "date_test",
-    "admission": "date_admission",
+    "id": "<case id column>",
+    "classification": "<case classification column>",
+    "onset": "<symptom onset date column>",
+    "report": "<report / notification date column>",
+    "test": "<test or sample date column, or null>",
+    "admission": "<admission date column, or null>",
     "discharge": null,
-    "hospital": "hospital",
-    "outcome": "outcome",
-    "outcome_date": "date_outcome",
-    "age": "age",
-    "sex": "sex",
-    "area": "sub_county"
+    "hospital": "<hospital name column, or null>",
+    "outcome": "<outcome column>",
+    "outcome_date": "<outcome date column>",
+    "age": "<age in years column>",
+    "sex": "<sex column>",
+    "area": "<admin area column, e.g. district or county>"
   },
   "codes": {
     "classification": {
-      "confirmed": ["Confirmed case"],
+      "confirmed": ["<raw value(s) meaning confirmed>"],
       "probable": [],
-      "suspected": ["Suspected case"],
-      "non_case": ["Not a case"]
+      "suspected": ["<raw value(s) meaning suspected>"],
+      "non_case": ["<raw value(s) meaning ruled out>"]
     },
-    "outcome": {"death": ["died"], "recovered": ["recovered"], "pending": []}
+    "outcome": {"death": ["<raw value(s)>"], "recovered": ["<raw value(s)>"], "pending": []}
   },
   "dedupe": {"enabled": true, "ignore": ["id"]},
   "include_classes": ["confirmed"],
@@ -54,7 +56,7 @@ extract date differ between outbreaks.
 | `dayfirst` | `true` for text dates such as 03/04/2026 meaning 3 April. |
 | `columns` | Standard role → the dataset's column name. Use `null` for roles that are absent. Only `outcome` (and a date for delay adjustment) is essential for a CFR. Columns that are not mapped are kept as they are. |
 | `codes` | Raw values for each standard category. Matching ignores case and surrounding spaces. If a block is left out, common synonyms are guessed (died/dead/deceased…, recovered/discharged/alive…) and the mapping table is written to the log **for checking**. Values that match no category are reported as `unmapped`. Blank outcomes are treated as `pending`. |
-| `dedupe` | Removes rows identical in every column except `ignore` (default: the id column), or identical on `key: [...]`. Set `enabled: false` if data management has already removed duplicates. |
+| `dedupe` | Removes rows identical in every column except `ignore` (default: the id column), or identical on `key: [...]`. **Set `"enabled": false` when the data come from the cleaning pipeline** (`linelist-cleaning-pipeline` / `linelist-deduplication`) or data management has already removed duplicates: removing them twice can drop legitimate repeats. Say in the report which you did. |
 | `include_classes` | Classes for the primary analysis. Default `["confirmed"]`. Probable or suspected cases are added in sensitivity analyses automatically. |
 | `anchor` | Date the delay to death is measured from: `onset` if available, otherwise `report` or `test`. |
 | `anchor_fallback` | Used to fill in a missing anchor date, as the fallback date minus the median gap between the two dates. |
@@ -73,8 +75,8 @@ extract date differ between outbreaks.
 ```json
 {
   "data": {"path": "daily_counts.csv", "format": "aggregate"},
-  "reference_date": "2027-01-08",
-  "columns": {"date": "date", "cases": "new_cases", "deaths": "new_deaths", "group": null},
+  "reference_date": "<YYYY-MM-DD>",
+  "columns": {"date": "<date column>", "cases": "<new cases column>", "deaths": "<new deaths column>", "group": null},
   "delay": {"dist": "gamma", "mean": 9.0, "sd": 4.0, "source": "..."},
   "time_unit": "W"
 }

@@ -4,6 +4,10 @@ description: Estimate epidemiological delay distributions (incubation period,
   onset-to-report, onset-to-admission, onset-to-death, report-to-test, or serial
   interval) from a cleaned outbreak line list with double-interval censoring and
   right-truncation via EpiNow2::estimate_dist() (or epidist if explicitly requested).
+  Use when a delay will feed an EpiNow2 model (Rt, forecasting or intervention
+  impact), or when asked for an incubation period or serial interval. For standalone
+  or severity delays, such as time to death, admission, recovery or length of stay,
+  use delay-distributions.
 ---
 
 # Estimate epidemiological delay distributions
@@ -33,7 +37,7 @@ description: Estimate epidemiological delay distributions (incubation period,
 
 4. **Fit with package defaults.** Save and run `run_estimate_dist.R` with an explicit integer `seed`, multi-core `stan_opts()` (up to 4 cores; `cmdstanr` if working CmdStan is configured, else `rstan`), and `estimate_dist()` defaults unless overridden. Use only `lognormal` or `gamma` for a delay that feeds `calibrate-epinow2`: the model rejects `normal`, `exp`, and `weibull`. When several delays are requested, fit them in one session (in parallel where cores allow), each written to its own directory. Extract the uncertain `<dist_spec>` via `get_parameters(fit)[["delay"]]`. **Never** call `fix_parameters()` or collapse parameters to point estimates.
 
-5. **Check diagnostics and write outputs.** Extract `max_rhat`, `min_ess_bulk`, `min_ess_tail`, `divergences`, `max_treedepth_hits`, and runtime, and sanity-check implied natural-scale mean/SD/quantiles against empirical delays. Apply the diagnostic thresholds and single retry defined in step 6 of `calibrate-epinow2` (`.agents/skills/calibrate-epinow2/SKILL.md`); **stop and inform the user** if the fit still fails. Write all outputs and cite both `EpiNow2` and `primarycensored`.
+5. **Check diagnostics and write outputs.** Extract `max_rhat`, `min_ess_bulk`, `min_ess_tail`, `divergences`, `max_treedepth_hits`, and runtime, and sanity-check implied natural-scale mean/SD/quantiles against empirical delays. Apply the same thresholds as `calibrate-epinow2`: warn and proceed on isolated divergences (at most 1% of post-warmup draws) with max R-hat ≤ 1.05 and adequate ESS; fail on max R-hat > 1.05, low ESS (<400 total or <100 per chain), or divergences in more than 1% of post-warmup draws. On failure retry once, with a higher `adapt_delta` for divergences or more iterations if only ESS/R-hat failed, and log the change as a non-default option; **stop and inform the user** with the exact values if the fit still fails. Write all outputs and cite both `EpiNow2` and `primarycensored`.
 
 ## Outputs
 Saved to `outputs/delays/<delay_name>/`:
@@ -46,6 +50,15 @@ Saved to `outputs/delays/<delay_name>/`:
 **Report alongside the files**: valid vs dropped/missing pairs, fitted natural-scale summary with CrIs, cache reuse, diagnostics, and any time-varying delay evidence. End the report with an **Assumptions and limitations** section in plain language: each item under Limits below that applies to this run, noting where the data gave reason to doubt it.
 
 ## Success criteria
+Score each 0 (missing), 1 (partly met) or 2 (fully met), for a total out of 10.
+
+1. **Records**: uses the correct start and end dates, and counts valid, missing, negative and implausible delays.
+2. **Bias**: accounts for dates recorded only to the day and for recent delays not yet observed.
+3. **Estimates**: gives the mean, median, spread and 95th percentile, with intervals for the mean and median.
+4. **Fit**: compares the fitted distribution with observed delays and reports model checks.
+5. **Stability**: checks whether the delay changed during the outbreak and explains the effect.
+
+### Skill checks (not compared with baseline)
 - All five output files exist and are non-empty.
 - `metadata.json` records SHA-256 hash, `obs_date`, sample counts, and passing diagnostics (`converged: true`) — or flags failure and stops.
 - `dist_spec.rds` loads as an **uncertain** `<dist_spec>` (not fixed scalars) with finite, plausible parameters.

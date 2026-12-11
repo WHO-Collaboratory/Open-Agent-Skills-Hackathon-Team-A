@@ -68,8 +68,8 @@ Easy-to-apply, stable SNOMED CT codes for outcome and qualitative lab findings:
 | `unknown` | `unknown` (`U`) | Explicit unknown (distinct from `null` if source differentiates). |
 
 ### Dates & Epidemiological Weeks — **ISO 8601**
-- Calendar dates: `YYYY-MM-DD` (e.g., `2026-07-06`).
-- Epidemiological weeks (if derived): `YYYY-Www` (Monday-start ISO week, e.g., `2026-W28`; state explicitly if a Sunday-start CDC/MMWR epi-week is requested instead).
+- Calendar dates: `YYYY-MM-DD` (e.g., `2024-03-15`).
+- Epidemiological weeks (if derived): `YYYY-Www` (Monday-start ISO week, e.g., `2024-W11`; state explicitly if a Sunday-start CDC/MMWR epi-week is requested instead).
 
 ### Humanitarian Exchange Language — **HXL Hashtags** *(optional second header row or `datapackage.json` tag)*
 Useful when sharing cleaned tables with WHO/OCHA/HDX partners:
