@@ -1,0 +1,882 @@
+---
+# Daily situation report — influenza A(H5N12), Kirmi City (scenario B).
+# Rendered with Quarto's Typst engine. Neutral taskforce branding (no agency logo).
+format:
+  typst:
+    papersize: a4
+    margin: {x: 1.6cm, y: 1.4cm}
+    fontsize: 9.5pt
+    mainfont: "Arial"
+    fig-width: 7
+    fig-height: 3.2
+    fig-dpi: 300
+    keep-typ: true
+    include-in-header:
+      text: |
+        #set document(title: "Influenza A(H5N12) outbreak, Kirmi City: daily situation report")
+        #set page(numbering: "1")
+        #set block(spacing: 1em)
+        #set par(spacing: 0.9em, leading: 0.6em)
+        #show figure: set block(above: 1em, below: 1.2em)
+        #show heading: set text(fill: rgb("#1F5C77"), size: 11pt)
+        #show heading: it => block(above: 1.8em, below: 0.8em, width: 100%,
+          sticky: true,
+          stroke: (bottom: 0.5pt + rgb("#1F5C77")), inset: (bottom: 3pt), it.body)
+execute: {echo: false, warning: false, message: false}
+knitr:
+  opts_chunk:
+    dev: ragg_png
+---
+
+```{r setup}
+suppressPackageStartupMessages({
+  library(tidyverse); library(readxl); library(sf); library(lubridate)
+})
+
+root <- normalizePath(file.path(getwd(), "..", ".."))
+p <- function(...) file.path(root, ...)
+
+## ---- neutral palette (taskforce branding; colour-blind-safe usage mirrors the
+## sitrep house style: confirmed = teal-blue, suspected = amber, deaths = red) ----
+pal <- list(
+  primary   = "#1F5C77",  # headers, rules, confirmed cases
+  navy      = "#13293D",  # strong accents, large numbers
+  light     = "#AACBDD",  # secondary series / "not done" stack
+  suspected = "#E8A33D",  # suspected cases, always
+  text      = "#000000",
+  text_weak = "#595959",
+  grid      = "#CCCCCC",
+  bg_card   = "#F5F5F5",
+  na        = "#B2B2B2",
+  accent    = "#B3542D"   # sparing highlight
+)
+seq_blue <- c("#E4EDF3", "#A3C3D6", "#4E84A2", "#13293D")
+seq_red  <- c("#F5DEDC", "#EC9A94", "#CC4F4C", "#8C1A1E")
+
+theme_sitrep <- function(base_size = 8.5, base_family = "Arial") {
+  theme_minimal(base_size = base_size, base_family = base_family) +
+    theme(
+      plot.title.position = "plot",
+      plot.title    = element_text(size = rel(1.1), face = "bold", colour = pal$text),
+      plot.subtitle = element_text(colour = pal$text_weak),
+      axis.title    = element_text(size = rel(0.95), colour = pal$text_weak),
+      axis.text     = element_text(colour = pal$text_weak),
+      panel.grid.major.x = element_blank(),
+      panel.grid.minor   = element_blank(),
+      panel.grid.major.y = element_line(colour = pal$grid, linewidth = 0.25),
+      strip.text    = element_text(face = "bold", hjust = 0),
+      legend.position = "top", legend.justification = "left",
+      legend.title  = element_blank(),
+      legend.key.size = unit(0.8, "lines"),
+      plot.caption  = element_text(colour = pal$text_weak, hjust = 0, size = rel(0.85)),
+      plot.margin   = margin(2, 4, 2, 2)
+    )
+}
+theme_set(theme_sitrep())
+
+## ---- key dates ----
+data_to   <- as.Date("2026-04-28")
+last7     <- seq(data_to - 6, data_to, by = "day")
+prev7     <- seq(data_to - 13, data_to - 7, by = "day")
+trunc_from <- data_to - 6          # shade: median onset->report 4 d, p90 ~ 8 d
+
+## ---- formatting helpers ----
+fmt  <- function(x) format(round(x), big.mark = ",", trim = TRUE, scientific = FALSE)
+fp   <- function(pr) ifelse(pr < 0.1 & pr > 0, sprintf("%.1f%%", 100 * pr), sprintf("%.0f%%", 100 * pr))
+chg_cell <- function(now, before, min_base = 10) {
+  if (is.na(now) || is.na(before)) return("–")
+  if (before == 0 && now == 0) return("–")
+  if (before == 0) return("new")
+  if (before < min_base) return(sprintf("%s %d (from %d)",
+                                        ifelse(now >= before, "\\u{25B2}", "\\u{25BC}"), abs(now - before), before))
+  pr <- (now - before) / before
+  sprintf("%s %s", ifelse(pr > 0.005, "\\u{25B2}", ifelse(pr < -0.005, "\\u{25BC}", "\\u{25CF}")), fp(abs(pr)))
+}
+pct_bar <- function(pr, width_cm = 1.3, col = pal$primary) {
+  pr <- max(0, min(1, pr))
+  sprintf('#box(width: %.2fcm, height: 5pt, fill: rgb("%s"))#box(width: %.2fcm, height: 5pt, fill: rgb("#E6E6E6"))#h(3pt)%s',
+          width_cm * pr, col, width_cm * (1 - pr), fp(pr))
+}
+
+## Typst table emitter: rows is a character matrix (cells are raw typst markup)
+typst_table <- function(header, rows, columns, align,
+                        total_row = NULL, note = NULL, title = NULL) {
+  out <- c()
+  hdr <- paste(sprintf('[#text(weight: "bold", size: 8pt, hyphenate: false)[%s]]', header), collapse = ", ")
+  body <- c()
+  if (!is.null(total_row)) {
+    body <- c(body, paste(sprintf('table.cell(fill: rgb("%s"))[#text(weight: "bold")[%s]]',
+                                  pal$bg_card, total_row), collapse = ", "))
+  }
+  for (i in seq_len(nrow(rows))) body <- c(body, paste(sprintf("[%s]", rows[i, ]), collapse = ", "))
+  out <- c(out, "#block(breakable: false)[")
+  if (!is.null(title)) out <- c(out, sprintf('#block(above: 0.9em, below: 0.35em)[#text(weight: "bold", size: 9.5pt)[%s]]', title))
+  out <- c(out,
+    "#set text(size: 8pt)",
+    "#table(",
+    sprintf("  columns: (%s),", paste(columns, collapse = ", ")),
+    sprintf("  align: (%s),", paste(align, collapse = ", ")),
+    '  stroke: none, inset: (x: 5pt, y: 3.2pt),',
+    sprintf("  table.header(%s),", hdr),
+    '  table.hline(stroke: 0.75pt + rgb("#595959")),',
+    paste0("  ", paste(body, collapse = ",\n  "), ","),
+    '  table.hline(stroke: 0.5pt + rgb("#CCCCCC"))',
+    ")")
+  if (!is.null(note)) out <- c(out, sprintf('#block(above: 0.3em)[#text(size: 7pt, fill: rgb("%s"))[%s]]', pal$text_weak, note))
+  out <- c(out, "]")
+  cat("```{=typst}\n", paste(out, collapse = "\n"), "\n```\n", sep = "")
+}
+
+## ---- load data ----
+wb <- p("data-scenario-B", "processed", "outbreak_data_2026-04-29_clean_anon.xlsx")
+ll <- read_excel(wb, sheet = "linelist") |>
+  mutate(across(starts_with("date_"), ~ as.Date(.x)))
+alerts <- read_excel(wb, sheet = "alerts") |> mutate(date = as.Date(date))
+contacts <- read_excel(wb, sheet = "contacts") |>
+  mutate(across(starts_with("date_"), ~ as.Date(.x)))
+
+ts_overall  <- read_csv(p("outputs/descriptive/temporal/temporal_series_overall.csv"), show_col_types = FALSE)
+ts_cs_onset <- read_csv(p("outputs/descriptive/temporal/temporal_series_onset_confirmed_suspected.csv"), show_col_types = FALSE)
+ts_zone     <- read_csv(p("outputs/descriptive/temporal/temporal_series_by_health_zone.csv"), show_col_types = FALSE)
+ts_rep_conf <- read_csv(p("outputs/descriptive/temporal/temporal_series_reporting_confirmed.csv"), show_col_types = FALSE)
+ts_deaths   <- read_csv(p("outputs/descriptive/temporal/temporal_series_deaths_confirmed.csv"), show_col_types = FALSE)
+
+zone_counts <- read_csv(p("outputs/descriptive/spatial/linelist_counts_by_health_zone.csv"), show_col_types = FALSE)
+ward_sf  <- st_read(p("outputs/descriptive/spatial/spatial_counts_by_ward.geojson"), quiet = TRUE)
+zones_sf <- st_read(p("data-scenario-B/raw/health_zones.geojson"), quiet = TRUE)
+
+nowcast <- read_csv(p("outputs/modelling/nowcast/main/nowcast.csv"), show_col_types = FALSE)
+trans_ts <- read_csv(p("outputs/modelling/transmission/main/timeseries.csv"), show_col_types = FALSE)
+trans_sum <- read_csv(p("outputs/modelling/transmission/main/summary.csv"), show_col_types = FALSE)
+fc_ts  <- read_csv(p("outputs/modelling/forecast/forecast_timeseries.csv"), show_col_types = FALSE)
+fc_sum <- read_csv(p("outputs/modelling/forecast/forecast_summary.csv"), show_col_types = FALSE)
+occ <- read_csv(p("outputs/modelling/hospital/occupancy_daily.csv"), show_col_types = FALSE)
+cap <- read_csv(p("outputs/modelling/hospital/capacity.csv"), show_col_types = FALSE)
+pyramid <- read_csv(p("outputs/descriptive/aggregate/linelist_confirmed_age_sex_pyramid.csv"), show_col_types = FALSE)
+ar_age <- read_csv(p("outputs/descriptive/aggregate/linelist_confirmed_attack_rate_by_age.csv"), show_col_types = FALSE)
+cfr_strat <- read_csv(p("outputs/modelling/severity/cfr_by_stratum.csv"), show_col_types = FALSE)
+
+pop_total <- 857900
+
+## ---- headline numbers ----
+conf  <- ll |> filter(case_type == "Confirmed case")
+susp  <- ll |> filter(case_type == "Suspected case")
+total_confirmed <- nrow(conf)                         # 8,790
+total_suspected <- nrow(susp)                         # 1,955
+deaths_conf <- conf |> filter(outcome == "died")
+total_deaths <- nrow(deaths_conf)                     # 117
+new_conf_24h  <- conf |> filter(date_reporting == data_to) |> nrow()
+new_death_24h <- deaths_conf |> filter(date_outcome == data_to) |> nrow()
+cfr_naive <- total_deaths / total_confirmed
+
+## situation summary pieces
+sum_row <- function(dates_vec) {
+  tibble(
+    alerts    = sum(alerts$alerts[alerts$date %in% dates_vec]),
+    tested    = sum(ll$date_test %in% dates_vec, na.rm = TRUE),
+    suspected = sum(susp$date_reporting %in% dates_vec, na.rm = TRUE),
+    confirmed = sum(conf$date_reporting %in% dates_vec, na.rm = TRUE),
+    deaths    = sum(deaths_conf$date_outcome %in% dates_vec, na.rm = TRUE)
+  )
+}
+s_today <- sum_row(data_to); s_l7 <- sum_row(last7); s_p7 <- sum_row(prev7)
+s_tot <- tibble(alerts = sum(alerts$alerts), tested = sum(!is.na(ll$date_test)),
+                suspected = total_suspected, confirmed = total_confirmed,
+                deaths = total_deaths)
+
+## place aggregates by reporting date (complete-ish at extract), confirmed cases
+zone_l7 <- conf |> filter(date_reporting %in% last7) |> count(health_zone, name = "l7")
+zone_p7 <- conf |> filter(date_reporting %in% prev7) |> count(health_zone, name = "p7")
+zone_d7 <- deaths_conf |> filter(date_outcome %in% last7) |> count(health_zone, name = "d7")
+ward_l7 <- conf |> filter(date_reporting %in% last7) |> count(ward, name = "l7")
+ward_p7 <- conf |> filter(date_reporting %in% prev7) |> count(ward, name = "p7")
+ward_first <- conf |> group_by(ward) |> summarise(first = min(date_reporting, na.rm = TRUE))
+
+ward_df <- ward_sf |> st_drop_geometry() |>
+  select(ward, health_zone, population, confirmed, suspected, deaths_confirmed) |>
+  left_join(ward_l7, by = "ward") |> left_join(ward_p7, by = "ward") |>
+  left_join(ward_first, by = "ward") |>
+  mutate(across(c(l7, p7), ~ replace_na(.x, 0L)),
+         ar7 = l7 / population * 1e5,
+         days_since_first = as.integer(data_to - first),
+         is_new = first >= (data_to - 6))
+
+zone_df <- zone_counts |>
+  filter(area %in% unique(na.omit(ll$health_zone))) |>   # drop any city-total row
+  select(area, population, confirmed, deaths_confirmed) |>
+  left_join(zone_l7, by = c(area = "health_zone")) |>
+  left_join(zone_p7, by = c(area = "health_zone")) |>
+  left_join(zone_d7, by = c(area = "health_zone")) |>
+  mutate(across(c(l7, p7, d7), ~ replace_na(.x, 0L)), ar7 = l7 / population * 1e5) |>
+  arrange(desc(l7))
+
+## surveillance by zone, last 7 days
+al_z7 <- alerts |> filter(date %in% last7) |> group_by(health_zone) |>
+  summarise(alerts7 = sum(alerts), inv7 = sum(investigated), val7 = sum(validated))
+al_zp7 <- alerts |> filter(date %in% prev7) |> group_by(health_zone) |>
+  summarise(alerts_p7 = sum(alerts))
+tests_z7 <- ll |> filter(date_test %in% last7) |> group_by(health_zone) |>
+  summarise(tested7 = n(), pos7 = sum(case_type == "Confirmed case"))
+susp_pending <- susp |> count(health_zone, name = "susp_untested")
+surv_zone <- al_z7 |> left_join(al_zp7, by = "health_zone") |>
+  left_join(tests_z7, by = "health_zone") |>
+  left_join(susp_pending, by = "health_zone") |>
+  mutate(pct_val = val7 / inv7, pct_pos = pos7 / tested7) |>
+  arrange(desc(alerts7))
+
+## transmission numbers
+rt_row <- trans_sum |> filter(measure == "R")
+rt_fmt <- rt_row$estimate_formatted[1]
+pgrow  <- trans_sum |> filter(measure == "prob_growing") |> pull(median)
+inf_row <- trans_sum |> filter(measure == "infections")
+
+fc_tot <- fc_sum |> filter(period == "total_horizon", variable == "reported_cases")
+fc_w1  <- fc_sum |> filter(period == "week_1", variable == "reported_cases")
+fc_w2  <- fc_sum |> filter(period == "week_2", variable == "reported_cases")
+
+## hospital numbers (main scenario)
+cap_main <- cap |> filter(scenario == "main")
+cap_tot  <- cap_main |> filter(hospital == "Total")
+over_hosp <- cap_main |> filter(hospital != "Total", current > beds) |> arrange(desc(current / beds))
+occ_pct <- cap_tot$current / cap_tot$beds
+
+## contacts
+n_contacts <- nrow(contacts)
+ct_status <- contacts |> count(status) |> mutate(prop = n / sum(n))
+pct_fu   <- ct_status$prop[ct_status$status == "under_followup"]
+pct_lost <- ct_status$prop[ct_status$status == "lost_to_followup"]
+contacts_per_case <- n_contacts / (total_confirmed + total_suspected)
+conf_on_list_pct <- 0.0562   # confirmed cases listed as contact on/before own onset (465/8,281)
+
+ct_zone <- contacts |> group_by(health_zone) |>
+  summarise(listed = n(),
+            active = sum(status == "under_followup"),
+            lost   = sum(status == "lost_to_followup"),
+            became = sum(status == "case"),
+            .groups = "drop") |>
+  mutate(pct_fu = active / listed, pct_lost = lost / listed) |>
+  arrange(pct_fu)
+ct_ward <- contacts |> group_by(health_zone, ward) |>
+  summarise(listed = n(), active = sum(status == "under_followup"),
+            lost = sum(status == "lost_to_followup"),
+            became = sum(status == "case"), .groups = "drop") |>
+  mutate(pct_fu = active / listed, pct_lost = lost / listed)
+```
+
+```{=typst}
+#block[
+#text(size: 9pt, tracking: 1.2pt, weight: "bold", fill: rgb("#1F5C77"))[KIRMI CITY INFLUENZA A(H5N12) TASKFORCE — DAILY SITUATION REPORT]
+#v(0.15em)
+#text(size: 16pt, weight: "bold", fill: rgb("#13293D"))[Influenza A(H5N12) outbreak, Kirmi City: daily situation report]
+#v(0.1em)
+#text(size: 10pt, fill: rgb("#595959"))[Kirmi City, Ostloora (population 858,000; 5 health zones, 30 wards) · data to 23:59, 28 April 2026 · extract 29 April 2026]
+#v(0.2em)
+#line(length: 100%, stroke: 0.75pt + rgb("#1F5C77"))
+]
+#v(0.3em)
+```
+
+```{r valueboxes, results='asis'}
+vb <- function(value, label, sub = "") {
+  sprintf(paste0(
+    'box(width: 100%%, fill: rgb("%s"), radius: 2pt, inset: (x: 6pt, y: 7pt))[',
+    '#text(size: 15pt, weight: "bold", fill: rgb("%s"))[%s] \\ ',
+    '#text(size: 7.5pt)[%s] \\ ',
+    '#text(size: 7pt, fill: rgb("%s"))[%s]]'),
+    pal$bg_card, pal$navy, value, label, pal$text_weak, sub)
+}
+cat("```{=typst}\n#grid(columns: (1fr, 1fr, 1fr, 1fr, 1fr), column-gutter: 0.35cm,\n",
+  paste(c(
+    vb(fmt(total_confirmed), "Total cases", "Confirmed cases only"),
+    vb(fmt(new_conf_24h), "New cases (last 24 hr)", "Confirmed, by report date"),
+    vb(fmt(total_deaths), "Total deaths", "Among confirmed cases"),
+    vb(fmt(new_death_24h), "New deaths (last 24 hr)", "Among confirmed cases"),
+    vb(fp(cfr_naive), "CFR, crude (all time)", "Deaths / confirmed; adjusted 3.3%")
+  ), collapse = ",\n"),
+  ")\n```\n", sep = "")
+```
+
+```{=typst}
+#v(0.5em)
+#block(width: 100%, fill: rgb("#F5F5F5"), stroke: (left: 2pt + rgb("#1F5C77")), inset: 8pt, breakable: false)[
+#text(weight: "bold", size: 9.5pt, fill: rgb("#13293D"))[Headline — 29 April 2026]
+#v(0.2em)
+#set text(size: 8.5pt)
+- *Transmission is still growing.* Rt was *1.13 (90% CrI 1.00–1.24)* on 28 April, with a *95% probability of growth*; roughly 1,430 new infections per day are estimated by date of infection.
+- *The raw decline in the last week is a reporting artefact.* After correcting for reporting delay, incidence has plateaued at a high level of roughly *750–890 confirmed onsets per day* (nowcast, 21–26 April); the last two nowcast days are unstable and should not be over-read.
+- *About 25,000 further reported cases are expected in the next 14 days* (median +24,976; 90% CrI 15,239–38,146) if current transmission continues — nearly three times the cumulative confirmed total to date.
+- *Hospitals are close to saturation*: 727 of 840 outbreak beds occupied (*87%*), with *7 of 30 hospitals over capacity*, including the Ilvelko referral hospital (256/242 beds).
+- *Severity is substantial*: delay-adjusted CFR *3.3% (95% CI 2.7–3.8%, provisional)*, U-shaped by age; only about *1 in 3 infections is ascertained* as a case, implying an IFR of roughly *1.1%*.
+- *Vaccination*: about 18% of the population has received a dose; Rt fell by about 0.12 in time with the first vaccine protection, but remains above 1. Contact tracing is too weak to contain spread (0.6 contacts listed per case).
+]
+```
+
+# Situation summary
+
+Notified cases continue to rise week on week in all five health zones; the apparent fall in daily counts near the extract date reflects reporting delay (median onset to report 4 days), not a real decline.
+
+```{r sitsum, results='asis'}
+rows <- rbind(
+  c("Alerts raised",  fmt(s_today$alerts),  fmt(s_l7$alerts),  chg_cell(s_l7$alerts,  s_p7$alerts),  fmt(s_tot$alerts)),
+  c("Samples tested", fmt(s_today$tested),  fmt(s_l7$tested),  chg_cell(s_l7$tested,  s_p7$tested),  fmt(s_tot$tested)),
+  c("Suspected cases", fmt(s_today$suspected), fmt(s_l7$suspected), chg_cell(s_l7$suspected, s_p7$suspected), fmt(s_tot$suspected)),
+  c("Confirmed cases", fmt(s_today$confirmed), fmt(s_l7$confirmed), chg_cell(s_l7$confirmed, s_p7$confirmed), fmt(s_tot$confirmed)),
+  c("Deaths (confirmed)", fmt(s_today$deaths), fmt(s_l7$deaths), chg_cell(s_l7$deaths, s_p7$deaths), fmt(s_tot$deaths))
+)
+typst_table(
+  header = c("", "Today (28 Apr)", "Last 7 days", "Change vs previous week", "Total"),
+  rows = rows,
+  columns = c("1.55fr", "1fr", "1fr", "1.3fr", "1fr"),
+  align = c("left", "right", "right", "right", "right"),
+  note = "Cases and tests by date of report/test; deaths by date of outcome. Counts in the last few days are still incomplete (right truncation). Suspected cases are those still awaiting testing, so they concentrate in the most recent days and their week-on-week change reflects the testing backlog, not spread. Period 2026-03-02 to 2026-04-28."
+)
+```
+
+# Epidemic curve
+
+Reported onsets plateaued at a high level in late April once reporting delay is corrected: the nowcast puts recent incidence at roughly 750–890 confirmed onsets per day (21–26 April), against a peak raw count of 575.
+
+```{r epicurve, fig.width=7, fig.height=2.9}
+#| fig-cap: ""
+epi <- ll |>
+  filter(case_type %in% c("Confirmed case", "Suspected case"), !is.na(date_onset)) |>
+  count(date_onset, case_type) |>
+  mutate(case_type = factor(ifelse(case_type == "Confirmed case", "Confirmed", "Suspected"),
+                            levels = c("Suspected", "Confirmed")))
+nc <- nowcast |> mutate(date = as.Date(date)) |>
+  filter(is_nowcast_window, date <= as.Date("2026-04-26"))
+ggplot() +
+  annotate("rect", xmin = trunc_from - 0.5, xmax = data_to + 0.5, ymin = 0, ymax = Inf,
+           fill = "grey85", alpha = 0.45) +
+  geom_col(data = epi, aes(date_onset, n, fill = case_type), width = 1) +
+  geom_ribbon(data = nc, aes(date, ymin = lower_90, ymax = upper_90),
+              fill = pal$navy, alpha = 0.18) +
+  geom_line(data = nc, aes(date, median, colour = "Nowcast (confirmed), median and 90% CrI"),
+            linewidth = 0.7) +
+  annotate("text", x = data_to - 2.8, y = 960, label = "Data may be\nincomplete",
+           size = 2.4, colour = pal$text_weak, family = "Arial", lineheight = 0.95) +
+  scale_fill_manual(values = c(Confirmed = pal$primary, Suspected = pal$suspected)) +
+  scale_colour_manual(values = setNames(pal$navy, "Nowcast (confirmed), median and 90% CrI")) +
+  scale_x_date(date_breaks = "1 week", date_labels = "%d %b",
+               limits = c(as.Date("2026-03-01"), data_to + 1), expand = c(0.01, 0)) +
+  scale_y_continuous(labels = scales::comma) +
+  labs(title = "Incidence has plateaued at ~750–890 confirmed onsets per day, not fallen",
+       x = "Date of symptom onset", y = "Number of cases",
+       caption = "Source: cleaned line list, extract 29 Apr 2026; nowcast to 26 Apr (last 2 days unstable, not shown). Grey band: last 7 days, incomplete.")
+```
+
+```{r epicurve-zones, fig.width=7, fig.height=3.4}
+zone_bg <- ts_zone |> rename(d = date) |> group_by(d) |> summarise(all = sum(count))
+zz <- ts_zone |> rename(d = date) |> left_join(zone_bg, by = "d")
+ggplot(zz, aes(d, count)) +
+  annotate("rect", xmin = trunc_from - 0.5, xmax = data_to + 0.5, ymin = 0, ymax = Inf,
+           fill = "grey85", alpha = 0.45) +
+  geom_col(aes(y = all / 5), fill = "grey82", width = 1) +
+  geom_col(fill = pal$primary, width = 1) +
+  facet_wrap(~health_zone, nrow = 2) +
+  scale_x_date(date_breaks = "2 weeks", date_labels = "%d %b", expand = c(0.01, 0)) +
+  labs(title = "All five health zones are on the same trajectory; Lifelo and Mita carry the largest counts",
+       subtitle = "Confirmed cases by date of symptom onset; grey background = city-wide curve scaled to 1/5",
+       x = "Date of symptom onset", y = "Number of cases",
+       caption = "Source: cleaned line list, extract 29 Apr 2026. Grey band: last 7 days, incomplete.")
+```
+
+# Alert validation and testing
+
+Alert investigation is holding up (93–94% of alerts investigated) but the testing system is falling behind transmission: positivity has climbed steeply and nearly half of samples tested in the last 7 days were positive.
+
+::: {layout-ncol=2}
+
+```{r alerts-fig, fig.width=3.5, fig.height=2.5}
+al_wk <- alerts |> mutate(week = floor_date(date, "week", week_start = 1)) |>
+  group_by(week) |> summarise(alerts = sum(alerts), validated = sum(validated)) |>
+  mutate(not_val = alerts - validated, pct = validated / alerts)
+al_long <- al_wk |> pivot_longer(c(validated, not_val)) |>
+  mutate(name = factor(ifelse(name == "validated", "Validated", "Not validated"),
+                       levels = c("Not validated", "Validated")))
+ggplot(al_long, aes(week, value, fill = name)) +
+  geom_col(width = 6) +
+  geom_text(data = al_wk, aes(week, alerts, label = fp(pct)), inherit.aes = FALSE,
+            vjust = -0.4, size = 2.3, colour = pal$text_weak, family = "Arial") +
+  scale_fill_manual(values = c(Validated = pal$primary, `Not validated` = pal$light)) +
+  scale_x_date(date_breaks = "2 weeks", date_labels = "%d %b") +
+  scale_y_continuous(labels = scales::comma, expand = expansion(mult = c(0, 0.12))) +
+  labs(title = sprintf("%s of alerts were validated in the last 7 days",
+                       fp(sum(surv_zone$val7) / sum(surv_zone$alerts7))),
+       x = "Week of alert", y = "Number of alerts",
+       caption = "Label: % of alerts validated. Final week (from 27 Apr) is partial.")
+```
+
+```{r positivity-fig, fig.width=3.5, fig.height=2.5}
+tw <- ll |> filter(!is.na(date_test)) |>
+  mutate(week = floor_date(date_test, "week", week_start = 1)) |>
+  group_by(week) |>
+  summarise(tested = n(), pos = sum(case_type == "Confirmed case")) |>
+  mutate(neg = tested - pos, pct = pos / tested)
+tw_long <- tw |> pivot_longer(c(pos, neg)) |>
+  mutate(name = factor(ifelse(name == "pos", "Positive", "Negative"),
+                       levels = c("Negative", "Positive")))
+ggplot(tw_long, aes(week, value, fill = name)) +
+  geom_col(width = 6) +
+  geom_text(data = tw, aes(week, tested, label = fp(pct)), inherit.aes = FALSE,
+            vjust = -0.4, size = 2.3, colour = pal$text_weak, family = "Arial") +
+  scale_fill_manual(values = c(Positive = pal$primary, Negative = pal$grid)) +
+  scale_x_date(date_breaks = "2 weeks", date_labels = "%d %b") +
+  scale_y_continuous(labels = scales::comma, expand = expansion(mult = c(0, 0.12))) +
+  labs(title = sprintf("Test positivity reached %s in the last 7 days",
+                       fp(sum(ll$date_test %in% last7 & ll$case_type == "Confirmed case", na.rm = TRUE) /
+                          sum(ll$date_test %in% last7, na.rm = TRUE))),
+       x = "Week of test", y = "Number of samples tested",
+       caption = "Label: % of samples positive. Final week (from 27 Apr) is partial.")
+```
+
+:::
+
+{{< pagebreak >}}
+
+# Transmission and 14-day outlook
+
+Transmission remains above the control threshold in spite of the vaccination campaign: Rt was 1.13 (90% CrI 1.00–1.24) on 28 April with a 95% probability of growth, and a further ~25,000 reported cases are expected by 12 May under current conditions.
+
+::: {layout-ncol=2}
+
+```{r rt, fig.width=3.5, fig.height=2.6}
+rt <- trans_ts |> filter(variable == "R", type != "forecast") |>
+  mutate(date = as.Date(date)) |> filter(date >= as.Date("2026-03-10"))
+ggplot(rt, aes(date, median)) +
+  geom_ribbon(aes(ymin = lower_90, ymax = upper_90), fill = pal$primary, alpha = 0.2) +
+  geom_line(colour = pal$primary, linewidth = 0.7) +
+  geom_hline(yintercept = 1, linetype = "dashed", colour = pal$accent, linewidth = 0.4) +
+  geom_vline(xintercept = as.Date("2026-03-24"), linetype = "dotted", colour = pal$text_weak) +
+  geom_vline(xintercept = as.Date("2026-04-07"), linetype = "dotted", colour = pal$text_weak) +
+  annotate("text", x = as.Date("2026-03-24"), y = 1.72, label = " campaign start",
+           hjust = 0, size = 2.3, colour = pal$text_weak, family = "Arial") +
+  annotate("text", x = as.Date("2026-04-07"), y = 1.64, label = " first protection",
+           hjust = 0, size = 2.3, colour = pal$text_weak, family = "Arial") +
+  scale_x_date(date_breaks = "2 weeks", date_labels = "%d %b") +
+  labs(title = "Rt has fallen since March but is still above 1",
+       x = "Date of infection", y = "Reproduction number (Rt)",
+       caption = "Median and 90% CrI, EpiNow2; right-truncation adjusted.")
+```
+
+```{r forecast, fig.width=3.5, fig.height=2.6}
+obs <- ts_rep_conf |> filter(date >= as.Date("2026-04-01"))
+fc <- fc_ts |> filter(variable == "reported_cases", type == "forecast") |>
+  mutate(date = as.Date(date))
+ggplot() +
+  geom_col(data = obs, aes(date, count), fill = pal$primary, width = 1) +
+  geom_ribbon(data = fc, aes(date, ymin = lower_90, ymax = upper_90),
+              fill = pal$navy, alpha = 0.15) +
+  geom_ribbon(data = fc, aes(date, ymin = lower_50, ymax = upper_50),
+              fill = pal$navy, alpha = 0.25) +
+  geom_line(data = fc, aes(date, median), colour = pal$navy, linewidth = 0.7) +
+  scale_x_date(date_breaks = "2 weeks", date_labels = "%d %b") +
+  scale_y_continuous(labels = scales::comma) +
+  labs(title = "Reported cases projected to keep rising",
+       x = "Date of report", y = "Number of cases",
+       caption = "Bars: observed confirmed, by report date (recent days incomplete).\nLine: forecast median, 50%/90% CrI; Rt held constant.")
+```
+
+:::
+
+```{r fctable, results='asis'}
+rows <- rbind(
+  c("Week 1 (29 Apr – 5 May)", sprintf("%s (%s–%s)", fmt(fc_w1$median), fmt(fc_w1$lower_90), fmt(fc_w1$upper_90)), "98.6%"),
+  c("Week 2 (6 – 12 May)",     sprintf("%s (%s–%s)", fmt(fc_w2$median), fmt(fc_w2$lower_90), fmt(fc_w2$upper_90)), "97.4%"),
+  c("14-day total",            sprintf("%s (%s–%s)", fmt(fc_tot$median), fmt(fc_tot$lower_90), fmt(fc_tot$upper_90)), "–")
+)
+typst_table(
+  header = c("Forecast period", "Projected reported cases, median (90% CrI)", "P(above latest nowcast week)"),
+  rows = rows, columns = c("1.2fr", "1.6fr", "1fr"),
+  align = c("left", "right", "right"),
+  title = "About 25,000 further reported cases are expected within 14 days",
+  note = "EpiNow2 forecast from the 28 April fit; future Rt held at its latest estimate; beyond two generation times the projection is low-reliability and indicates scale, not a precise count."
+)
+```
+
+# Distribution by health zone
+
+All five health zones are in sustained community transmission. Lifelo and Mita report the most cases; Dabel ward (Lifelo), where the outbreak began, still has the city's highest cumulative attack rate.
+
+```{r zonetable1, results='asis'}
+zt <- zone_df
+rows <- cbind(
+  zt$area,
+  fmt(zt$l7),
+  vapply(seq_len(nrow(zt)), function(i) chg_cell(zt$l7[i], zt$p7[i]), ""),
+  sprintf("%.0f", zt$ar7),
+  fmt(zt$confirmed),
+  fmt(zt$d7),
+  fmt(zt$deaths_confirmed)
+)
+tot <- c("Kirmi City", fmt(sum(zt$l7)), chg_cell(sum(zt$l7), sum(zt$p7)),
+         sprintf("%.0f", sum(zt$l7) / pop_total * 1e5),
+         fmt(sum(zt$confirmed)), fmt(sum(zt$d7)), fmt(sum(zt$deaths_confirmed)))
+typst_table(
+  header = c("Health zone", "Confirmed, last 7 d", "Change vs prev. week", "Attack rate, last 7 d (/100k)", "Total confirmed", "Deaths, last 7 d", "Total deaths"),
+  rows = rows, total_row = tot,
+  columns = c("1.1fr", "0.9fr", "1fr", "1fr", "0.9fr", "0.8fr", "0.8fr"),
+  align = c("left", rep("right", 6)),
+  title = "Cases and deaths: confirmed cases rose 45–128% week on week in every health zone",
+  note = "Confirmed cases by date of report; deaths among confirmed by date of outcome. Sorted by confirmed cases in the last 7 days. Population: ward boundary file (sums to 857,900)."
+)
+```
+
+```{r zonetable2, results='asis'}
+st <- surv_zone
+rows <- cbind(
+  st$health_zone,
+  fmt(st$alerts7),
+  vapply(seq_len(nrow(st)), function(i) chg_cell(st$alerts7[i], st$alerts_p7[i]), ""),
+  vapply(st$pct_val, pct_bar, ""),
+  fmt(st$tested7),
+  paste0(vapply(st$pct_pos, pct_bar, ""),
+         ifelse(st$pct_pos > 0.10, ' #text(fill: rgb("#B3542D"))[\\u{25B2}]', "")),
+  fmt(st$susp_untested)
+)
+typst_table(
+  header = c("Health zone", "Alerts, last 7 d", "Change vs prev. week", "% validated, last 7 d", "Samples tested, last 7 d", "% positive, last 7 d", "Suspected untested (total)"),
+  rows = rows,
+  columns = c("1fr", "0.8fr", "0.95fr", "1.25fr", "0.9fr", "1.35fr", "1fr"),
+  align = c("left", "right", "right", "left", "right", "left", "right"),
+  title = "Surveillance and testing: positivity is above 10% in every zone (\\u{25B2})",
+  note = "Alerts from the alert register; % validated = validated/investigated alerts. Tests from the line list by test date; positives = confirmed cases. Suspected cases are untested by definition. Sorted by alerts in the last 7 days."
+)
+```
+
+```{r areastowatch, results='asis'}
+ww <- ward_df |> arrange(desc(ar7)) |> head(10)
+rows <- cbind(
+  paste0(ww$ward, ", ", ww$health_zone, ifelse(ww$is_new, ' #text(fill: rgb("#B3542D"))[(new)]', "")),
+  fmt(ww$l7),
+  vapply(seq_len(nrow(ww)), function(i) chg_cell(ww$l7[i], ww$p7[i]), ""),
+  fmt(ww$ar7),
+  fmt(ww$days_since_first)
+)
+typst_table(
+  header = c("Ward, health zone", "Confirmed, last 7 d", "Change vs prev. week", "Attack rate, last 7 d (/100k)", "Days since first case"),
+  rows = rows,
+  columns = c("1.6fr", "1fr", "1fr", "1.1fr", "1fr"),
+  align = c("left", rep("right", 4)),
+  title = "Areas to watch: the 10 wards with the highest attack rate in the last 7 days",
+  note = "Confirmed cases by date of report. All 30 wards are affected; the full ward table is in the annex. No ward reported its first case within the last 7 days."
+)
+```
+
+```{r maps, fig.width=7.2, fig.height=2.9}
+#| fig-cap: ""
+ward_map <- ward_sf |> left_join(ward_df |> select(ward, l7, ar7), by = "ward")
+lab3 <- ward_map |> slice_max(ar7, n = 3) |>
+  mutate(cen = st_centroid(geometry),
+         x = st_coordinates(cen)[, 1], y = st_coordinates(cen)[, 2])
+map_theme <- theme(axis.text = element_blank(), panel.grid = element_blank(),
+                   legend.position = "bottom", legend.key.height = unit(0.25, "lines"),
+                   legend.key.width = unit(1.1, "lines"),
+                   legend.text = element_text(size = 5.8),
+                   plot.title = element_text(size = 7.6))
+m <- function(fill_var, palette, title, breaks_fun = scales::breaks_pretty(4)) {
+  ggplot(ward_map) +
+    geom_sf(aes(fill = {{ fill_var }}), colour = "white", linewidth = 0.2) +
+    geom_sf(data = zones_sf, fill = NA, colour = pal$text_weak, linewidth = 0.3) +
+    scale_fill_gradientn(colours = palette, na.value = pal$na, labels = scales::comma,
+                         breaks = breaks_fun) +
+    labs(title = title, x = NULL, y = NULL) +
+    map_theme
+}
+p1 <- m(l7, seq_blue, "Confirmed cases, last 7 days")
+p2 <- m(ar7, seq_blue, "Attack rate, last 7 days (/100,000)") +
+  geom_text(data = lab3, aes(x, y, label = ward), size = 2.0, family = "Arial",
+            colour = "white", fontface = "bold")
+p3 <- m(deaths_confirmed, seq_red, "Deaths among confirmed, total")
+patch <- function(a, b, c) {
+  gridExtra::grid.arrange(a, b, c, ncol = 3)
+}
+if (requireNamespace("gridExtra", quietly = TRUE)) {
+  patch(p1, p2, p3)
+} else {
+  print(p2)
+}
+```
+
+```{=typst}
+#block(above: 0.2em)[#text(size: 7pt, fill: rgb("#595959"))[Ward boundaries (white) with health-zone outlines (grey). Confirmed cases by date of report; attack rates use ward populations from the boundary file. The three wards with the highest recent attack rate are labelled on the centre map.]]
+```
+
+# Demographics
+
+Two thirds of confirmed cases are under 25, as expected for a pandemic subtype with no prior population immunity; attack rates are highest in school-age children, while severity is worst at the extremes of age (see Severity).
+
+::: {layout-ncol=2}
+
+```{r pyramid, fig.width=3.5, fig.height=2.4}
+pyr <- pyramid |> filter(!is.na(sex), age_group != "Missing") |>
+  mutate(age_group = factor(age_group, levels = c("0-4", "5-14", "15-64", "65+")))
+ggplot(pyr, aes(pyramid_count, age_group, fill = sex)) +
+  geom_col(width = 0.75) +
+  scale_fill_manual(values = c(F = pal$primary, M = pal$suspected),
+                    labels = c(F = "Female", M = "Male")) +
+  scale_x_continuous(labels = function(x) scales::comma(abs(x)),
+                     limits = c(-1800, 1800)) +
+  labs(title = "Cases are concentrated under age 25",
+       x = "Number of cases", y = "Age group (years)",
+       caption = "Confirmed cases; 5.5% missing age, 5.7% missing sex excluded.")
+```
+
+```{r ar-age, fig.width=3.5, fig.height=2.4}
+ar_age2 <- ar_age |> filter(age_group != "Missing") |>
+  mutate(age_group = factor(age_group, levels = c("0-4", "5-14", "15-64", "65+")))
+rate_col <- grep("rate", names(ar_age2), value = TRUE)[1]
+ggplot(ar_age2, aes(age_group, .data[[rate_col]])) +
+  geom_col(fill = pal$primary, width = 0.65) +
+  scale_y_continuous(labels = scales::comma) +
+  labs(title = "Attack rates are highest in children",
+       x = "Age group (years)", y = "Confirmed cases per 10,000",
+       caption = "Cumulative confirmed attack rate; population sheet denominators.")
+```
+
+:::
+
+# Contact tracing
+
+Contact tracing is not capturing transmission chains: only 0.6 contacts are listed per notified case, 38% of cases have any contact listed, and just 5.6% of confirmed cases had been listed as a contact before their own onset.
+
+```{r contacts-fig, fig.width=7, fig.height=2.3}
+cw <- contacts |> filter(!is.na(date_first_contact)) |>
+  mutate(week = floor_date(date_first_contact, "week", week_start = 1)) |>
+  count(week, status) |>
+  mutate(status = factor(recode(status,
+    under_followup = "Under follow-up", lost_to_followup = "Lost to follow-up",
+    case = "Became a case", unknown = "Unknown"),
+    levels = c("Unknown", "Lost to follow-up", "Became a case", "Under follow-up")))
+cw_tot <- cw |> group_by(week) |>
+  summarise(fu = sum(n[status == "Under follow-up"]) / sum(n), n = sum(n),
+            .groups = "drop") |>
+  filter(n >= 20)   # no % label on near-empty weeks
+ggplot(cw, aes(week, n, fill = status)) +
+  geom_col(width = 6) +
+  geom_text(data = cw_tot, aes(week, n, label = fp(fu)), inherit.aes = FALSE,
+            vjust = -0.4, size = 2.3, colour = pal$text_weak, family = "Arial") +
+  scale_fill_manual(values = c(`Under follow-up` = pal$primary, `Became a case` = pal$accent,
+                               `Lost to follow-up` = pal$light, Unknown = pal$na)) +
+  scale_x_date(date_breaks = "1 week", date_labels = "%d %b") +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +
+  labs(title = "Far too few contacts are listed: ~600–800 per week against >5,000 reported cases per week",
+       x = "Week contact was first listed", y = "Number of contacts",
+       caption = "All 6,354 listed contacts by current status; label: % currently under follow-up.")
+```
+
+```{r contacts-table, results='asis'}
+ct <- ct_zone
+rows <- cbind(
+  ct$health_zone,
+  fmt(ct$listed),
+  fmt(ct$active),
+  paste0(vapply(ct$pct_fu, pct_bar, ""),
+         ifelse(ct$pct_fu < 0.90, ' #text(fill: rgb("#B3542D"))[\\u{25BC}]', "")),
+  vapply(ct$pct_lost, fp, ""),
+  fmt(ct$became)
+)
+tot <- c("Kirmi City", fmt(sum(ct$listed)), fmt(sum(ct$active)),
+         pct_bar(sum(ct$active) / sum(ct$listed)),
+         fp(sum(ct$lost) / sum(ct$listed)), fmt(sum(ct$became)))
+typst_table(
+  header = c("Health zone", "Contacts listed", "Under follow-up", "% followed up (target \\u{2265} 90%)", "% lost to follow-up", "Became cases"),
+  rows = rows, total_row = tot,
+  columns = c("1fr", "0.9fr", "0.9fr", "1.5fr", "1fr", "0.85fr"),
+  align = c("left", "right", "right", "left", "right", "right"),
+  title = "Follow-up is below the 90% target in all five health zones",
+  note = "All listed contacts since 2 March (no daily follow-up log is collected, so completion is measured on current status). Sorted by % followed up, ascending; 9.2% of listed contacts became cases. Ward-level table in the annex."
+)
+```
+
+# Hospital burden
+
+The hospital network is close to saturation: 727 of 840 outbreak beds were occupied on 28 April (87%), seven hospitals are over capacity — including the Ilvelko referral hospital — and recent admissions are still incomplete, so true occupancy is likely higher.
+
+::: {layout-ncol=2}
+
+```{r occupancy, fig.width=3.5, fig.height=2.4}
+occ_tot <- occ |> select(scenario, date, Total) |>
+  pivot_wider(names_from = scenario, values_from = Total) |>
+  mutate(date = as.Date(date)) |> filter(date >= as.Date("2026-03-15"))
+ggplot(occ_tot, aes(date)) +
+  annotate("rect", xmin = data_to - 7.5, xmax = data_to + 0.5, ymin = 0, ymax = Inf,
+           fill = "grey85", alpha = 0.45) +
+  geom_ribbon(aes(ymin = lower, ymax = upper), fill = pal$primary, alpha = 0.2) +
+  geom_line(aes(y = main), colour = pal$primary, linewidth = 0.7) +
+  geom_hline(yintercept = 840, linetype = "dashed", colour = pal$accent, linewidth = 0.4) +
+  annotate("text", x = as.Date("2026-03-16"), y = 870, label = "840 outbreak beds",
+           hjust = 0, size = 2.4, colour = pal$accent, family = "Arial") +
+  scale_x_date(date_breaks = "2 weeks", date_labels = "%d %b") +
+  scale_y_continuous(labels = scales::comma, limits = c(0, 940)) +
+  labs(title = "Bed occupancy is at 87% and rising",
+       x = "Date", y = "Occupied outbreak beds",
+       caption = "Main scenario (confirmed + suspected), lower–upper range.\nGrey band: last 8 days, admissions incomplete.")
+```
+
+```{r overcap-table, results='asis'}
+oh <- over_hosp
+rows <- cbind(
+  oh$hospital,
+  fmt(oh$beds),
+  fmt(oh$current),
+  fp(oh$current / oh$beds),
+  fmt(oh$over_in_last_7_days)
+)
+typst_table(
+  header = c("Hospital", "Beds", "Occupied", "% of beds", "Days over capacity, last 7 d"),
+  rows = rows,
+  columns = c("1.25fr", "0.55fr", "0.8fr", "0.9fr", "1.2fr"),
+  align = c("left", rep("right", 4)),
+  title = "Seven hospitals are over capacity (main scenario)",
+  note = "Occupancy reconstructed from the line list; main scenario. Sorted by relative strain. Ilvelko is the city referral hospital. 17% of admitted confirmed patients die (delay-adjusted HFR 17.0–17.1%)."
+)
+```
+
+:::
+
+# Severity
+
+The delay-adjusted case fatality ratio among confirmed cases is 3.3% (95% CI 2.7–3.8%) — provisional, because fewer than half of final outcomes are observable yet — with a U-shaped age pattern. Serology indicates that only about a third of infections are detected as cases, giving an infection fatality ratio near 1.1%.
+
+```{r severity-table, results='asis'}
+age_cfr <- cfr_strat |> filter(stratum == "age_group") |>
+  mutate(lab = paste0(level, " years"))
+rows <- rbind(
+  c("CFR, delay-adjusted (headline)", "3.3% (2.7–3.8%)", "Competing outcomes; 117 deaths / 8,790 confirmed; provisional"),
+  c("CFR, crude (naive, lower bound)", "1.3% (1.1–1.6%)", "Counts 3,869 pending outcomes as survivors"),
+  c("CFR, resolved outcomes only", "2.4% (2.0–2.8%)", "117 / 4,921 resolved"),
+  c("\\u{2003}by age: 0–4 years", "5.7% (4.2–7.6%)", "Highest severity"),
+  c("\\u{2003}by age: 5–14 years", "2.7% (1.9–3.6%)", ""),
+  c("\\u{2003}by age: 15–64 years", "2.0% (1.4–2.9%)", "Lowest severity"),
+  c("\\u{2003}by age: 65+ years", "5.5% (2.7–9.6%)", "U-shaped age pattern"),
+  c("Ascertainment of infections", "33.7% (26.6–41.6%)", "Confirmed cases / estimated infections (serosurvey)"),
+  c("Infection fatality ratio (IFR)", "1.11% (0.8–1.5%)", "CFR x ascertainment; contact-based serosurvey")
+)
+typst_table(
+  header = c("Measure", "Estimate (95% CI)", "Note"),
+  rows = rows,
+  columns = c("1.7fr", "1fr", "1.7fr"),
+  align = c("left", "right", "left"),
+  title = "Severity: delay-adjusted CFR 3.3% (provisional), worst at the extremes of age",
+  note = "Age rows are the delay-adjusted competing-outcomes CFR. The serosurvey samples contacts of cases, not the general population, so ascertainment and IFR generalise with caution. Literature context: far above typical A(H1N1)pdm09 estimates, far below hospitalised-A(H5N1) series (literature-priors review)."
+)
+```
+
+# Vaccination campaign
+
+The reactive ward-by-ward campaign (started 24 March) has delivered ~154,000 doses, about 18% population coverage. Rt fell by 0.12 (90% CrI 0.08–0.16) in time with the arrival of first vaccine protection — an encouraging, but leading-edge and non-causal, signal; transmission remains above 1.
+
+- **Coverage:** 154,440 doses given to 28 April; 18% of the city population, roughly even across wards (coverage 13–23 per 100).
+- **Effect in time with first protection (7 April = campaign start + 14-day protection lag):** Rt fell from 1.53 (window mean, late March) to 1.41, a change of **−0.12 (90% CrI −0.16 to −0.08; −7.9%)**; P(reduction) > 99%.
+- **Interpretation:** this is a before/after comparison at the leading edge of protection, not a causal estimate — behaviour change, depletion of susceptibles and school effects are not separated. By 28 April Rt was 1.13 and still above 1: **current coverage has not been sufficient to halt growth.**
+- 13.8% of confirmed cases had received a dose (consistent with ~18% coverage and the 14-day lag to protection; vaccine failure cannot be assessed from this figure).
+
+# Key response indicators
+
+```{r kri, results='asis'}
+pos7 <- sum(ll$date_test %in% last7 & ll$case_type == "Confirmed case", na.rm = TRUE) /
+        sum(ll$date_test %in% last7, na.rm = TRUE)
+rows <- rbind(
+  c("Cases currently hospitalised (outbreak beds)", fmt(cap_tot$current), "87% of 840 beds; main scenario"),
+  c("Confirmed cases recovered", fmt(sum(conf$outcome == "recovered", na.rm = TRUE)), "56% of outcomes observed to date"),
+  c("New confirmed cases already on a contact list", "5.6%", "Listed as a contact on/before own onset (465/8,281); target: high"),
+  c("Contacts listed per notified case", "0.59", "6,354 contacts / 10,745 notified cases"),
+  c("Community deaths (outside hospital)", "23", "20% of 117 confirmed deaths: undetected severe disease"),
+  c("Test positivity, last 7 days", fp(pos7), "Above the 10% alarm threshold city-wide"),
+  c("Median onset-to-reporting delay", "4 days", "IQR 3–7; drives the right-truncation correction"),
+  c("Affected wards", "30 of 30", "All wards active (confirmed case within 21 days)"),
+  c("Days since last confirmed case", "0", "Cases reported every day, city-wide"),
+  c("Vaccination coverage (doses/population)", "18%", "Campaign since 24 Mar; 154,440 doses")
+)
+typst_table(
+  header = c("Indicator", "Value", "Note"),
+  rows = rows,
+  columns = c("1.6fr", "0.6fr", "1.9fr"),
+  align = c("left", "right", "left"),
+  note = "Health-worker share of cases and onset-to-isolation delay cannot be computed (no occupation or isolation fields in the line list)."
+)
+```
+
+# Data notes and gaps
+
+```{=typst}
+#block(width: 100%, fill: rgb("#F5F5F5"), stroke: (left: 2pt + rgb("#B3542D")), inset: 8pt)[
+#text(weight: "bold", size: 9.5pt)[Interpretation caveats]
+#v(0.2em)
+#set text(size: 8pt)
+- *Right truncation / reporting delay.* Median onset-to-report delay is 4 days (p90 about 8 days): raw counts for roughly the last week are incomplete, and the apparent decline near 28 April is an artefact. Decision-maker tables therefore use report dates; epicurves show onset with the incomplete window shaded. The last two nowcast days (27–28 April) are unstable and are not shown.
+- *CFR is provisional.* Only 44.5% of final outcomes are expected to be observable at this extract (below the 50% reliability threshold); the 3.3% headline leans on the delay model and must be re-estimated on the next extract. Treatment of 322 confirmed records with an outcome date but no outcome type spans 3.1–11.0%.
+- *Reconciliation gap (+886).* The line list holds 886 more records than the alert register reconciliation expects (52,559 vs 51,673), including +148 confirmed cases. Differences are flagged, not corrected; alert-based and line-list-based denominators are not fully consistent.
+- *Contact tracing is too weak to measure transmission chains.* 0.59 contacts per notified case, 38% of cases with any contact listed, and 5.6% of confirmed cases listed as a contact before onset: contact-derived indicators (including the contact-based serosurvey behind ascertainment and IFR) carry selection bias.
+- *Hospital occupancy is uncertain in both directions*: recent admissions are incomplete (pushes occupancy up) while pending patients may include unrecorded exits (pushes it down).
+- *Vaccination effect is not causal*: the Rt drop of about 0.12 coincides with first vaccine protection but is a leading-edge before/after comparison.
+]
+```
+
+**Sources and processing.** Cleaned, anonymised line list, contact list, alert register, serosurvey, vaccination and facility data, extract of 29 April 2026, complete through 28 April 2026 (`data-scenario-B/processed/outbreak_data_2026-04-29_clean_anon.xlsx`); descriptive series and spatial counts in `outputs/descriptive/`; nowcast, transmission, forecast, severity, serology, hospital and intervention analyses in `outputs/modelling/`. The cleaning pipeline removed 606 duplicate records; missing values were reported, not imputed.
+
+**Administrative levels.** The data hold two levels: 5 health zones (used for the summary tables, faceted epicurves and contact table) and 30 wards (used for maps, areas to watch and the annex). All places in the line list match the boundary files; populations come from the ward boundary file and sum to 857,900 (the official 858,000 rounds this figure).
+
+**Indicators not computed.** Health workers among cases and onset-to-isolation delay (no occupation/isolation variables); safe and dignified burials (not relevant to influenza); daily contact follow-up completion over time (only current contact status is recorded, so the contact chart shows listing volume by status); alert-validation and test-positivity charts use weekly bars because daily label density would be unreadable.
+
+**Completeness.** Missing: outcome 21.2% (11.4% among cases reported ≥14 days before extract), sex 5.7%, age 5.5%, onset date 5.4%, ward 0%.
+
+# Annex: full ward table
+
+```{r annex, results='asis'}
+aw <- ward_df |> arrange(health_zone, desc(l7))
+rows_list <- list()
+for (z in unique(aw$health_zone)) {
+  sub <- aw |> filter(health_zone == z)
+  ztot <- sprintf('table.cell(fill: rgb("%s"))[#text(weight: "bold")[%s]]', pal$bg_card,
+    c(paste0(z, " (zone total)"), fmt(sum(sub$l7)), chg_cell(sum(sub$l7), sum(sub$p7)),
+      sprintf("%.0f", sum(sub$l7) / sum(sub$population) * 1e5),
+      fmt(sum(sub$confirmed)), fmt(sum(sub$suspected)), fmt(sum(sub$deaths_confirmed))))
+  rows_list[[length(rows_list) + 1]] <- paste(ztot, collapse = ", ")
+  for (i in seq_len(nrow(sub))) {
+    r <- c(paste0("\\u{2003}", sub$ward[i]), fmt(sub$l7[i]),
+           chg_cell(sub$l7[i], sub$p7[i]),
+           ifelse(sub$population[i] < 1000, "–", fmt(sub$ar7[i])),
+           fmt(sub$confirmed[i]), fmt(sub$suspected[i]), fmt(sub$deaths_confirmed[i]))
+    rows_list[[length(rows_list) + 1]] <- paste(sprintf("[%s]", r), collapse = ", ")
+  }
+}
+hdr <- paste(sprintf('[#text(weight: "bold", size: 8pt, hyphenate: false)[%s]]',
+  c("Ward", "Confirmed, last 7 d", "Change vs prev. week", "Attack rate, last 7 d (/100k)", "Total confirmed", "Total suspected", "Total deaths")), collapse = ", ")
+cat("```{=typst}\n#set text(size: 7.5pt)\n#table(\n",
+    '  columns: (1.4fr, 0.9fr, 1fr, 1fr, 0.9fr, 0.9fr, 0.75fr),\n',
+    "  align: (left, right, right, right, right, right, right),\n",
+    '  stroke: none, inset: (x: 5pt, y: 2.6pt),\n',
+    sprintf("  table.header(%s),\n", hdr),
+    '  table.hline(stroke: 0.75pt + rgb("#595959")),\n  ',
+    paste(unlist(rows_list), collapse = ",\n  "),
+    ',\n  table.hline(stroke: 0.5pt + rgb("#CCCCCC"))\n)\n',
+    '#block(above: 0.3em)[#text(size: 7pt, fill: rgb("#595959"))[Confirmed cases by date of report; wards grouped under their health zone and sorted by last-7-day cases. "–" = population under 1,000.]]\n',
+    "```\n", sep = "")
+
+## ward-level contact tracing annex table
+cw2 <- ct_ward |> arrange(health_zone, pct_fu)
+rows2 <- cbind(
+  paste0(cw2$ward, ", ", cw2$health_zone),
+  fmt(cw2$listed), fmt(cw2$active),
+  paste0(vapply(cw2$pct_fu, fp, ""),
+         ifelse(cw2$pct_fu < 0.90, ' #text(fill: rgb("#B3542D"))[\\u{25BC}]', "")),
+  vapply(cw2$pct_lost, fp, ""), fmt(cw2$became)
+)
+typst_table(
+  header = c("Ward, health zone", "Contacts listed", "Under follow-up", "% followed up", "% lost", "Became cases"),
+  rows = rows2,
+  columns = c("1.5fr", "0.9fr", "0.9fr", "1fr", "0.7fr", "0.9fr"),
+  align = c("left", "right", "right", "right", "right", "right"),
+  title = sprintf("Annex: contact tracing by ward (follow-up below the 90%% target in %d of %d wards)",
+                  sum(cw2$pct_fu < 0.90), nrow(cw2)),
+  note = "Sorted within each zone by % followed up, ascending. Small counts: interpret ward-level percentages with caution."
+)
+```
+
+```{=typst}
+#v(1em)
+#line(length: 100%, stroke: 0.5pt + rgb("#CCCCCC"))
+#text(size: 7.5pt, fill: rgb("#595959"))[Kirmi City Influenza A(H5N12) Taskforce — daily situation report · data to 23:59, 28 April 2026 (extract morning 29 April 2026). Prepared from the cleaned, anonymised outbreak database and the taskforce analysis pipeline. For response planning; estimates marked provisional will be revised with the next extract.]
+```
