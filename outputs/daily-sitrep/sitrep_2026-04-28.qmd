@@ -1,0 +1,760 @@
+---
+format:
+  typst:
+    papersize: a4
+    margin: {x: 1.6cm, y: 1.4cm}
+    fontsize: 9.5pt
+    mainfont: "Arial"
+    fig-width: 7
+    fig-height: 3.2
+    fig-dpi: 300
+    keep-typ: true
+    include-in-header:
+      text: |
+        #set document(title: "Pandemic influenza A(H5N12) outbreak, Kirmi City: daily situation report, 28 April 2026")
+        #set block(spacing: 0.7em)
+        #set par(spacing: 0.7em, justify: false)
+        #show heading: set text(fill: rgb("#008DC9"), size: 11pt)
+        #show heading: it => block(above: 0.9em, below: 0.4em, width: 100%,
+          stroke: (bottom: 0.5pt + rgb("#008DC9")), inset: (bottom: 2pt), it.body)
+execute: {echo: false, warning: false, message: false}
+knitr:
+  opts_chunk:
+    dev: png
+    dev.args: {type: cairo}
+---
+
+```{r setup}
+suppressPackageStartupMessages({
+  library(dplyr); library(tidyr); library(ggplot2); library(readxl)
+  library(lubridate); library(sf); library(patchwork); library(scales)
+  library(stringr)
+})
+sf::sf_use_s2(FALSE)
+
+# ---- palette and theme ------------------------------------------------------
+who <- list(blue = "#008DC9", navy = "#0F2D5B", blue_light = "#90D3FB",
+            text = "#000000", text_weak = "#595959", grid = "#CCCCCC",
+            bg_card = "#F7F7F7", na = "#B2B2B2", accent = "#FFCB01")
+who_cat <- c("#008DC9", "#F4A81D", "#6363C0", "#F26829", "#40BF73", "#BD53BD")
+who_seq <- c("#D7E6F3", "#75B6D6", "#0582BB", "#0F2D5B")
+who_red <- c("#F5DBD9", "#F8908B", "#DA484A", "#A00016")
+who_div <- c("#A00016", "#D9777D", "#D6DAE5", "#53ABD0", "#0F2D5B")
+col_conf <- who$blue; col_susp <- "#F4A81D"
+
+theme_sitrep <- function(base_size = 8.5, base_family = "Arial") {
+  theme_minimal(base_size = base_size, base_family = base_family) +
+    theme(
+      plot.title.position = "plot",
+      plot.title    = element_text(size = rel(1.1), face = "bold", colour = who$text),
+      plot.subtitle = element_text(colour = who$text_weak),
+      axis.title    = element_text(size = rel(0.95), colour = who$text_weak),
+      axis.text     = element_text(colour = who$text_weak),
+      panel.grid.major.x = element_blank(),
+      panel.grid.minor   = element_blank(),
+      panel.grid.major.y = element_line(colour = who$grid, linewidth = 0.25),
+      strip.text    = element_text(face = "bold", hjust = 0),
+      legend.position = "top", legend.justification = "left",
+      legend.title  = element_blank(),
+      legend.key.size = unit(8, "pt"),
+      legend.margin = margin(0, 0, 0, 0),
+      plot.caption  = element_text(colour = who$text_weak, hjust = 0, size = rel(0.85)),
+      plot.margin   = margin(2, 4, 2, 2)
+    )
+}
+theme_set(theme_sitrep())
+update_geom_defaults("text", list(family = "Arial", colour = who$text_weak, size = 2.4))
+
+# ---- formatting helpers -----------------------------------------------------
+fn  <- function(x) ifelse(is.na(x), "n/a", format(round(x), big.mark = ",", trim = TRUE, scientific = FALSE))
+fp  <- function(x) ifelse(is.na(x) | !is.finite(x), "n/a",
+                          ifelse(abs(x) < 0.1 & x != 0, sprintf("%.1f%%", 100 * x), sprintf("%.0f%%", 100 * x)))
+pchg <- function(now, before) ifelse(before > 0, (now - before) / before, NA_real_)
+fdate <- function(d) paste(as.integer(format(d, "%d")), format(d, "%B %Y"))
+fdate_s <- function(d) paste(as.integer(format(d, "%d")), format(d, "%B"))
+up_down <- function(x, up = "rose", down = "fell") ifelse(x >= 0, up, down)
+
+# Change cell: symbol + number; absolute change when the baseline is small
+chg_cell1 <- function(now, before, min_base = 10) {
+  if (is.na(now) || is.na(before)) return("n/a")
+  if (before == 0 && now == 0) return("–")
+  if (before == 0) return("new")
+  if (before < min_base) return(sprintf("%s %d (from %d)",
+                                        ifelse(now > before, "▲", ifelse(now < before, "▼", "●")),
+                                        as.integer(abs(now - before)), as.integer(before)))
+  p <- (now - before) / before
+  sprintf("%s %s", ifelse(p > 0.005, "▲", ifelse(p < -0.005, "▼", "●")), fp(abs(p)))
+}
+chg_cell <- function(now, before, min_base = 10) mapply(chg_cell1, now, before, MoreArgs = list(min_base = min_base))
+# Fill a change cell only when the change matters (>= 25%, baseline >= 10)
+chg_fill <- function(now, before, apply = TRUE, min_base = 10) {
+  p <- ifelse(before >= min_base, (now - before) / before, NA)
+  ifelse(apply & !is.na(p) & p >= 0.25, who_div[2], ifelse(apply & !is.na(p) & p <= -0.25, who_div[4], NA))
+}
+# Percentage with an inline bar (p in 0–1); raw Typst content
+pct_bar1 <- function(p, col = who$blue, mark = "", width_cm = 1.3) {
+  if (is.na(p) || !is.finite(p)) return("[n/a]")
+  sprintf('[#box(width: %.2fcm, height: 5pt, fill: rgb("%s"))#box(width: %.2fcm, height: 5pt, fill: rgb("#E6E6E6")) #h(3pt) #box(width: 2.6em)[#align(right)[%s]]#h(2pt)#box(width: 0.9em)[%s]]',
+          width_cm * p, col, width_cm * (1 - p), fp(p), mark)
+}
+pct_bar <- function(p, col = who$blue, mark = "") mapply(pct_bar1, p, col, mark, USE.NAMES = FALSE)
+
+# ---- parameters -------------------------------------------------------------
+data_dir  <- "../../data-scenario-B/processed"
+xlsx      <- file.path(data_dir, "outbreak_data_processed_2026-04-29.xlsx")
+rep_date  <- as.Date("2026-04-28")          # data to 23:59 on this day
+extract_d <- as.Date("2026-04-29")
+d7   <- seq(rep_date - 6, rep_date, by = "day")
+dp7  <- seq(rep_date - 13, rep_date - 7, by = "day")
+x_lim <- c(as.Date("2026-03-01"), rep_date + 1)
+x_scale <- scale_x_date(limits = x_lim, breaks = seq(as.Date("2026-03-02"), rep_date, by = "week"),
+                        date_labels = "%d %b", expand = expansion(add = 0.5))
+pos_threshold <- 0.10; fu_target <- 0.90; lost_flag <- 0.10
+
+# ---- load and de-duplicate line list ---------------------------------------
+to_date <- function(d) mutate(d, across(where(~ inherits(.x, "POSIXt")), as.Date))
+ll_raw <- read_excel(xlsx, "linelist", guess_max = 60000) |> to_date()
+n_raw  <- nrow(ll_raw)
+
+merge_dups <- function(d, keys) {
+  d <- d |> group_by(across(all_of(keys))) |> mutate(.n = n()) |> ungroup()
+  single <- d |> filter(.n == 1)
+  multi  <- d |> filter(.n > 1) |> group_by(across(all_of(keys))) |>
+    summarise(across(everything(), ~ first(.x, na_rm = TRUE)), .groups = "drop")
+  bind_rows(single, multi) |> select(-.n)
+}
+ll1 <- distinct(ll_raw); n_exact <- n_raw - nrow(ll1)
+ll2 <- bind_rows(merge_dups(filter(ll1, !is.na(id)), c("id", "case_type", "ward", "date_reporting")),
+                 filter(ll1, is.na(id)))
+n_id <- nrow(ll1) - nrow(ll2)
+ll  <- bind_rows(merge_dups(filter(ll2, !is.na(case_name)), c("case_name", "case_type", "ward", "date_reporting")),
+                 filter(ll2, is.na(case_name)))
+n_name <- nrow(ll2) - nrow(ll)
+
+conf <- filter(ll, case_type == "Confirmed case")
+susp <- filter(ll, case_type == "Suspected case")
+tested <- filter(ll, !is.na(date_test))
+deaths <- filter(conf, outcome == "died")
+
+alerts <- read_excel(xlsx, "alerts") |> to_date()
+contacts <- read_excel(xlsx, "contacts", guess_max = 20000) |> to_date()
+vacc <- read_excel(xlsx, "vaccinations") |> to_date()
+fac <- read_excel(xlsx, "facilities")
+wards_sf <- st_read(file.path(data_dir, "areas.geojson"), quiet = TRUE)
+hz_sf    <- st_read(file.path(data_dir, "health_zones.geojson"), quiet = TRUE)
+
+# ---- geographic levels ------------------------------------------------------
+# Admin 1 = Kirmi City (single area, skipped); admin 2 = health zone (top reporting
+# level); admin 3 = ward (finest level, with boundaries and population).
+geo <- st_drop_geometry(wards_sf) |> select(ward, health_zone, population)
+zones <- sort(unique(hz_sf$health_zone))
+pop_zone <- geo |> group_by(health_zone) |> summarise(population = sum(population))
+pop_check <- st_drop_geometry(hz_sf) |> select(health_zone, pop_hz = population) |> left_join(pop_zone, by = "health_zone")
+pop_ok <- all(pop_check$pop_hz == pop_check$population)
+chk_place <- function(d, nm) {
+  bad <- d |> filter(!is.na(ward)) |> anti_join(geo, by = c("ward", "health_zone"))
+  tibble(table = nm, n = nrow(bad), places = paste(unique(paste(bad$ward, bad$health_zone, sep = "/")), collapse = ", "))
+}
+unmatched <- bind_rows(chk_place(ll, "line list"), chk_place(alerts, "alerts"), chk_place(contacts, "contacts"))
+n_no_ward <- sum(is.na(conf$ward))
+
+# ---- daily series (one row per day) ----------------------------------------
+days <- tibble(date = seq(as.Date("2026-03-02"), rep_date, by = "day"))
+cnt <- function(d, col, name) d |> filter(!is.na({{ col }})) |> count(date = {{ col }}, name = name)
+daily <- days |>
+  left_join(alerts |> group_by(date) |> summarise(alerts = sum(alerts), validated = sum(validated)), by = "date") |>
+  left_join(cnt(tested, date_test, "tested"), by = "date") |>
+  left_join(cnt(conf, date_test, "confirmed"), by = "date") |>
+  left_join(cnt(susp, date_reporting, "suspected"), by = "date") |>
+  left_join(cnt(deaths, date_outcome, "deaths"), by = "date") |>
+  mutate(across(-date, ~ replace_na(.x, 0)))
+
+summ <- function(dates) {
+  tibble(today = sum(dates == rep_date, na.rm = TRUE),
+         last7 = sum(dates %in% d7, na.rm = TRUE),
+         prev7 = sum(dates %in% dp7, na.rm = TRUE),
+         total = length(dates))
+}
+summ_w <- function(dates, w) {
+  tibble(today = sum(w[dates == rep_date]), last7 = sum(w[dates %in% d7]),
+         prev7 = sum(w[dates %in% dp7]), total = sum(w))
+}
+
+# ---- key numbers ------------------------------------------------------------
+k <- list()
+k$conf_total <- nrow(conf)
+k$conf_today <- sum(conf$date_test == rep_date)
+k$conf_yday  <- sum(conf$date_test == rep_date - 1)
+k$death_total <- nrow(deaths)
+k$death_today <- sum(deaths$date_outcome == rep_date, na.rm = TRUE)
+k$death_yday  <- sum(deaths$date_outcome == rep_date - 1, na.rm = TRUE)
+k$cfr <- k$death_total / k$conf_total
+k$cfr_yday <- (k$death_total - k$death_today) / (k$conf_total - k$conf_today)
+k$conf_pending <- mean(is.na(conf$outcome))
+k$cfr_resolved <- k$death_total / sum(!is.na(conf$outcome))
+k$susp_total <- nrow(susp)
+k$deaths_susp <- sum(susp$outcome == "died", na.rm = TRUE)
+```
+
+```{r title, results='asis'}
+title <- "Pandemic influenza A(H5N12) outbreak, Kirmi City: daily situation report"
+subtitle <- paste0("Data to 23:59 on ", fdate(rep_date), " · extract taken ", fdate(extract_d),
+                   " · Ministry of Health, Ostloora")
+logo <- c("assets/who-logo.svg", "assets/who-logo.png")
+logo <- logo[file.exists(logo)][1]
+tb <- sprintf('[#text(size: 14pt, weight: "bold", fill: rgb("#0F2D5B"))[%s] \\
+ #text(size: 10pt, fill: rgb("#595959"))[%s]]', title, subtitle)
+if (!is.na(logo)) {
+  cat(sprintf('\n```{=typst}\n#set par(justify: false)\n#grid(columns: (3.5cm, 1fr), column-gutter: 0.6cm, align: horizon,\n  image("%s", width: 3.5cm),\n  %s)\n#v(0.3em)\n```\n', logo, tb))
+} else {
+  cat(sprintf('\n```{=typst}\n#set par(justify: false)\n#block(below: 0.6em)%s\n```\n', tb))
+}
+```
+
+```{r valueboxes, results='asis'}
+card <- function(value, label, change, note = NULL) {
+  note_t <- if (is.null(note)) "" else sprintf(' \\\n#text(size: 7pt, fill: rgb("#595959"))[%s]', note)
+  sprintf('block(fill: rgb("#F7F7F7"), inset: (x: 7pt, y: 6pt), radius: 2pt, width: 100%%, height: 1.95cm)[#text(size: 18pt, weight: "bold", fill: rgb("#0F2D5B"))[%s] \\
+#text(size: 8.5pt, weight: "bold")[%s] \\
+#text(size: 7.5pt, fill: rgb("#595959"))[%s]%s]', value, label, change, note_t)
+}
+dd <- function(x) paste0(ifelse(x > 0, "+", ifelse(x < 0, "−", "±")), fn(abs(x)))
+cards <- c(
+  card(fn(k$conf_total), "Total cases", paste(dd(k$conf_today), "in last 24 hr"), "Confirmed cases only"),
+  card(fn(k$conf_today), "New cases (24 hr)", paste(dd(k$conf_today - k$conf_yday), "vs previous day"), "Confirmed cases only"),
+  card(fn(k$death_total), "Total deaths", paste(dd(k$death_today), "in last 24 hr"), "Among confirmed cases"),
+  card(fn(k$death_today), "New deaths (24 hr)", paste(dd(k$death_today - k$death_yday), "vs previous day"), "Among confirmed cases"),
+  card(sprintf("%.1f%%", 100 * k$cfr), "CFR (all time)",
+       sprintf("%s%.2f pp vs yesterday", ifelse(k$cfr >= k$cfr_yday, "+", "−"), abs(100 * (k$cfr - k$cfr_yday))),
+       "Deaths ÷ confirmed cases")
+)
+cat("\n```{=typst}\n#grid(columns: (1fr, 1fr, 1fr, 1fr, 1fr), column-gutter: 2.5mm,\n",
+    paste(cards, collapse = ",\n"), ")\n#v(0.4em)\n```\n", sep = "")
+```
+
+```{r typst-table}
+`%||%` <- function(a, b) if (is.null(a)) b else a
+ty_esc <- function(x) gsub("([#\\[\\]*_@$<>`\\\\])", "\\\\\\1", as.character(x))
+# Raw Typst table: optional two-level header, total row first on a card fill,
+# bold subtotal rows, right-aligned numbers, light grey rules, takeaway title and note.
+# `raw` names columns that already hold Typst content (e.g. inline bars).
+typst_table <- function(df, title = NULL, note = NULL, header = names(df), groups = NULL,
+                        widths = NULL, fills = NULL, raw = character(), size = 8,
+                        total_first = TRUE, bold_rows = NULL, left = 1, breakable = FALSE,
+                        align = NULL) {
+  nc <- ncol(df); nr <- nrow(df)
+  widths <- widths %||% c("auto", rep("1fr", nc - 1))
+  align <- align %||% ifelse(seq_len(nc) <= left, "left", "right")
+  bold_rows <- bold_rows %||% rep(FALSE, nr)
+  if (total_first) bold_rows[1] <- TRUE
+  cell <- function(txt, j, fill = NA, bold = FALSE) {
+    body <- if (names(df)[j] %in% raw) txt else {
+      t <- ty_esc(txt); if (bold && nzchar(t)) paste0("[*", t, "*]") else paste0("[", t, "]")
+    }
+    if (names(df)[j] %in% raw && bold) body <- paste0("[#strong", body, "]")
+    if (!is.na(fill)) sprintf('table.cell(fill: rgb("%s"))%s', fill, body) else body
+  }
+  hdr <- character()
+  if (!is.null(groups)) {
+    hdr <- vapply(seq_along(groups), function(i) {
+      lab <- names(groups)[i]; n <- groups[[i]]
+      if (lab == "") sprintf("table.cell(colspan: %d)[]", n)
+      else sprintf('table.cell(colspan: %d, align: center, stroke: (bottom: 0.4pt + rgb("#595959")))[*%s*]', n, ty_esc(lab))
+    }, "")
+  }
+  hdr <- c(hdr, sprintf('table.cell(align: %s + bottom)[#text(fill: rgb("#595959"))[%s]]', align, ty_esc(header)))
+  rows <- vapply(seq_len(nr), function(i) {
+    is_tot <- total_first && i == 1
+    f <- function(j) {
+      fl <- if (!is.null(fills) && !is.na(fills[i, j])) fills[i, j] else if (is_tot) who$bg_card else NA
+      cell(df[[j]][i], j, fl, bold_rows[i])
+    }
+    cells <- vapply(seq_len(nc), f, "")
+    rule <- if (i > 1) 'table.hline(stroke: 0.25pt + rgb("#CCCCCC")),\n  ' else ""
+    if (is_tot && nr > 1) rule <- ""
+    paste0(rule, paste(cells, collapse = ", "))
+  }, "")
+  if (total_first && nr > 1) rows[2] <- sub('^table.hline\\(stroke: 0.25pt \\+ rgb\\("#CCCCCC"\\)\\)', 'table.hline(stroke: 0.6pt + rgb("#595959"))', rows[2])
+  tt <- if (is.null(title)) "" else sprintf('#text(size: 9pt, weight: "bold")[%s]\n#v(-0.3em)\n', ty_esc(title))
+  nt <- if (is.null(note)) "" else sprintf('#v(-0.35em)\n#text(size: 7pt, fill: rgb("#595959"))[%s]\n', ty_esc(note))
+  paste0(
+    "\n```{=typst}\n#block(breakable: ", tolower(breakable), ", width: 100%)[\n", tt,
+    "#set text(size: ", size, "pt)\n#table(columns: (", paste(widths, collapse = ", "), "),\n",
+    "  align: (", paste(align, collapse = ", "), "), stroke: none, inset: (x: 4pt, y: 2.6pt),\n",
+    '  table.hline(stroke: 0.8pt + rgb("#0F2D5B")),\n',
+    "  table.header(", paste(hdr, collapse = ", "), "),\n",
+    '  table.hline(stroke: 0.6pt + rgb("#595959")),\n  ',
+    paste(rows, collapse = ",\n  "),
+    ',\n  table.hline(stroke: 0.8pt + rgb("#0F2D5B")))\n', nt, "]\n```\n")
+}
+```
+
+```{r summary-calc}
+s_alerts <- summ_w(alerts$date, alerts$alerts)
+s_tested <- summ(tested$date_test)
+s_susp   <- summ(susp$date_reporting)
+s_conf   <- summ(conf$date_test)
+s_death  <- summ(deaths$date_outcome)
+st <- bind_rows(Alerts = s_alerts, `Samples tested` = s_tested, `Suspected cases` = s_susp,
+                `Confirmed cases` = s_conf, Deaths = s_death, .id = "m") |>
+  mutate(chg = pchg(last7, prev7))
+k$conf_chg <- st$chg[st$m == "Confirmed cases"]
+k$alert_chg <- st$chg[st$m == "Alerts"]
+k$pos7 <- s_conf$last7 / s_tested$last7
+k$pos_prev7 <- s_conf$prev7 / s_tested$prev7
+k$val7 <- sum(alerts$validated[alerts$date %in% d7]) / s_alerts$last7
+k$val_prev7 <- sum(alerts$validated[alerts$date %in% dp7]) / sum(alerts$alerts[alerts$date %in% dp7])
+```
+
+# Situation summary
+
+Confirmed cases `r up_down(k$conf_chg)` by `r fp(abs(k$conf_chg))` in the last 7 days (`r fn(s_conf$last7)` against `r fn(s_conf$prev7)` the week before) and alerts `r up_down(k$alert_chg)` by `r fp(abs(k$alert_chg))`, so transmission is still increasing. `r fn(k$susp_total)` suspected cases are waiting for a test and are not counted in the case totals.
+
+```{r summary-table, results='asis'}
+tab <- st |> transmute(` ` = m, Today = fn(today), `Last 7 days` = fn(last7),
+                       `Percent change over previous week` = chg_cell(last7, prev7), Total = fn(total))
+fills <- matrix(NA, nrow(tab), ncol(tab))
+fills[, 4] <- chg_fill(st$last7, st$prev7, st$m %in% c("Suspected cases", "Confirmed cases", "Deaths"))
+cat(typst_table(tab, widths = c("auto", "1fr", "1fr", "1.6fr", "1fr"), fills = fills, total_first = FALSE,
+                note = "Alerts by date of alert, samples and confirmed cases by date of test, suspected cases by date of report, deaths among confirmed cases by date of death."))
+```
+
+# Alert validation and testing
+
+`r fp(k$val7)` of alerts raised in the last 7 days have been validated (`r fp(k$val_prev7)` the week before); the most recent days are lower because many of those alerts are not yet investigated. Test positivity was `r fp(k$pos7)` in the last 7 days against `r fp(k$pos_prev7)` the week before.
+
+```{r alerts-testing, fig.height=2.75}
+stack_chart <- function(d, done, rest, done_lab, rest_lab, rest_col, title, ylab, pct_lab) {
+  long <- d |> transmute(date, !!done_lab := {{ done }}, !!rest_lab := {{ rest }}) |>
+    pivot_longer(-date, names_to = "status", values_to = "n") |>
+    mutate(status = factor(status, levels = c(rest_lab, done_lab)))
+  pct <- d |> transmute(date, p = {{ done }} / ({{ done }} + {{ rest }}))
+  p1 <- ggplot(long, aes(date, n, fill = status)) +
+    geom_col(width = 0.85) +
+    scale_fill_manual(values = setNames(c(rest_col, who$blue), c(rest_lab, done_lab)),
+                      breaks = c(done_lab, rest_lab)) +
+    x_scale + scale_y_continuous(labels = label_comma(), expand = expansion(mult = c(0, 0.05))) +
+    labs(title = title, x = NULL, y = ylab) +
+    theme(axis.text.x = element_blank())
+  p2 <- ggplot(pct, aes(date, p)) +
+    geom_line(colour = who$navy, linewidth = 0.4) +
+    x_scale + scale_y_continuous(limits = c(0, 1), breaks = c(0, 0.5, 1), labels = label_percent()) +
+    labs(x = NULL, y = pct_lab) +
+    theme(axis.title.y = element_text(size = rel(0.85)))
+  p1 / p2 + plot_layout(heights = c(3.2, 1))
+}
+pa <- stack_chart(daily, validated, alerts - validated, "Validated", "Not validated", who$blue_light,
+                  paste0(fp(k$val7), " of alerts validated in the last 7 days"),
+                  "Number of alerts", "% validated")
+pb <- stack_chart(daily, confirmed, tested - confirmed, "Positive", "Negative", who$grid,
+                  paste0(fp(k$pos7), " of samples positive in the last 7 days"),
+                  "Number of samples tested", "% positive")
+(pa | pb) + plot_annotation(caption = paste0("Alerts by date of alert; samples by date of test. Source: Ministry of Health line list and alert register, extract ", fdate(extract_d), "."),
+                            theme = theme_sitrep())
+```
+
+# Epicurves
+
+```{r epi-calc}
+delay <- as.numeric(conf$date_reporting - conf$date_onset)
+shade_days <- ceiling(quantile(delay, 0.75, na.rm = TRUE))
+shade_start <- rep_date - shade_days + 1
+ons <- bind_rows(conf |> mutate(type = "Confirmed"), susp |> mutate(type = "Suspected")) |>
+  filter(!is.na(date_onset)) |> count(date_onset, type, health_zone)
+n_no_onset <- sum(is.na(conf$date_onset)) + sum(is.na(susp$date_onset))
+wk <- function(d, a, b) sum(d$date_onset >= a & d$date_onset <= b, na.rm = TRUE)
+k$on_last <- wk(conf, shade_start - 7, shade_start - 1); k$on_prev <- wk(conf, shade_start - 14, shade_start - 8)
+k$on_chg <- pchg(k$on_last, k$on_prev)
+```
+
+By date of symptom onset, confirmed cases `r up_down(k$on_chg)` by `r fp(abs(k$on_chg))` in the latest complete week (`r fdate_s(shade_start - 7)`–`r fdate_s(shade_start - 1)`) compared with the week before. The last `r shade_days` days are shaded because 75% of cases are reported within `r shade_days` days of onset, so recent counts are incomplete.
+
+```{r epicurve, fig.height=2.45}
+shade <- annotate("rect", xmin = shade_start - 0.5, xmax = rep_date + 0.5, ymin = -Inf, ymax = Inf,
+                  fill = "#EDEDED", alpha = 0.8)
+e_all <- ons |> group_by(date_onset, type) |> summarise(n = sum(n), .groups = "drop") |>
+  mutate(type = factor(type, levels = c("Suspected", "Confirmed")))
+ymax <- max(tapply(e_all$n, e_all$date_onset, sum))
+ggplot(e_all, aes(date_onset, n, fill = type)) +
+  shade +
+  annotate("text", x = shade_start - 0.2, y = ymax * 1.02, label = "Data may be\nincomplete",
+           hjust = 0, vjust = 1, lineheight = 0.9) +
+  geom_col(width = 0.85) +
+  scale_fill_manual(values = c(Confirmed = col_conf, Suspected = col_susp), breaks = c("Confirmed", "Suspected")) +
+  x_scale + scale_y_continuous(labels = label_comma(), expand = expansion(mult = c(0, 0.05))) +
+  labs(title = paste0("Confirmed cases by onset ", up_down(k$on_chg, "still rising", "falling"),
+                      " in the latest complete week"),
+       x = "Date of symptom onset", y = "Number of cases",
+       caption = paste0("Confirmed and suspected cases by date of symptom onset; ", fn(n_no_onset),
+                        " cases without an onset date are excluded. Source: line list, extract ", fdate(extract_d), "."))
+```
+
+```{r epicurve-zone, fig.height=3.3}
+e_conf <- ons |> filter(type == "Confirmed")
+bg <- e_conf |> group_by(date_onset) |> summarise(n = sum(n))
+zone_now <- sapply(zones, function(z) wk(filter(conf, health_zone == z), shade_start - 7, shade_start - 1))
+zone_prev <- sapply(zones, function(z) wk(filter(conf, health_zone == z), shade_start - 14, shade_start - 8))
+lab <- setNames(paste0(zones, " (", chg_cell(zone_now, zone_prev), " week on week)"), zones)
+n_up <- sum(zone_now > zone_prev)
+ggplot(e_conf, aes(date_onset, n)) +
+  shade +
+  geom_col(data = bg, fill = "#E3E3E3", width = 0.85) +
+  geom_col(fill = col_conf, width = 0.85) +
+  facet_wrap(~ health_zone, ncol = 3, labeller = as_labeller(lab)) +
+  scale_y_continuous(labels = label_comma(), expand = expansion(mult = c(0, 0.05))) +
+  labs(title = paste0("Cases are ", ifelse(n_up == length(zones), "rising in every health zone",
+                                             paste0("rising in ", n_up, " of ", length(zones), " health zones"))),
+       x = "Date of symptom onset", y = "Number of cases",
+       caption = "Confirmed cases by date of symptom onset and health zone (blue); all of Kirmi City in grey behind. Week-on-week change\ncompares the two latest complete weeks.") +
+  scale_x_date(limits = x_lim, breaks = seq(as.Date("2026-03-02"), rep_date, by = "2 weeks"),
+               date_labels = "%d %b", expand = expansion(add = 0.5)) +
+  theme(panel.spacing.x = unit(14, "pt"))
+```
+
+# Distribution by health zone
+
+```{r region-calc}
+# One stats row per area at any level; `key` is the place column, `pop` a lookup
+area_stats <- function(key, pop) {
+  g <- function(d, f) d |> filter(!is.na(.data[[key]])) |> group_by(area = .data[[key]]) |> summarise(f(pick(everything())), .groups = "drop")
+  cs <- g(conf, function(x) tibble(c7 = sum(x$date_test %in% d7), cp7 = sum(x$date_test %in% dp7),
+                                  ctot = nrow(x), first = min(x$date_test, na.rm = TRUE), last = max(x$date_test, na.rm = TRUE),
+                                  pos7 = sum(x$date_test %in% d7)))
+  ds <- g(deaths, function(x) tibble(d7 = sum(x$date_outcome %in% d7), dtot = nrow(x)))
+  as <- g(alerts, function(x) tibble(a7 = sum(x$alerts[x$date %in% d7]), ap7 = sum(x$alerts[x$date %in% dp7]),
+                                    v7 = sum(x$validated[x$date %in% d7])))
+  ts <- g(tested, function(x) tibble(t7 = sum(x$date_test %in% d7)))
+  ss <- g(susp, function(x) tibble(susp = nrow(x)))
+  pop |> rename(area = 1) |> left_join(cs, by = "area") |> left_join(ds, by = "area") |>
+    left_join(as, by = "area") |> left_join(ts, by = "area") |> left_join(ss, by = "area") |>
+    mutate(across(c(c7, cp7, ctot, pos7, d7, dtot, a7, ap7, v7, t7, susp), ~ replace_na(.x, 0)))
+}
+add_total <- function(d, name = "Kirmi City (total)") {
+  tot <- d |> summarise(area = name, population = sum(population),
+                        across(c(c7, cp7, ctot, pos7, d7, dtot, a7, ap7, v7, t7, susp), sum),
+                        first = min(first, na.rm = TRUE), last = max(last, na.rm = TRUE))
+  bind_rows(tot, d)
+}
+derive <- function(d) d |> mutate(ar7 = ifelse(population >= 1000, c7 / population * 1e5, NA),
+                                  val = ifelse(a7 > 0, v7 / a7, NA), pos = ifelse(t7 > 0, pos7 / t7, NA),
+                                  is_new = !is.na(first) & first %in% d7)
+zs <- area_stats("health_zone", pop_zone) |> arrange(desc(c7)) |> add_total() |> derive()
+ws <- area_stats("ward", geo |> select(ward, population)) |> left_join(select(geo, ward, health_zone), by = c("area" = "ward")) |> derive()
+zbody <- zs[-1, ]
+top_ar <- zbody |> slice_max(ar7, n = 1)
+share_top <- max(zbody$c7) / zs$c7[1]
+k$z_up <- sum(zbody$c7 > zbody$cp7)
+```
+
+`r top_ar$area` has the highest attack rate in the last 7 days (`r fn(top_ar$ar7)` confirmed cases per 100,000), and confirmed cases rose week on week in `r k$z_up` of `r length(zones)` health zones. The largest zone holds `r fp(share_top)` of the last 7 days' cases, so health zones remain the right level for the tables below, with wards in "Areas to watch" and the annex.
+
+```{r region-table-c, results='asis'}
+nm <- function(d) ifelse(d$is_new, paste0(d$area, " (new)"), d$area)
+tc <- zs |> transmute(a = nm(zs), n7 = fn(c7), chg = chg_cell(c7, cp7), ar = fn(ar7), ctot = fn(ctot),
+                      d7 = fn(d7), dtot = fn(dtot))
+fills <- matrix(NA, nrow(tc), ncol(tc)); fills[, 3] <- chg_fill(zs$c7, zs$cp7)
+z_big <- zbody |> filter(cp7 >= 10) |> mutate(g = c7 / cp7) |> slice_max(g, n = 2)
+ttl_c <- paste0(paste(z_big$area, collapse = " and "), " had the fastest growth in confirmed cases this week")
+cat(typst_table(tc, title = ttl_c,
+                header = c("Health zone", "Last 7 days", "Change vs previous week", "Attack rate per 100,000, last 7 days", "Total", "Last 7 days", "Total"),
+                groups = c(` ` = 1, `Confirmed cases` = 4, Deaths = 2) |> setNames(c("", "Confirmed cases", "Deaths")) |> as.list(),
+                widths = c("auto", "1fr", "1.3fr", "1.4fr", "1fr", "1fr", "1fr"), fills = fills,
+                note = "Sorted by confirmed cases in the last 7 days. Confirmed cases by date of test; deaths among confirmed cases by date of death. Population: ward census (areas.geojson) summed to health zone."))
+```
+
+```{r region-table-a, results='asis'}
+pos_mark <- ifelse(!is.na(zs$pos) & zs$pos > pos_threshold, "▲", "")
+ta <- zs |> transmute(a = area, na7 = fn(a7), achg = chg_cell(a7, ap7), val = pct_bar(val),
+                      t7 = fn(t7), pos = pct_bar(pos, mark = pos_mark), susp = fn(susp))
+n_hi_pos <- sum(zbody$pos > pos_threshold, na.rm = TRUE)
+low_val <- zbody |> slice_min(val, n = 1)
+ttl_a <- paste0("Positivity is above ", fp(pos_threshold), " in ", n_hi_pos, " of ", length(zones),
+                " health zones; ", low_val$area, " validates the fewest alerts")
+cat(typst_table(ta, title = ttl_a, raw = c("val", "pos"),
+                header = c("Health zone", "Last 7 days", "Change vs previous week", "% validated, last 7 days",
+                           "Samples tested, last 7 days", "% positive, last 7 days", "Suspected awaiting test"),
+                groups = list(1, 3, 3) |> setNames(c("", "Alerts", "Testing")),
+                widths = c("auto", "0.8fr", "1.1fr", "1.7fr", "0.9fr", "1.8fr", "0.9fr"),
+                note = paste0("Same row order as the table above. ▲ marks positivity above ", fp(pos_threshold),
+                              ". Suspected cases have no test result yet.")))
+```
+
+```{r areas-watch, results='asis'}
+watch <- ws |> filter(!is.na(ar7)) |> arrange(desc(ar7)) |> slice(1:10) |>
+  mutate(dsf = as.numeric(rep_date - first))
+tw <- bind_rows(
+  zs[1, ] |> mutate(lbl = area, dsf = as.numeric(rep_date - first)),
+  watch |> mutate(lbl = paste0(area, ", ", health_zone, ifelse(is_new, " (new)", "")))
+) |> transmute(a = lbl, n7 = fn(c7), chg = chg_cell(c7, cp7), ar = fn(ar7), dsf = ifelse(is.na(dsf), "–", fn(dsf)))
+fills <- matrix(NA, nrow(tw), ncol(tw)); fills[, 3] <- chg_fill(c(zs$c7[1], watch$c7), c(zs$cp7[1], watch$cp7))
+n_watch_z <- n_distinct(watch$health_zone)
+ttl_w <- paste0("Areas to watch: ", watch$area[1], " and ", watch$area[2], " lead the ward attack rates; the top 10 span ",
+                n_watch_z, " health zones")
+cat(typst_table(tw, title = ttl_w,
+                header = c("Ward, health zone", "Confirmed, last 7 days", "Change vs previous week",
+                           "Attack rate per 100,000, last 7 days", "Days since first case"),
+                widths = c("auto", "1fr", "1.3fr", "1.4fr", "1fr"), fills = fills,
+                note = "The 10 wards with the highest attack rate in the last 7 days. \"new\" = first confirmed case in the last 7 days."))
+```
+
+```{r maps, fig.height=2.9}
+wm <- wards_sf |> left_join(ws |> select(ward = area, c7, dtot, ar7), by = "ward")
+bin <- function(x, br) {
+  br <- sort(unique(br))
+  labs <- c(paste0("<", fn(br[1])),
+            if (length(br) > 1) paste0(fn(br[-length(br)]), "–", fn(br[-1] - 1)),
+            paste0("≥", fn(br[length(br)])))
+  cut(x, c(-Inf, br, Inf), right = FALSE, labels = labs)
+}
+nice <- function(x) { q <- quantile(x, c(0.25, 0.5, 0.75), na.rm = TRUE); unique(signif(q, 1)) }
+wm <- wm |> mutate(cases_b = bin(c7, nice(c7)), ar_b = bin(ar7, nice(ar7)),
+                   deaths_b = cut(dtot, c(-Inf, 0, 2, 5, Inf), labels = c("0", "1–2", "3–5", "≥6")))
+lab_pts <- wm |> slice_max(ar7, n = 3) |> st_point_on_surface()
+map1 <- function(var, pal, title, label = FALSE) {
+  lv <- levels(wm[[var]])
+  p <- ggplot(wm) +
+    geom_sf(aes(fill = .data[[var]]), colour = "white", linewidth = 0.2) +
+    geom_sf(data = hz_sf, fill = NA, colour = who$text_weak, linewidth = 0.3) +
+    scale_fill_manual(values = setNames(pal[seq_along(lv)], lv), na.value = who$na, drop = FALSE) +
+    labs(title = title) +
+    theme_void(base_size = 8.5, base_family = "Arial") +
+    theme(plot.title = element_text(face = "bold", size = rel(1.05)),
+          legend.position = "bottom", legend.title = element_blank(),
+          legend.key.size = unit(7, "pt"), legend.text = element_text(size = 6.5, colour = who$text_weak),
+          plot.margin = margin(2, 4, 2, 4)) +
+    guides(fill = guide_legend(nrow = 1))
+  if (label) p <- p + geom_sf_label(data = lab_pts, aes(label = ward), fill = "white", colour = who$text, size = 2.1, label.size = 0, label.padding = unit(1, "pt"), alpha = 0.85, family = "Arial")
+  p
+}
+(map1("cases_b", who_seq, "Confirmed cases, last 7 days", TRUE) | map1("deaths_b", who_red, "Deaths, total", TRUE) |
+    map1("ar_b", who_seq, "Attack rate per 100,000, last 7 days", TRUE)) +
+  plot_annotation(
+    title = paste0(watch$area[1], " ward has the highest attack rate in the last 7 days (", fn(watch$ar7[1]), " per 100,000)"),
+    caption = "By ward of residence; health-zone boundaries in grey. The three wards with the highest 7-day attack rate are labelled.\nDeaths among confirmed cases. Population: ward census population (areas.geojson).",
+    theme = theme_sitrep())
+```
+
+# Demographics
+
+```{r pyr-calc}
+ag_lv <- c("0–9", "10–19", "20–29", "30–39", "40–49", "50–59", "60–69", "70+")
+pyr <- conf |> filter(!is.na(age), sex %in% c("f", "m")) |>
+  mutate(age_group = factor(ag_lv[pmin(floor(age / 10), 7) + 1], levels = ag_lv),
+         sex = factor(sex, c("m", "f"), c("Male", "Female"))) |>
+  count(age_group, sex)
+n_miss_as <- nrow(conf) - sum(pyr$n)
+med_age <- median(conf$age, na.rm = TRUE)
+pf <- mean(conf$sex[conf$sex %in% c("f", "m")] == "f")
+top_ag <- pyr |> group_by(age_group) |> summarise(n = sum(n)) |> slice_max(n, n = 1)
+cfr_old <- with(conf |> filter(!is.na(age)), mean(outcome[age >= 60] == "died", na.rm = TRUE))
+cfr_young <- with(conf |> filter(!is.na(age)), mean(outcome[age < 60] == "died", na.rm = TRUE))
+```
+
+Confirmed cases have a median age of `r med_age` years and `r fp(pf)` are female; the `r top_ag$age_group` age group has the most cases. Among cases with a known outcome, `r fp(cfr_old)` of those aged 60 or over died, compared with `r fp(cfr_young)` of younger cases.
+
+```{r pyramid, fig.height=2.4, fig.width=7}
+mx <- max(pyr$n)
+ggplot(pyr, aes(x = ifelse(sex == "Male", -n, n), y = age_group, fill = sex)) +
+  geom_col(width = 0.8) +
+  geom_text(aes(label = fn(n), hjust = ifelse(sex == "Male", 1.15, -0.15))) +
+  geom_vline(xintercept = 0, colour = who$text_weak, linewidth = 0.3) +
+  annotate("text", x = -mx * 0.95, y = 8.45, label = "Male", hjust = 0, colour = who$blue, fontface = "bold", size = 2.8) +
+  annotate("text", x = mx * 0.95, y = 8.45, label = "Female", hjust = 1, colour = col_susp, fontface = "bold", size = 2.8) +
+  scale_fill_manual(values = c(Male = who$blue, Female = col_susp), guide = "none") +
+  scale_x_continuous(limits = c(-mx, mx) * 1.15, labels = function(x) label_comma()(abs(x))) +
+  scale_y_discrete(expand = expansion(add = c(0.6, 1))) +
+  labs(title = paste0("Most confirmed cases are aged ", top_ag$age_group, " years"),
+       x = "Number of cases", y = "Age group (years)",
+       caption = paste0("Confirmed cases by age and sex; ", fn(n_miss_as), " cases with missing age or sex are excluded.")) +
+  theme(panel.grid.major.y = element_blank(), panel.grid.major.x = element_line(colour = who$grid, linewidth = 0.25))
+```
+
+# Contact tracing
+
+```{r contacts-calc}
+ct <- contacts |> mutate(fu = status %in% c("under_followup", "case"),
+                         date_list = coalesce(date_last_contact, date_first_contact))
+k$ct_total <- nrow(ct); k$ct_fu <- mean(ct$fu); k$ct_case <- sum(ct$status == "case")
+k$ct_lost <- mean(ct$status == "lost_to_followup")
+ct_daily <- days |> left_join(ct |> filter(!is.na(date_list)) |> group_by(date = date_list) |>
+                                summarise(done = sum(fu), rest = sum(!fu)), by = "date") |>
+  mutate(across(c(done, rest), ~ replace_na(.x, 0)))
+k$ct_fu7 <- with(ct |> filter(date_list %in% d7), mean(fu))
+ct_stats <- function(d) d |> summarise(listed = n(), active = sum(status == "under_followup"), fu = sum(fu),
+                                       case = sum(status == "case"), lost = sum(status == "lost_to_followup")) |>
+  mutate(pfu = fu / listed, plost = lost / listed)
+ct_z <- ct |> group_by(area = health_zone) |> ct_stats() |> arrange(pfu)
+ct_w <- ct |> group_by(health_zone, area = ward) |> ct_stats()
+ct_tot <- ct |> ct_stats() |> mutate(area = "Kirmi City (total)")
+n_w_below <- sum(round(ct_w$pfu, 2) < fu_target)
+```
+
+`r fn(k$ct_total)` contacts have been listed; `r fp(k$ct_fu)` are under follow-up or became a case, and `r fp(k$ct_lost)` were lost to follow-up. Follow-up is below the `r fp(fu_target)` target in `r n_w_below` of `r nrow(ct_w)` wards with listed contacts.
+
+```{r contacts-chart, fig.height=2.6}
+p <- stack_chart(ct_daily, done, rest, "Followed up", "Not followed up", who$blue_light,
+                 paste0(fp(k$ct_fu7), " of contacts listed in the last 7 days are being followed up"),
+                 "Number of contacts", "% followed")
+p + plot_annotation(caption = "Contacts by date of last contact with the case. Followed up = under follow-up or became a case; not followed up = lost to follow-up or status unknown.\nThe contact register holds no daily follow-up visits, so the chart shows current status by date of last contact.",
+                    theme = theme_sitrep())
+```
+
+```{r contacts-table, results='asis'}
+ct_tab <- function(d) {
+  below <- !is.na(d$pfu) & round(d$pfu, 2) < fu_target
+  d |> transmute(a = area, listed = fn(listed), active = fn(active),
+                 pfu = pct_bar(pfu, col = ifelse(below, who_red[3], who$blue), mark = ifelse(below, "▼", "")),
+                 plost = fp(plost), case = fn(case))
+}
+ctz <- bind_rows(ct_tot, ct_z)
+tz <- ct_tab(ctz)
+fills <- matrix(NA, nrow(tz), ncol(tz)); fills[, 5] <- ifelse(ctz$plost > lost_flag, who_red[1], NA)
+n_z_below <- sum(round(ct_z$pfu, 2) < fu_target)
+cat(typst_table(tz, raw = "pfu",
+                title = paste0("Follow-up is below ", fp(fu_target), " in ", n_z_below, " of ", nrow(ct_z),
+                               " health zones and ", n_w_below, " of ", nrow(ct_w), " wards"),
+                header = c("Health zone", "Contacts listed", "Active contacts", paste0("% followed up, target ≥ ", fp(fu_target)),
+                           "% lost to follow-up", "Became cases"),
+                widths = c("auto", "1fr", "1fr", "2fr", "1fr", "1fr"), fills = fills,
+                note = paste0("Sorted by % followed up, lowest first. Followed up = under follow-up or became a case. ▼ = below target; shaded = more than ",
+                              fp(lost_flag), " lost to follow-up. Ward-level table in the annex.")))
+```
+
+# Key response indicators
+
+```{r indicators, results='asis'}
+new_conf <- conf |> filter(date_test %in% d7)
+on_list <- mean(!is.na(new_conf$case_name) & new_conf$case_name %in% contacts$to)
+on_list_known <- sum(!is.na(new_conf$case_name))
+hosp_now <- conf |> filter(!is.na(date_admission), is.na(outcome)) |> nrow()
+hosp_ever <- sum(!is.na(conf$date_admission))
+beds <- sum(fac$beds)
+occ_all <- ll |> filter(case_type != "Not a case", !is.na(date_admission), is.na(outcome)) |> nrow()
+recovered <- sum(conf$outcome == "recovered", na.rm = TRUE)
+comm_d <- deaths |> filter(is.na(hospital) & is.na(date_admission)) |> nrow()
+o2r <- median(as.numeric(conf$date_reporting - conf$date_onset), na.rm = TRUE)
+o2r7 <- median(as.numeric(new_conf$date_reporting - new_conf$date_onset), na.rm = TRUE)
+r2t <- median(as.numeric(tested$date_test - tested$date_reporting), na.rm = TRUE)
+aff <- ws |> filter(ctot > 0)
+aff_active <- sum(aff$last >= rep_date - 13)
+aff_new <- sum(aff$is_new)
+days_since <- as.numeric(rep_date - max(conf$date_test, na.rm = TRUE))
+max_ds <- aff |> mutate(ds = as.numeric(rep_date - last)) |> slice_max(ds, n = 1, with_ties = FALSE)
+pop_total <- sum(geo$population)
+doses <- sum(vacc$doses); doses7 <- sum(vacc$doses[vacc$date %in% d7])
+wards_vacc <- n_distinct(vacc$ward[vacc$doses > 0])
+vacc_new <- mean(new_conf$vaccination_status == "vaccinated", na.rm = TRUE)
+
+ind <- tribble(
+  ~Indicator, ~Value, ~Note,
+  "Health workers among cases", "n/a", "No occupation variable in the line list",
+  "Confirmed cases currently in hospital", fn(hosp_now),
+    paste0(fn(occ_all), " confirmed or suspected inpatients against ", fn(beds), " outbreak beds (occupancy ", fp(occ_all / beds), ")"),
+  "Confirmed cases ever admitted", fp(hosp_ever / nrow(conf)), paste0(fn(hosp_ever), " of ", fn(nrow(conf)), " confirmed cases"),
+  "Confirmed cases recovered", fn(recovered), paste0(fp(k$conf_pending), " of confirmed cases have no outcome yet"),
+  "New confirmed cases already on a contact list", fp(on_list),
+    paste0("Confirmed in the last 7 days, matched by name to the contact register (", fn(on_list_known), " of ", fn(nrow(new_conf)), " have a name)"),
+  "Isolated within 24 hr of onset", "n/a", "No isolation date recorded",
+  "Median onset-to-report delay", paste(o2r, "days"), paste0(o2r7, " days for cases confirmed in the last 7 days"),
+  "Community deaths", fn(comm_d), paste0("Confirmed deaths with no hospital admission, of ", fn(k$death_total), " deaths"),
+  "Safe and dignified burials", "–", "Not relevant for influenza",
+  "Test positivity, last 7 days", fp(k$pos7), paste0(fn(s_tested$last7), " samples tested"),
+  "Median report-to-test turnaround", paste(r2t, ifelse(r2t == 1, "day", "days")), "From report date; no sample collection date recorded",
+  "Affected wards, total", paste(nrow(aff), "of", nrow(geo)), "Wards with at least one confirmed case",
+  "Active affected wards", paste(aff_active, "of", nrow(geo)), "Confirmed case in the last 14 days (about two incubation periods plus reporting delay)",
+  "New affected wards this week", fn(aff_new), "First confirmed case in the last 7 days",
+  "Days since last confirmed case", as.character(days_since),
+    ifelse(as.numeric(rep_date - max_ds$last) == 0, "Every affected ward had a confirmed case today",
+           paste0("Longest gap in any ward: ", max_ds$area, ", ", as.numeric(rep_date - max_ds$last), " days")),
+  "Vaccine doses per 100 population", sprintf("%.1f", doses / pop_total * 100),
+    paste0(fn(doses), " doses in total, ", fn(doses7), " in the last 7 days; ", wards_vacc, " wards reached; ", fp(vacc_new), " of new cases vaccinated")
+)
+cat(typst_table(ind, widths = c("auto", "auto", "1fr"), total_first = FALSE, align = c("left", "right", "left"),
+                title = paste0("Hospital beds are ", fp(occ_all / beds), " occupied and ", fp(on_list), " of new cases were already known contacts")))
+```
+
+# Data notes and gaps
+
+```{r notes, results='asis'}
+n_final <- nrow(ll)
+um_txt <- if (sum(unmatched$n) == 0) "Every ward and health zone in the line list, alert register and contact register matched the boundary files." else
+  paste0("Places not matching the boundary files: ", paste0(unmatched$table, " ", unmatched$n, " rows (", unmatched$places, ")", collapse = "; "), ".")
+notes <- c(
+  paste0("**Sources.** Ministry of Health line list, alert register, contact register, vaccination register and facility list (processed workbook outbreak_data_processed_2026-04-29.xlsx); ward and health-zone boundaries and census populations (areas.geojson, health_zones.geojson). Extract taken on the morning of ", fdate(extract_d), "; data to 23:59 on ", fdate(rep_date), "."),
+  paste0("**De-duplication.** The line list held ", fn(n_raw), " rows. We removed ", fn(n_exact), " exact duplicates, merged ", fn(n_id),
+         " rows sharing an identifier, classification, ward and report date, and merged ", fn(n_name), " rows sharing a name, classification, ward and report date (missing fields filled from the duplicate). ",
+         fn(n_final), " records remain (", fn(nrow(conf)), " confirmed, ", fn(nrow(susp)), " suspected)."),
+  paste0("**Geographic levels.** The data hold three levels: Kirmi City (one area, so not used as a reporting level), ", length(zones), " health zones and ", nrow(geo),
+         " wards. Health zones are the top reporting level (epicurves and the two regional tables; contact tracing in the main body). Wards are the finest level and are used for the maps, \"Areas to watch\", the affected-area indicators and the annex. ",
+         um_txt, " ", fn(n_no_ward), " confirmed cases have no ward. Ward populations ", ifelse(pop_ok, "sum exactly to", "do not sum to"), " the health-zone populations."),
+  paste0("**Definitions.** Case counts, deaths and CFR use confirmed cases only. New confirmed cases are counted by date of test (the day of confirmation), suspected cases by date of report, deaths by date of death and alerts by date of alert. Suspected cases are records still awaiting a test, so earlier weeks hold few. Where the previous week had fewer than 10 events the change is shown as an absolute number. CFR is deaths ÷ all confirmed cases (", fp(k$conf_pending), " of outcomes still pending; CFR among resolved cases is ", sprintf("%.1f%%", 100 * k$cfr_resolved), "). ", fn(k$deaths_susp), " further deaths occurred among suspected cases."),
+  "**Not computed.** Health workers among cases (no occupation variable); isolation within 24 hr and onset-to-isolation delay (no isolation date); sample-to-result turnaround (no sample collection date, so report-to-test is shown); daily contact follow-up visits (the contact register holds only a current status, so follow-up is shown by date of last contact); safe and dignified burials (not relevant to influenza). The sitrep number is not known, so it is not shown.",
+  if (is.na(logo)) "**Not shown.** The WHO logo was not added because the official file is not in the skill's assets folder."
+)
+cat(paste0('\n```{=typst}\n#set text(size: 7.5pt, fill: rgb("#595959"))\n```\n\n'))
+cat(paste(notes, collapse = "\n\n"))
+```
+
+```{=typst}
+#set text(size: 9.5pt, fill: black)
+#pagebreak()
+```
+
+# Annex: distribution by ward
+
+```{r annex-calc}
+# Ward rows grouped under their health zone, with bold zone subtotals; total first.
+grouped <- function(zrows, wrows, zone_col = "health_zone") {
+  out <- list(zrows[1, ] |> mutate(.bold = TRUE, .lbl = area))
+  for (z in zrows$area[-1]) {
+    out[[length(out) + 1]] <- zrows |> filter(area == z) |> mutate(.bold = TRUE, .lbl = area)
+    out[[length(out) + 1]] <- wrows |> filter(.data[[zone_col]] == z) |> mutate(.bold = FALSE, .lbl = paste0("    ", area))
+  }
+  bind_rows(out)
+}
+ag <- grouped(zs, ws |> arrange(desc(c7)))
+```
+
+```{r annex-cases, results='asis'}
+t1 <- ag |> transmute(a = ifelse(is_new & !.bold, paste0(.lbl, " (new)"), .lbl), n7 = fn(c7), chg = chg_cell(c7, cp7),
+                      ar = ifelse(is.na(ar7), "–", fn(ar7)), ctot = fn(ctot), d7 = fn(d7), dtot = fn(dtot))
+t1$a <- gsub("^    ", "#h(1em)", ty_esc(t1$a))
+fills <- matrix(NA, nrow(t1), ncol(t1)); fills[, 3] <- chg_fill(ag$c7, ag$cp7)
+t1_raw <- t1; t1_raw$a <- paste0("[", t1$a, "]")
+cat(typst_table(t1_raw, raw = "a", bold_rows = ag$.bold, breakable = TRUE,
+                title = "Confirmed cases and deaths by ward",
+                header = c("Health zone / ward", "Last 7 days", "Change vs previous week", "Attack rate per 100,000, last 7 days", "Total", "Last 7 days", "Total"),
+                groups = list(1, 4, 2) |> setNames(c("", "Confirmed cases", "Deaths")),
+                widths = c("auto", "1fr", "1.3fr", "1.4fr", "1fr", "1fr", "1fr"), fills = fills,
+                note = "Health zones in bold with their wards beneath, each sorted by confirmed cases in the last 7 days."))
+```
+
+```{r annex-surv, results='asis'}
+pm <- ifelse(!is.na(ag$pos) & ag$pos > pos_threshold, "▲", "")
+t2 <- ag |> transmute(a = paste0("[", gsub("^    ", "#h(1em)", ty_esc(.lbl)), "]"),
+                      na7 = fn(a7), achg = chg_cell(a7, ap7), val = pct_bar(val), t7 = fn(t7), pos = pct_bar(pos, mark = pm), susp = fn(susp))
+cat(typst_table(t2, raw = c("a", "val", "pos"), bold_rows = ag$.bold, breakable = TRUE,
+                title = "Alerts and testing by ward",
+                header = c("Health zone / ward", "Last 7 days", "Change vs previous week", "% validated, last 7 days",
+                           "Samples tested, last 7 days", "% positive, last 7 days", "Suspected awaiting test"),
+                groups = list(1, 3, 3) |> setNames(c("", "Alerts", "Testing")),
+                widths = c("auto", "0.8fr", "1.1fr", "1.7fr", "0.9fr", "1.8fr", "0.9fr"),
+                note = paste0("Same row order as the table above. ▲ marks positivity above ", fp(pos_threshold), ".")))
+```
+
+```{r annex-contacts, results='asis'}
+cg <- list(ct_tot |> mutate(.bold = TRUE, .lbl = area))
+for (z in ct_z$area) {
+  cg[[length(cg) + 1]] <- ct_z |> filter(area == z) |> mutate(.bold = TRUE, .lbl = area)
+  cg[[length(cg) + 1]] <- ct_w |> filter(health_zone == z) |> arrange(pfu) |> mutate(.bold = FALSE, .lbl = area)
+}
+cg <- bind_rows(cg)
+t3 <- ct_tab(cg |> mutate(area = paste0("[", ifelse(.bold, ty_esc(.lbl), paste0("#h(1em)", ty_esc(.lbl))), "]")))
+fills <- matrix(NA, nrow(t3), ncol(t3)); fills[, 5] <- ifelse(cg$plost > lost_flag, who_red[1], NA)
+cat(typst_table(t3, raw = c("a", "pfu"), bold_rows = cg$.bold, breakable = TRUE, fills = fills,
+                title = paste0("Contact follow-up by ward: ", n_w_below, " of ", nrow(ct_w), " wards are below target"),
+                header = c("Health zone / ward", "Contacts listed", "Active contacts", paste0("% followed up, target ≥ ", fp(fu_target)),
+                           "% lost to follow-up", "Became cases"),
+                widths = c("auto", "1fr", "1fr", "2fr", "1fr", "1fr"),
+                note = "Health zones in bold, sorted by % followed up (lowest first); wards sorted the same way within each zone."))
+```

@@ -6,14 +6,3 @@ runs/
 
 # Nobody wants this
 .DS_Store
-
-# Pseudonym keys and secrets (data-anonymisation); never commit
-secure/
-
-# Pipeline outputs (cleaned data, logs with personal data); never commit
-cleaned/
-
-# local-only data (personal data / fitted artefacts) — never commit
-data-scenario-A/cleaned*/
-data-scenario-A/secure/
-.venv-pipeline/

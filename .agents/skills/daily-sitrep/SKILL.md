@@ -4,7 +4,9 @@ description: >
   Produce a daily situation report (sitrep) PDF for an outbreak from line-list,
   lab, alert and contact data, in R and Quarto, styled to WHO branding with
   minimal, consistent graphics. Use when the user asks for a daily sitrep,
-  situation report, or outbreak daily update.
+  situation report, or outbreak daily update. Reports by place at every
+  administrative level the data hold (admin 1, 2, 3), with tables written for
+  senior decision makers.
 ---
 
 # Outbreak sitrep
@@ -269,6 +271,129 @@ same definition for deaths and CFR (deaths among confirmed cases ÷ confirmed
 cases) and note that on the CFR card. Suspected cases appear in the
 situation summary table instead.
 
+## Geographic levels (admin 1, 2, 3)
+
+Report each place at the level a decision maker acts on. Before writing any
+place section, work out which administrative levels the data hold.
+
+**1. Detect the levels.** Look in the line list and the other tables for
+place columns, and in the boundary files for nested areas:
+
+| Level | Typical column names |
+| --- | --- |
+| Admin 1 | region, province, state, governorate |
+| Admin 2 | district, county, health zone, department |
+| Admin 3 | sub-county, ward, commune, health area, chiefdom |
+
+The boundary files may be one GeoJSON per level, or a single file whose
+features carry a parent column (for example a ward with its `health_zone`).
+Build a lookup table from area to parent to grandparent, using the boundary
+file when there is one. Then check that every place in the line list
+appears in it. Report the unmatched places in "Data notes and gaps"; don't
+drop them silently. Find the population for each level from the boundary
+file or a population table, and sum it up the hierarchy if only the finest
+level has one.
+
+**2. Name the levels in the data's own words.** In headings, tables and
+captions, write "health zone" or "ward", never "admin 2". Treat the top
+level with **two or more areas** as the reporting level. Skip any level
+that has only one area, for example a single province covering the whole
+outbreak.
+
+**3. Use each level for a particular job:**
+
+| Content | Level |
+| --- | --- |
+| Value boxes, situation summary | Whole outbreak |
+| Faceted epicurves, the two regional tables | Top reporting level |
+| Maps, "Areas to watch" table, affected-area and days-since-last-case indicators | Finest level with data |
+| Contact-tracing table | Finest level the contact data hold |
+| Full table at every level below the top | Annex at the end of the report |
+
+Go down a level in the main body (not only in the annex) when it changes
+the picture:
+
+- the top level has fewer than three areas
+- one top-level area holds more than half of the last 7 days' cases
+- the user asks for it
+
+Do it in one of two ways:
+
+- **Group the finest-level rows under their parent.** Give each parent a
+  bold subtotal row, and keep the rows sorted within each parent.
+- **Show the top 10 areas by priority.** Add an "Other N areas" row and a
+  total row, and keep the full list in the annex.
+
+**4. Handle small numbers at fine levels:**
+
+- Don't show a percent change when the previous week had fewer than 10
+  events. Show the absolute change ("+3") instead, or "new" if the
+  previous week had none.
+- Don't show an attack rate for a population under 1,000; show "–".
+- Flag areas whose first confirmed case came in the last 7 days as "new".
+
+**5. If a level is only partly available**, use what there is and say what
+is missing in "Data notes and gaps". If the data hold a level but there is
+no boundary file for it, give tables but no map. If only one level is
+available, say so.
+
+## Tables for decision makers
+
+Senior readers scan a table to answer one question: where is it getting
+worse, and is the response keeping up? Build every table for that.
+
+- **Give every table one question and a takeaway title**, like the figures
+  ("Ostan and Renna doubled their cases in a week"). Put the definitions in a
+  one-line note under the table.
+- **Never put a number and a percentage in the same cell** ("970 (88%)").
+  Pick the figure that drives the decision:
+  - Use counts for burden: cases, deaths, contacts listed.
+  - Use percentages for performance: % validated, % positive, % followed
+    up.
+  - If both are needed, give each its own column with a short header that
+    names the denominator ("% of listed").
+- **Show change as a symbol plus a number**: "▲ 93%", "▼ 12%", "● 0%". Add
+  the `who_div` fill only when the change is 25% or more. Follow the
+  small-number rules above. Write "▲ 12 (from 1)" instead of "+1200%".
+- **Draw performance percentages as inline bars.** Draw a short bar
+  (0–100%, in WHO blue) with the value beside it. If a target exists, put it
+  in the header ("% followed up, target ≥ 90%"), and mark rows below target
+  with a symbol as well as colour.
+- **Keep to 7 columns or fewer in the main body.** Drop "Today" columns from
+  place tables, because daily counts are too noisy at that level. Move
+  extra metrics and full area lists to the annex.
+- **Sort rows by priority, not alphabetically**: by last-7-day cases, attack
+  rate or growth, and state the sort in the note. Put the total row
+  directly under the header, bold on a `bg_card` fill, so the overall
+  figure is read first.
+- **Keep the main body to about 12 rows.** Show the top 10 rows plus an
+  "Other N areas" row. Never split a main-body table across pages.
+- **Keep the style plain**: font size 8 pt or more, numbers right-aligned,
+  text left-aligned, a two-level header for grouped metrics, and light grey
+  rules only.
+
+Helpers for Typst tables, which you can emit from R as raw Typst cells:
+
+```r
+fp <- function(p) ifelse(p < 0.1 & p > 0, sprintf("%.1f%%", 100 * p), sprintf("%.0f%%", 100 * p))
+# Change cell: symbol + number; absolute change when the baseline is small
+chg_cell <- function(now, before, min_base = 10) {
+  if (before == 0 && now == 0) return("–")
+  if (before == 0) return("new")
+  if (before < min_base) return(sprintf("%s %d (from %d)",
+                                        ifelse(now >= before, "▲", "▼"), abs(now - before), before))
+  p <- (now - before) / before
+  sprintf("%s %s", ifelse(p > 0.005, "▲", ifelse(p < -0.005, "▼", "●")), fp(abs(p)))
+}
+# Percentage with an inline bar (p in 0–1)
+pct_bar <- function(p, width_cm = 1.4, col = "#008DC9") {
+  sprintf('[#box(width: %.2fcm, height: 5pt, fill: rgb("%s")) #box(width: %.2fcm, height: 5pt, fill: rgb("#E6E6E6")) #h(3pt) %s]',
+          width_cm * p, col, width_cm * (1 - p), fp(p))
+}
+```
+
+Check that the font has the ▲▼● glyphs (Arial and Noto Sans do).
+
 ## Situation summary
 
 Use this row and column order:
@@ -280,6 +405,9 @@ Use this row and column order:
 | Suspected cases |  |  |  |  |
 | Confirmed cases |  |  |  |  |
 | Deaths |  |  |  |  |
+
+Show the change column with `chg_cell()` (a symbol and a %). Fill the cell
+only for case and death rows where the change is 25% or more.
 
 ## Alert validation and testing
 
@@ -303,34 +431,72 @@ read. Don't use a secondary y-axis.
 Plot an epicurve of confirmed cases and, if available, suspected cases,
 stacked and using the palette above.
 
-Then plot epicurves faceted by region, with the overall chart behind in light
-grey (gghighlight style). Put no more than three panels per row.
+Then plot epicurves faceted by the top reporting level (see "Geographic
+levels"), with the overall chart behind in light grey (gghighlight style).
+Put no more than three panels per row and no more than nine panels in all.
+If there are more areas, show the eight with the most cases in the last 14
+days and group the rest as "Other areas". Use fortnightly axis breaks in
+facets if weekly labels overlap.
 
 ## Regional distribution
 
+Name this section after the reporting level, for example "Distribution by
+health zone".
+
 **Tables**
 
-Split the regional table in two so that each table stays readable at full
-page width. Use one row per region and a total row at the bottom in both.
+Use two tables at the top reporting level, following "Tables for decision
+makers". Put the total row first and sort the area rows by last-7-day
+confirmed cases.
 
-1. **Alerts and testing by region:** alerts and samples tested, each with
-   Today, Last 7 days, % change and Total columns. Add % validated and %
-   positive (last 7 days) if space allows.
-2. **Cases and deaths by region:** suspected cases, confirmed cases and
-   deaths, each with Today, Last 7 days, % change and Total columns. Add
-   attack rate per 100,000 (confirmed cases) if a population is available.
+1. **Cases and deaths.** The question is where transmission is growing.
 
-Use a two-level header (metric over the period columns) rather than long
-column names. Use a font size of at least 8 pt; if the table doesn't fit,
-drop the Today columns before shrinking the font.
+   | Column | Content |
+   | --- | --- |
+   | Area | Name, with "new" if its first case was in the last 7 days |
+   | Confirmed, last 7 days | Count |
+   | Change vs previous week | Symbol and %, or the absolute change |
+   | Attack rate, last 7 days | Per 100,000 (omit if there is no population) |
+   | Confirmed, total | Count |
+   | Deaths, last 7 days | Count |
+   | Deaths, total | Count |
+
+2. **Surveillance and testing.** The question is whether detection is
+   keeping up.
+
+   | Column | Content |
+   | --- | --- |
+   | Area | Name |
+   | Alerts, last 7 days | Count |
+   | Change vs previous week | Symbol and % |
+   | % validated, last 7 days | Inline bar |
+   | Samples tested, last 7 days | Count |
+   | % positive, last 7 days | Inline bar, with a ▲ marker if above 10% (or the programme's threshold) |
+   | Suspected awaiting test | Count |
+
+Then add **"Areas to watch"** at the finest level with data. It is a ranked
+table of the 10 areas with the highest last-7-day attack rate or the
+fastest growth. Give each area's name with its parent ("Feka, Lifelo"),
+cases in the last 7 days, change, attack rate and days since first case,
+and flag new areas. If the finest level is the top reporting level, merge
+this table into table 1 instead of repeating it.
+
+Put the full tables at every finer level in an **annex** at the end of the
+report. Group the rows by parent, with parent subtotals.
 
 **Maps**
 
+Draw the maps at the finest level that has boundaries. Outline the parent
+areas in `text_weak`, 0.3 linewidth, over the white child borders. If the
+finest level has more than about 150 areas, map one level up instead.
 Draw three choropleths side by side, with one consistent style:
 
-- Total case count by region (`who_seq`)
+- Confirmed cases in the last 7 days, or total cases (`who_seq`); say which
+  in the title
 - Death count (`who_red`)
 - Attack rate per 100,000 (`who_seq`, state the population source)
+
+Label the top three areas by attack rate directly on the map.
 
 ## Demographics
 
@@ -348,26 +514,34 @@ stacked as followed up (WHO blue) on the bottom and not followed up
 Label the follow-up completion % above each bar, or in a thin panel
 underneath, in the same style as the alert and testing charts.
 
-Add an indicator table by subcounty, with one row per subcounty, and these
-columns:
+Add a contact indicator table at the finest level the contact data hold.
+Group its rows under their parent area, with a bold subtotal row for each
+parent. If there are more than about 12 rows, show the parent level in the
+main body and move the finest level to the annex. Keep counts and
+percentages in separate columns:
 
-| Column |
-| --- |
-| Active contacts |
-| Number followed up |
-| % follow-up completion |
-| Number became cases |
-| Percent became cases |
-| Number lost to follow-up |
-| Percent lost to follow-up |
+| Column | Content |
+| --- | --- |
+| Area | Name |
+| Contacts listed | Count |
+| Active contacts | Count |
+| % followed up | Inline bar; mark rows below target (default 90%) with ▼ |
+| % lost to follow-up | Percentage; highlight values over 10% |
+| Became cases | Count |
 
-Numbers and percentages may be collapsed into one column.
+Sort by % followed up, ascending, so the weakest areas come first. Title the
+table with the takeaway, for example "Follow-up is below 85% in 4 of 30
+wards".
 
 ## Additional key indicators
 
 WHO and Africa CDC outbreak sitreps routinely report the indicators below.
 Compute each one the data supports and put it in the relevant section: a
-"Key response indicators" table after contact tracing works well.
+"Key response indicators" table after contact tracing works well. Give that
+table three columns: Indicator, Value (one figure, never "n (%)"), and a
+short note with the denominator or target. Report the area-based indicators
+(affected areas, days since last case) at the finest level, and name the
+level ("30 of 30 wards").
 
 | Indicator | Why it matters |
 | --- | --- |
@@ -386,6 +560,8 @@ Finish the report with a short **"Data notes and gaps"** footer that lists:
 
 - the data sources and extract date
 - the de-duplication and cleaning applied
+- the administrative levels found, the level used for each section, and any
+  places that didn't match the boundary file
 - any indicator from this skill that could not be computed, and the missing
   variable that prevented it
 
@@ -403,8 +579,18 @@ them silently omitted.
 - Every figure uses `theme_sitrep()` and the `who` palette. Confirmed,
   suspected and deaths keep the same colours throughout.
 - Axis titles are consistent, and every epicurve states its date type.
-- Numbers agree across the value boxes, the summary table and both regional
-  tables.
+- Numbers agree across the value boxes, the summary table, both regional
+  tables and the annex. Totals at each level sum to the level above, apart
+  from places that didn't match, which are reported.
+- Places are reported at the levels the data hold. Levels are named in the
+  data's own words, and maps are drawn at the finest level that has
+  boundaries.
+- No table cell combines a number and a percentage. Each table has a
+  takeaway title, its total row first and its rows sorted by priority, has
+  7 columns or fewer and about 12 rows or fewer in the main body, and is not
+  split across pages.
+- Changes show a ▲/▼ symbol. Small baselines show an absolute change, never
+  a percentage like +1200%.
 - The case value boxes count confirmed cases only and carry the "Confirmed
   cases only" note. Suspected cases appear only as their own table row and
   epicurve series.
