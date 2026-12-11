@@ -9,6 +9,9 @@
 #     pre = c(pre_start, pre_end), post = c(post_start, post_end)
 #   )
 #
+# For a regional fit, call it once per region on
+# EpiNow2::get_samples(fit$regional[[region]]).
+#
 # Each posterior draw is one joint trajectory of Rt over all dates, so the
 # window means and their difference are taken within a draw and only then
 # summarised across draws. Summarising each window first and subtracting the
@@ -48,7 +51,7 @@ summarise_draws <- function(x, cri = c(0.2, 0.5, 0.9)) {
   as.data.table(out)
 }
 
-# `samples`: EpiNow2::get_samples(fit), for one region.
+# `samples`: EpiNow2::get_samples() output for one overall or one regional fit.
 # `pre`, `post`: length-2 Date vectors (first and last day, inclusive).
 # `cri`: credible interval levels; use the levels the fit was run with.
 # Returns `summary` (one row per measure) and `draws` (one row per draw).
