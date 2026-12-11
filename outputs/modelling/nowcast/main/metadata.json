@@ -1,0 +1,106 @@
+{
+  "nowcast_id": "main",
+  "path_override": {
+    "outputs": "outputs/modelling/nowcast/ used instead of skill default outputs/nowcast/ (project layout)",
+    "cached_delay": "outputs/modelling/cache/delays/onset_to_report/ used instead of outputs/delays/onset_to_report/"
+  },
+  "input_path": "/Users/hugzsoubrier/GitHub/Open-Agent-Skills-Hackathon-Team-A/data-scenario-B/processed/outbreak_data_2026-04-29_clean_anon.xlsx",
+  "input_sha256": "fa94dcbc415100f0bf8029bd467d499280fd6d9c97ce4528541ec7463715e8d2",
+  "columns": {
+    "reference": "date_onset",
+    "truncating": "date_reporting"
+  },
+  "case_filter": "Confirmed case",
+  "target_date": "2026-04-28",
+  "engine": "EpiNow2::estimate_truncation",
+  "snapshot_dates": ["2026-03-31", "2026-04-07", "2026-04-14", "2026-04-21", "2026-04-28"],
+  "counts": {
+    "confirmed": 8790,
+    "missing_onset": 468,
+    "missing_report_among_onset_dated": 472,
+    "complete_pairs": 7850,
+    "negative_delays": 0
+  },
+  "empirical_delay": {
+    "mean": 4.238,
+    "sd": 2.889,
+    "median": 4,
+    "q95": 10,
+    "max": 23
+  },
+  "time_varying_delay_check": {
+    "method": "mean onset-to-report delay by report week (report-date cohorts, n >= 50)",
+    "weekly_means": [
+      {
+        "week": "2026-03-23",
+        "n": 55,
+        "mean_delay": 3.95
+      },
+      {
+        "week": "2026-03-30",
+        "n": 220,
+        "mean_delay": 3.76
+      },
+      {
+        "week": "2026-04-06",
+        "n": 603,
+        "mean_delay": 4.26
+      },
+      {
+        "week": "2026-04-13",
+        "n": 1897,
+        "mean_delay": 4.38
+      },
+      {
+        "week": "2026-04-20",
+        "n": 4034,
+        "mean_delay": 4.23
+      },
+      {
+        "week": "2026-04-27",
+        "n": 1011,
+        "mean_delay": 4.1
+      }
+    ],
+    "range_of_weekly_means_days": 0.62,
+    "delays_time_varying": false
+  },
+  "truncation_present": true,
+  "options": {
+    "truncation_prior": "LogNormal(meanlog = Normal(0,1), sdlog = Normal(1,1), max = 21)",
+    "obs": "obs_opts() defaults (negative binomial)",
+    "non_default": ["truncation max = 21 (default 10; onset-to-report q95 ~13.7 d, max 23 d)", "seed = 20260429", "cmdstanr backend, 4 cores"]
+  },
+  "seed": 20260429,
+  "reused_cached_fit": false,
+  "retried": false,
+  "dist_has_uncertainty": true,
+  "packages": {
+    "EpiNow2": "1.9.0.9000",
+    "cmdstanr": "0.9.0",
+    "cmdstan": "2.40.0",
+    "R": "R version 4.6.2 (2026-10-29)"
+  },
+  "diagnostics": {
+    "divergences": 0,
+    "max_treedepth_hits": 0,
+    "max_rhat": 1.008979,
+    "min_ess_bulk": 518.654406,
+    "min_ess_tail": 518.736015,
+    "post_warmup_draws": 2000,
+    "chains": 4,
+    "divergence_fraction": 0,
+    "warnings": {}
+  },
+  "converged": true,
+  "nowcast_median_below_observed_days": 0,
+  "truncation_delay_mean_days": 7.48,
+  "cached_estimate_delays_comparison": {
+    "cache_path": "/Users/hugzsoubrier/GitHub/Open-Agent-Skills-Hackathon-Team-A/outputs/modelling/cache/delays/onset_to_report",
+    "cached_gamma_mean_days": 6.03,
+    "difference_days": 1.46,
+    "flag_gt_1day": true,
+    "note": "Cached estimate-delays fit used Confirmed + Suspected cases with double-interval censoring; this truncation fit uses confirmed cases only and models the reporting CMF from snapshots, so some difference is expected."
+  },
+  "full_reported_series_note": "observed_confirm counts confirmed cases with both onset and report dates; the full reported series (temporal_series_overall.csv) additionally includes 472 confirmed cases without a report date (~ 5.7 %, spread evenly over onset weeks)."
+}
