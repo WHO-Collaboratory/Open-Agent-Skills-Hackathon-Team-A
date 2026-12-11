@@ -6,13 +6,19 @@
 1. Seroprevalence corrected for assay sensitivity/specificity (Rogan-Gladen),
    overall and by group.
 2. Ascertainment (share of infections detected as confirmed cases), main
-   estimate from serology alone:
-       test-corrected infected among confirmed participants
-       / test-corrected infected among all participants.
-   Both counts come from serology, so infections too recent to have
-   antibodies drop out of both. A timing cross-check and sensitivity
-   analyses (upper bound counting every confirmed case as infected, notified
-   but unlinked contacts, exclusions, assay values) are always reported.
+   estimate by direct count:
+       confirmed participants
+       / (confirmed participants + test-corrected infected among the others).
+   Confirmed cases are infected by definition, so their antibody result is not
+   used: confirmed cases are often bled before they seroconvert (antibodies
+   appear about two weeks after ONSET, which is later than after infection).
+   If an exposure date is given (exposure_date), the infected share among the
+   others is estimated only from those sampled at least late_sampling_days
+   after exposure, who have had time to seroconvert.
+   The older serology-ratio estimator (corrected infected among confirmed /
+   among all) is reported as a LOWER bound: it is biased low whenever
+   confirmed participants are bled before seroconverting. Timing tables,
+   linkage, exclusion and assay sensitivity rows are always reported.
 3. IFR = CFR x ascertainment for every row.
 Uncertainty: bootstrap that resamples whole clusters (e.g. contacts named by
 the same case) if a cluster column is given, with assay and CFR uncertainty.
@@ -109,6 +115,24 @@ def main() -> None:
         log.append(f"Linked to {ex.get('sheet', ex['path'])}: {matched} of {n0} matched; "
                    f"columns {ex['columns']}")
 
+    # Exposure date (e.g. last contact with the naming case): used to check
+    # whether participants were bled late enough to have antibodies.
+    exp_col = cfg.get("exposure_date")
+    late = int(cfg.get("late_sampling_days", 21))
+    if exp_col:
+        if exp_col not in sero:
+            sys.exit(f"exposure_date column '{exp_col}' not found in the serosurvey or "
+                     "extra_links columns.")
+        sero["_days_exp"] = (sero["sampled"] - pd.to_datetime(sero[exp_col], errors="coerce")).dt.days
+        n_na = int(sero["_days_exp"].isna().sum())
+        log.append(f"Exposure date '{exp_col}': days from exposure to sampling known for "
+                   f"{len(sero) - n_na} of {len(sero)} participants; range "
+                   f"{sero['_days_exp'].min():.0f} to {sero['_days_exp'].max():.0f} days. "
+                   f"Late-sampled = at least {late} days.")
+        if (sero["_days_exp"] < 0).any():
+            log.append(f"CHECK: {int((sero['_days_exp'] < 0).sum())} participants were "
+                       "sampled before their recorded exposure date.")
+
     # ---------------------------------------------------------------- line list link
     sero = sero.drop(columns=[c for c in ("class_std", "onset", "outcome_std",
                                           "outcome_date") if c in sero])
@@ -200,46 +224,69 @@ def main() -> None:
             log.append("CHECK: more seronegative confirmed cases than the assay explains, "
                        "and no dates to test whether sampling was too early.")
 
+    # Seropositivity by days from exposure to sampling, confirmed vs others.
+    # If confirmed participants reach their plateau later than the others, the
+    # serology-ratio estimator is biased low (see methods.md).
+    timing_exp = pd.DataFrame()
+    if exp_col:
+        e = sero[sero["_days_exp"].notna()].copy()
+        e["group"] = np.where(e.confirmed, "confirmed", "not confirmed")
+        e["bin"] = pd.cut(e["_days_exp"], [-1000, 13, 17, 20, 24, 28, 10000],
+                          labels=["<14", "14-17", "18-20", "21-24", "25-28", "29+"])
+        timing_exp = (e.groupby(["group", "bin"], observed=False)
+                      .agg(n=("pos", "size"), positive=("pos", "sum")))
+        timing_exp["share_positive"] = timing_exp.positive / timing_exp.n.replace(0, np.nan)
+        log.append("Seropositivity by days from exposure to sampling (raw):\n"
+                   f"{timing_exp.to_string()}\nIf positivity among confirmed participants "
+                   "is still rising where the others have levelled off, confirmed cases "
+                   "seroconvert later relative to sampling and the serology-ratio estimator "
+                   "is biased low. The main estimator does not use serology of confirmed cases.")
+
     # ---------------------------------------------------------------- ascertainment
+    def asc_direct(g, se, sp, late_days=None):
+        rest = g[~g.confirmed]
+        ref = rest
+        if late_days is not None and "_days_exp" in g:
+            ref = rest[rest["_days_exp"] >= late_days]
+        if not len(ref):
+            return np.nan
+        inf = g.confirmed.sum() + rg_count(ref, se, sp) / len(ref) * len(rest)
+        return g.confirmed.sum() / inf if inf else np.nan
+
     def asc_main(g, se, sp):
         den = rg_count(g, se, sp)
         return min(rg_count(g[g.confirmed], se, sp) / den, 1.0) if den else np.nan
 
-    def asc_timing(g, se, sp):
-        if "onset" not in g or "sampled" not in g:
-            return np.nan
-        den = rg_count(g, se, sp)
-        num = ((g.confirmed) & ((g.sampled - g.onset).dt.days >= lag)).sum()
-        return min(num / den, 1.0) if den else np.nan
-
-    def asc_upper(g, se, sp):
-        rest = g[~g.confirmed]
-        inf = g.confirmed.sum() + rg_count(rest, se, sp)
-        return g.confirmed.sum() / inf if inf else np.nan
+    late_main = late if exp_col else None
+    main_fn = lambda g, se, sp: asc_direct(g, se, sp, late_main)  # noqa: E731
 
     def asc_notified(g, se, sp):
         k = g.confirmed | g["_nflag"] | g.class_std.isin(["suspected", "probable"])
-        den = rg_count(g, se, sp)
-        return min(rg_count(g[k], se, sp) / den, 1.0) if den else np.nan
+        return main_fn(g.assign(confirmed=k), se, sp)
 
     sero["_nflag"] = nflag.to_numpy()
-    scen = [("Main: serology in confirmed / serology in all participants", sero, asc_main,
-             se0, sp0)]
-    if {"onset", "sampled"} <= set(sero.columns) and n_conf:
-        scen.append((f"Cross-check: confirmed with onset >= {lag} d before sampling / "
-                     "serology in all", sero, asc_timing, se0, sp0))
-    if n_conf:
-        scen.append(("Upper bound: every confirmed participant counted as infected",
-                     sero, asc_upper, se0, sp0))
+    main_label = ("Main: confirmed counted as infected; others from serology"
+                  + (f" in those sampled >= {late} d after exposure" if exp_col else
+                     " (no exposure date: others bled too early are missed, so this "
+                     "leans high)"))
+    scen = [(main_label, sero, main_fn, se0, sp0)]
+    if exp_col:
+        scen.append(("Sensitivity: others from serology in all, no timing restriction",
+                     sero, lambda g, se, sp: asc_direct(g, se, sp, None), se0, sp0))
+        for d in sorted({lag, late + 4} - {late}):
+            scen.append((f"Sensitivity: late-sampled threshold {d} d",
+                         sero, lambda g, se, sp, d=d: asc_direct(g, se, sp, d), se0, sp0))
+    scen.append(("Lower bound: serology in confirmed / serology in all (biased low if "
+                 "confirmed are bled before seroconverting)", sero, asc_main, se0, sp0))
     if nflag.any() or sero.class_std.isin(["suspected", "probable"]).any():
         scen.append(("Sensitivity: suspected/probable and unlinked notified counted as "
                      "confirmed", sero, asc_notified, se0, sp0))
     if "_sampled_after_death" in sero and sero["_sampled_after_death"].any():
         scen.append(("Sensitivity: exclude participants sampled after their recorded death",
-                     sero[~sero["_sampled_after_death"]], asc_main, se0, sp0))
+                     sero[~sero["_sampled_after_death"]], main_fn, se0, sp0))
     for ex in cfg.get("sensitivity_excludes", []):
         g = sero[~sero[ex["column"]].isin(ex["values"])]
-        scen.append((f"Sensitivity: {ex['label']}", g, asc_main, se0, sp0))
+        scen.append((f"Sensitivity: {ex['label']}", g, main_fn, se0, sp0))
         sub = sero[sero[ex["column"]].isin(ex["values"])]
         if len(sub):
             log.append(f"Excluded group '{ex['label']}': {len(sub)} participants, "
@@ -247,9 +294,9 @@ def main() -> None:
     grid = assay.get("grid", {"sensitivity": [round(se0 - 0.03, 3), round(min(se0 + 0.03, 0.999), 3)],
                               "specificity": [round(sp0 - 0.01, 3), round(min(sp0 + 0.01, 0.999), 3)]})
     for v in grid.get("sensitivity", []):
-        scen.append((f"Assay: Se = {v}", sero, asc_main, v, sp0))
+        scen.append((f"Assay: Se = {v}", sero, main_fn, v, sp0))
     for v in grid.get("specificity", []):
-        scen.append((f"Assay: Sp = {v}", sero, asc_main, se0, v))
+        scen.append((f"Assay: Sp = {v}", sero, main_fn, se0, v))
 
     # CFR for the IFR.
     cfr = None
@@ -356,16 +403,18 @@ def main() -> None:
     asc.to_csv(out / "ascertainment_ifr.csv", index=False)
     if len(timing):
         timing.to_csv(out / "seropositivity_by_days_since_onset.csv")
+    if len(timing_exp):
+        timing_exp.to_csv(out / "seropositivity_by_days_since_exposure.csv")
     (out / "sero_log.txt").write_text("\n\n".join(log) + "\n")
 
     # ---------------------------------------------------------------- figure
     # Layout: top row = timing + seroprevalence; bottom row (full width) =
     # IFR by analysis, so its long labels fit without truncation.
     import textwrap
-    top = 1 + (len(timing) > 0)
-    fig = plt.figure(figsize=(13, 0.32 * len(prev) + 0.45 * len(asc) + 5))
+    top = 1 + (len(timing) > 0) + (len(timing_exp) > 0)
+    fig = plt.figure(figsize=(5 * top + 3, 0.32 * len(prev) + 0.45 * len(asc) + 5))
     gs = fig.add_gridspec(2, top, height_ratios=[max(len(prev), 6), max(len(asc), 4) * 1.1],
-                          width_ratios=[0.8, 1.2][-top:] if top == 2 else [1])
+                          width_ratios=[0.8] * (top - 1) + [1.2])
     axes = [fig.add_subplot(gs[0, i]) for i in range(top)] + [fig.add_subplot(gs[1, :])]
     k = 0
     if len(timing):
@@ -384,6 +433,29 @@ def main() -> None:
         ax.set_ylim(0, 1.05)
         ax.set_title("Confirmed participants: antibodies by timing", fontsize=10)
         ax.legend(fontsize=8, frameon=False)
+    if len(timing_exp):
+        ax = axes[k]; k += 1
+        for grp, col in [("confirmed", "#c0392b"), ("not confirmed", "#2c3e50")]:
+            if grp not in timing_exp.index.get_level_values(0):
+                continue
+            t = timing_exp.loc[grp]
+            ok = t.n.to_numpy() > 0
+            x = np.arange(len(t))[ok]
+            ci = np.array([wilson(p, n) for p, n in zip(t.positive[ok], t.n[ok])])
+            ax.errorbar(x + (0.08 if grp == "confirmed" else -0.08), ci[:, 0],
+                        yerr=[ci[:, 0] - ci[:, 1], ci[:, 2] - ci[:, 0]], fmt="o-",
+                        color=col, capsize=3, label=grp.capitalize())
+        n_early = sum(lo_ < late for lo_ in [-1000, 14, 18, 21, 25, 29])
+        ax.axvspan(-0.5, n_early - 0.5, color="#bdc3c7", alpha=0.25, zorder=0,
+                   label=f"Bins starting before {late} d (not used for others)")
+        labs = list(timing_exp.index.get_level_values(1).unique())
+        ax.set_xticks(np.arange(len(labs)), labs, fontsize=8)
+        ax.set_xlabel("Days from exposure to blood sample")
+        ax.set_ylabel("Seropositive (raw)")
+        ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+        ax.set_ylim(0, 1.05)
+        ax.set_title("Antibodies by time since exposure, 95% CI", fontsize=10)
+        ax.legend(fontsize=8, frameon=False, loc="upper left")
     ax = axes[k]; k += 1
     blocks = prev.stratum.ne(prev.stratum.shift()).cumsum().to_numpy()
     y = -(np.arange(len(prev)) + 0.6 * (blocks - 1)).astype(float)

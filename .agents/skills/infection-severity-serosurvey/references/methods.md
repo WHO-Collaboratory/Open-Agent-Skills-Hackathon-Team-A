@@ -12,33 +12,45 @@
 
 Reference: Rogan WJ, Gladen B (1978). *Am J Epidemiol* 107(1): 71–76.
 
-## Ascertainment: why serology is used on both sides
+## Ascertainment: count confirmed cases directly
 
-Antibodies take about 1–3 weeks to appear. In a contact survey, many recently ill
-contacts are bled before they could have antibodies.
+Antibodies appear about two weeks after symptom **onset**, which is later than two
+weeks after infection. In a contact survey, contacts are bled 2–4 weeks after their
+last contact, so many contacts who became confirmed cases are bled before they have
+antibodies, while infections that caused no illness (and so were never detected) have
+had more time. Serology therefore finds a smaller share of the confirmed infections than
+of the missed ones.
 
-**Main estimate (unbiased by timing):**
+**Main estimate (direct count):**
+
+    infected share among others = corrected positives among others sampled
+                                  >= late_sampling_days after exposure / their number
+    ascertainment = confirmed participants
+                    / (confirmed participants + infected share among others × all others)
+
+- **Confirmed participants are infected by definition** (laboratory-confirmed), so
+  their antibody result is not needed.
+- **Missed infections** come from serology among the others, using only those bled late
+  enough after exposure to have antibodies (`late_sampling_days`; choose it where
+  positivity among the others levels off in the exposure timing table).
+- **Assumptions:** the late-sampled others are representative of all others; infections
+  among others happened before or at last contact; the linkage to the line list is right.
+- **Without an exposure date** all others are used. Others bled too early are then
+  missed, so ascertainment (and the IFR) leans high; report that.
+
+**Lower bound (serology ratio):**
 
     ascertainment = corrected infected among confirmed participants
                     / corrected infected among all participants
 
-- **Both counts use serology,** so an infection too recent to show antibodies is
-  missing from both, whether or not it was detected as a case.
-- **Assumption:** detected and undetected infections seroconvert at the same speed.
+- It assumes confirmed and missed infections are equally likely to have antibodies at
+  sampling. When confirmed cases are bled before seroconverting (check the onset and
+  exposure timing tables), its numerator is too small and ascertainment is biased low.
 
-**Upper bound (biased upwards when sampling is early):**
-
-    ascertainment = confirmed participants / (confirmed + corrected infected among the rest)
-
-- **What goes wrong:** it counts every confirmed contact as infected, but finds
-  undetected infections by serology only.
-- **Effect:** recent undetected infections are missed while recent detected ones are
-  counted, so ascertainment (and the IFR) is too high.
-
-**Timing cross-check:**
-
-    ascertainment = confirmed participants with onset ≥ seroconversion_days before sampling
-                    / corrected infected among all participants
+**Scenario A example (data to 8 Jan 2027):** others had 0 of 167 positive at 14–17 days
+after last contact, then 6–7% from 18 days. Confirmed contacts were only 25–43% positive
+across 14–28 days, because most were bled within 14 days of onset. The serology ratio
+gave ascertainment 0.65; the direct count with a 21-day threshold gave 0.74.
 
 ## Clustered uncertainty
 
