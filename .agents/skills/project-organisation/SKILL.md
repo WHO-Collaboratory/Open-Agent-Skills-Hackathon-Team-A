@@ -30,29 +30,34 @@ data-scenario-*/            Data only. No scripts, no results.
   processed/                Cleaned, analysis-ready data (incl. timestamped
                             cleaned workbooks from cleaning skills).
 scripts/                    All code, by domain:
-  data-management/          Cleaning and validation scripts.
-  descriptive/              Time series, spatial counts, aggregation,
-                            indicators.
-  modelling/                Delays, severity, transmission, nowcast,
-                            forecast, intervention impact.
-  reporting/                Sitrep and other report-generation code
-                            (.qmd/.Rmd live here too).
+  data-management/          Intake, validation and cleaning scripts.
+  descriptive/              Time/place/person tables and indicator code.
+  modelling/                Priors comparison, delays, transmission,
+                            incidence, intervention, severity, hospital.
+  reporting/                Figure, sitrep, dashboard and presentation
+                            code (.qmd/.Rmd live here too).
   review/                   Skill-library and workflow review tooling.
 outputs/                    All results, mirroring the same domains:
-  data-management/          Cleaning change logs, audit reports,
-                            exploration profiles.
-  descriptive/              Count tables, epi-curve data, spatial tables,
-                            indicator tables, descriptive figures.
+  data-management/          intake/ (run config + profiles), cleaning/
+                            (change logs, reports), anonymisation/.
+  descriptive/              time/, place/, person/, indicators/ — the
+                            project's only count tables (contract C5).
   modelling/
-    cache/                  Fitted/cached objects shared between skills
-                            (e.g. the calibrated EpiNow2 fit, fitted delay
-                            distributions). One cache: no skill keeps a
-                            private copy elsewhere.
-    ...                     One subfolder per analysis (delays/, severity/,
-                            transmission/, forecast/, intervention/).
-  reporting/                Rendered sitreps and other final documents.
-  review/                   skill-quality-review and e2e-workflow-review
-                            reports.
+    cache/                  The one shared store (contract C6):
+      delays/<delay_id>/    dist_spec.rds + delay_params.json +
+                            diagnostics + data fingerprint.
+      epinow2/<fit_id>/     calibrated fit + metadata.json (settings,
+                            fingerprints, rt_reference, future_rt_setting,
+                            pop). No skill keeps a private copy elsewhere.
+    priors/                 disease_facts.md + priors tables (contract C4).
+    ...                     One subfolder per analysis (transmission/,
+                            incidence/, intervention/, severity/,
+                            hospital/), tidy summaries = contract C7.
+  reporting/                figures/ (+ figures_manifest.json, contract
+                            C8), sitrep/, presentation/ — rendered final
+                            documents.
+  review/                   skill-quality-review, e2e-workflow-review and
+                            workflow run logs.
 runs/                       Hackathon test runs only (ai-hackathon-testing
                             manages it; never write analysis output here).
 .agents/skills/             The skills themselves.
@@ -72,14 +77,15 @@ runs/                       Hackathon test runs only (ai-hackathon-testing
 3. Separation: scripts never live in `outputs/` or the data folders;
    results never live in `scripts/`; nothing analysis-related lives at
    the repository root.
-4. Domain assignment: data exploration and cleaning →
-   `data-management`; time/place/person tables, aggregation and
-   indicators → `descriptive`; delays, severity (CFR, hospital,
-   serosurvey), priors, transmission, nowcast, forecast, intervention →
-   `modelling`; sitreps and other documents for decision-makers →
-   `reporting`; library/workflow audits → `review`. If an analysis fits
-   no domain, add a sibling domain folder under both `scripts/` and
-   `outputs/` rather than inventing a different hierarchy.
+4. Domain assignment: intake, profiling, cleaning and anonymisation →
+   `data-management`; time/place/person tables and indicators →
+   `descriptive`; priors, delays, transmission, incidence
+   (nowcast/forecast), intervention, severity (CFR/IFR, serosurvey) and
+   hospital burden → `modelling`; figures, sitreps, dashboards,
+   presentations and other products for decision-makers → `reporting`;
+   library/workflow audits and workflow run logs → `review`. If an
+   analysis fits no domain, add a sibling domain folder under both
+   `scripts/` and `outputs/` rather than inventing a different hierarchy.
 5. Within a domain, one subfolder per analysis (for example
    `outputs/modelling/transmission/`), holding that analysis's tables,
    figures and its own small README or log when the skill produces one.

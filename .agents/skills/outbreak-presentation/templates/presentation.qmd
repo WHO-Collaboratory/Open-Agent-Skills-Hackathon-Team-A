@@ -1,0 +1,179 @@
+---
+# Outbreak presentation skeleton. Copy to
+# outputs/reporting/presentation/<date>_<audience>/presentation_<date>.qmd,
+# fill the CONFIG chunk, keep/drop the sections the audience rule selects
+# (see SKILL.md), and render:  quarto render presentation_<date>.qmd
+# A .pptx export: add `pptx: default` under format and render --to pptx.
+title: "<Disease> outbreak, <Area>"
+subtitle: "<Occasion> · <audience> · data to <extract date>"
+format:
+  revealjs:
+    slide-number: true
+    footer: "<Disease> outbreak, <Area> — data to <extract date>"
+    theme: default
+    # Styling follows epi-figures/references/style-guide.md (fonts, colours);
+    # a custom .scss carrying the palette can be added here when needed.
+execute: {echo: false, warning: false, message: false}
+---
+
+```{r config}
+# ---- CONFIGURATION (confirmed with the user; see SKILL.md step 1) -----------
+cfg <- list(
+  audience     = "<decision-makers | technical partners | community>",
+  language     = "<language>",
+  extract_date = as.Date("<YYYY-MM-DD>"),
+  # Key-number tables (C5/C7). Every number on a slide traces to one of these
+  # and its source is cited in that slide's speaker notes.
+  tables = list(
+    time_series  = "outputs/descriptive/time/<...>.csv",
+    place_counts = "outputs/descriptive/place/<...>.csv",
+    transmission = "outputs/modelling/transmission/<rt_summary>.csv",
+    forecast     = "outputs/modelling/incidence/<forecast_weekly>.csv",
+    severity     = "outputs/modelling/severity/<cfr_summary>.csv",
+    hospital     = "outputs/modelling/hospital/<bed_occupancy>.csv",
+    intervention = "outputs/modelling/intervention/<effect_summary>.csv"
+  ),
+  # Figure ids from the epi-figures manifest; request missing figures from
+  # epi-figures (target = "slide"), never plot here.
+  figures = list(
+    epicurve     = "<epicurve_overall_slide>",
+    map          = "<map_cases_by_area_slide>",
+    rt           = "<rt_ribbon_slide>",
+    forecast     = "<forecast_fan_slide>",
+    pyramid      = "<age_sex_pyramid_slide>"
+  )
+)
+manifest <- jsonlite::fromJSON("outputs/reporting/figures/figures_manifest.json",
+                               simplifyVector = FALSE)
+fig_file <- function(id) {
+  e <- manifest[[id]]
+  if (is.null(e)) stop("Figure '", id, "' missing from the manifest: ",
+                       "request it from epi-figures first.")
+  unlist(e$file)[1]
+}
+# TODO read the key numbers from cfg$tables (never from the line list).
+```
+
+## Situation overview
+
+<!-- All audiences. Key numbers: total/new cases, deaths, areas affected.
+     Disease background one-liner from outputs/modelling/priors/disease_facts.md. -->
+
+::: notes
+Sources: `<time_series table path>`, `<place_counts table path>`, data to
+`<extract date>`.
+:::
+
+## Trend
+
+```{r}
+# knitr::include_graphics(fig_file(cfg$figures$epicurve))
+```
+
+::: notes
+Source: `<time_series table path>` via figure `<epicurve id>`. State which
+date the epicurve uses and that the shaded recent period is incomplete.
+:::
+
+## Geography
+
+```{r}
+# knitr::include_graphics(fig_file(cfg$figures$map))
+```
+
+::: notes
+Source: `<place_counts table path>` via figure `<map id>`.
+:::
+
+## Who is affected
+
+```{r}
+# knitr::include_graphics(fig_file(cfg$figures$pyramid))
+```
+
+::: notes
+Source: `<person table path>` via figure `<pyramid id>`.
+:::
+
+## Transmission
+
+<!-- Decision-makers + technical. Rt WITH its credible interval — the ribbon
+     stays on the slide; never a central line alone. -->
+
+```{r}
+# knitr::include_graphics(fig_file(cfg$figures$rt))
+```
+
+::: notes
+Source: `outputs/modelling/transmission/<rt_summary>.csv` via figure
+`<rt id>`. Quote Rt as median (interval); say what the interval means.
+:::
+
+## Outlook
+
+<!-- Decision-makers + technical. Forecast fan with its intervals — the fan
+     stays on the slide. Community variant: plain-language local numbers. -->
+
+```{r}
+# knitr::include_graphics(fig_file(cfg$figures$forecast))
+```
+
+::: notes
+Source: `outputs/modelling/incidence/<forecast table>.csv` via figure
+`<forecast id>`. Name the horizon and the interval shown.
+:::
+
+## Severity
+
+<!-- Competing-outcomes CFR with its caveat, from estimate-severity's table.
+     Never the naive CFR alone. -->
+
+::: notes
+Source: `outputs/modelling/severity/<cfr_summary>.csv` (competing-outcomes
+row, with interval and caveat).
+:::
+
+## Hospital capacity
+
+<!-- Decision-makers. Bed occupancy vs capacity from hospital-burden. -->
+
+::: notes
+Source: `outputs/modelling/hospital/<bed_occupancy>.csv`.
+:::
+
+## Intervention status
+
+<!-- Decision-makers + technical. Pre/post effect WITH its interval and the
+     association-is-not-causation caveat, from intervention-impact. -->
+
+::: notes
+Source: `outputs/modelling/intervention/<effect_summary>.csv`.
+:::
+
+## Methods and uncertainty
+
+<!-- Technical partners only: data provenance (clean-linelist), models used
+     (model-transmission, project-incidence, estimate-severity), key
+     assumptions, delay distributions, what the intervals mean. -->
+
+::: notes
+Sources: the C7 tables above; delay fits in `outputs/modelling/cache/delays/`.
+:::
+
+## What we ask / next steps
+
+<!-- Decision-makers: concrete asks. Community: actions people can take,
+     in plain language. -->
+
+::: notes
+Each ask ties to a number shown earlier; restate its source table.
+:::
+
+## Data notes
+
+<!-- All audiences, last slide: sources, extract date, cleaning provenance,
+     what could not be shown and why. -->
+
+::: notes
+List every cfg$tables path used, the extract date, and anything omitted.
+:::

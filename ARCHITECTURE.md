@@ -1,12 +1,12 @@
 # Skill architecture — end-to-end epidemiological workflow
 
-**Status:** target architecture for the skill library (v2, 2026-12-11, branch
-`new-architecture`). Supersedes the v1 draft (commit 74cd726), which migrated
-the existing folders one-to-one; v2 is designed from first principles —
-skills are merged, renamed, retired and added freely, and the existing
-library is treated as raw material (its scripts, references and safety rails
-are re-housed inside the new skills). Implementation follows the build order
-in §8; details may still be fine-tuned during implementation.
+**Status:** IMPLEMENTED on branch `new-architecture` (2026-12-11): the 22
+target folders exist under `.agents/skills/` and the 25 superseded folders
+are removed — see §9 for implementation notes and open items. Supersedes the
+v1 draft (commit 74cd726), which migrated the existing folders one-to-one;
+v2 is designed from first principles — skills are merged, renamed, retired
+and added freely, and the existing library is treated as raw material (its
+scripts, references and safety rails are re-housed inside the new skills).
 **Sources:** the four SME flipcharts in `flipcharts-A/`, the README scenario
 briefing, the skill quality review of 2026-12-11
 (`outputs/review/skill_quality_review_2026-12-11.md`), and the 31 skill
@@ -452,3 +452,52 @@ missing or stale rather than refitting divergently.
    then exists).
 6. Scenario-residue sweep across everything; re-run `e2e-workflow-review`
    against the new library; `ai-hackathon-testing` runs per new skill.
+
+---
+
+## 9. Implementation notes (2026-12-11)
+
+All 18 pipeline skills + 4 meta skills are built; the 25 superseded folders
+are removed. Every SKILL.md frontmatter parses; all bundled Python compiles
+and R templates parse; scenario-residue and old-name sweeps are clean.
+Decisions taken during implementation (within the architecture's room):
+
+- **C2 details:** eleven required columns with `module` (not `skill`) and
+  `cleaned_at` as the timestamp; enum {fixed, flagged, removed, imputed,
+  pseudonymised, suppressed, generalised}, defined in
+  `clean-linelist/references/change-log.md`. `anonymise-data` logs per
+  column with the same vocabulary and no cell values — the one sanctioned
+  deviation (row-level old/new logging of identifiers would itself leak).
+- **Cleaning chain state:** `clean-linelist` records each module's
+  input/output SHA-256 in `cleaning_state.json` per run; modules verify the
+  chain before running. `removed_rows.csv` lives in the data folder's
+  `processed/` (personal data never under `outputs/`).
+- **Intake handoff:** `data-intake` writes `proposed_cleaning_config.yaml`
+  routed to `clean-linelist:<module>` names; its profiling phase writes
+  into the same intake run folder as the C1 config.
+- **Delays:** two engines (EpiNow2 Bayesian + bundled frequentist) with a
+  cross-engine agreement stop; `delay_params.json` is derived from the
+  Bayesian posterior when only that engine ran, so C6 always carries both
+  formats. Canonical `epi_common.py` lives in `estimate-severity/scripts/`;
+  `estimate-delays/` and `hospital-burden/` carry byte-synced copies whose
+  headers say so.
+- **Fit cache:** `cache/epinow2/<fit_id>/metadata.json` always includes
+  `rt_reference`, `future_rt_setting`, `pop`; neutral fit ids (`main`,
+  `breakpoint-<date>`, `horizon-<days>`). Forecast tables keep a defined
+  `scenario` column (constant `central` unless scenarios were requested).
+- **Style:** the shared palette uses neutral colour-blind-safe hexes
+  (Okabe-Ito-leaning), with organisation branding (incl. WHO) strictly
+  opt-in via config.
+
+Open items for fine-tuning:
+1. `hospital_burden.py` still fits its delays internally; SKILL.md mandates
+   comparing against matching C6 fits — a `--delay-json` input hook is the
+   clean follow-up.
+2. Four of ten `epi-figures` figure functions are explicit TODO stubs
+   (map_point, indicator_time, forecast_fan, severity_time); the dispatch,
+   theme, manifest and sizing plumbing are complete.
+3. No runtime end-to-end test yet: scripts are compile/parse-checked only.
+   Next step: an `ai-hackathon-testing` smoke run of the stage-1 chain on
+   scenario data, then `e2e-workflow-review` against the new library.
+4. Per `project-organisation`'s own limitation, add a one-line pointer to
+   it in a repository CLAUDE.md so the layout binds every run.

@@ -1,414 +1,119 @@
 ---
 name: daily-sitrep
-description: >
-  Produce a daily situation report (sitrep) PDF for an outbreak from line-list,
-  lab, alert and contact data, in R and Quarto, styled to WHO branding with
-  minimal, consistent graphics. Use when the user asks for a daily sitrep,
-  situation report, or outbreak daily update.
+description: "Assembles and renders a daily outbreak situation report (sitrep) PDF in R and Quarto/Typst from the project's descriptive count tables, modelling summaries, figure library and disease background, with minimal consistent graphics and neutral styling by default. Use when the user asks for a daily sitrep, a situation report, or an outbreak daily update."
+compatibility: R
 ---
 
-# Outbreak sitrep
-
-Produce the report in Quarto and render it to PDF. Use R.
-
-Under each main header, write one or two sentences on the main takeaways.
-
-## Title and header
-
-- Make the title specific: **pathogen/disease, place, and report type**. For
-  example: "Kentrovirus disease outbreak, Ante District: daily situation
-  report".
-- Use a subtitle for the reporting period and data extract date, plus the
-  sitrep number if one is known. For example: "Sitrep no. 12 · data to
-  23:59 on 8 January 2027".
-- Never put the file name, the script name or "Untitled" in the title.
-- Put the **WHO logo** at the top left of page 1, in line with the title block,
-  about 3.5 cm wide. Use the official logo shipped with this skill at
-  `.agents/skills/daily-sitrep/assets/who-logo.jpg`. Don't replace, recolour,
-  crop or stretch it, and never download a logo from a third-party site. The
-  WHO emblem is reserved for official WHO products. If the file is missing,
-  render without the logo and tell the user to restore it.
-- Leave **no large gap** between the document title block and the first
-  content on page 1: the value boxes start just below the subtitle (a small
-  `#v(0.3em)` only). Don't use a title page, a page break before the first
-  section, or Quarto's default large title margins. This tight spacing
-  applies **only** to the title block → first figure/value boxes. Everywhere
-  else the page needs breathing room (see "Spacing and page breaks").
-
-## Rendering and layout
-
-Render with Quarto's built-in **Typst** engine (`format: typst`). It needs no
-LaTeX, gives clean sans-serif typography, and makes tight layouts easy:
-
-```yaml
----
-# No `title:`/`subtitle:` here: the default Quarto title block is centred
-# and leaves a large gap. Build the title block yourself (below).
-format:
-  typst:
-    papersize: a4
-    margin: {x: 1.6cm, y: 1.4cm}
-    fontsize: 9.5pt
-    mainfont: "Arial"        # or "Noto Sans" / "Source Sans 3" if installed
-    fig-width: 7
-    fig-height: 3.2
-    fig-dpi: 300
-    include-in-header:
-      text: |
-        #set block(spacing: 1em)
-        #set par(spacing: 0.9em, leading: 0.6em)
-        #show figure: set block(above: 1em, below: 1.2em)
-        #show heading: set text(fill: rgb("#008DC9"), size: 11pt)
-        #show heading: it => block(above: 1.8em, below: 0.8em, width: 100%,
-          sticky: true,
-          stroke: (bottom: 0.5pt + rgb("#008DC9")), inset: (bottom: 3pt), it.body)
-execute: {echo: false, warning: false, message: false}
----
-```
-
-Make the first thing in the body a raw Typst title block, with the logo on
-the left and the title and subtitle left-aligned beside it. Don't put the
-image in `include-in-header`, because it renders on a page of its own. Build
-the strings in R if they are dynamic (`` `r title` ``).
-
-````markdown
-```{=typst}
-#grid(columns: (3.5cm, 1fr), column-gutter: 0.6cm, align: horizon,
-  image("assets/who-logo.jpg", width: 3.5cm),
-  [#text(size: 15pt, weight: "bold", fill: rgb("#0F2D5B"))[Kentrovirus disease outbreak, Ante District] \
-   #text(size: 10pt, fill: rgb("#595959"))[Daily situation report no. 12 · data to 23:59, 8 January 2027]])
-#v(0.3em)
-```
-````
-
-Typst can't read files outside the project folder, so in the setup chunk copy
-the logo next to the `.qmd` (into `outputs/<report>/assets/`) so that the
-relative path resolves. Build the source path from the project root rather
-than a fragile relative path:
-
-```r
-logo_src <- file.path(here::here(), ".agents/skills/daily-sitrep/assets/who-logo.jpg")
-has_logo <- file.exists(logo_src)
-if (has_logo) {
-  dir.create("assets", showWarnings = FALSE)
-  file.copy(logo_src, "assets/who-logo.jpg", overwrite = TRUE)
-}
-```
-
-Emit the grid with the image only when `has_logo` is `TRUE`; otherwise emit
-the title and subtitle alone. Set the PDF metadata title with
-`#set document(title: "...")` in the header include.
-
-Locate Quarto with `quarto` on PATH or the RStudio bundle
-(`C:/Program Files/RStudio/resources/app/bin/quarto/bin/quarto.exe`).
-
-### Spacing and page breaks
-
-The report must be compact but **not squished**. Only the title block sits
-tight against the first content; every other element gets clear space.
-
-- **Between sections:** about 1.8em above each header and 0.8em below it
-  (set in the header include above), so sections are visibly separated.
-- **Between text and graphics:** about 1em above and 1.2em below every
-  figure, table and value-box row. Never let a caption, paragraph or the
-  next header touch a figure. Add `#v(0.6em)` in a raw Typst block if a
-  layout grid (side-by-side figures) needs extra separation.
-- **Between paragraphs and bullets:** normal paragraph spacing (~0.9em);
-  don't shrink `par` or `block` spacing below this to squeeze content onto a
-  page. If content doesn't fit, shorten text or reduce figure height instead.
-- Put the value boxes in a single row across the page width.
-- Place small figures side by side (for example, the epicurve with the
-  takeaway text, or two maps per row) rather than stacking them full-width
-  with empty margins, leaving a ~0.6cm gutter between them.
-- **Page breaks at sensible places:**
-  - Break only between sections, never inside a section, between a header
-    and its content, or between a figure and its caption. `sticky: true` on
-    headers keeps each header with what follows it.
-  - If a section (header + figure/table) won't fit in the remaining space,
-    start it on the next page with `{{< pagebreak >}}` rather than splitting
-    it. Wrap a figure with its short text in `#block(breakable: false)[...]`
-    when they must stay together.
-  - Avoid leaving more than about a third of a page empty; if a break would,
-    reorder sections or adjust figure heights first.
-  - Don't let a long table start in the last few lines of a page; break
-    before it. Repeat table header rows if a table does span pages.
-  - Check the rendered PDF page by page and move breaks that fall badly.
-- Don't number sections. Use short headers in WHO blue with a thin rule
-  underneath.
-
-## Typography
-
-- Use **sans serif everywhere**: body, headers, value boxes, tables, figure
-  text, captions and footnotes. Prefer Arial (WHO house font). Use Noto Sans
-  or Source Sans 3 if Arial is unavailable. Check with
-  `systemfonts::system_fonts()`.
-- In ggplot, set `base_family` to the same font, and render with `ragg` or
-  `svglite` devices so the font embeds correctly.
-- In tables, set the font explicitly: `kableExtra::kable_styling(font_size = 8)`
-  plus the document font, or `gt::opt_table_font()`. Typst tables inherit
-  `mainfont`, so don't override it with a serif or monospace font.
-- Right-align numbers and use thousands separators (`1,234`). Show
-  percentages with 0 decimal places (1 if below 10%). Use "–" for not
-  applicable and "n/a" for missing.
-
-## Colour palette
-
-Use the WHO Global Health Observatory data-visualisation palette. It is
-colour-blind safe when used as below. Define it once in the setup chunk and
-reuse it for every figure, table and map.
-
-```r
-who <- list(
-  blue       = "#008DC9",  # WHO brand: headers, rules, main series
-  navy       = "#0F2D5B",  # strong text accent, highest sequential stop
-  blue_light = "#90D3FB",  # secondary series (e.g. contacts listed)
-  text       = "#000000",
-  text_weak  = "#595959",  # axis text and titles
-  grid       = "#CCCCCC",  # ticks and gridlines
-  bg_card    = "#F7F7F7",  # value-box background
-  na         = "#B2B2B2",  # missing data (e.g. map areas with no data)
-  accent     = "#FFCB01"   # use sparingly, one highlight per page
-)
-# Categorical (in this order): confirmed, suspected, probable, ... ; "other" = grey
-who_cat <- c("#008DC9", "#F4A81D", "#6363C0", "#F26829", "#40BF73", "#BD53BD")
-# Sequential, for counts and attack rates on maps
-who_seq <- c("#D7E6F3", "#75B6D6", "#0582BB", "#0F2D5B")
-# Deaths and severity (complementary sequential)
-who_red <- c("#F5DBD9", "#F8908B", "#DA484A", "#A00016")
-# Diverging, for percent change (centre = no change)
-who_div <- c("#A00016", "#D9777D", "#D6DAE5", "#53ABD0", "#0F2D5B")
-```
-
-Apply the colours consistently:
-
-- **Confirmed cases** are always WHO blue. **Suspected cases** are always
-  orange `#F4A81D`. **Deaths** are always in the red family. In every stacked
-  "done / not done" bar (alerts validated, tests positive, contacts followed),
-  the "done" part is WHO blue at the bottom and the remainder is light on top.
-- Show the same metric in the same colour in every chart, map and value box.
-- Never use red/green as the only way to tell values apart. Pair colour with
-  a label, position or symbol.
-- Text on coloured fills must reach at least 4.5:1 contrast. Use white text on
-  blue or navy, and black text on light fills.
-- In tables, colour a percent-change cell with `who_div` only when the change
-  matters. Keep everything else black on white with light grey row rules.
-
-## Graphics principles
-
-Build every figure from one shared theme so that axes, sizes and spacing
-match across the report:
-
-```r
-theme_sitrep <- function(base_size = 8.5, base_family = "Arial") {
-  theme_minimal(base_size = base_size, base_family = base_family) +
-    theme(
-      plot.title.position = "plot",
-      plot.title    = element_text(size = rel(1.1), face = "bold", colour = who$text),
-      plot.subtitle = element_text(colour = who$text_weak),
-      axis.title    = element_text(size = rel(0.95), colour = who$text_weak),
-      axis.text     = element_text(colour = who$text_weak),
-      panel.grid.major.x = element_blank(),
-      panel.grid.minor   = element_blank(),
-      panel.grid.major.y = element_line(colour = who$grid, linewidth = 0.25),
-      strip.text    = element_text(face = "bold", hjust = 0),
-      legend.position = "top", legend.justification = "left",
-      legend.title  = element_blank(),
-      plot.caption  = element_text(colour = who$text_weak, hjust = 0, size = rel(0.85)),
-      plot.margin   = margin(2, 4, 2, 2)
-    )
-}
-theme_set(theme_sitrep())
-```
-
-Follow these rules for every figure:
-
-- **Remove clutter.** Use no chart borders, no background fill, no vertical
-  gridlines, and no 3D effects or shadows. Leave one light horizontal grid.
-- **Name axes consistently** in sentence case with units:
-  - "Date of symptom onset" or "Date of report". State which one you use,
-    because epicurves must say which date they use.
-  - "Number of cases", "Number of contacts", "Age group (years)".
-  - Use the same wording for the same quantity everywhere.
-- **Format dates the same way on every time axis.** Use the same date range
-  and the same breaks, weekly with `%d %b` labels. Bars are daily; add a
-  7-day rolling average line only if it helps.
-- **Size figures consistently.** Use the same width for full-width figures
-  and the same height for figures in the same row. Use the same base font
-  size everywhere; don't let a figure rescale its text.
-- **Prefer direct labels** to legends wherever there are four or fewer
-  series. Drop the legend when the title already names the series.
-- **Write titles that state the takeaway.** For example: "Confirmed cases
-  fell for the third consecutive day". Put the data source and extract date
-  in the caption.
-- **Shade the most recent days** (onset to report delay, usually 3 to 7 days)
-  in light grey on onset epicurves. Label the shading "Data may be
-  incomplete".
-- **Style maps the same way.** Use the same projection, outline colour
-  (white, 0.2 linewidth), `na` grey for no data, binned legends with
-  meaningful breaks, and no axes, graticule or north arrow unless needed.
-  Label areas directly when there are fewer than about 15.
-- **Facets** share a y-axis unless the scales differ by more than 10 times.
-  Put no more than three panels per row.
-
-## Value boxes
-
-Open with indicator callouts, in a single row of equal-width cards on the
-`bg_card` background. Each card shows a large number in navy, a short label,
-and the 24-hour change in small text where it makes sense:
-
-- Total cases
-- New cases (last 24 hr)
-- Total deaths
-- New deaths
-- CFR (all time)
-
-**Case counts are confirmed cases only.** Never add suspected or probable
-cases into the total or new case counts. Under each case card, write
-"Confirmed cases only" in small grey text (`text_weak`, about 7 pt). Use the
-same definition for deaths and CFR (deaths among confirmed cases ÷ confirmed
-cases) and note that on the CFR card. Suspected cases appear in the
-situation summary table instead.
-
-## Situation summary
-
-Use this row and column order:
-
-|  | Today | Last 7 days | Percent change over previous week | Total |
-| --- | --- | --- | --- | --- |
-| Alerts |  |  |  |  |
-| Samples tested |  |  |  |  |
-| Suspected cases |  |  |  |  |
-| Confirmed cases |  |  |  |  |
-| Deaths |  |  |  |  |
-
-## Alert validation and testing
-
-Plot two separate stacked bar charts over time, side by side, with the same
-date axis as the epicurves:
-
-- **Alerts validated:** each day's bar is the number of alerts, stacked as
-  validated (WHO blue) on the bottom and not validated (`blue_light`) on top.
-  Label the % validated above each bar, or as a thin line in a small panel
-  underneath if the labels would crowd. Title it with the takeaway, for
-  example: "82% of alerts validated in the last 7 days".
-- **Test positivity:** each day's bar is the number of samples tested,
-  stacked as positive (WHO blue) on the bottom and negative (`grid` grey) on
-  top. Label the % positive the same way.
-
-Use weekly bars instead of daily bars if the daily counts are too small to
-read. Don't use a secondary y-axis.
-
-## Epicurves
-
-Plot an epicurve of confirmed cases and, if available, suspected cases,
-stacked and using the palette above.
-
-Then plot epicurves faceted by region, with the overall chart behind in light
-grey (gghighlight style). Put no more than three panels per row.
-
-## Regional distribution
-
-**Tables**
-
-Split the regional table in two so that each table stays readable at full
-page width. Use one row per region and a total row at the bottom in both.
-
-1. **Alerts and testing by region:** alerts and samples tested, each with
-   Today, Last 7 days, % change and Total columns. Add % validated and %
-   positive (last 7 days) if space allows.
-2. **Cases and deaths by region:** suspected cases, confirmed cases and
-   deaths, each with Today, Last 7 days, % change and Total columns. Add
-   attack rate per 100,000 (confirmed cases) if a population is available.
-
-Use a two-level header (metric over the period columns) rather than long
-column names. Use a font size of at least 8 pt; if the table doesn't fit,
-drop the Today columns before shrinking the font.
-
-**Maps**
-
-Draw three choropleths side by side, with one consistent style:
-
-- Total case count by region (`who_seq`)
-- Death count (`who_red`)
-- Attack rate per 100,000 (`who_seq`, state the population source)
-
-## Demographics
-
-Plot an age-sex pyramid. Use WHO blue and orange for sex, keep the x-axis
-symmetric, and label the axis "Number of cases".
-
-Give figures readable labels where possible.
-
-## Contact tracing
-
-Plot a **stacked** bar chart time series of contacts (never side-by-side or
-dodged bars). Each day's bar is the number of contacts due for follow-up,
-stacked as followed up (WHO blue) on the bottom and not followed up
-(`blue_light`) on top. The total bar height is the number listed or due.
-Label the follow-up completion % above each bar, or in a thin panel
-underneath, in the same style as the alert and testing charts.
-
-Add an indicator table by subcounty, with one row per subcounty, and these
-columns:
-
-| Column |
-| --- |
-| Active contacts |
-| Number followed up |
-| % follow-up completion |
-| Number became cases |
-| Percent became cases |
-| Number lost to follow-up |
-| Percent lost to follow-up |
-
-Numbers and percentages may be collapsed into one column.
-
-## Additional key indicators
-
-WHO and Africa CDC outbreak sitreps routinely report the indicators below.
-Compute each one the data supports and put it in the relevant section: a
-"Key response indicators" table after contact tracing works well.
-
-| Indicator | Why it matters |
-| --- | --- |
-| Health workers among cases (n, % of cases) | Shows nosocomial transmission and IPC failures |
-| Cases currently hospitalised or in isolation; recovered or discharged | Shows the current care load and outcomes |
-| % of new confirmed cases already on a contact list | Tests whether contact tracing captures the chains |
-| % of new cases isolated within 24 hr / median onset-to-isolation delay | Measures response timeliness |
-| Community deaths (deaths outside a health facility) | Points to undetected transmission |
-| Safe and dignified burials (where relevant to the pathogen) | Controls a known transmission route for VHFs |
-| Lab test positivity (7 days) and median sample-to-result turnaround | Shows testing adequacy and delays |
-| Affected areas: total, active (case in last 21 days or 2 incubation periods), and new this week | Shows geographic spread |
-| Days since last confirmed case (overall and by area) | Counts down to declaring the outbreak over (42 days for Ebola) |
-| Vaccination / prophylaxis coverage, if an intervention is deployed | Tracks response coverage |
-
-Finish the report with a short **"Data notes and gaps"** footer that lists:
-
-- the data sources and extract date
-- the de-duplication and cleaning applied
-- any indicator from this skill that could not be computed, and the missing
-  variable that prevented it
-
-The reader should always know which indicators were missing, never just see
-them silently omitted.
-
-## Final checks before handing over
-
-- The title names the pathogen and the place, and the WHO logo shows at the
-  top left with no blank band below the header.
-- All text, including tables and figure text, is sans serif. Run
-  `pdffonts` if poppler is installed. Otherwise compile a preview with
-  `quarto typst compile --format png <file>.typ "page-{p}.png"` (render
-  with `-M keep-typ:true`) and look at the pages.
-- Every figure uses `theme_sitrep()` and the `who` palette. Confirmed,
-  suspected and deaths keep the same colours throughout.
-- Axis titles are consistent, and every epicurve states its date type.
-- Numbers agree across the value boxes, the summary table and both regional
-  tables.
-- The case value boxes count confirmed cases only and carry the "Confirmed
-  cases only" note. Suspected cases appear only as their own table row and
-  epicurve series.
-- The alert-validation, test-positivity and contact follow-up charts are all
-  stacked bars (none dodged) and show their percentage.
-- The "Data notes and gaps" footer lists every indicator that was not
-  computed.
+# Daily sitrep
+
+Thin assembly: layout and narrative over numbers and figures that already
+exist. The sitrep **reads** the C5 descriptive tables, C7 modelling
+summaries, C8 figure library and C4 disease background — it never
+re-aggregates the line list and never re-derives an estimate.
+
+## Inputs
+
+- **C5** tables under `outputs/descriptive/` (`time/`, `place/`, `person/`,
+  `indicators/`) from `descriptive-aggregates` and `surveillance-indicators`.
+- **C7** summaries under `outputs/modelling/` — at minimum
+  `severity/` from `estimate-severity` for the headline CFR; `transmission/`,
+  `incidence/`, `hospital/` when trend, forecast or capacity sections are
+  wanted.
+- **C8** figures: `outputs/reporting/figures/` + `figures_manifest.json`
+  from `epi-figures`. Reuse manifest figures whose source fingerprints are
+  current; request missing or stale ones **from `epi-figures`** rather than
+  plotting here.
+- **C4** background: `outputs/modelling/priors/disease_facts.md` from
+  `outbreak-priors`, for the one-paragraph disease background if the report
+  carries one.
+
+## Tools and resources
+
+- R + Quarto with the built-in **Typst** engine (no LaTeX). Find Quarto via
+  `quarto` on PATH or `quarto::quarto_path()` — never an OS-specific
+  hard-coded install path.
+- `templates/sitrep.qmd` — the skeleton document, parameterised by a config
+  chunk (copy it; don't write a report from scratch).
+- `references/sitrep-spec.md` — the detailed layout and indicator
+  definitions (title block, spacing, value boxes, tables, charts, footer,
+  final checks).
+- Styling comes from `epi-figures`' `references/style-guide.md` (palette,
+  `theme_epi()`, typography, minimal-ink rules). **Branding is neutral by
+  default**; organisation branding (logo, name) is opt-in via the config.
+  The WHO emblem in `assets/` is reserved for official WHO products — see
+  `assets/README.md` before using it.
+
+## Instructions
+
+1. **Collect and confirm the config** (one consolidated message): disease,
+   area, sitrep number, reporting period and extract date; the **role
+   mapping** — which C5/C7 table and columns feed each block (time series,
+   place counts, age-sex, alerts, testing, contacts, response indicators,
+   severity); the figure ids to use from the manifest; and the branding
+   block (default neutral — only fill it on explicit opt-in).
+2. **Check the inputs exist and are current.** If a required table is
+   missing, stop and name the producing skill (`descriptive-aggregates`,
+   `surveillance-indicators`, `estimate-severity`); if a figure is missing
+   or its source fingerprint is stale, request it from `epi-figures`. Do not
+   improvise replacements.
+3. **Assemble**: copy `templates/sitrep.qmd` to
+   `outputs/reporting/sitrep/<date>/sitrep_<date>.qmd`, fill the config
+   chunk from step 1, and write the short takeaway sentences under each
+   header (one or two per section, claims supported by the tables).
+4. **Render** to PDF with Quarto/Typst from the report folder. Fix render
+   errors until clean.
+5. **Run the final checks** in `references/sitrep-spec.md` (fonts, colours,
+   consistent numbers, page breaks) against the rendered PDF, then report:
+   the output paths, which tables fed which blocks, figures reused vs newly
+   requested, and every indicator that could not be filled.
+
+### Severity rule (non-negotiable)
+
+The headline CFR (value box and severity paragraph) is **`estimate-severity`'s
+competing-outcomes estimate, with its caveat**, read from
+`outputs/modelling/severity/`. Never present the naive CFR alone: it is
+biased low during a growing outbreak. If no severity table exists, run or
+request `estimate-severity` first, or omit the CFR box and say so in the
+"Data notes and gaps" footer.
+
+### Consistent-numbers rule
+
+Every number in the report traces to a named C5/C7 table (the config's role
+mapping is that trace). The same quantity shows the same value in the value
+boxes, summary table and area tables; the same metric keeps the same colour
+everywhere (style guide). Minimal graphics: only the figures the spec names,
+all from the manifest.
+
+## Outputs
+
+Everything under `outputs/reporting/sitrep/<date>/`:
+
+- `sitrep_<date>.qmd` — the filled document (config chunk = the audit trail).
+- `sitrep_<date>.pdf` — the rendered report.
+- `assets/` — the copied logo, only when branding was opted in.
+
+Figures stay in `outputs/reporting/figures/` (owned by `epi-figures`); the
+report references them, it does not copy or re-render them.
+
+## Success criteria
+
+- The PDF renders cleanly; title names the disease and place; no scenario
+  or placeholder text remains.
+- Every number traces to a configured table; value boxes, summary table and
+  area tables agree.
+- The CFR shown is the competing-outcomes estimate with its caveat.
+- Case value boxes count confirmed cases only, with the note; branding is
+  neutral unless explicitly opted in.
+- The "Data notes and gaps" footer lists sources, extract date and every
+  unfilled indicator.
+
+## Limitations and human review
+
+- The sitrep is only as current as its upstream tables: it reports their
+  extract date, it does not refresh them.
+- Typst needs the document font installed; the style guide's font stack
+  falls back gracefully, but check the rendered PDF's fonts.
+- Takeaway sentences are editorial: a person must review them, the severity
+  caveat wording and any opted-in branding before the sitrep is circulated.
+- Restricted emblems (e.g. WHO) may only appear on official products of that
+  organisation; this skill asks, it cannot verify.

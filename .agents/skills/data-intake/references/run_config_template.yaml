@@ -1,0 +1,53 @@
+# Run configuration (contract C1) for the data-management stage.
+# Written by data-intake (phase 1) to
+# outputs/data-management/intake/<timestamp>/run_config.yaml and read by every
+# later skill (clean-linelist, anonymise-data, outbreak-priors, ...).
+#
+# Every parameter records:
+#   value:  what is used
+#   source: user | inferred | default   (inferred and default values are shown
+#           to the user for confirmation)
+# Nothing in this file is specific to one disease, country or year. Leave a
+# value as null when it is unknown; the skills then fall back to inferring
+# from the data.
+# Never put secrets, passwords or personal data values in this file.
+
+context:
+  disease:           {value: null, source: null}  # free text, used in reports only; never triggers disease-specific rules
+  geography:         {value: null, source: null}  # country / admin levels the data covers, for reports
+  extract_date:      {value: null, source: null}  # YYYY-MM-DD; no event date can be later than this
+  study_period:                                   # plausible window for event dates
+    start:           {value: null, source: null}  # null = infer from the data (intake phase 2)
+    end:             {value: null, source: null}  # null = extract_date
+  data_languages:    {value: null, source: null}  # e.g. [en, fr]; inferred from the values; used by clean-linelist (dates)
+  date_convention:   {value: infer, source: default}  # day_first | month_first | infer
+
+data:
+  files: []          # one entry per file: {path, role: data|dictionary|reference, sha256}
+  tables: []         # one entry per table: {file, sheet, type, id_columns, n_rows, n_cols}
+                     #   type: case_linelist | contacts | survey | aggregated_counts | facilities | population | other
+  link_keys: []      # {from: table.column, to: table.column, kind: id|name}
+  required_columns:  {value: [], source: default}   # STOP if missing
+  expected_totals:   {value: {}, source: null}      # e.g. {records: <n>, by_classification: {...}}; from the user only
+
+reference:           # used by clean-linelist (places module)
+  boundary_file:     {value: null, source: null}
+  name_attribute:    {value: null, source: null}  # property holding place names in the boundary file
+  admin_level:       {value: null, source: null}  # e.g. district, sub-county; from the user or the dictionary
+  codebook:          {value: default, source: default}  # path to a user codebook, or "default"
+
+cleaning_rules:      # used by data-intake (phase 2) and clean-linelist
+  missing_value_tokens: {value: ["", "NA", "N/A", "null", "none", "-", "?"], source: default}
+  age_range:         {value: [0, 120], source: default}
+  date_order:        {value: null, source: null}  # expected order of date columns; confirmed in clean-linelist (dates)
+  duplicate_keys:    {value: all_except_ids, source: default}
+  on_uncertain:      {value: flag, source: default}   # flag | fix; uncertain changes are never applied silently
+
+security:
+  sharing_level:     {value: internal, source: default}  # internal | external; used by anonymise-data
+  output_dir:        {value: "outputs/data-management/", source: default}  # one subfolder per skill, per project-organisation
+  secure_dir:        {value: "<data root>/secure/", source: default}   # key files only; must be git-ignored
+  personal_data_columns: {value: [], source: inferred}   # table.column list; the user confirms it
+  external_services_allowed: {value: false, source: default}  # never send data values to web APIs or online tools
+  access:            {value: null, source: null}  # who may see the cleaned data (free text)
+  retention:         {value: null, source: null}  # how long intermediate files are kept (free text)

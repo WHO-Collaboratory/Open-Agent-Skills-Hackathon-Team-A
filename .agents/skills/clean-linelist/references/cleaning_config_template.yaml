@@ -1,0 +1,126 @@
+# clean-linelist: the ONE cleaning config for all five modules.
+#
+# data-intake proposes a draft of this file (each suspected issue routed to the
+# module that would fix it); the agent completes it from the data dictionary
+# and the intake profiling outputs, shows the WHOLE draft to the user in ONE
+# message, and sets confirmed_by_user: true only after the user agrees.
+# Never confirm it yourself. Nothing here is specific to one dataset:
+# replace every <...>, remove sections for modules that will not run.
+
+confirmed_by_user: false
+audit_only: false            # true = every module reports proposed changes, changes nothing
+                             # (can also be set per module inside its section)
+
+# ---------------------------------------------------------------- shared run
+run:
+  input: <path to the raw workbook, e.g. <data folder>/raw/<workbook>.xlsx>
+  run_config: <path to data-intake's run_config.yaml (contract C1); fingerprints are checked against it>
+  intake_dir: <folder with data-intake's profiling outputs (issues.csv, value_variants.csv, ...); optional>
+  data_dir: <the data folder containing raw/; cleaned workbooks go to its processed/ subfolder>
+  out_root: outputs/data-management/cleaning   # logs/reports: one timestamped run folder here
+  modules: [schema, places, dates, duplicates, missingness]  # which modules run, in this fixed order;
+                                                             # missingness is OFF unless listed here
+
+# ------------------------------------------------------- module 1: schema
+# Raw column names as keys. Standard names from references/standards/.
+schema:
+  auto_snake_case: true      # columns not listed in `columns` become snake_case
+  columns:                   # raw name -> standard name, per table
+    <Table>: {<Raw column>: <standard_name>}
+  value_maps:                # category variants -> one code; keys compared
+    <Table>:                 # ignoring case, spaces and a trailing dot;
+      <Raw column>: {<variant>: <code>, <variant>: <code>}  # unmapped values are flagged
+  age_columns:               # ages written with year units become numbers
+    <Table>: [<Raw age column>]
+  age_units: [years, year, yrs, yr, y, ans, an, a]
+  id_columns:                # spaces and a trailing ".0" removed; leading zeros kept
+    <Table>: [<Raw ID column>]
+  dictionary: {sheet: <Dictionary sheet>, table_column: <column naming the sheet>, column_column: <column naming the column>}
+
+# ------------------------------------------------------- module 2: places
+places:
+  boundaries:
+    file: <path to the boundary GeoJSON>    # default: reference.boundary_file in the run config
+    name_property: <feature property holding the area name>
+    area_property: <property with the reported area in km², or remove>
+    population_property: <property with the population, or remove>
+    area_tolerance_km2: 5
+  place_name_columns:          # columns whose values must be one of the boundary names
+    <Table>: [<area column>]
+  aliases: {}                  # spellings the user has confirmed (variant: boundary name);
+                               # leave empty at first, add confirmed variants, re-run
+  fuzzy_min_ratio: 85          # 0-100 similarity needed for a fuzzy match
+  fuzzy_margin: 10             # best match must beat the next one by this much
+  points:                      # tables with point coordinates; `area` optional
+    - {table: <Table>, lon: <longitude column>, lat: <latitude column>, area: <area column>}
+  population_table:            # optional: population by area, compared with the
+    table: <Table>             # boundary file's population property; remove if none
+    area_column: <area column>
+    value_column: <population column>
+
+# -------------------------------------------------------- module 3: dates
+dates:
+  date_columns:                # date columns to clean, per table
+    <Table>: [<date column>, <date column>]
+  order:                       # expected order inside a row; leave empty to
+    - [<Table>, <earlier column>, <later column>]   # reuse checks.date_order below
+  window:                      # valid window; leave empty to use the run config
+    start:                     # study period / extract date (end = extract - 1),
+    end:                       # or the first date of an aggregated-counts table
+  lead_columns:                # columns that may start before the window
+    <Table>: [<column>]        # (e.g. exposure dates)
+  lead_days: 14
+  swap_pair: [<Table>, <earlier column>, <later column>]  # one pair commonly reversed; remove if not needed
+  corroborate: [<Table>, <column expected shortly after the later column>]
+  column_min: {}               # earliest possible date per column ("Table.column": yyyy-mm-dd)
+  date_convention: auto        # auto | day_first | month_first (default: run config)
+  month_languages: []          # e.g. [fr, es]; default: run config data_languages,
+                               # else all built-in languages (en, fr, es, pt)
+  max_unparseable_pct: 5       # stop when more date cells than this cannot be read
+  include_format_changes: false  # true = also log every text->date conversion (R1)
+
+# --------------------------------------------------- module 4: duplicates
+duplicates:
+  normalise_text: true         # compare text trimmed and case-insensitive
+  missing_tokens: []           # added to the run config's missing_value_tokens
+  tables:
+    - table: <Table>
+      id_column: <record ID column>
+      numeric_id: false        # true when IDs are numbers: 004809 = 4809.0 = 4809
+      # Columns that must all agree for two rows to be the same record
+      # (include the ID). Leave out to use every column.
+      match_columns: [<ID column>, <name column>, <key date>, <key date>]
+      # Columns that must not differ for one ID (e.g. the name): D2 conflict.
+      conflict_columns: [<name column>]
+
+# ------------------------------------------------- module 5: missingness
+# OFF by default: runs only when listed in run.modules (the user asked for it).
+missingness:
+  add_flag_columns: true       # add <column>_imputed (true/false) per filled column
+  flag_unresolved: true        # also log values left missing in changes.csv
+  missing_tokens: []           # added to the run config's missing_value_tokens
+  personal_columns: []         # "Table.column"; default: run config personal_data_columns
+  # Applied in order; a value filled by an earlier rule can be used by a later one.
+  # A missing `fill` value is copied from rows with the same `match_on` values
+  # only when all of them agree. Never fill identifiers or columns where a
+  # blank has a meaning given in the dictionary.
+  rules:
+    - {table: <Table>, fill: [<name column>], match_on: [<ID column>]}
+    - {table: <Table>, fill: [<sex column>, <age column>], match_on: [<ID column>, <name column>]}
+
+# ----------------------------------- final consistency and reconciliation
+# Use the column names the checks will run on: after the schema module these
+# are the NEW names (see its column_map.csv). Column names and rules only:
+# never data values about people.
+checks:
+  date_order: []       # [table, earlier column, later column]
+  pairs: []            # - {table: T, column: A, requires: B, both_ways: true}
+  conditional: []      # - {table: T, column: C, values: [v1, v2], requires_filled: D}
+                       # - {table: T, column: C, values: [v3], requires_blank: D}
+  ages: []             # - [table, column]; range from the run config's cleaning_rules.age_range
+  link_keys: []        # - {from: table.column, to: table.column}; default: run config data.link_keys
+  # Only if the user gave them (for example from a situation report).
+  # Never taken from documents the user did not hand over as input.
+  expected_totals:
+    records: {}        # {table: number of records}
+    by_category: []    # - {table: T, column: C, counts: {value: n, ...}}

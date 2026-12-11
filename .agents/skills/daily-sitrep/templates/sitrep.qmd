@@ -1,0 +1,224 @@
+---
+# Daily situation report skeleton (contract: see ../references/sitrep-spec.md).
+# Copy to outputs/reporting/sitrep/<date>/sitrep_<date>.qmd, fill the CONFIG
+# chunk, and render:  quarto render sitrep_<date>.qmd
+# No `title:`/`subtitle:` here on purpose: the title block is built by hand
+# below so there is no large gap before the first content.
+format:
+  typst:
+    papersize: a4
+    margin: {x: 1.6cm, y: 1.4cm}
+    fontsize: 9.5pt
+    # mainfont: set from the style guide / branding config, e.g. "Noto Sans"
+    fig-width: 7
+    fig-height: 3.2
+    fig-dpi: 300
+    include-in-header:
+      text: |
+        #set block(spacing: 1em)
+        #set par(spacing: 0.9em, leading: 0.6em)
+        #show figure: set block(above: 1em, below: 1.2em)
+        #show heading: set text(fill: rgb("#0072B2"), size: 11pt)
+        #show heading: it => block(above: 1.8em, below: 0.8em, width: 100%,
+          sticky: true,
+          stroke: (bottom: 0.5pt + rgb("#0072B2")), inset: (bottom: 3pt), it.body)
+execute: {echo: false, warning: false, message: false}
+---
+
+```{r config}
+# ---- CONFIGURATION (confirmed with the user; see SKILL.md step 1) -----------
+cfg <- list(
+  disease       = "<Disease>",
+  area          = "<Area>",
+  sitrep_no     = NA_integer_,            # NA -> omitted from the subtitle
+  extract_date  = as.Date("<YYYY-MM-DD>"),
+  report_date   = as.Date("<YYYY-MM-DD>"),
+  area_label    = "<admin unit label>",   # e.g. "district" — used in headers
+
+  # Role mapping: which C5/C7 tables and columns feed each block.
+  # Paths are project-root relative; every number in this report comes from
+  # one of these files, never from the line list.
+  tables = list(
+    time_series   = "outputs/descriptive/time/<cases_daily_by_classification>.csv",
+    place_counts  = "outputs/descriptive/place/<counts_by_area>.csv",
+    person_agesex = "outputs/descriptive/person/<cases_by_age_sex>.csv",
+    indicators    = "outputs/descriptive/indicators/<response_indicators>.csv",
+    alerts        = "outputs/descriptive/indicators/<alerts_daily>.csv",
+    testing       = "outputs/descriptive/indicators/<testing_daily>.csv",
+    contacts      = "outputs/descriptive/indicators/<contacts_daily>.csv",
+    severity      = "outputs/modelling/severity/<cfr_summary>.csv"
+  ),
+  columns = list(                         # column roles inside those tables
+    date = "date", classification = "classification", count = "n",
+    area = "<area column>", age_group = "age_group", sex = "sex"
+  ),
+
+  # Figure ids in the epi-figures manifest (outputs/reporting/figures/).
+  figures = list(
+    epicurve        = "<epicurve_overall>",
+    epicurve_facets = "<epicurve_by_area>",
+    map_cases       = "<map_cases_by_area>",
+    map_deaths      = "<map_deaths_by_area>",
+    map_attack_rate = "<map_attack_rate_by_area>",
+    pyramid         = "<age_sex_pyramid>",
+    alerts          = "<alerts_validated_daily>",
+    testing         = "<test_positivity_daily>",
+    contacts        = "<contact_followup_daily>"
+  ),
+
+  # Branding: neutral by default. Fill only on explicit user opt-in
+  # (restricted emblems need confirmation the product is official —
+  # see epi-figures/references/style-guide.md and ../assets/README.md).
+  branding = list(organisation = NULL, logo_path = NULL, logo_width = "3.5cm")
+)
+
+suppressPackageStartupMessages({library(dplyr); library(readr); library(gt)})
+
+# Style: palette + theme_epi() as defined in
+# .agents/skills/epi-figures/references/style-guide.md (figures themselves
+# come pre-styled from the manifest; the palette here styles tables/boxes).
+pal <- list(primary = "#0072B2", dark = "#1A2E4A", light = "#9BCDEE",
+            text_weak = "#595959", grid = "#CCCCCC", bg_card = "#F7F7F7",
+            na = "#B2B2B2")
+
+# Logo (opt-in only): Typst can't read outside the project folder, so copy it
+# next to this .qmd.
+has_logo <- FALSE
+if (!is.null(cfg$branding$logo_path) && file.exists(cfg$branding$logo_path)) {
+  dir.create("assets", showWarnings = FALSE)
+  has_logo <- file.copy(cfg$branding$logo_path, "assets/logo", overwrite = TRUE)
+}
+
+# Resolve manifest figure ids to files; stop with the missing ids rather than
+# re-plotting anything here.
+manifest <- jsonlite::fromJSON("outputs/reporting/figures/figures_manifest.json",
+                               simplifyVector = FALSE)
+fig_file <- function(id) {
+  e <- manifest[[id]]
+  if (is.null(e)) stop("Figure '", id, "' is not in the manifest: ",
+                       "request it from epi-figures first.")
+  unlist(e$file)[1]
+}
+
+title    <- sprintf("%s outbreak, %s: daily situation report", cfg$disease, cfg$area)
+subtitle <- sprintf("%sdata to 23:59 on %s",
+                    if (!is.na(cfg$sitrep_no)) sprintf("Sitrep no. %d · ", cfg$sitrep_no) else "",
+                    format(cfg$extract_date, "%d %B %Y"))
+
+# ---- Read the tables (every number below traces to one of these) ------------
+ts      <- read_csv(cfg$tables$time_series,  show_col_types = FALSE)
+place   <- read_csv(cfg$tables$place_counts, show_col_types = FALSE)
+sev     <- read_csv(cfg$tables$severity,     show_col_types = FALSE)
+# TODO read indicators / alerts / testing / contacts tables as configured.
+
+# TODO compute the header numbers FROM THESE TABLES (no line-list access):
+# total/new confirmed cases, total/new deaths; and pull the competing-outcomes
+# CFR row (estimate, interval, caveat) from `sev` — never the naive CFR alone.
+```
+
+```{=typst}
+// Title block: logo only when branding was opted in (has_logo).
+```
+
+```{r titleblock, results='asis'}
+cat("```{=typst}\n")
+if (isTRUE(has_logo)) {
+  cat(sprintf(paste0(
+    '#grid(columns: (%s, 1fr), column-gutter: 0.6cm, align: horizon,\n',
+    '  image("assets/logo", width: %s),\n',
+    '  [#text(size: 15pt, weight: "bold", fill: rgb("%s"))[%s] \\\n',
+    '   #text(size: 10pt, fill: rgb("%s"))[%s]])\n'),
+    cfg$branding$logo_width, cfg$branding$logo_width,
+    pal$dark, title, pal$text_weak, subtitle))
+} else {
+  cat(sprintf(paste0(
+    '#text(size: 15pt, weight: "bold", fill: rgb("%s"))[%s] \\\n',
+    '#text(size: 10pt, fill: rgb("%s"))[%s]\n'),
+    pal$dark, title, pal$text_weak, subtitle))
+}
+cat("#v(0.3em)\n```\n")
+```
+
+```{r valueboxes, results='asis'}
+# Value boxes: one Typst grid row of equal-width cards on pal$bg_card —
+# Total cases · New cases (24 hr) · Total deaths · New deaths · CFR.
+# Confirmed cases only (note under each case card, ~7pt, pal$text_weak).
+# CFR card = competing-outcomes estimate from `sev`, with its caveat text.
+# TODO emit the grid from the numbers computed in the config chunk.
+```
+
+## Situation summary
+
+<!-- One or two sentences on the main takeaways (trend, geography, response). -->
+
+```{r summary-table}
+# Rows: Alerts / Samples tested / Suspected cases / Confirmed cases / Deaths.
+# Columns: Today · Last 7 days · % change over previous week · Total.
+# Built from the configured C5 tables with gt; totals from summed counts.
+```
+
+## Alert validation and testing
+
+```{r alerts-testing, results='asis'}
+# Two manifest figures side by side (Typst grid, 0.6cm gutter):
+# knitr::include_graphics(fig_file(cfg$figures$alerts)) etc.
+```
+
+## Epidemic curve
+
+<!-- State which date the epicurve uses (onset vs report). -->
+
+```{r epicurve}
+# knitr::include_graphics(fig_file(cfg$figures$epicurve))
+# then the faceted-by-area epicurve (cfg$figures$epicurve_facets).
+```
+
+## Distribution by area
+
+```{r area-tables}
+# Two tables per the spec: (1) alerts & testing by area, (2) cases & deaths
+# by area — Today / Last 7 days / % change / Total, total row at the bottom,
+# from cfg$tables$place_counts and the indicator tables.
+```
+
+```{r area-maps, results='asis'}
+# Three manifest choropleths side by side: cases, deaths, attack rate.
+```
+
+## Demographics
+
+```{r pyramid}
+# knitr::include_graphics(fig_file(cfg$figures$pyramid))
+```
+
+## Contact tracing
+
+```{r contacts, results='asis'}
+# Stacked follow-up figure (cfg$figures$contacts) + per-area contact
+# indicator table per the spec.
+```
+
+## Key response indicators
+
+```{r response-indicators}
+# The "Additional key indicators" table from the spec, filled from
+# cfg$tables$indicators — only rows the tables support; missing ones are
+# named in the footer instead.
+```
+
+## Severity
+
+```{r severity, results='asis'}
+# One short paragraph: the competing-outcomes CFR with its interval and the
+# caveat from estimate-severity's table; comparison rows (naive/resolved/
+# delay-adjusted) only as context with their bias labels, never alone.
+```
+
+## Data notes and gaps
+
+```{r footer, results='asis'}
+# - sources: list every cfg$tables path and the extract date
+# - cleaning provenance: one line (data cleaned by clean-linelist)
+# - every indicator from the spec that could NOT be filled, and the missing
+#   table/variable that prevented it.
+```
