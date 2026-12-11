@@ -31,7 +31,17 @@ import yaml
 
 
 def data_root(p):
-    d = Path(p).parent
+    """Folder holding cleaned/ and secure/: the parent of an enclosing cleaned/
+    folder (stage outputs live in cleaned/<stage>/<run>/), else the nearest
+    data-scenario* folder, else the input's folder (its parent if raw/...)."""
+    p = Path(p).resolve()
+    for a in p.parents:
+        if a.name == "cleaned":
+            return a.parent
+    for a in p.parents:
+        if a.name.lower().startswith("data-scenario"):
+            return a
+    d = p.parent
     return d.parent if d.name.lower() in {"raw", "processed", "input", "inputs", "original", "source"} else d
 
 
@@ -204,7 +214,7 @@ def report(leak_lines):
     L += ["", "Columns not listed were kept unchanged.", "",
           f"Pseudonyms: HMAC-SHA256 with a secret ({secret_src}), on the value lowercased, trimmed and without accents. "
           f"{len(mapping)} distinct codes; {collisions} codes cover values that differ after normalising (expected 0).", "",
-          "## Links between tables", "", "| Link | Matched before | After | Same |", "|---|---|---|---|"]
+          "## Links between tables", "", "| Link (share of the first column's values found in the second) | Before | After | Same |", "|---|---|---|---|"]
     L += [f"| {r['link']} | {r['before']:.1%} | {r['after']:.1%} | {'yes' if r['same'] else 'NO'} |" for r in link_rows] or ["| none declared | | | |"]
     L += ["", f"## Re-identification risk (k = {K})", "",
           "| Table | Quasi-identifiers | Groups | Groups below k | Records in those groups | Records |", "|---|---|---|---|---|---|"]

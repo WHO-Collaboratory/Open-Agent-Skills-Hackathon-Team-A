@@ -25,7 +25,7 @@ from scipy import stats
 
 sys.dont_write_bytecode = True  # keep the skill folder clean
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from epi_common import (add_age_group, best_delay_fit, delay_pmf, fit_delay,  # noqa: E402
+from epi_common import (add_age_group, best_delay_fit, beta_ci, delay_pmf, fit_delay,  # noqa: E402
                         frozen_from_fit, load_config, load_linelist, obs_cdf,
                         read_table, reference_date, wilson)
 
@@ -35,15 +35,6 @@ MIN_CLOSED = 10  # min closed outcomes (deaths + recoveries)
 
 
 # ---------------------------------------------------------------- helpers
-def beta_ci(d: float, u: float) -> tuple[float, float]:
-    """Approximate 95% CI for p = d/u where u is an effective denominator."""
-    if u <= 0:
-        return (np.nan, np.nan)
-    lo = stats.beta.ppf(0.025, d, u - d + 1) if d > 0 else 0.0
-    hi = stats.beta.ppf(0.975, d + 1, u - d) if u - d > 0 else 1.0
-    return (float(lo), float(hi))
-
-
 P_GRID = np.linspace(0.0005, 0.9995, 2000)
 
 
@@ -187,6 +178,13 @@ def run_linelist(args, cfg, out):
         miss = df["anchor"].isna() & df[fb].notna()
         df.loc[miss, "anchor"] = df.loc[miss, fb] - pd.Timedelta(days=med)
         df.loc[miss, "anchor_imputed"] = True
+        # Onset window for imputed dates (used by the cfrnow fit): from the
+        # fallback date minus the 90th percentile lag, to the fallback date.
+        p90 = int(np.nanpercentile(lag[lag >= 0], 90)) if (lag >= 0).any() else med
+        df["anchor_lower"] = df["anchor"]
+        df["anchor_upper"] = df["anchor"]
+        df.loc[miss, "anchor_lower"] = df.loc[miss, fb] - pd.Timedelta(days=p90)
+        df.loc[miss, "anchor_upper"] = df.loc[miss, fb]
         log.append(f"Missing {anchor} imputed for {int(miss.sum())} records as "
                    f"{fb} minus {med} days (median {anchor}->{fb})")
     log.append(f"Records with no usable anchor date (excluded from the "
@@ -366,7 +364,37 @@ def run_linelist(args, cfg, out):
 
     if rfit:
         (out / "recovery_delay_used.json").write_text(json.dumps(rfit, indent=2, default=float))
+    if args.export_linelist:
+        export_linelist(cases, ref, Path(args.export_linelist), log, strata)
     finish(out, summary, by_stratum, by_period, fit, log, cfg)
+
+
+def export_linelist(cases, ref, path, log, strata):
+    """Analysis line list for the optional cfrnow cross-check
+    (scripts/cfr_cfrnow.R): dates, outcome type and grouping columns only,
+    never names or ids. Exact dates with age group, sex and area can still
+    re-identify people, so write it to a temporary location outside the
+    outputs; cfr_cfrnow.R deletes it after fitting."""
+    g = cases[cases["anchor"].notna()].copy()
+    od = g["outcome_date"] if "outcome_date" in g else pd.Series(pd.NaT, index=g.index)
+    oc = g["outcome_std"]
+    typ = np.where(oc.eq("death"), "death", np.where(oc.eq("recovered"), "recovered",
+                   np.where(od.notna(), "untyped", "pending")))
+    lo = g["anchor_lower"] if "anchor_lower" in g else g["anchor"]
+    hi = g["anchor_upper"] if "anchor_upper" in g else g["anchor"]
+    e = pd.DataFrame({
+        "onset_date": g["anchor"].dt.date, "onset_lower": lo.dt.date,
+        "onset_upper": hi.dt.date, "onset_imputed": g["anchor_imputed"].to_numpy(),
+        "outcome_type": typ, "outcome_date": od.dt.date})
+    for s in strata:
+        if s in g:
+            e[s] = g[s].astype(str).to_numpy()
+    e = e.sample(frac=1, random_state=1).reset_index(drop=True)  # drop row order
+    path.parent.mkdir(parents=True, exist_ok=True)
+    e.to_csv(path, index=False)
+    log.append(f"Temporary record-level file for the cfrnow cross-check: {len(e)} cases "
+               f"(no names or ids; reference date {ref.date()}). Written outside the "
+               "outputs; it is deleted by cfr_cfrnow.R after fitting. Do not share it.")
 
 
 # ---------------------------------------------------------------- aggregate
@@ -501,6 +529,9 @@ def main() -> None:
                     help="delay fit from the delay-distributions skill")
     ap.add_argument("--recovery-delay-json", default=None,
                     help="onset->recovery fit from the delay-distributions skill")
+    ap.add_argument("--export-linelist", default=None,
+                    help="temporary CSV path (outside the outputs) for the optional "
+                         "cfrnow cross-check; record-level, delete after use")
     ap.add_argument("--n-boot", type=int, default=200)
     ap.add_argument("--out", default="outputs/severity_cfr")
     a = ap.parse_args()

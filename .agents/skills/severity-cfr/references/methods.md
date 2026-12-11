@@ -42,6 +42,16 @@ Reference: Nishiura H, Klinkenberg D, Roberts M, Heesterbeek JAP (2009). Early
 epidemiological assessment of the virulence of emerging infectious diseases: a
 case study of an influenza pandemic. *PLoS ONE* 4(8): e6852.
 
+## Optional Bayesian cross-check (cfrnow)
+`scripts/cfr_cfrnow.R` fits the cfrnow mixture-cure model (epiforecasts): the CFR
+and the onset-to-death and onset-to-recovery delays are estimated together, with
+interval-censored onset dates and right truncation at the reference date. It is a
+cross-check, not the headline, because it cannot use records with an outcome date
+but no outcome type; its fits treating them as deaths or recoveries give the same
+kind of range as the competing-outcomes model. Report convergence (Rhat, ESS,
+divergences) from `cfrnow_log.txt`. If the two methods differ by more than their
+CIs, say so and explain which records drive the difference.
+
 ## Delay distribution
 
 - **Fitting:** fitted to anchor-to-death delays among fatal cases. Both dates are recorded to the day, so the true delay of a whole-day delay d lies in (d − 1, d + 1) (double interval censoring, `delay_pmf`).

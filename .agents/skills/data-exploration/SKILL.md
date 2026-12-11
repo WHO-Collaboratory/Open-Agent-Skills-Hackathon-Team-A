@@ -8,13 +8,9 @@ description: Explores any tabular dataset (Excel, CSV, Parquet, JSON, GeoJSON) b
 ## Inputs
 - Required: the data to explore — a file or a folder. In order:
   1. Use the path the user gives, if any.
-  2. Otherwise use the default folder `data-scenario-A/processed/`
-     (relative to the repository root), if it exists, and read every
-     data file in it.
-  3. Otherwise look for data files in the workspace (e.g. `*.xlsx`,
+  2. Otherwise look for data files in the workspace (e.g. `*.xlsx`,
      `*.csv`, `*.parquet`, `*.json`, `*.geojson`) and ask the user which
      to use if more than one candidate exists.
-  State which path was used in `report.md`.
 - Optional: a data dictionary or codebook (a sheet or file whose name
   contains "dictionary", "codebook", "metadata" or "readme").
 - Optional: a briefing or README describing the data, including any
@@ -107,4 +103,4 @@ grouping variable) is missing.
   A person must confirm with the data owner before records are corrected.
 - Matching names or text across tables can miss spelling variants.
 - If the data contains personal information, do not print names or other
-  identifying details in `report.md`; refer to records by id.
+  identifying details in `data_exploration_summary.md`; refer to records by id.

@@ -1,0 +1,61 @@
+# schema-standardization configuration template.
+# Draft from the dataset's data dictionary, data-profiling/value_variants.csv
+# (if available), and references/godata-schema.md + complementary-standards.md.
+# Show the full draft to the user and set confirmed_by_user: true ONLY after
+# they confirm. Use RAW column names as keys. Nothing here is dataset-specific.
+
+confirmed_by_user: false
+audit_only: false          # true = report proposed changes without editing values
+auto_snake_case: true      # columns not listed in `columns` become snake_case
+
+# Optional label of the standard applied to each table (documented in datapackage.json).
+table_standards:
+  <Table>: "WHO Go.Data (CASE)"
+
+# S1: Raw column name -> standard column name (per table).
+# Keep personal-name columns here; pseudonymisation belongs to data-anonymisation.
+columns:
+  <Table>:
+    <Raw column>: <standard_name>
+
+# S2: Category variants -> canonical code. Keys are compared ignoring case,
+# whitespace and a trailing dot. Values not listed are flagged and left unchanged.
+value_maps:
+  <Table>:
+    <Raw column>:
+      <variant>: <canonical_code>
+
+# S3: Ages / measurements written with units (e.g. "34 yrs", "12y", "5 ans") -> number.
+age_columns:
+  <Table>: [<Raw age column>]
+age_units: [years, year, yrs, yr, y, ans, an, a]
+
+# S4: ID columns — whitespace and trailing ".0" removed; leading zeros preserved.
+id_columns:
+  <Table>: [<Raw ID column>]
+
+# S5 (optional): Columns to safely cast to int or float (e.g. string coordinates).
+# Unparseable cells are flagged (S5_NUMERIC_NOT_READ) and left unchanged.
+numeric_columns:
+  <Table>:
+    <Raw numeric column>: float   # int or float
+
+# S6 (optional): Verified terminology columns appended from a standardized source column.
+# Omit this section unless coded columns (ICD-10, LOINC, SNOMED CT) are requested.
+# Never invent official WHO emergency U-codes; confirm every code with the user.
+terminology_columns: {}
+# Example:
+#   <Table>:
+#     - source_column: <Raw source column>
+#       new_column: result_loinc
+#       system: LOINC
+#       value_map: {positive: "LA6576-8", negative: "LA6577-6", inconclusive: "LA9663-1"}
+
+# S7: Existing dictionary sheet to update with new column names (omit if none).
+dictionary:
+  sheet: <Dictionary sheet>
+  table_column: <column naming the sheet>
+  column_column: <column naming the column>
+
+# Optional study/dataset metadata written into datapackage.json (e.g. assay sensitivity/specificity).
+study_metadata: {}

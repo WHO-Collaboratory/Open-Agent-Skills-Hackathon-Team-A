@@ -86,8 +86,8 @@ WHO Go.Data covers individual-level cases, contacts, follow-ups, and lab samples
 
 Capture study-level metadata in `datapackage.json` (and `standardization_report.md`), because row-level tables do not store assay performance parameters:
 - `assay_target` (e.g., pathogen-specific antibodies),
-- `assay_sensitivity` (e.g., `0.927`),
-- `assay_specificity` (e.g., `0.985`),
+- `assay_sensitivity` (numeric in `[0, 1]`, e.g., `0.95`),
+- `assay_specificity` (numeric in `[0, 1]`, e.g., `0.98`),
 - `sampling_frame` (e.g., contacts sampled 2–4 weeks post-last-contact),
 - `sero_window_days` (e.g., `[14, 28]`).
 

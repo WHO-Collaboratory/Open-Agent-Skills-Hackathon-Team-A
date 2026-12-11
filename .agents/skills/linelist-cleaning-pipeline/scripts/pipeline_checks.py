@@ -68,6 +68,10 @@ def read_tables(path, sheets=None):
     if path.suffix.lower() in (".xlsx", ".xls"):
         data = pd.read_excel(path, sheet_name=sheets, dtype=str, keep_default_na=False)
         data = data if isinstance(data, dict) else {sheets: data}
+        if sheets is None:  # stage outputs: keep the data tables only (not the dictionary)
+            keep = [t for t in data if t in RAW_TABLES] or \
+                   [t for t in data if not re.search(r"dictionar|codebook|metadata", t, re.I)]
+            data = {t: data[t] for t in keep}
     else:
         data = {path.stem: pd.read_csv(path, dtype=str, keep_default_na=False)}
     for t, df in data.items():
@@ -82,8 +86,16 @@ def read_tables(path, sheets=None):
 CLEANING = ["schema-standardisation", "geolocation-validation", "date-cleaning",
             "linelist-deduplication", "missing-value-imputation"]
 prev = json.load(open(OUT / "pipeline_state.json")) if (OUT / "pipeline_state.json").exists() else {}
-recorded = {s["skill"]: s for s in prev.get("stages", []) if isinstance(s, dict) and "skill" in s}
-installed = lambda s: (Path(args.skills_dir) / s / "SKILL.md").exists()  # noqa: E731
+recorded = {s["skill"].replace("ization", "isation"): s for s in prev.get("stages", []) if isinstance(s, dict) and "skill" in s}
+def installed_as(s):
+    """Folder name the skill is installed under; British and US spellings (-isation/-ization) both count."""
+    for v in dict.fromkeys([s, s.replace("isation", "ization"), s.replace("ization", "isation")]):
+        if (Path(args.skills_dir) / v / "SKILL.md").exists():
+            return v
+    return None
+
+
+installed = lambda s: installed_as(s) is not None  # noqa: E731
 
 raw_tables = read_tables(RAW, RAW_TABLES)
 rows_raw = {t: len(df) for t, df in raw_tables.items()}
@@ -91,6 +103,7 @@ stages, notes = [], []
 stages.append({"stage": 1, "skill": "input-validation", "status": "done", "output": str(IV)})
 stages.append({"stage": 2, "skill": "data-profiling", "status": "done", "output": str(PR)})
 current, current_rows = RAW, rows_raw
+prev_tables = raw_tables
 logs = []
 for i, s in enumerate(CLEANING, 3):
     rec = recorded.get(s, {})
@@ -99,16 +112,30 @@ for i, s in enumerate(CLEANING, 3):
         out_tables = read_tables(rec["output"])
         entry.update(status="done", output=rec["output"], sha256=sha(rec["output"]),
                      rows_out={t: len(df) for t, df in out_tables.items()})
-        ch = OUT / s / "changes.csv"
+        # changes.csv sits next to the stage's output (timestamped run folder)
+        # or directly in cleaned/<skill>/
+        ch = next((c for c in (Path(rec["output"]).parent / "changes.csv", OUT / s / "changes.csv") if c.exists()),
+                  OUT / s / "changes.csv")
         if ch.exists():
             logs.append(pd.read_csv(ch, dtype=str, keep_default_na=False).assign(stage=i))
             entry["changes"] = len(logs[-1])
         else:
             notes.append(f"Stage {i} ({s}) wrote no changes.csv: contract not followed.")
             entry["changes"] = None
-        current, current_rows = Path(rec["output"]), entry["rows_out"]
+        # every row that disappeared must be logged as removed, and nothing else may disappear
+        removed_logged = set(logs[-1].loc[logs[-1].action == "removed", "row_id"]) if entry["changes"] else set()
+        lost = {str(r) for t, df in prev_tables.items() if t in out_tables for r in df.index} - \
+               {str(r) for df in out_tables.values() for r in df.index}
+        entry["rows_removed"] = len(lost)
+        if lost - removed_logged:
+            notes.append(f"Stage {i} ({s}): {len(lost - removed_logged)} rows disappeared without a `removed` entry in changes.csv.")
+        if removed_logged - lost:
+            notes.append(f"Stage {i} ({s}): {len(removed_logged - lost)} rows logged as removed are still in the data.")
+        current, current_rows, prev_tables = Path(rec["output"]), entry["rows_out"], out_tables
     else:
-        reason = rec.get("reason") or ("skill not installed" if not installed(s) else "not run")
+        inst = installed_as(s)
+        reason = rec.get("reason") or ("skill not installed" if not inst else
+                                       f"installed as `{inst}` but not run" if inst != s else "not run")
         entry.update(status=rec.get("status", "skipped"), reason=reason, rows_out=current_rows, changes=0)
     entry["issues_routed"] = int((issues.routed_to == s).sum())
     stages.append(entry)
@@ -250,15 +277,21 @@ def link_share(tbls, frm, to):
     return len(a & b) / min(len(a), len(b)) if a and b else None
 
 
+# column_map.csv of stage 3 (table, old_name, new_name): next to its output, else cleaned/<skill>/
 cmap = {}
-cm = OUT / "schema-standardisation" / "column_map.csv"
-if cm.exists():
-    m = pd.read_csv(cm)
-    cmap = {f"{r.iloc[0]}": f"{r.iloc[1]}" for _, r in m.iterrows()}
+st3 = recorded.get("schema-standardisation", {})
+cands = ([Path(st3["output"]).parent / "column_map.csv"] if st3.get("status") == "done" and st3.get("output") else []) + \
+        [OUT / v / "column_map.csv" for v in ("schema-standardisation", "schema-standardization")]
+cm = next((c for c in cands if c.exists()), None)
+if cm is not None and st3.get("status") == "done":
+    m = pd.read_csv(cm, dtype=str, keep_default_na=False)
+    if {"table", "old_name", "new_name"} <= set(m.columns):
+        cmap = {f"{r.table}.{r.old_name.strip()}": f"{r.table}.{r.new_name}" for r in m.itertuples()}
+    else:  # older two-column map without the table
+        cmap = {f"{t}.{r.iloc[0]}": f"{t}.{r.iloc[1]}" for t in raw_tables for _, r in m.iterrows()}
 for lk in cfg["data"]["link_keys"]:
     before = link_share(raw_tables, lk["from"], lk["to"])
-    frm = ".".join([lk["from"].split(".", 1)[0], cmap.get(lk["from"].split(".", 1)[1], lk["from"].split(".", 1)[1])])
-    to = ".".join([lk["to"].split(".", 1)[0], cmap.get(lk["to"].split(".", 1)[1], lk["to"].split(".", 1)[1])])
+    frm, to = cmap.get(lk["from"], lk["from"]), cmap.get(lk["to"], lk["to"])
     after = link_share(tables, frm, to)
     res["links"].append({"link": f"{lk['from']} ↔ {lk['to']}", "before": before, "after": after})
 
@@ -339,7 +372,7 @@ for key, title in [("date_order", "Date order"), ("pairs", "Fields that should g
         R += [f"**{title}**", "", "| Check | " + " | ".join(cols) + " |", "|---" * (len(cols) + 1) + "|"]
         R += [f"| {r['check']} | " + " | ".join(str(r[c]) for c in cols) + " |" for r in res[key]]
         R.append("")
-R += ["**Links between tables**", "", "| Link | Before cleaning | After |", "|---|---|---|"]
+R += ["**Links between tables**", "", "| Link (shared values, as a share of the smaller column) | Before cleaning | After |", "|---|---|---|"]
 fmt = lambda x: "n/a" if x is None else f"{x:.0%}"  # noqa: E731
 R += [f"| {k['link']} | {fmt(k['before'])} | {fmt(k['after'])} |" for k in res["links"]]
 R += ["", "**Totals**", ""]
@@ -360,6 +393,10 @@ if n_done < len(CLEANING):
 R += ["- Confirm the inferred link keys and personal-data columns in `input-validation/validation_report.md`.",
       "- Spot-check changed and removed records through `cleaning_log.csv` (by `row_id`).",
       "- `cleaned/` holds personal data: keep it out of version control and do not share it unless anonymised."]
+anon = recorded.get("data-anonymisation") or {}
+if anon.get("status") == "done":
+    R += [f"- Shareable copy (stage 9): `{anon.get('output', 'cleaned/data-anonymisation/')}`. Read its "
+          "`anonymisation_report.md` (re-identification risk, leak scan) before sharing; the key is in `secure/`."]
 (OUT / "pipeline_report.md").write_text("\n".join(R) + "\n")
 print(f"Cleaning stages done: {n_done}/5. Stage 8 flagged {len(findings)} records. Unresolved rows: {len(un)}. "
       f"Clean dataset: {clean_file or 'none'}.")

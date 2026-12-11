@@ -12,7 +12,7 @@ description: Project short- to medium-term outbreak trajectories (daily and week
 - **Required**:
   - Cleaned line list (`.csv`, `.xlsx`, `.rds`, or `.parquet`) **or** calibrated fit directory (`outputs/epinow2/<fit_id>/`).
 - **Optional**:
-  - Forecast horizon (days or generation times), future Rt setting (`rt_opts(future = ...)`), population size (`pop`) for susceptible depletion, explicit Rt scenarios (`forecast_infections()` / `simulate_infections()`), fit directory to use, stratification (`region`), output directory (default: `outputs/forecast/`).
+  - Forecast horizon (days or generation times), future Rt setting (`rt_opts(future = ...)`), population size (`pop`) for susceptible depletion, explicit Rt scenarios (each a label plus the future Rt trajectory or multiplier it assumes, run with `forecast_infections()` / `simulate_infections()`), fit directory to use, stratification (`region`), output directory (default: `outputs/forecast/`).
 
 ## Tools and resources
 - **Upstream calibration skill**: `calibrate-epinow2` (`.agents/skills/calibrate-epinow2/SKILL.md`) — `epinow()` with `forecast_opts()`, plus `forecast_infections()` / `simulate_infections()` to extend or simulate scenarios from an existing fit without refitting Stan.
@@ -24,9 +24,9 @@ description: Project short- to medium-term outbreak trajectories (daily and week
 
 2. **Obtain a calibrated fit covering the horizon.**
    - Reuse a matching fit from `outputs/epinow2/*/` if it already covers the requested horizon and `future`/`pop` settings (if the reused fit has a longer horizon than requested, slice extracted outputs and totals to the requested horizon).
-   - If an `EpiNow2` fit exists with a shorter horizon (or for scenarios), use `forecast_infections()` if applicable without refitting Stan; otherwise call `calibrate-epinow2` with the requested `forecast_opts(horizon = ...)` (other options at defaults). Stop if calibration fails.
+   - If a converged fit matches the request in everything except the horizon or the future Rt trajectory, extend it with `forecast_infections()` without refitting Stan: pass an `R` data frame of `date`, `sample`, `value` that keeps each draw's fitted Rt and adds the extra days (each draw's last Rt held constant for `future = "latest"`, or the scenario's values). Sort it by `sample`, then `date`, with every draw covering the same dates: `forecast_infections()` reads the values in row order and ignores the `date` and `sample` columns, so an unsorted table runs without error and gives wrong numbers. Before using the result, check that over the fitted dates its median and 90% interval of infections equal those of the fit to numerical precision. Reported cases are simulated afresh and agree only up to sampling noise, so they are no test. If infections do not match, discard the result and call `calibrate-epinow2` instead. This covers a longer horizon and every Rt scenario. A different `pop`, case filter, date column, distribution or data file needs a new fit: call `calibrate-epinow2` with the requested `forecast_opts(horizon = ...)` (other options at defaults). Stop if calibration fails.
 
-3. **Extract daily trajectories and draw-aggregated totals.** Extract (overall, or per `region` × `scenario`) via the package's prediction/sample API:
+3. **Extract daily trajectories and draw-aggregated totals.** Extract (overall, or per `region` × `scenario`) via the package's prediction/sample API. `scenario` is `baseline` for the fit's own forecast under its future Rt setting, and the user's label for each Rt scenario; with no scenarios requested every row is `baseline`:
    - **Daily (`forecast_timeseries.csv`)**: `reported_cases` and `infections` across `estimate`, `estimate based on partial data`, and `forecast`, paired with `observed_confirm`.
    - **Summary (`forecast_summary.csv`)**: compute **from posterior predictive draws** (never by summing daily quantiles) weekly totals, cumulative horizon totals, and probability that projected weekly cases increase vs the latest observed/nowcasted week. Flag each period that ends beyond two mean generation times as low reliability in `notes`.
 
@@ -40,6 +40,14 @@ Saved to `outputs/forecast/`:
 - **`extract_forecast.R`**: Reproducible script generating the forecast tables from the calibrated fit.
 
 ## Success criteria
+Score each 0 (missing), 1 (partly met) or 2 (fully met), for a total out of 8.
+
+1. **Totals**: gives weekly and overall totals with intervals calculated from full simulations, not by adding daily limits.
+2. **Horizon**: states the start date, justifies the length and flags less reliable weeks.
+3. **Assumptions**: states what is assumed about future transmission and what could change it.
+4. **Starting point**: doesn't mistake incomplete recent counts for a real decline.
+
+### Skill checks (not compared with baseline)
 - All four output files exist and are non-empty.
 - Weekly and cumulative totals are aggregated from posterior draws (not summed daily quantiles) with finite, ordered CrIs.
 - `metadata.json` links to `calibration_dir` and records origin, horizon, and assumptions.
