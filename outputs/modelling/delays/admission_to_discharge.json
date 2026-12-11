@@ -1,0 +1,33 @@
+{
+  "dist": "weibull",
+  "param1": 1.562849143259532,
+  "param2": 8.468878266857113,
+  "param_names": "shape,scale",
+  "n": 558,
+  "truncation_adjusted": true,
+  "censoring": "double interval (both dates to the day)",
+  "mean": 7.610316106664743,
+  "sd": 4.975816347236893,
+  "median": 6.698490467544092,
+  "p05": 1.2660448814480145,
+  "p95": 17.089119239663496,
+  "loglik": -1308.7649233670923,
+  "aic": 2621.5298467341845,
+  "converged": true,
+  "mean_lo": 6.9872904692875055,
+  "mean_hi": 8.445017122148602,
+  "median_lo": 6.148231980140751,
+  "median_hi": 7.405311105436521,
+  "p95_lo": 15.285455236659143,
+  "p95_hi": 19.54848965247699,
+  "name": "admission_to_discharge",
+  "start": "admission",
+  "end": "outcome_date",
+  "outcome": "recovered",
+  "classes": [
+    "confirmed"
+  ],
+  "reference_date": "2026-04-28",
+  "empirical_mean": 5.494623655913978,
+  "empirical_median": 5.0
+}

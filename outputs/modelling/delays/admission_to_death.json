@@ -1,0 +1,33 @@
+{
+  "dist": "weibull",
+  "param1": 2.088881767358628,
+  "param2": 12.157417897410818,
+  "param_names": "shape,scale",
+  "n": 84,
+  "truncation_adjusted": true,
+  "censoring": "double interval (both dates to the day)",
+  "mean": 10.76816233878747,
+  "sd": 5.412939472874327,
+  "median": 10.200947404799955,
+  "p05": 2.9330202127833287,
+  "p95": 20.55678816004213,
+  "loglik": -200.0787760874044,
+  "aic": 404.1575521748088,
+  "converged": true,
+  "mean_lo": 9.057898917136205,
+  "mean_hi": 14.25569046341662,
+  "median_lo": 8.60067648710913,
+  "median_hi": 13.291429641266207,
+  "p95_lo": 16.15026967172094,
+  "p95_hi": 28.602829958301978,
+  "name": "admission_to_death",
+  "start": "admission",
+  "end": "outcome_date",
+  "outcome": "death",
+  "classes": [
+    "confirmed"
+  ],
+  "reference_date": "2026-04-28",
+  "empirical_mean": 7.595238095238095,
+  "empirical_median": 8.0
+}

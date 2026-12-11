@@ -1,0 +1,33 @@
+{
+  "dist": "gamma",
+  "param1": 4.178096955541557,
+  "param2": 0.5258419033623767,
+  "param_names": "shape,scale",
+  "n": 1199,
+  "truncation_adjusted": true,
+  "censoring": "double interval (both dates to the day)",
+  "mean": 2.197018455534524,
+  "sd": 1.0748415540815972,
+  "median": 2.0244435647823322,
+  "p05": 0.7732021819758899,
+  "p95": 4.210184977384964,
+  "loglik": -1764.6261565062534,
+  "aic": 3533.252313012507,
+  "converged": true,
+  "mean_lo": 2.1265286047124583,
+  "mean_hi": 2.258683321322682,
+  "median_lo": 1.9642112287963307,
+  "median_hi": 2.0805628448356184,
+  "p95_lo": 4.069129733285253,
+  "p95_hi": 4.380834447413553,
+  "name": "onset_to_admission",
+  "start": "onset",
+  "end": "admission",
+  "outcome": null,
+  "classes": [
+    "confirmed"
+  ],
+  "reference_date": "2026-04-28",
+  "empirical_mean": 2.165137614678899,
+  "empirical_median": 2.0
+}

@@ -1,0 +1,37 @@
+{
+  "data": {"path": "data-scenario-B/processed/outbreak_data_2026-04-29_clean_anon.xlsx", "sheet": "linelist", "format": "linelist"},
+  "reference_date": "2026-04-28",
+  "dayfirst": false,
+  "columns": {
+    "id": "id",
+    "classification": "case_type",
+    "onset": "date_onset",
+    "report": "date_reporting",
+    "test": "date_test",
+    "admission": "date_admission",
+    "discharge": null,
+    "hospital": "hospital",
+    "outcome": "outcome",
+    "outcome_date": "date_outcome",
+    "age": "age",
+    "sex": "sex",
+    "area": "health_zone"
+  },
+  "codes": {
+    "classification": {
+      "confirmed": ["Confirmed case"],
+      "probable": [],
+      "suspected": ["Suspected case"],
+      "non_case": ["Not a case"]
+    },
+    "outcome": {"death": ["died"], "recovered": ["recovered"], "pending": ["alive"]}
+  },
+  "dedupe": {"enabled": false},
+  "include_classes": ["confirmed"],
+  "anchor": "onset",
+  "anchor_fallback": "report",
+  "age_breaks": [0, 5, 15, 65],
+  "strata": ["age_group", "sex", "area"],
+  "time_unit": "W",
+  "seed": 1
+}

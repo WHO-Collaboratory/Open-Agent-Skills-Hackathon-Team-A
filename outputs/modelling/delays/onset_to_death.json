@@ -1,0 +1,33 @@
+{
+  "dist": "gamma",
+  "param1": 5.121305328737423,
+  "param2": 2.5466346823067614,
+  "param_names": "shape,scale",
+  "n": 102,
+  "truncation_adjusted": true,
+  "censoring": "double interval (both dates to the day)",
+  "mean": 13.04209376884515,
+  "sd": 5.763110993347079,
+  "median": 12.203745789196308,
+  "p05": 5.211145277143105,
+  "p95": 23.73548744632426,
+  "loglik": -244.92395235277198,
+  "aic": 493.84790470554395,
+  "converged": true,
+  "mean_lo": 10.881565837596504,
+  "mean_hi": 15.769977422332321,
+  "median_lo": 10.272576615864812,
+  "median_hi": 14.666729095113919,
+  "p95_lo": 18.59383499917272,
+  "p95_hi": 30.805346238314602,
+  "name": "onset_to_death",
+  "start": "onset",
+  "end": "outcome_date",
+  "outcome": "death",
+  "classes": [
+    "confirmed"
+  ],
+  "reference_date": "2026-04-28",
+  "empirical_mean": 9.745098039215685,
+  "empirical_median": 9.0
+}

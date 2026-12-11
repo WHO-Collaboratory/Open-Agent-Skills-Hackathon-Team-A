@@ -1,0 +1,53 @@
+Read 52559 rows from data-scenario-B/processed/outbreak_data_2026-04-29_clean_anon.xlsx [linelist]
+
+WARNING: 99 repeated ids remain after de-duplication (records differ in other fields). Check with data management.
+
+classification codes mapped using config:
+classification  confirmed  non_case  suspected
+classification                                
+Confirmed case       8790         0          0
+Not a case              0     41814          0
+Suspected case          0         0       1955
+
+outcome codes mapped using config:
+outcome    <blank>  death  pending  recovered
+outcome                                      
+<blank>      11127      0        0          0
+alive            0      0      183          0
+died             0    168        0          0
+recovered        0      0        0      41081
+
+WARNING: 1 records with admission before onset; these delays are excluded from delay fits.
+
+WARNING: 4 records with outcome_date before onset; these delays are excluded from delay fits.
+
+Missing onset: 2811 of 52559
+
+Missing report: 2989 of 52559
+
+Missing test: 1955 of 52559
+
+Missing admission: 50466 of 52559
+
+Missing outcome_date: 11101 of 52559
+
+CHECK: 2419 records have an outcome date but no outcome. They are treated as pending; they may be unrecorded deaths or recoveries. Report this and run the sensitivity analysis.
+
+CHECK: 2210 records have an outcome but no outcome date (excluded from delay fits).
+
+CHECK: 129 records name a hospital but have no admission date.
+
+Reference (data-complete-to) date from config: 2026-04-28
+
+Classes included: ['confirmed']; 8790 records
+
+Restricted to outcome = recovered: 4804 records
+
+Records eligible for this delay, by mutually exclusive category (adds up to 4804):
+                         category  records
+                           usable      558
+               missing both dates      246
+           missing admission only     3973
+        missing outcome_date only       27
+negative delay (end before start)        0
+                   TOTAL eligible     4804
