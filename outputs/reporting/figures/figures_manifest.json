@@ -1,0 +1,144 @@
+{
+  "epicurve_overall": {
+    "id": "epicurve_overall",
+    "type": "epicurve",
+    "parameters": {
+      "date_var": "date",
+      "group_var": "classification",
+      "count_var": "count",
+      "interval": "day",
+      "date_label": "symptom onset",
+      "incomplete_days": 29,
+      "vline": "2026-12-02",
+      "vline_label": "Contact tracing started"
+    },
+    "source": "outputs/descriptive/time/temporal_series_by_classification.csv",
+    "source_sha256": "162a3de28ed9863cb988bb6d757c69040ca6a4bfbf3f154c31969c6bae1c5dc6",
+    "caption": "Source: descriptive-aggregates time series (C5). Kentrovirus outbreak, Ante District. Data to 2027-01-08.",
+    "file": "outputs/reporting/figures/epicurve_overall.png",
+    "created": "2026-12-11T12:11:43+0100"
+  },
+  "map_attack_rate": {
+    "id": "map_attack_rate",
+    "type": "map_attack_rate",
+    "parameters": {
+      "area_var": "sub_county",
+      "value_var": "confirmed_suspected_rate_per_10k",
+      "join_by": "sub_county",
+      "legend_title": "Cases per 10,000",
+      "label_var": "sub_county"
+    },
+    "source": ["outputs/descriptive/place/linelist_counts_by_sub_county.csv", "outputs/descriptive/place/spatial_counts_by_sub_county.geojson"],
+    "source_sha256": ["15ccf0e57389d5399f85e729f4baff5813d2be4d293a96c147ee0c1afcf05e4c", "1c49c81603c3372f69d3f6832e2e74bc8b52c99f61072890aa4345e4ff705aa9"],
+    "caption": "Source: descriptive-aggregates place tables (C5). Kentrovirus outbreak, Ante District. Data to 2027-01-08.",
+    "file": "outputs/reporting/figures/map_attack_rate.png",
+    "created": "2026-12-11T12:11:44+0100"
+  },
+  "pyramid_age_sex": {
+    "id": "pyramid_age_sex",
+    "type": "pyramid",
+    "parameters": {
+      "age_var": "age_group",
+      "sex_var": "sex",
+      "count_var": "count",
+      "left_level": "female"
+    },
+    "source": "outputs/descriptive/person/person_age_sex.csv",
+    "source_sha256": "d206d17e94c707635f2e9e31675bbaa7a5de711afd8504a23779318c1484af68",
+    "caption": "Source: descriptive-aggregates person tables (C5). Kentrovirus outbreak, Ante District. Data to 2027-01-08.",
+    "file": "outputs/reporting/figures/pyramid_age_sex.png",
+    "created": "2026-12-11T12:11:44+0100"
+  },
+  "indicator_timeliness": {
+    "id": "indicator_timeliness",
+    "type": "indicator_time",
+    "parameters": {
+      "indicator": "onset_to_notification_days",
+      "strata_var": "strata",
+      "value_var": "estimate",
+      "lower_var": "ci_low",
+      "upper_var": "ci_high",
+      "y_lab": "Days from onset to notification (median, IQR)"
+    },
+    "source": "outputs/descriptive/indicators/timeliness.csv",
+    "source_sha256": "29cbf1572108942689ded097dfb8debeb5cbaedd42628e6df576b8db29222abe",
+    "caption": "Source: surveillance-indicators timeliness table (C5). Kentrovirus outbreak, Ante District. Data to 2027-01-08.",
+    "file": "outputs/reporting/figures/indicator_timeliness.png",
+    "created": "2026-12-11T12:11:44+0100"
+  },
+  "rt_ribbon": {
+    "id": "rt_ribbon",
+    "type": "rt_ribbon",
+    "parameters": {
+      "date_var": "date",
+      "median_var": "median",
+      "lower_var": "lower_90",
+      "upper_var": "upper_90",
+      "variable_filter": "R",
+      "vline": "2026-12-02",
+      "vline_label": "Contact tracing started"
+    },
+    "source": "outputs/modelling/transmission/main/timeseries.csv",
+    "source_sha256": "353db70682503df959107903fe38ddf1ca96885a0e4f2b550a0bd8c3490569a4",
+    "caption": "Source: model-transmission fit 'main' (C7). Kentrovirus outbreak, Ante District. Data to 2027-01-08.",
+    "file": "outputs/reporting/figures/rt_ribbon.png",
+    "created": "2026-12-11T12:11:44+0100"
+  },
+  "forecast_fan": {
+    "id": "forecast_fan",
+    "type": "forecast_fan",
+    "parameters": {
+      "date_var": "date",
+      "variable_filter": "reported_cases",
+      "median_var": "median",
+      "type_var": "type",
+      "obs_var": "observed_confirm",
+      "lower_90": "lower_90",
+      "upper_90": "upper_90",
+      "lower_50": "lower_50",
+      "upper_50": "upper_50",
+      "from_date": "2026-11-01"
+    },
+    "source": "outputs/modelling/transmission/main/timeseries.csv",
+    "source_sha256": "353db70682503df959107903fe38ddf1ca96885a0e4f2b550a0bd8c3490569a4",
+    "caption": "Source: project-incidence nowcast and forecast, fit 'main' (C7). Kentrovirus outbreak, Ante District. Data to 2027-01-08.",
+    "file": "outputs/reporting/figures/forecast_fan.png",
+    "created": "2026-12-11T12:11:44+0100"
+  },
+  "severity_time": {
+    "id": "severity_time",
+    "type": "severity_time",
+    "parameters": {
+      "date_var": "period",
+      "median_var": "co_cfr",
+      "lower_var": "co_lo",
+      "upper_var": "co_hi",
+      "reliable_var": "reliable",
+      "estimator": "Competing-outcomes CFR, by month of onset"
+    },
+    "source": "outputs/modelling/severity/cfr_by_period.csv",
+    "source_sha256": "4347c69c0f9bdd985edc0bb7260e77eb974d4c15b39cb82e10d22661d78b13ee",
+    "caption": "Source: estimate-severity CFR by period (C7). Kentrovirus outbreak, Ante District. Data to 2027-01-08.",
+    "file": "outputs/reporting/figures/severity_time.png",
+    "created": "2026-12-11T12:11:44+0100"
+  },
+  "hospital_occupancy": {
+    "id": "hospital_occupancy",
+    "type": "occupancy",
+    "parameters": {
+      "date_var": "date",
+      "scenario_var": "scenario",
+      "value_var": "Total",
+      "beds": 70,
+      "incomplete_days": 16,
+      "main_scenario": "main",
+      "lower_scenario": "lower",
+      "upper_scenario": "upper"
+    },
+    "source": "outputs/modelling/hospital/occupancy_daily.csv",
+    "source_sha256": "6d476f6ba1bf3d4fc9423c3c258977922472aa4cdb166aea2db43db7059f51a0",
+    "caption": "Source: hospital-burden daily occupancy, main scenario (C7). Kentrovirus outbreak, Ante District. Data to 2027-01-08.",
+    "file": "outputs/reporting/figures/hospital_occupancy.png",
+    "created": "2026-12-11T12:11:44+0100"
+  }
+}
