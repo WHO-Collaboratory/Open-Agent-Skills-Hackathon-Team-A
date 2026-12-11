@@ -1,0 +1,46 @@
+{
+  "serosurvey": {
+    "path": "data-scenario-B/processed/outbreak_data_2026-04-29_clean_anon.xlsx",
+    "sheet": "serosurvey",
+    "columns": {
+      "result": "result",
+      "sampled": "date_sampled",
+      "cluster": "named_by",
+      "area": "health_zone",
+      "age": "age",
+      "sex": "sex"
+    },
+    "positive": ["positive"],
+    "negative": ["negative"],
+    "strata": ["area", "age_group", "sex"]
+  },
+  "assay": {
+    "sensitivity": 0.873,
+    "specificity": 0.989,
+    "sensitivity_n": null,
+    "specificity_n": null,
+    "source": "Scenario B data dictionary (serosurvey sheet): assay validation gives sensitivity 87.3%, specificity 98.9%; validation sample sizes not reported"
+  },
+  "linelist_config": "outputs/modelling/severity/severity_config.json",
+  "link": {"sero_on": ["contact_name"], "linelist_on": ["case_name"]},
+  "extra_links": [
+    {
+      "path": "data-scenario-B/processed/outbreak_data_2026-04-29_clean_anon.xlsx",
+      "sheet": "contacts",
+      "sero_on": ["contact_name", "named_by"],
+      "other_on": ["to", "from"],
+      "columns": ["was_case", "status", "date_first_contact", "date_last_contact"]
+    }
+  ],
+  "notified_flag": "was_case",
+  "sensitivity_excludes": [
+    {"label": "exclude lost-to-follow-up contacts", "column": "status", "values": ["lost_to_followup"]},
+    {"label": "exclude lost-to-follow-up and unknown-status contacts (0 of 63 seropositive)",
+     "column": "status", "values": ["lost_to_followup", "unknown"]}
+  ],
+  "seroconversion_days": 14,
+  "exposure_date": "date_last_contact",
+  "late_sampling_days": 18,
+  "age_breaks": [0, 5, 15, 65],
+  "seed": 1
+}
