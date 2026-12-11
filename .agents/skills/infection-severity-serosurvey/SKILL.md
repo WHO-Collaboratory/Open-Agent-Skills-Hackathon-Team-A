@@ -1,0 +1,135 @@
+---
+name: infection-severity-serosurvey
+description: Uses serosurvey (antibody) data to estimate how many infections occurred, what share of them were detected as cases (ascertainment), and the infection fatality ratio (IFR = CFR x ascertainment). Corrects for test sensitivity and specificity, handles infections too recent to show antibodies, uses a cluster bootstrap, and runs required checks and sensitivity analyses. Use when asked for an IFR, for the share of mild or undetected infections, for true infections versus reported cases, or to analyse serology, antibody or seroprevalence data in an outbreak. Works with contact-based or population serosurveys and any column names.
+---
+
+# Infection severity from a serosurvey
+
+The script does the calculations. **It is not the whole analysis.** The checks and
+sensitivity analyses below are required, and each must appear in the report with its
+numbers. Then look for anything else unusual.
+
+## Inputs
+- **Required:** a serosurvey table with one row per participant and a result
+  (positive / negative).
+- **Required:** assay sensitivity and specificity with their source (and the
+  validation sample sizes, if known).
+- **Strongly recommended:**
+  - the sample date;
+  - a cluster column (e.g. the case who named the contact, or the household);
+  - a way to link participants to the case line list (for confirmed status and onset date).
+- **Optional:** other tables to join (e.g. contact tracing status), and a CFR with its
+  source for the IFR.
+
+## Tools and resources
+- Python 3 with pandas, numpy, scipy and matplotlib.
+- `scripts/sero_ifr.py` and `scripts/epi_common.py`.
+- `references/methods.md`: corrections, why the main estimate uses serology on both
+  sides, biases. **Read it before interpreting.**
+- `references/config.md`: line-list config (shared with `severity-cfr`).
+
+## Instructions
+1. **Inspect the serosurvey.**
+   - Who was sampled (contacts, households, random population…), when, and how long
+     after exposure? This sets what the results describe.
+   - How can participants be linked to cases?
+   - **Never print names.** Linkage keys are used only inside the script.
+2. **Write `sero_config.json`:**
+   ```json
+   {
+     "serosurvey": {"path": "...", "sheet": "...",
+       "columns": {"result": "...", "sampled": "<sample date>", "cluster": "<e.g. naming case>",
+                   "area": "...", "age": "...", "sex": "..."},
+       "positive": ["positive"], "negative": ["negative"], "strata": ["area", "age_group"]},
+     "assay": {"sensitivity": <Se>, "specificity": <Sp>,
+               "sensitivity_n": <n or null>, "specificity_n": <n or null>, "source": "..."},
+     "linelist_config": "<out>/severity_config.json",
+     "link": {"sero_on": ["<participant name col>"], "linelist_on": ["<case name col>"]},
+     "extra_links": [{"path": "...", "sheet": "Contacts", "sero_on": ["...", "..."],
+                      "other_on": ["...", "..."], "columns": ["<notified flag col>", "<follow-up status col>"]}],
+     "notified_flag": "<notified flag col>",
+     "sensitivity_excludes": [{"label": "exclude lost-to-follow-up contacts",
+                               "column": "status", "values": ["lost_to_followup"]}],
+     "seroconversion_days": 14,
+     "cfr": {"estimate": <CFR>, "lo": <lower 95%>, "hi": <upper 95%>, "source": "..."}
+   }
+   ```
+   - **CFR:** use `--cfr-summary` from a `severity-cfr` run, or a CFR the user gives,
+     with its source. If neither is available, ask; **never invent one**. Without a
+     CFR, report seroprevalence and ascertainment only.
+   - **`seroconversion_days`:** the time for antibodies to appear. Take it from the data
+     dictionary or literature (cite it), and check it against the timing table.
+3. **Run** from the project root:
+   ```bash
+   python3 .agents/skills/infection-severity-serosurvey/scripts/sero_ifr.py \
+     --config <out>/sero_config.json --out <out>
+   ```
+4. **Required checks.** Report each with its numbers, from `sero_log.txt`:
+   1. **Linkage:** participants linked to the line list by class, and those flagged as
+      cases elsewhere but unlinked. Line-list keys shared by more than one record.
+   2. **Seroconversion timing:** seropositivity of confirmed participants by days from
+      onset to sampling, and how many were sampled too early.
+   3. **Assay:** whether validation sample sizes were given (if not, the CIs exclude
+      assay uncertainty).
+   4. **Clustering:** number of clusters used in the bootstrap.
+   5. **Sample date vs death date:** for participants linked to a recorded death, how
+      many died before, on, and after their sample date. **A death before sampling is
+      impossible.** Report it as a data-integrity problem to resolve before the IFR is
+      used (wrong link, wrong date, or a sample from someone else). Run the sensitivity
+      row that excludes them. Never claim survivor bias is limited without this table.
+   6. **Any subgroup with implausible serology** (e.g. 0 positives in a large group):
+      say it may reflect how they were sampled or recorded.
+5. **Required sensitivity analyses.** Report the `ascertainment_ifr.csv` table and say
+   which rows change the conclusion:
+   - **main:** serology in confirmed ÷ serology in all participants;
+   - **timing cross-check;**
+   - **upper bound:** every confirmed participant counted as infected. This overstates
+     ascertainment when samples were taken too early; see methods.md;
+   - unconfirmed and unlinked notified participants counted as confirmed;
+   - exclusions (e.g. lost to follow-up);
+   - assay sensitivity and specificity varied. **Specificity usually matters most.**
+6. **Then look for anything else unusual in the data and report it.** Examples:
+   - participants sampled before their exposure ended;
+   - a sampling date range that does not match the description;
+   - an area with very different positivity;
+   - duplicate participants.
+7. **Interpret.**
+   - Corrected seroprevalence in the sampled population.
+   - Ascertainment and IFR (main row, with the range across sensitivity rows).
+   - The direction of each bias: contacts vs population, timing, and survivor bias
+     (from check 5: say what the sample/death dates show; do not assume).
+   - Report subgroups only if `interpretable = True`; with few positives, say the survey
+     is too small to split.
+
+## Outputs
+- `seroprevalence.csv`, `ascertainment_ifr.csv`, `seropositivity_by_days_since_onset.csv`.
+- `seroprevalence.png`: antibodies by timing; prevalence by group; IFR by analysis.
+- `sero_log.txt`.
+- **`sero_report.md`:** **at most 1,000 words** (tables excluded), sections in order:
+  1. Headline (IFR, 95% CI, population, date);
+  2. Seroprevalence;
+  3. Ascertainment and IFR with the sensitivity table;
+  4. Checks done (step 4);
+  5. Other unusual findings (step 6);
+  6. Assumptions and limitations;
+  7. What a person must check.
+
+If writing the report file fails, put the whole report in your reply.
+
+## Success criteria
+- Seroconversion timing is checked, and the main estimate is not biased by early sampling.
+- The assay correction is applied, with the source stated.
+- The bootstrap accounts for clustering if a cluster column exists.
+- Every check in step 4 and every sensitivity analysis in step 5 is reported.
+- The sampling frame is stated, and results are not generalised beyond it.
+- The IFR is given with a 95% CI and is ≤ the CFR.
+- No personal identifiers appear in any output.
+
+## Limitations and human review
+- **Contacts are followed up,** so they are detected more often than the general
+  population. The population IFR is probably lower.
+- **Survivor bias:** if people who died were less often sampled, infections among the
+  dead are missed. Judge it from the sample-date vs death-date check, not by assumption.
+- **Linkage by name** can mismatch. A person should check a sample of links privately.
+- **Assay values:** with validation sample sizes unknown, assay uncertainty appears
+  only in the sensitivity rows.
