@@ -55,7 +55,7 @@ The `EpiNow2` documentation is the reference for how to call the package. This s
 The documentation does not warn about these. Check whether each still applies to the installed version.
 - `fit$estimates` is defunct. Use `summary(fit, type = "parameters")` and `get_samples(fit)`.
 - `regional_summary()` and the summary step of `regional_epinow()` fail when the data carry the `accumulate` column from `fill_missing()` ([EpiNow2#1715](https://github.com/epiforecasts/EpiNow2/issues/1715)). Call `regional_epinow(output = c("regions", "samples"))`, save the fit, then call `regional_summary()` on data with only `region`, `date` and `confirm`.
-- `fill_missing(by = "region")` pads every region back to the earliest date of any region. With accumulated counts, a region that starts later then has its first count spread over all the time before it: fill each region separately.
+- `fill_missing(by = "region")` pads every region back to the earliest date of any region. With accumulated counts, a region that starts later then has its first count spread over all the time before it. Fill each region separately and set `region` on the rows `fill_missing()` adds, which it otherwise leaves missing.
 - `regional_epinow()` leaves out regions with fewer than `non_zero_points` days with cases without an error. Compare the regions returned with those passed in, and add the missing ones to `excluded_regions`.
 - ESS is missing for a parameter whose draws barely vary. Take minima with `na.rm = TRUE`, or the fit counts as failed.
 
