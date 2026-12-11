@@ -1,0 +1,76 @@
+Read 52559 rows from data-scenario-B/processed/outbreak_data_2026-04-29_clean_anon.xlsx [linelist]
+
+WARNING: 99 repeated ids remain after de-duplication (records differ in other fields). Check with data management.
+
+classification codes mapped using config:
+classification  confirmed  non_case  suspected
+classification                                
+Confirmed case       8790         0          0
+Not a case              0     41814          0
+Suspected case          0         0       1955
+
+outcome codes mapped using config:
+outcome    <blank>  death  pending  recovered
+outcome                                      
+<blank>      11127      0        0          0
+alive            0      0      183          0
+died             0    168        0          0
+recovered        0      0        0      41081
+
+WARNING: 1 records with admission before onset; these delays are excluded from delay fits.
+
+WARNING: 4 records with outcome_date before onset; these delays are excluded from delay fits.
+
+Missing onset: 2811 of 52559
+
+Missing report: 2989 of 52559
+
+Missing test: 1955 of 52559
+
+Missing admission: 50466 of 52559
+
+Missing outcome_date: 11101 of 52559
+
+CHECK: 2419 records have an outcome date but no outcome. They are treated as pending; they may be unrecorded deaths or recoveries. Report this and run the sensitivity analysis.
+
+CHECK: 2210 records have an outcome but no outcome date (excluded from delay fits).
+
+CHECK: 129 records name a hospital but have no admission date.
+
+Reference (data-complete-to) date from config: 2026-04-28
+
+Missing onset imputed for 2651 records as report minus 4 days (median onset->report)
+
+Records with no usable anchor date (excluded from the delay-adjusted CFR only): 160
+
+Primary analysis classes ['confirmed']: 8790 cases, 117 deaths
+
+Delay anchor->death from outputs/modelling/delays/onset_to_death.json: gamma mean 13.04
+
+Delay anchor->recovery from outputs/modelling/delays/onset_to_recovery.json: gamma mean 9.77
+
+Follow-up: 3869 records without an outcome type = 3547 truly pending (no outcome date) + 322 with an outcome date but no outcome type. Truly pending older than 24 days (p95 of delay to death): 9. Those are unlikely to die now: unrecorded recoveries or loss to follow-up.
+
+Records with an outcome date but no type: median onset->outcome 7 days, against 9 for deaths and 7 for recoveries. The competing-outcomes headline treats each as a death or recovery weighted by how well its delay fits each; the Nishiura estimate cannot, so it is shown with them excluded and counted both ways.
+
+Test positivity among tested records by area:
+area
+Lifelo    0.236
+Mita      0.196
+Ostan     0.111
+Renna     0.159
+Renren    0.148
+
+Note: in the Nishiura columns, 'counted as recoveries' equals the primary Nishiura estimate, because Nishiura already counts those records as non-deaths. Report the competing-outcomes column.
+
+Bootstrap (200 resamples, delays refitted: False) 95% CI for primary Nishiura CFR: 0.025-0.035
+
+Bootstrap 95% CI for primary competing-outcomes CFR (the headline): 0.027-0.039
+
+HEADLINE: competing-outcomes CFR 0.033 (profile 95% CI 0.027-0.038). Range across ways of treating untyped outcomes: 0.031-0.110.
+
+Resolved CFR differs by age_group? chi2=27.09, df=3, p=0.000 (small groups: interpret with care)
+
+Resolved CFR differs by sex? chi2=0.09, df=1, p=0.763 (small groups: interpret with care)
+
+Resolved CFR differs by area? chi2=4.22, df=4, p=0.377 (small groups: interpret with care)

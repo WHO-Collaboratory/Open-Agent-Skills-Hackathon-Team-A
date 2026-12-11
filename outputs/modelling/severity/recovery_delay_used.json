@@ -1,0 +1,33 @@
+{
+  "dist": "gamma",
+  "param1": 2.949054592432524,
+  "param2": 3.3145083703837046,
+  "param_names": "shape,scale",
+  "n": 4282,
+  "truncation_adjusted": true,
+  "censoring": "double interval (both dates to the day)",
+  "mean": 9.774666131336106,
+  "sd": 5.691942788716312,
+  "median": 8.694806309409447,
+  "p05": 2.624036481177549,
+  "p95": 20.61441309472644,
+  "loglik": -10591.794457757707,
+  "aic": 21187.588915515415,
+  "converged": true,
+  "mean_lo": 9.511250151766463,
+  "mean_hi": 10.130069114856049,
+  "median_lo": 8.48813179534985,
+  "median_hi": 8.991576673161864,
+  "p95_lo": 19.88005773650438,
+  "p95_hi": 21.48378508112993,
+  "name": "onset_to_recovery",
+  "start": "onset",
+  "end": "outcome_date",
+  "outcome": "recovered",
+  "classes": [
+    "confirmed"
+  ],
+  "reference_date": "2026-04-28",
+  "empirical_mean": 7.358477347034096,
+  "empirical_median": 7.0
+}
