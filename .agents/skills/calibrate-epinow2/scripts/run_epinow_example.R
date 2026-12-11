@@ -21,6 +21,7 @@ counts <- as.data.table(example_confirmed)[1:60]
 counts <- fill_missing(counts, missing_dates = "zero", initial_accumulate = 1)
 
 rt <- rt_opts()
+started <- Sys.time()
 fit <- epinow(
   data = counts,
   generation_time = gt_opts(example_generation_time),
@@ -30,6 +31,7 @@ fit <- epinow(
   forecast = forecast_opts(horizon = 14),
   stan = stan_opts(backend = backend, cores = 4, seed = seed)
 )
+runtime_mins <- as.numeric(difftime(Sys.time(), started, units = "mins"))
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 saveRDS(fit, file.path(out_dir, "epinow_fit.rds"))
 
@@ -124,6 +126,7 @@ metadata <- list(
     R = R.version.string,
     EpiNow2 = as.character(packageVersion("EpiNow2"))
   ),
+  runtime_mins = runtime_mins,
   diagnostics = diagnostics,
   converged = isTRUE(diagnostics$overall$converged),
   assumptions = list(),
