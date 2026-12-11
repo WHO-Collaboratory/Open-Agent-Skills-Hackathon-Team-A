@@ -1,0 +1,3 @@
+indicator,strata,numerator,denominator,estimate,ci_low,ci_high,ci_method
+recent_cases_from_known_contacts_14d,onset 2026-12-26..2027-01-08,84,142,0.592,0.509,0.669,wilson
+detection_to_response_days,median onset->notif + notif->traced,NA,NA,6,NA,NA,sum_of_medians

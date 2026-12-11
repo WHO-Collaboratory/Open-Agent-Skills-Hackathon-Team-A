@@ -108,7 +108,7 @@ sub_county,Bartebar,contacts,status_under_followup,263
 sub_county,Bartebar,contacts,status_lost,137
 sub_county,Bartebar,contacts,status_unknown,25
 sub_county,Bartebar,contacts,status_missing,0
-sub_county,Bartebar,contacts,became_case,0
+sub_county,Bartebar,contacts,became_case,68
 sub_county,Bartebar,contacts,pct_traced,57
 sub_county,Lova,contacts,named,583
 sub_county,Lova,contacts,traced,318
@@ -117,7 +117,7 @@ sub_county,Lova,contacts,status_under_followup,322
 sub_county,Lova,contacts,status_lost,160
 sub_county,Lova,contacts,status_unknown,39
 sub_county,Lova,contacts,status_missing,0
-sub_county,Lova,contacts,became_case,0
+sub_county,Lova,contacts,became_case,62
 sub_county,Lova,contacts,pct_traced,54.5
 sub_county,Selteli,contacts,named,397
 sub_county,Selteli,contacts,traced,167
@@ -126,7 +126,7 @@ sub_county,Selteli,contacts,status_under_followup,207
 sub_county,Selteli,contacts,status_lost,100
 sub_county,Selteli,contacts,status_unknown,45
 sub_county,Selteli,contacts,status_missing,0
-sub_county,Selteli,contacts,became_case,0
+sub_county,Selteli,contacts,became_case,45
 sub_county,Selteli,contacts,pct_traced,42.1
 sub_county,Surte,contacts,named,1649
 sub_county,Surte,contacts,traced,748
@@ -135,7 +135,7 @@ sub_county,Surte,contacts,status_under_followup,824
 sub_county,Surte,contacts,status_lost,370
 sub_county,Surte,contacts,status_unknown,250
 sub_county,Surte,contacts,status_missing,0
-sub_county,Surte,contacts,became_case,0
+sub_county,Surte,contacts,became_case,205
 sub_county,Surte,contacts,pct_traced,45.4
 sub_county,Tesasa,contacts,named,439
 sub_county,Tesasa,contacts,traced,207
@@ -144,7 +144,7 @@ sub_county,Tesasa,contacts,status_under_followup,203
 sub_county,Tesasa,contacts,status_lost,106
 sub_county,Tesasa,contacts,status_unknown,83
 sub_county,Tesasa,contacts,status_missing,0
-sub_county,Tesasa,contacts,became_case,0
+sub_county,Tesasa,contacts,became_case,47
 sub_county,Tesasa,contacts,pct_traced,47.2
 sub_county,Ante District (total),contacts,named,3561
 sub_county,Ante District (total),contacts,traced,1721
@@ -153,7 +153,7 @@ sub_county,Ante District (total),contacts,status_under_followup,1819
 sub_county,Ante District (total),contacts,status_lost,873
 sub_county,Ante District (total),contacts,status_unknown,442
 sub_county,Ante District (total),contacts,status_missing,0
-sub_county,Ante District (total),contacts,became_case,0
+sub_county,Ante District (total),contacts,became_case,427
 sub_county,Ante District (total),contacts,pct_traced,48.3
 sub_county,Bartebar,serosurvey,sampled,72
 sub_county,Bartebar,serosurvey,positive,7

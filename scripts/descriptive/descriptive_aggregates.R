@@ -168,12 +168,12 @@ ct_cnt <- cts |> mutate(status = coalesce(status, "Missing")) |> group_by(sub_co
   summarise(named = n(), traced = sum(!is.na(date_traced)),
             status_case = sum(status == "case"), status_under_followup = sum(status == "under_followup"),
             status_lost = sum(status == "lost_to_followup"), status_unknown = sum(status == "unknown"),
-            status_missing = sum(status == "Missing"), became_case = sum(became_case == "yes", na.rm = TRUE), .groups = "drop") |>
+            status_missing = sum(status == "Missing"), became_case = sum(became_case %in% TRUE), .groups = "drop") |>
   bind_rows(cts |> mutate(status = coalesce(status, "Missing")) |> summarise(sub_county = "Ante District (total)",
     named = n(), traced = sum(!is.na(date_traced)), status_case = sum(status=="case"),
     status_under_followup = sum(status=="under_followup"), status_lost = sum(status=="lost_to_followup"),
     status_unknown = sum(status=="unknown"), status_missing = sum(status=="Missing"),
-    became_case = sum(became_case == "yes", na.rm = TRUE))) |>
+    became_case = sum(became_case %in% TRUE))) |>
   mutate(pct_traced = round(100 * traced / named, 1))
 write_csv(ct_cnt, file.path(gdir, "contacts_counts_by_sub_county.csv"))
 

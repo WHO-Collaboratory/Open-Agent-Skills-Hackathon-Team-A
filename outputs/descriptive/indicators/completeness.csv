@@ -1,0 +1,10 @@
+indicator,strata,numerator,denominator,estimate,ci_low,ci_high,ci_method
+field_complete_onset_date,cases,742,824,0.9,0.878,0.919,wilson
+field_complete_date_notified,cases,752,824,0.913,0.891,0.93,wilson
+field_complete_age,cases,746,824,0.905,0.883,0.923,wilson
+field_complete_sex,cases,733,824,0.89,0.866,0.909,wilson
+field_complete_sub_county,cases,824,824,1,0.995,1,wilson
+field_complete_outcome_among_closed,cases>=30d old,326,373,0.874,0.836,0.904,wilson
+cases_already_on_contact_list,overall,373,738,0.505,0.469,0.541,wilson
+cases_already_on_contact_list,pre_tracing,73,251,0.291,0.238,0.35,wilson
+cases_already_on_contact_list,tracing_era,263,417,0.631,0.583,0.676,wilson

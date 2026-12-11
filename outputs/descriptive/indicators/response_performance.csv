@@ -1,0 +1,9 @@
+indicator,strata,numerator,denominator,estimate,ci_low,ci_high,ci_method
+contacts_traced,overall,1721,3561,0.483,0.467,0.5,wilson
+contacts_traced,pre_tracing,384,1043,0.368,0.339,0.398,wilson
+contacts_traced,tracing_era,1337,2518,0.531,0.511,0.55,wilson
+contacts_lost_to_followup,overall,873,3561,0.245,0.231,0.26,wilson
+tracing_coverage_cases_with_contacts,onset>=2026-12-02,368,417,0.882,0.848,0.91,wilson
+secondary_attack_rate_among_contacts,all contacts,427,3561,0.12,0.11,0.131,wilson
+notification_to_traced_days,traced contacts,NA,1408,1,1,2,median_IQR
+last_exposure_to_traced_days,traced contacts,NA,1671,4,0,9,median_IQR

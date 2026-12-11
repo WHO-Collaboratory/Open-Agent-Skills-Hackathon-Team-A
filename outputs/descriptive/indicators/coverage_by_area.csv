@@ -1,0 +1,31 @@
+indicator,strata,numerator,denominator,estimate,ci_low,ci_high,ci_method
+alerts_investigated,Bartebar,965,1219,0.792,0.768,0.813,wilson
+alerts_validated_of_investigated,Bartebar,282,965,0.292,0.264,0.322,wilson
+testing_coverage,Bartebar,237,248,0.956,0.922,0.975,wilson
+test_positivity,Bartebar,76,237,0.321,0.265,0.383,wilson
+alerts_per_10k_pop,Bartebar,1219,68100,179,169.1,189.3,exact_poisson
+alerts_investigated,Lova,1285,1515,0.848,0.829,0.865,wilson
+alerts_validated_of_investigated,Lova,386,1285,0.3,0.276,0.326,wilson
+testing_coverage,Lova,347,352,0.986,0.967,0.994,wilson
+test_positivity,Lova,109,347,0.314,0.268,0.365,wilson
+alerts_per_10k_pop,Lova,1515,87900,172.4,163.8,181.3,exact_poisson
+alerts_investigated,Selteli,844,1196,0.706,0.679,0.731,wilson
+alerts_validated_of_investigated,Selteli,257,844,0.305,0.274,0.336,wilson
+testing_coverage,Selteli,192,198,0.97,0.935,0.986,wilson
+test_positivity,Selteli,78,192,0.406,0.339,0.477,wilson
+alerts_per_10k_pop,Selteli,1196,35000,341.7,322.6,361.6,exact_poisson
+alerts_investigated,Surte,1174,1597,0.735,0.713,0.756,wilson
+alerts_validated_of_investigated,Surte,598,1174,0.509,0.481,0.538,wilson
+testing_coverage,Surte,446,549,0.812,0.778,0.843,wilson
+test_positivity,Surte,313,446,0.702,0.658,0.742,wilson
+alerts_per_10k_pop,Surte,1597,56400,283.2,269.4,297.4,exact_poisson
+alerts_investigated,Tesasa,1699,1699,1,0.998,1,wilson
+alerts_validated_of_investigated,Tesasa,442,1699,0.26,0.24,0.282,wilson
+testing_coverage,Tesasa,426,431,0.988,0.973,0.995,wilson
+test_positivity,Tesasa,118,426,0.277,0.237,0.321,wilson
+alerts_per_10k_pop,Tesasa,1699,102600,165.6,157.8,173.7,exact_poisson
+alerts_investigated,Ante District (total),5967,7226,0.826,0.817,0.834,wilson
+alerts_validated_of_investigated,Ante District (total),1965,5967,0.329,0.317,0.341,wilson
+testing_coverage,Ante District (total),1648,1778,0.927,0.914,0.938,wilson
+test_positivity,Ante District (total),694,1648,0.421,0.397,0.445,wilson
+alerts_per_10k_pop,Ante District (total),7226,350000,206.5,201.7,211.3,exact_poisson
