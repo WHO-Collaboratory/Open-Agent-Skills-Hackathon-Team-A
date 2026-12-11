@@ -12,7 +12,7 @@ description: Estimate outbreak transmission dynamics (Rt, growth rate, doubling/
 - **Required**:
   - Cleaned line list (`.csv`, `.xlsx`, `.rds`, or `.parquet`) **or** calibrated fit directory (`outputs/epinow2/<fit_id>/`).
 - **Optional**:
-  - Target snapshot date (default: latest observation date), fit directory to use, output directory (default: `outputs/transmission/`).
+  - Target snapshot date (default: latest observation date), fit directory to use, output directory (default: `outputs/transmission/<fit_id>/`, so results from different fits sit side by side).
   - `intervention_dates` (with optional labels) — context only: forwarded to calibration if a breakpoint is requested and saved in `metadata.json` for plot annotation (use `estimate-intervention-impact` to evaluate impact).
   - Any calibration preferences to forward (case filter, date columns, distributions, fitting window, stratification, CrIs).
 
@@ -34,10 +34,10 @@ description: Estimate outbreak transmission dynamics (Rt, growth rate, doubling/
    - **Probability of growth / control**: P(Rt > 1) and P(Rt ≤ 1) from target-date posterior Rt samples, plus the expected-change category (e.g. `EpiNow2::map_prob_change()`).
    - **Estimated daily infections & reported cases**: `estimate`, `estimate based on partial data`, and `forecast` trajectories paired with `observed_confirm`.
 
-4. **Write outputs.** Save `summary.csv`, `timeseries.csv`, lightweight `metadata.json`, and reproducible `extract_transmission.R` to `outputs/transmission/`. Report cache reuse, pointer to calibration metadata, and latest metrics with CrIs (highlighting partial-data uncertainty). End the report with an **Assumptions and limitations** section in plain language: repeat the `assumptions` and `limitations` from the calibration fit's `metadata.json`, then add each item under Limits below that applies.
+4. **Write outputs.** Save `summary.csv`, `timeseries.csv`, lightweight `metadata.json`, and reproducible `extract_transmission.R` to `outputs/transmission/<fit_id>/`. Report cache reuse, pointer to calibration metadata, and latest metrics with CrIs (highlighting partial-data uncertainty). End the report with an **Assumptions and limitations** section in plain language: repeat the `assumptions` and `limitations` from the calibration fit's `metadata.json`, then add each item under Limits below that applies.
 
 ## Outputs
-Saved to `outputs/transmission/`:
+Saved to `outputs/transmission/<fit_id>/`. The `lower_*` / `upper_*` columns below are those of the default CrIs (20%, 50%, 90%); a fit run with other levels gets one pair of columns per level it used, listed under `CrIs` in `metadata.json`:
 - **`summary.csv`**: `region`, `target_date`, `measure` (`R`, `growth_rate`, `doubling_time`, `prob_growing`, `prob_control`, `expected_change`, `infections`, `reported_cases`), `estimate_formatted`, `median`, `mean`, `sd`, `lower_90`, `lower_50`, `lower_20`, `upper_20`, `upper_50`, `upper_90`, `unit`, `notes`.
 - **`timeseries.csv`**: `region`, `date`, `variable` (`R`, `growth_rate`, `doubling_time`, `infections`, `reported_cases`), `type` (`estimate`, `estimate based on partial data`, `forecast`), `mean`, `sd`, `median`, `lower_90`, `lower_50`, `lower_20`, `upper_20`, `upper_50`, `upper_90`, `observed_confirm`.
 - **`metadata.json`**: Links to `calibration_dir`, plus `target_date`, `CrIs`, `reused_cached_fit`, and any `intervention_dates` (date, label, `modelled_as_breakpoint`) for plot annotation.
