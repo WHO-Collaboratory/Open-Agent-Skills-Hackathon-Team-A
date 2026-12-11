@@ -20,6 +20,7 @@ config <- list(
   out_root = "outputs/epinow2",
   date_column = "<event date column>",
   case_filter = "<plain-language description of the filter applied>",
+  suitability_check = "<result of the import and suitability check in step 2>",
   window_start = NULL, # as.Date(); NULL keeps the full series
   window_rationale = "<why this window>",
   region_column = NULL, # set for regional_epinow()
@@ -204,6 +205,7 @@ metadata <- list(
   input_path = config$input_path,
   input_sha256 = digest::digest(file = config$input_path, algo = "sha256"),
   case_filter = config$case_filter,
+  suitability_check = config$suitability_check,
   date_column = config$date_column,
   full_date_range = format(full_range),
   fitting_date_range = format(range(counts$date)),
