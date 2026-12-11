@@ -91,7 +91,7 @@ data-scenario-A/
     ├── pipeline_state.json
     ├── input-validation/         stage outputs
     ├── data-profiling/
-    ├── schema-standardisation/
+    ├── schema-standardization/
     ├── geolocation-validation/
     ├── date-cleaning/
     ├── linelist-deduplication/
@@ -140,10 +140,13 @@ Every cleaning stage (3–7) must:
   `confidence`, `explanation`, `cleaned_at`) are allowed and kept.
 - List what it could not resolve in its `changes.csv` with
   `action = flagged`. It never guesses.
-- `schema-standardisation` also writes `column_map.csv` (old name to new
-  name) and updates `run_config.yaml`'s column references (personal-data
-  columns, link keys, ID columns) to the new names, so later stages and
-  anonymisation find them.
+- `schema-standardisation` (installed as `schema-standardization`; in the
+  pipeline use its stage-3 script `standardize_schema.py`, not the
+  standalone one) also writes `column_map.csv` (`table, old_name,
+  new_name`) next to its output. `run_config.yaml` keeps describing the raw
+  input; the stage 8 script and the stages that read personal-data columns
+  translate through `column_map.csv`. Draft the configs of stages 4–9 and
+  the checks with the **new** column names and codes.
 - `missing-value-imputation` also keeps imputed values recognisable in the
   data itself. It adds an indicator column `<column>_imputed` (true or
   false) for every column it fills, so analysts can exclude imputed values.
@@ -158,7 +161,16 @@ If a stage skill does not follow the contract (for example it writes no
 1. **Set up.**
    - Work out the scenario folder (see File locations) and create
      `<scenario folder>/cleaned/`.
-   - Check which stage skills are installed (`.agents/skills/<name>/SKILL.md`).
+   - Check which stage skills are installed (`.agents/skills/<name>/SKILL.md`;
+     the `-ization` spelling also counts, e.g. `schema-standardization`).
+   - Read each installed stage's `SKILL.md` and check, **before** running
+     it, that it can work as that stage: it writes one data file with the
+     same tables and file format, keeps or adds `row_id`, writes
+     `changes.csv`, and does not do the work of a later stage (for example
+     removing rows, dropping names or pseudonymising before stage 6). A
+     skill that cleans everything in one go breaks the later stages and the
+     row reconciliation: list it as skipped with the reason "does not
+     follow the stage contract", and say so to the user.
    - Draft `<scenario folder>/cleaned/pipeline_checks.yaml` from the data
      dictionary, following the template. Include:
      - the date order (which dates must not go backwards);
@@ -238,7 +250,11 @@ If a stage skill does not follow the contract (for example it writes no
      column names.
 7. **Stage 9, `data-anonymisation`**, only if the user asked for a
    shareable version. Run it on the clean dataset, following its own
-   confirmation step.
+   confirmation step, with `--out-root <scenario folder>/cleaned` and
+   `--secure-dir <scenario folder>/secure`. Then record it in
+   `pipeline_state.json` (`{"skill": "data-anonymisation", "status":
+   "done", "output": <path of the anonymised file>}`) and run the stage 8
+   script again, so the pipeline report and state include stage 9.
 8. **Write the outputs** (below) and finish with a short summary to the
    user: the stages run and skipped, the rows in and out, the number of
    changes by stage, the number of unresolved issues, and the most
