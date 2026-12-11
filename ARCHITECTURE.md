@@ -1,14 +1,16 @@
-# Skill architecture — end-to-end epidemiological workflow (v2)
+# Skill architecture — end-to-end epidemiological workflow
 
-**Status:** proposal for fine-tuning (branch `new-architecture`, 2026-12-11).
+**Status:** target architecture for the skill library (v2, 2026-12-11, branch
+`new-architecture`). Supersedes the v1 draft (commit 74cd726), which migrated
+the existing folders one-to-one; v2 is designed from first principles —
+skills are merged, renamed, retired and added freely, and the existing
+library is treated as raw material (its scripts, references and safety rails
+are re-housed inside the new skills). Implementation follows the build order
+in §8; details may still be fine-tuned during implementation.
 **Sources:** the four SME flipcharts in `flipcharts-A/`, the README scenario
 briefing, the skill quality review of 2026-12-11
 (`outputs/review/skill_quality_review_2026-12-11.md`), and the 31 skill
 folders on `main`.
-**v2 change:** designed from first principles, not as a migration of the
-existing folders. Skills are merged, renamed, retired and added freely; the
-existing library is treated as raw material (its scripts, references and
-safety rails are reused inside the new skills).
 
 ---
 
