@@ -18,7 +18,7 @@ backend <- "rstan" # "cmdstanr" when CmdStan is already configured
 
 counts <- as.data.table(example_confirmed)[1:60]
 # Daily counts run to the last day the data cover, with explicit zeros.
-counts <- fill_missing(counts, missing_dates = "zero", initial_accumulate = 1)
+counts <- fill_missing(counts, missing_dates = "zero")
 
 rt <- rt_opts()
 started <- Sys.time()
