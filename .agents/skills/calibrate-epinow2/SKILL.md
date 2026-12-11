@@ -67,7 +67,7 @@ Saved to `outputs/epinow2/<fit_id>/`:
   - *Window*: `full_date_range`, `fitting_date_range`, `data_end`, `window_rationale`, `missing_dates` (`"zero"` or `"accumulate"`).
   - *Regions*: `stratified`, `included_regions` (passed to the model), `fitted_regions` (converged and in the saved fit), `failed_regions`, `excluded_regions` (each with counts and reason).
   - *Model*: `generation_time`, `generation_time_source`, `delays`, `truncation`, `rt_reference`, `breakpoint_dates`, `forecast_horizon`, `future_rt_setting`, `pop` (0 when off), `non_default_options`.
-  - *Run*: `seed`, `backend`, `versions`, `runtime_mins`, `diagnostics` (per region, with any retry and the Rt intervals of step 5 as `rt_prior_cri90`, `initial_r_cri90`, `latest_estimate_r_date` and `latest_estimate_r_cri90`), `converged`.
+  - *Run*: `seed`, `backend`, `versions`, `runtime_mins`, `diagnostics` (per region, with any retry and the Rt intervals of step 5 as `rt_prior_cri90`, `initial_r_cri90`, `latest_estimate_r_date` and `latest_estimate_r_cri90`), `converged` (overall fit: it passed step 5; regional fit: at least one region is in `fitted_regions`, even when others are in `failed_regions`).
   - *Report*: `assumptions`, `limitations`.
 - **`run_epinow.R`**: the script that produced the fit.
 
