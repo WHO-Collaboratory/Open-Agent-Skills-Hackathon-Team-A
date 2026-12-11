@@ -6,3 +6,8 @@ runs/
 
 # Nobody wants this
 .DS_Store
+
+# local-only data (personal data / fitted artefacts) — never commit
+data-scenario-A/cleaned*/
+data-scenario-A/secure/
+.venv-pipeline/

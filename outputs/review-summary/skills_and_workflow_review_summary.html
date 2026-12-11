@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill library &amp; workflow — review summary</title>
+<style>
+  :root{
+    --ink:#1a2332; --muted:#5b6778; --line:#e3e7ee; --bg:#f7f8fa; --card:#ffffff;
+    --blue:#0b6ea8; --blue-soft:#e8f2f8; --green:#1d7a4f; --green-soft:#e6f4ec;
+    --amber:#9a6b00; --amber-soft:#fdf3dc; --red:#b3362c; --red-soft:#fbe9e7;
+    --purple:#5b4b8a; --purple-soft:#eeeaf7;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  .wrap{max-width:940px;margin:0 auto;padding:40px 24px 80px}
+  header h1{font-size:27px;margin:0 0 6px}
+  header p.sub{color:var(--muted);margin:0 0 4px}
+  h2{font-size:21px;margin:48px 0 6px;padding-top:18px;border-top:3px solid var(--blue)}
+  h2 .no{color:var(--blue);margin-right:8px}
+  h3{font-size:16px;margin:26px 0 8px}
+  p{margin:8px 0}
+  .lede{color:var(--muted);margin:0 0 14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  .grid{display:grid;gap:12px;margin:16px 0}
+  .grid.c3{grid-template-columns:repeat(3,1fr)}
+  .grid.c4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:720px){.grid.c3,.grid.c4{grid-template-columns:1fr 1fr}}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .stat b{display:block;font-size:24px;line-height:1.2}
+  .stat span{color:var(--muted);font-size:12.5px}
+  .stat.good b{color:var(--green)} .stat.bad b{color:var(--red)} .stat.warn b{color:var(--amber)}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13.5px;margin:14px 0}
+  th{background:#eef1f6;text-align:left;padding:9px 12px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+  code{font:12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#eef1f6;border-radius:4px;padding:1px 5px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:20px;padding:2px 10px;white-space:nowrap}
+  .tag.p0{background:var(--red-soft);color:var(--red)}
+  .tag.p1{background:var(--amber-soft);color:var(--amber)}
+  .tag.p2{background:var(--blue-soft);color:var(--blue)}
+  .tag.good{background:var(--green-soft);color:var(--green)}
+  .tag.bad{background:var(--red-soft);color:var(--red)}
+  .tag.warn{background:var(--amber-soft);color:var(--amber)}
+  .tag.info{background:var(--purple-soft);color:var(--purple)}
+  ul{margin:8px 0;padding-left:22px}
+  li{margin:5px 0}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+  @media(max-width:720px){.split{grid-template-columns:1fr}}
+  .panel{border-radius:10px;padding:16px 18px;border:1px solid var(--line);background:var(--card)}
+  .panel.good{border-left:5px solid var(--green)}
+  .panel.bad{border-left:5px solid var(--red)}
+  .panel h4{margin:0 0 8px;font-size:14px}
+  .foot{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  .toc{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}
+  .toc a{font-size:13px;color:var(--blue);text-decoration:none;background:var(--blue-soft);border-radius:20px;padding:4px 14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Agent skill library — quality &amp; workflow review</h1>
+  <p class="sub">Open Agent Skills Hackathon · Team A · outbreak analytics pipeline</p>
+  <p class="sub">Summary of 11 December 2026, based on a static review of all skills <b>and</b> the full end-to-end execution of 10 December (raw workbook → cleaning pipeline → analysis → sitrep, dashboard), which exercised 22 of 27 pipeline skills.</p>
+  <nav class="toc">
+    <a href="#glance">At a glance</a>
+    <a href="#map">Flow map</a>
+    <a href="#skills">1 · Skill quality</a>
+    <a href="#workflow">2 · End-to-end workflow</a>
+    <a href="#priorities">3 · Priorities</a>
+  </nav>
+</header>
+
+<h2 id="glance">At a glance</h2>
+<p class="lede">The library already behaves like a real pipeline: the core holds. The problems are concentrated at the <b>seams</b> — where one skill hands files to the next — and in a handful of skills that don't honour the contracts their neighbours rely on.</p>
+<div class="grid c4">
+  <div class="stat"><b>27</b><span>pipeline skills (plus 2 meta skills excluded)</span></div>
+  <div class="stat"><b>107</b><span>hand-off edges between skills and artefacts</span></div>
+  <div class="stat good"><b>13</b><span>skills in the longest working chain, raw data → sitrep</span></div>
+  <div class="stat bad"><b>5 + 10</b><span>broken edges + edges that are only assumed, never verified</span></div>
+</div>
+<div class="split">
+  <div class="panel good">
+    <h4>What already works well</h4>
+    <ul>
+      <li><b>The cleaning contract held.</b> Staged workbook + <code>row_id</code> + <code>changes.csv</code> across five stages, every removed row reconciled.</li>
+      <li><b>Caching works where it is expensive.</b> The EpiNow2 fit (SHA-256 + settings match) was reused by transmission, nowcast and forecast without re-running Stan.</li>
+      <li><b>One shared config for the severity trio</b> (CFR, hospital, serosurvey) — consistent denominators by construction.</li>
+      <li><b>Privacy by design mostly right:</b> personal data confined to git-ignored folders, pseudonym key kept outside outputs.</li>
+    </ul>
+  </div>
+  <div class="panel bad">
+    <h4>Where it frays</h4>
+    <ul>
+      <li>One stage skill <b>breaks the pipeline contract it sits inside</b> (schema-standardization).</li>
+      <li><b>Two incompatible delay fitters</b> write into the same folder.</li>
+      <li>Skills point at <b>files nothing produces</b>, or silently need files they never declare.</li>
+      <li><b>Dead-end outputs</b>: "hand-off" tables that no skill ever reads, so downstream recomputes them.</li>
+      <li><b>No package version pinning</b> — an EpiNow2 API change had to be worked around live, three times.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="map"><span class="no">0</span>The end-to-end flow map</h2>
+<p class="lede">All 27 pipeline skills, as exercised in the full run of 10 December. Everything downstream feeds off one hub — the clean workbook — then off the cached EpiNow2 fit. Colours show what actually happened.</p>
+<div class="card" style="padding:14px">
+<svg viewBox="0 0 1010 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="End-to-end workflow map" style="width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px">
+<defs><marker id="mG" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1d7a4f"/></marker><marker id="mA" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c08a00"/></marker><marker id="mR" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b3362c"/></marker><marker id="mS" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#9aa3b2"/></marker></defs>
+<text x="16" y="24" font-size="10" font-weight="700" letter-spacing="1" fill="#5b6778">CLEANING (9 stages)</text>
+<text x="352" y="24" font-size="10" font-weight="700" letter-spacing="1" fill="#5b6778">DESCRIPTIVE</text>
+<text x="520" y="24" font-size="10" font-weight="700" letter-spacing="1" fill="#5b6778">PARAMETERS &amp; SEVERITY</text>
+<text x="688" y="24" font-size="10" font-weight="700" letter-spacing="1" fill="#5b6778">TRANSMISSION</text>
+<text x="848" y="24" font-size="10" font-weight="700" letter-spacing="1" fill="#5b6778">REPORTING</text>
+<line x1="91.0" y1="90" x2="91.0" y2="100" stroke="#1d7a4f" stroke-width="1.4" marker-end="url(#mG)"/>
+<line x1="91.0" y1="136" x2="91.0" y2="146" stroke="#1d7a4f" stroke-width="1.4" marker-end="url(#mG)"/>
+<line x1="91.0" y1="182" x2="91.0" y2="192" stroke="#1d7a4f" stroke-width="1.4" marker-end="url(#mG)"/>
+<line x1="91.0" y1="228" x2="91.0" y2="238" stroke="#1d7a4f" stroke-width="1.4" marker-end="url(#mG)"/>
+<line x1="91.0" y1="274" x2="91.0" y2="284" stroke="#1d7a4f" stroke-width="1.4" marker-end="url(#mG)"/>
+<line x1="91.0" y1="320" x2="91.0" y2="330" stroke="#1d7a4f" stroke-width="1.4" marker-end="url(#mG)"/>
+<line x1="91.0" y1="366" x2="91.0" y2="376" stroke="#1d7a4f" stroke-width="1.4" marker-end="url(#mG)"/>
+<line x1="91.0" y1="412" x2="91.0" y2="422" stroke="#1d7a4f" stroke-width="1.4" marker-end="url(#mG)"/>
+<path d="M 166,395.0 C 196,395.0 163,260.0 193,260.0" fill="none" stroke="#1d7a4f" stroke-width="1.4" opacity="0.8" marker-end="url(#mG)"/>
+<path d="M 312,260.0 C 342,260.0 319,83.0 349,83.0" fill="none" stroke="#1d7a4f" stroke-width="1.4" opacity="0.8" marker-end="url(#mG)"/>
+<path d="M 312,260.0 C 342,260.0 319,139.0 349,139.0" fill="none" stroke="#1d7a4f" stroke-width="1.4" opacity="0.8" marker-end="url(#mG)"/>
+<path d="M 312,260.0 C 342,260.0 319,195.0 349,195.0" fill="none" stroke="#1d7a4f" stroke-width="1.4" opacity="0.8" marker-end="url(#mG)"/>
+<path d="M 312,260.0 C 342,260.0 319,251.0 349,251.0" fill="none" stroke="#c08a00" stroke-width="1.4" opacity="0.8" stroke-dasharray="6 4" marker-end="url(#mA)"/>
+<path d="M 312,260.0 C 342,260.0 319,307.0 349,307.0" fill="none" stroke="#9aa3b2" stroke-width="1.4" opacity="0.8" stroke-dasharray="2 4" marker-end="url(#mS)"/>
+<path d="M 312,260.0 C 404.25,260.0 424.75,83.0 517,83.0" fill="none" stroke="#1d7a4f" stroke-width="1.4" opacity="0.8" marker-end="url(#mG)"/>
+<path d="M 312,260.0 C 404.25,260.0 424.75,139.0 517,139.0" fill="none" stroke="#1d7a4f" stroke-width="1.4" opacity="0.8" marker-end="url(#mG)"/>
+<path d="M 312,260.0 C 404.25,260.0 424.75,195.0 517,195.0" fill="none" stroke="#9aa3b2" stroke-width="1.4" opacity="0.8" stroke-dasharray="2 4" marker-end="url(#mS)"/>
+<path d="M 312,260.0 C 404.25,260.0 424.75,251.0 517,251.0" fill="none" stroke="#1d7a4f" stroke-width="1.4" opacity="0.8" marker-end="url(#mG)"/>
+<path d="M 312,260.0 C 404.25,260.0 424.75,307.0 517,307.0" fill="none" stroke="#1d7a4f" stroke-width="1.4" opacity="0.8" marker-end="url(#mG)"/>
+<path d="M 312,260.0 C 404.25,260.0 424.75,363.0 517,363.0" fill="none" stroke="#1d7a4f" stroke-width="1.4" opacity="0.8" marker-end="url(#mG)"/>
+<path d="M 312,260.0 C 479.85,260.0 517.15,83.0 685,83.0" fill="none" stroke="#1d7a4f" stroke-width="1.4" opacity="0.8" marker-end="url(#mG)"/>
+<path d="M 312,260.0 C 479.85,260.0 517.15,195.0 685,195.0" fill="none" stroke="#1d7a4f" stroke-width="1.4" opacity="0.8" marker-end="url(#mG)"/>
+<path d="M 312,260.0 C 551.85,260.0 605.15,377.0 845,377.0" fill="none" stroke="#1d7a4f" stroke-width="1.4" opacity="0.8" marker-end="url(#mG)"/>
+<path d="M 312,260.0 C 551.85,260.0 605.15,457.0 845,457.0" fill="none" stroke="#b3362c" stroke-width="1.4" opacity="0.8" marker-end="url(#mR)"/>
+<path d="M 502,251.0 C 532,251.0 487,83.0 517,83.0" fill="none" stroke="#b3362c" stroke-width="1.4" opacity="0.8" marker-end="url(#mR)"/>
+<path d="M 670,139.0 C 700,139.0 487,251.0 517,251.0" fill="none" stroke="#1d7a4f" stroke-width="1.4" opacity="0.8" marker-end="url(#mG)"/>
+<path d="M 670,139.0 C 700,139.0 655,83.0 685,83.0" fill="none" stroke="#c08a00" stroke-width="1.4" opacity="0.8" stroke-dasharray="6 4" marker-end="url(#mA)"/>
+<path d="M 670,83.0 C 700,83.0 655,83.0 685,83.0" fill="none" stroke="#c08a00" stroke-width="1.4" opacity="0.8" stroke-dasharray="6 4" marker-end="url(#mA)"/>
+<path d="M 540,268 C 514,306.0 514,306.0 540,344" fill="none" stroke="#1d7a4f" stroke-width="1.4" marker-end="url(#mG)"/>
+<line x1="763.0" y1="100" x2="763.0" y2="120" stroke="#1d7a4f" stroke-width="1.4" marker-end="url(#mG)"/>
+<path d="M 838,83.0 C 868,83.0 655,251.0 685,251.0" fill="none" stroke="#1d7a4f" stroke-width="1.4" opacity="0.8" marker-end="url(#mG)"/>
+<line x1="763.0" y1="100" x2="763.0" y2="176" stroke="#c08a00" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#mA)"/>
+<path d="M 838,83.0 C 868,83.0 655,307.0 685,307.0" fill="none" stroke="#9aa3b2" stroke-width="1.4" opacity="0.8" stroke-dasharray="2 4" marker-end="url(#mS)"/>
+<path d="M 838,139.0 C 868,139.0 815,377.0 845,377.0" fill="none" stroke="#c08a00" stroke-width="1.4" opacity="0.8" stroke-dasharray="6 4" marker-end="url(#mA)"/>
+<path d="M 838,251.0 C 868,251.0 815,377.0 845,377.0" fill="none" stroke="#c08a00" stroke-width="1.4" opacity="0.8" stroke-dasharray="6 4" marker-end="url(#mA)"/>
+<path d="M 670,251.0 C 748.75,251.0 766.25,377.0 845,377.0" fill="none" stroke="#c08a00" stroke-width="1.4" opacity="0.8" stroke-dasharray="6 4" marker-end="url(#mA)"/>
+<path d="M 670,307.0 C 748.75,307.0 766.25,377.0 845,377.0" fill="none" stroke="#c08a00" stroke-width="1.4" opacity="0.8" stroke-dasharray="6 4" marker-end="url(#mA)"/>
+<path d="M 670,363.0 C 748.75,363.0 766.25,377.0 845,377.0" fill="none" stroke="#c08a00" stroke-width="1.4" opacity="0.8" stroke-dasharray="6 4" marker-end="url(#mA)"/>
+<rect x="16" y="56" width="150" height="34" rx="6" fill="#e6f4ec" stroke="#1d7a4f" stroke-width="1.3"/><text x="91.0" y="70" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1a2332">input-validation</text><text x="91.0" y="83" text-anchor="middle" font-size="7.8" fill="#6b7585">raw workbook + boundaries in</text>
+<rect x="16" y="102" width="150" height="34" rx="6" fill="#e6f4ec" stroke="#1d7a4f" stroke-width="1.3"/><text x="91.0" y="123" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1a2332">data-profiling</text>
+<rect x="16" y="148" width="150" height="34" rx="6" fill="#fbe9e7" stroke="#b3362c" stroke-width="1.3"/><text x="91.0" y="162" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1a2332">schema-standardisation</text><text x="91.0" y="175" text-anchor="middle" font-size="7.8" fill="#6b7585">script broke contract; replaced live</text>
+<rect x="16" y="194" width="150" height="34" rx="6" fill="#e6f4ec" stroke="#1d7a4f" stroke-width="1.3"/><text x="91.0" y="215" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1a2332">geolocation-validation</text>
+<rect x="16" y="240" width="150" height="34" rx="6" fill="#e6f4ec" stroke="#1d7a4f" stroke-width="1.3"/><text x="91.0" y="261" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1a2332">date-cleaning</text>
+<rect x="16" y="286" width="150" height="34" rx="6" fill="#e6f4ec" stroke="#1d7a4f" stroke-width="1.3"/><text x="91.0" y="307" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1a2332">deduplication</text>
+<rect x="16" y="332" width="150" height="34" rx="6" fill="#e6f4ec" stroke="#1d7a4f" stroke-width="1.3"/><text x="91.0" y="353" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1a2332">imputation</text>
+<rect x="16" y="378" width="150" height="34" rx="6" fill="#e6f4ec" stroke="#1d7a4f" stroke-width="1.3"/><text x="91.0" y="392" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1a2332">consistency checks</text><text x="91.0" y="405" text-anchor="middle" font-size="7.8" fill="#6b7585">orchestrator, stage 8</text>
+<rect x="16" y="424" width="150" height="34" rx="6" fill="#e6f4ec" stroke="#1d7a4f" stroke-width="1.3"/><text x="91.0" y="438" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1a2332">anonymisation</text><text x="91.0" y="451" text-anchor="middle" font-size="7.8" fill="#6b7585">key kept in secure/</text>
+<rect x="196" y="240" width="116" height="40" rx="8" fill="#0b6ea8" stroke="#084f79" stroke-width="1.5"/><text x="254" y="257" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">CLEAN WORKBOOK</text><text x="254" y="270" text-anchor="middle" font-size="7.5" fill="#cfe6f4">*_clean.xlsx — 12 consumers</text>
+<rect x="352" y="66" width="150" height="34" rx="6" fill="#e6f4ec" stroke="#1d7a4f" stroke-width="1.3"/><text x="427.0" y="80" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1a2332">temporal series</text><text x="427.0" y="93" text-anchor="middle" font-size="7.8" fill="#6b7585">✕ outputs: no consumer</text>
+<rect x="352" y="122" width="150" height="34" rx="6" fill="#e6f4ec" stroke="#1d7a4f" stroke-width="1.3"/><text x="427.0" y="136" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1a2332">spatial counts</text><text x="427.0" y="149" text-anchor="middle" font-size="7.8" fill="#6b7585">✕ choropleth: no consumer</text>
+<rect x="352" y="178" width="150" height="34" rx="6" fill="#e6f4ec" stroke="#1d7a4f" stroke-width="1.3"/><text x="427.0" y="199" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1a2332">indicators</text>
+<rect x="352" y="234" width="150" height="34" rx="6" fill="#eef1f6" stroke="#8b94a3" stroke-width="1.3"/><text x="427.0" y="248" text-anchor="middle" font-size="10.5" font-weight="600" fill="#6b7585">data-exploration</text><text x="427.0" y="261" text-anchor="middle" font-size="7.8" fill="#6b7585">not run — overlaps profiling</text>
+<rect x="352" y="290" width="150" height="34" rx="6" fill="#eef1f6" stroke="#8b94a3" stroke-width="1.3"/><text x="427.0" y="304" text-anchor="middle" font-size="10.5" font-weight="600" fill="#6b7585">aggregate</text><text x="427.0" y="317" text-anchor="middle" font-size="7.8" fill="#6b7585">not run — redundant</text>
+<rect x="520" y="66" width="150" height="34" rx="6" fill="#e6f4ec" stroke="#1d7a4f" stroke-width="1.3"/><text x="595.0" y="80" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1a2332">literature-priors</text><text x="595.0" y="93" text-anchor="middle" font-size="7.8" fill="#6b7585">priors not machine-readable</text>
+<rect x="520" y="122" width="150" height="34" rx="6" fill="#e6f4ec" stroke="#1d7a4f" stroke-width="1.3"/><text x="595.0" y="136" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1a2332">delay-distributions</text><text x="595.0" y="149" text-anchor="middle" font-size="7.8" fill="#6b7585">4 delays fitted + cached</text>
+<rect x="520" y="178" width="150" height="34" rx="6" fill="#eef1f6" stroke="#8b94a3" stroke-width="1.3"/><text x="595.0" y="192" text-anchor="middle" font-size="10.5" font-weight="600" fill="#6b7585">estimate-delays</text><text x="595.0" y="205" text-anchor="middle" font-size="7.8" fill="#6b7585">not run — duplicate fitter</text>
+<rect x="520" y="234" width="150" height="34" rx="6" fill="#e6f4ec" stroke="#1d7a4f" stroke-width="1.3"/><text x="595.0" y="255" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1a2332">severity-cfr</text>
+<rect x="520" y="290" width="150" height="34" rx="6" fill="#e6f4ec" stroke="#1d7a4f" stroke-width="1.3"/><text x="595.0" y="311" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1a2332">hospital burden</text>
+<rect x="520" y="346" width="150" height="34" rx="6" fill="#fdf3dc" stroke="#9a6b00" stroke-width="1.3"/><text x="595.0" y="360" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1a2332">serosurvey IFR</text><text x="595.0" y="373" text-anchor="middle" font-size="7.8" fill="#6b7585">bootstrap bug fixed live</text>
+<rect x="688" y="66" width="150" height="34" rx="6" fill="#e6f4ec" stroke="#1d7a4f" stroke-width="1.3"/><text x="763.0" y="80" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1a2332">calibrate-epinow2</text><text x="763.0" y="93" text-anchor="middle" font-size="7.8" fill="#6b7585">fit cached, converged on retry</text>
+<rect x="688" y="122" width="150" height="34" rx="6" fill="#e6f4ec" stroke="#1d7a4f" stroke-width="1.3"/><text x="763.0" y="136" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1a2332">transmission (Rt)</text><text x="763.0" y="149" text-anchor="middle" font-size="7.8" fill="#6b7585">fit reused, no refit</text>
+<rect x="688" y="178" width="150" height="34" rx="6" fill="#fdf3dc" stroke="#9a6b00" stroke-width="1.3"/><text x="763.0" y="192" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1a2332">nowcast</text><text x="763.0" y="205" text-anchor="middle" font-size="7.8" fill="#6b7585">EpiNow2 1.9 workaround</text>
+<rect x="688" y="234" width="150" height="34" rx="6" fill="#e6f4ec" stroke="#1d7a4f" stroke-width="1.3"/><text x="763.0" y="248" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1a2332">forecast (14 d)</text><text x="763.0" y="261" text-anchor="middle" font-size="7.8" fill="#6b7585">fit reused, no refit</text>
+<rect x="688" y="290" width="150" height="34" rx="6" fill="#fbe9e7" stroke="#b3362c" stroke-width="1.3"/><text x="763.0" y="304" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1a2332">intervention impact</text><text x="763.0" y="317" text-anchor="middle" font-size="7.8" fill="#6b7585">unreachable: no intervention dates</text>
+<rect x="848" y="360" width="150" height="34" rx="6" fill="#fdf3dc" stroke="#9a6b00" stroke-width="1.3"/><text x="923.0" y="374" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1a2332">sitrep (PDF)</text><text x="923.0" y="387" text-anchor="middle" font-size="7.8" fill="#6b7585">5 inputs consumed, undeclared</text>
+<rect x="848" y="440" width="150" height="34" rx="6" fill="#fdf3dc" stroke="#9a6b00" stroke-width="1.3"/><text x="923.0" y="454" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1a2332">dashboard (Shiny)</text><text x="923.0" y="467" text-anchor="middle" font-size="7.8" fill="#6b7585">declared path wrong; overridden</text>
+</svg>
+<div style="display:flex;gap:16px;flex-wrap:wrap;margin:12px 4px 2px;font-size:12.5px;color:var(--muted)">
+  <span><span style="display:inline-block;width:22px;height:0;border-top:2.5px solid #1d7a4f;vertical-align:middle;margin-right:5px"></span>ran, hand-off verified</span>
+  <span><span style="display:inline-block;width:22px;height:0;border-top:2.5px dashed #c08a00;vertical-align:middle;margin-right:5px"></span>worked, but undeclared / workaround</span>
+  <span><span style="display:inline-block;width:22px;height:0;border-top:2.5px solid #b3362c;vertical-align:middle;margin-right:5px"></span>broken as declared</span>
+  <span><span style="display:inline-block;width:22px;height:0;border-top:2.5px dashed #9aa3b2;vertical-align:middle;margin-right:5px"></span>not exercised</span>
+  <span>✕ = output nothing consumes</span>
+</div>
+</div>
+<div class="split">
+  <div class="panel good">
+    <h4>What worked (green)</h4>
+    <ul>
+      <li>The whole <b>cleaning chain</b> (stages 1–9): staged workbook, <code>row_id</code> and <code>changes.csv</code> carried through every stage, all removals reconciled.</li>
+      <li><b>Clean workbook → 12 consumers</b>: descriptive, delays, severity, calibration and reporting all read the same file.</li>
+      <li><b>Delays fitted once, reused three times</b> (CFR, calibration, severity config).</li>
+      <li><b>EpiNow2 fit cached</b>: transmission, nowcast and forecast extracted without re-running Stan; CFR → serosurvey IFR chained cleanly.</li>
+    </ul>
+  </div>
+  <div class="panel bad">
+    <h4>What did not (red &amp; amber)</h4>
+    <ul>
+      <li><b>schema-standardisation</b>: bundled script violates the stage contract — ran only via a live replacement script.</li>
+      <li><b>dashboard input path</b>: declared file doesn’t exist; overridden by hand.</li>
+      <li><b>data-exploration → literature-priors</b>: filename mismatch.</li>
+      <li><b>intervention impact</b>: unreachable — no skill or config captures intervention dates.</li>
+      <li><b>Amber seams</b>: sitrep consumes 5 undeclared inputs; nowcast needed an EpiNow2 1.9 workaround; serosurvey script had a bootstrap bug (fixed); priors reached calibration as prose, not parameters.</li>
+      <li><b>Dead ends (✕)</b>: temporal series and choropleth outputs produced, then recomputed downstream; estimate-delays and aggregate never fire.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="skills"><span class="no">1</span>Skill quality</h2>
+<p class="lede">Judged per skill: does it trigger on the right request, can an agent actually execute it, does it do what it declares — and nothing more?</p>
+
+<h3>Finding 1.1 — Contract violations: a skill that does its neighbours' jobs</h3>
+<div class="card">
+  <p><span class="tag bad">broken</span> &nbsp;<b><code>schema-standardization</code></b> is the one genuinely broken core skill. Its bundled script also <b>deduplicates, pseudonymises and fixes dates</b> at stage 3 — work owned by stages 5, 6 and 9 — and writes none of the required hand-off files (<code>row_id</code>, <code>changes.csv</code>, <code>column_map.csv</code>). The live run only succeeded because a replacement script was written on the spot.</p>
+  <p><b>Improve:</b> rewrite the script to do exactly one thing — standardise column names, types and categories, same tables out, full change log. A skill inside an orchestrated pipeline must do its stage and only its stage.</p>
+</div>
+
+<h3>Finding 1.2 — Scripts beat prose, but scripts need testing too</h3>
+<div class="card">
+  <p>Skills with bundled scripts produced <b>verified</b> hand-offs; prose-only skills produced at best <b>assumed</b> ones. But bundled code carried its own defects found only at run time:</p>
+  <ul>
+    <li><span class="tag warn">bug (fixed)</span> <code>infection-severity-serosurvey/scripts/sero_ifr.py</code> — a bootstrap cache keyed on Python <code>id()</code> served stale cluster positions (IndexError). Fixed during the run; fix is on the archive branch.</li>
+    <li><span class="tag warn">drift</span> Guidance in the EpiNow2 skills referenced APIs that are <b>defunct in EpiNow2 1.9</b> (<code>$estimates</code>, <code>estimate_truncation()$dist</code>, no corrected series). Three live workarounds were needed.</li>
+  </ul>
+  <p><b>Improve:</b> every deterministic step gets a bundled, runnable script; every script gets at least one smoke test against the scenario data; skills pin or state the package versions they were written against.</p>
+</div>
+
+<h3>Finding 1.3 — Context baked in where it shouldn't be</h3>
+<div class="card">
+  <ul>
+    <li><span class="tag bad">broken</span> <b><code>build-epi-dashboard</code></b> hardcodes <code>data-scenario-A/processed/outbreak_data_processed_2027-01-09.xlsx</code> — a file no skill produces. One-line fix: "newest <code>data-scenario-*/cleaned/*_clean.xlsx</code>".</li>
+    <li><span class="tag bad">broken</span> <b><code>literature-priors</code></b> expects a <code>report.md</code> from data-exploration; the actual file is <code>data_exploration_summary.md</code>.</li>
+  </ul>
+  <p><b>Improve:</b> skills name <i>patterns and roles</i> ("the clean workbook", "the boundaries file"), never a dataset-specific filename or date. The scenario belongs in the run config, not in SKILL.md.</p>
+</div>
+
+<h3>Finding 1.4 — Undeclared inputs make skills lie about themselves</h3>
+<div class="card">
+  <p><span class="tag warn">undeclared</span> <b><code>daily-sitrep</code></b> silently needs the transmission, forecast, hospital, CFR and serology outputs for its outlook and severity sections — none declared in its SKILL.md. Run standalone, it would silently drop the outlook or recompute inconsistent numbers.</p>
+  <p><b>Improve:</b> declare them as optional inputs ("include the outlook section when these are present"). A skill's Inputs section must list everything it actually reads.</p>
+</div>
+
+<h3>Finding 1.5 — Redundant pairs force a guess and risk divergent numbers</h3>
+<table>
+  <tr><th>Overlapping skills</th><th>Problem</th><th>Recommendation</th></tr>
+  <tr><td><code>estimate-delays</code> vs <code>delay-distributions</code></td><td>Two delay fitters with <b>incompatible output formats</b> (RDS dist_spec vs JSON) sharing one <code>outputs/delays/</code> folder.</td><td>Merge into one skill, or make delay-distributions the fitter and estimate-delays a thin EpiNow2 adapter; one contract: <code>outputs/delays/&lt;name&gt;/{dist_spec.rds, summary.json}</code>.</td></tr>
+  <tr><td><code>aggregate</code> vs temporal + spatial + indicators</td><td>Fully overlapped; every output it makes is made better elsewhere.</td><td>Retire, or narrow to tables no other skill covers (alerts funnel, mixing matrix).</td></tr>
+  <tr><td><code>data-exploration</code> vs <code>data-profiling</code></td><td>Same checks, different outputs; only profiling is wired into the pipeline.</td><td>Make data-exploration the outside-the-pipeline alias of profiling, or fold it in.</td></tr>
+</table>
+
+<h3>Finding 1.6 — Two sources of truth for where files live</h3>
+<div class="card">
+  <p><span class="tag info">governance</span> <b><code>project-organisation</code></b> claims to supersede every skill's paths (scripts by domain, cleaned data into <code>processed/</code>), directly contradicting the cleaning pipeline's <code>cleaned/</code> layout and the per-skill <code>outputs/</code> convention every other skill uses. Two path authorities is exactly how hand-offs break.</p>
+  <p><b>Improve:</b> pick one. Either delete the "supersedes" clause and keep per-skill <code>outputs/</code>, or rewrite every skill to its layout — and record the decision in both files.</p>
+</div>
+
+<h3>Skill-quality recommendations (apply to every skill)</h3>
+<div class="card">
+  <ul>
+    <li><b>Declare honestly:</b> Inputs = everything actually read; Outputs = everything actually written. No more, no less.</li>
+    <li><b>Stay in your stage:</b> never duplicate another skill's transformation.</li>
+    <li><b>Parameterise context:</b> no dataset names, dates or disease assumptions in SKILL.md.</li>
+    <li><b>Ship a script</b> for anything deterministic, smoke-tested against the scenario data.</li>
+    <li><b>Pin versions</b> of the modelling stack (EpiNow2, cmdstanr) and document known API fallbacks.</li>
+    <li><b>Write a manifest</b> (<code>metadata.json</code>: input hash, settings, outputs) so consumers can verify instead of assume — the pattern <code>calibrate-epinow2</code> already proves.</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="workflow"><span class="no">2</span>End-to-end workflow</h2>
+<p class="lede">Judged as a system: do the skills chain into one pipeline, and do the hand-offs actually carry?</p>
+
+<h3>The shape of the pipeline</h3>
+<div class="card">
+  <p>Raw workbook → <b>8 cleaning stages</b> (one contract, one log) → clean workbook → descriptive, delays and severity in parallel → <b>EpiNow2 calibration</b> → transmission / nowcast / forecast → sitrep + dashboard. Longest chain: <b>13 skills</b>. Three hubs carry nearly everything:</p>
+  <div class="grid c3">
+    <div class="stat"><b>12</b><span>skills consume the clean workbook</span></div>
+    <div class="stat"><b>4</b><span>skills reuse the cached EpiNow2 fit</span></div>
+    <div class="stat"><b>4</b><span>skills share severity_config.json</span></div>
+  </div>
+  <p>Hub concentration is <i>good</i> — it is what makes the pipeline standard — but it makes those three artefacts single points of failure. The audit trail protects the workbook; the fit and the config deserve the same manifest treatment.</p>
+</div>
+
+<h3>Finding 2.1 — Dead-end outputs: produced, then recomputed downstream</h3>
+<table>
+  <tr><th>Artefact</th><th>Billed as</th><th>What actually happens</th><th>Fix</th></tr>
+  <tr><td><code>temporal_series_*.csv</code></td><td>"ready for epi-curves &amp; modelling"</td><td>Sitrep and calibration both re-aggregate the linelist themselves.</td><td>Make daily-sitrep and calibrate-epinow2 accept these CSVs — or re-document as terminal.</td></tr>
+  <tr><td><code>spatial_counts_by_sub_county.geojson</code></td><td>"choropleth-ready"</td><td>Dashboard rebuilds its own spatial join.</td><td>Point the dashboard's map layer at it.</td></tr>
+  <tr><td><code>recommended_priors.csv</code></td><td>priors for modelling</td><td>Prose, not machine-readable; calibration can't ingest it.</td><td>Emit EpiNow2 distribution syntax so calibration can read it directly.</td></tr>
+  <tr><td><code>outputs/nowcast/truncation_dist.rds</code></td><td>reusable truncation delay</td><td>No consumer; calibration sources truncation elsewhere.</td><td>Let calibration accept it as an alternative, or stop writing it.</td></tr>
+</table>
+<p>Rule of thumb: <b>every "hand-off" output needs a named consumer, or an honest label as a terminal deliverable.</b> Paying to produce <i>and</i> to recompute is the main efficiency leak.</p>
+
+<h3>Finding 2.2 — An unreachable skill</h3>
+<div class="card">
+  <p><code>estimate-intervention-impact</code> can never run: no skill, sheet or config in the library captures intervention dates. <b>Fix upstream:</b> add <code>context.interventions: [{date, label}]</code> to input-validation's <code>run_config</code> template and forward it through calibration.</p>
+</div>
+
+<h3>Finding 2.3 — What "standard and efficient" should mean here</h3>
+<div class="card">
+  <ul>
+    <li><b>One output contract, library-wide:</b> each skill writes <code>outputs/&lt;skill&gt;/</code> + <code>metadata.json</code> (input SHA-256, settings, file list). Downstream skills verify the hash before trusting a hand-off. This single convention converts most "assumed" edges into "verified" ones.</li>
+    <li><b>One path authority</b> (resolve the project-organisation conflict, Finding 1.6).</li>
+    <li><b>One fitter per job</b> (merge the delay skills, retire the overlaps, Finding 1.5).</li>
+    <li><b>Fit once, read many:</b> keep extending the calibrate-once / extract-many pattern — it already saved three Stan refits in the live run.</li>
+    <li><b>Declared degradation:</b> each consumer states what it does when an optional input is absent (sitrep without forecast = no outlook section, said out loud), instead of failing or silently recomputing.</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="priorities"><span class="no">3</span>Key priorities</h2>
+<p class="lede">Sequenced so the next end-to-end run exercises the fixes: P0 before that run, P1 as this week's structural work, P2 opportunistic.</p>
+<table>
+  <tr><th></th><th>Action</th><th>File(s) to change</th><th>Why now</th></tr>
+  <tr><td><span class="tag p0">P0</span></td><td>Rewrite the schema-standardisation script to honour the pipeline contract (names/types/categories only; <code>row_id</code>, <code>changes.csv</code>, <code>column_map.csv</code>).</td><td><code>schema-standardization/scripts/</code></td><td>Only broken hand-off inside the core pipeline; proven replacement logic already exists from the run.</td></tr>
+  <tr><td><span class="tag p0">P0</span></td><td>Fix the dashboard's input path to the newest <code>cleaned/*_clean.xlsx</code>.</td><td><code>build-epi-dashboard/SKILL.md</code></td><td>One line; broken edge exercised in the run.</td></tr>
+  <tr><td><span class="tag p0">P0</span></td><td>Fix the exploration-report filename mismatch.</td><td><code>literature-priors/SKILL.md</code></td><td>One line.</td></tr>
+  <tr><td><span class="tag p0">P0</span></td><td>Declare daily-sitrep's real optional inputs (transmission, forecast, hospital, CFR, sero).</td><td><code>daily-sitrep/SKILL.md</code></td><td>Prevents a standalone run silently dropping the outlook.</td></tr>
+  <tr><td><span class="tag p1">P1</span></td><td>Adopt the library-wide manifest convention (<code>metadata.json</code> per skill output folder).</td><td>all skills, pattern from <code>calibrate-epinow2</code></td><td>Turns assumed hand-offs into verified ones; the single biggest standardisation win.</td></tr>
+  <tr><td><span class="tag p1">P1</span></td><td>Merge the two delay skills into one output contract.</td><td><code>estimate-delays</code> + <code>delay-distributions</code></td><td>Removes the incompatible-format trap in <code>outputs/delays/</code>.</td></tr>
+  <tr><td><span class="tag p1">P1</span></td><td>Resolve the path authority: project-organisation vs the pipeline layout.</td><td><code>project-organisation/SKILL.md</code> (+ pipeline)</td><td>Two sources of truth for paths is how hand-offs break.</td></tr>
+  <tr><td><span class="tag p1">P1</span></td><td>Add <code>context.interventions</code> to the run config; forward to calibration.</td><td><code>input-validation/references/run_config_template.yaml</code></td><td>Makes estimate-intervention-impact reachable.</td></tr>
+  <tr><td><span class="tag p1">P1</span></td><td>Pin EpiNow2/cmdstanr versions and document the 1.9 fallbacks (truncation gives no corrected series; use the calibrated fit's reported-cases trajectory).</td><td><code>calibrate-epinow2</code>, <code>nowcast-cases</code></td><td>Three live workarounds last run; next agent shouldn't improvise.</td></tr>
+  <tr><td><span class="tag p2">P2</span></td><td>Wire the dead ends: temporal CSVs → sitrep/calibration; spatial geojson → dashboard map; machine-readable priors → calibration.</td><td>consumers' SKILL.md</td><td>Stops double computation.</td></tr>
+  <tr><td><span class="tag p2">P2</span></td><td>Retire or re-scope <code>aggregate</code>; alias <code>data-exploration</code> to profiling.</td><td>both SKILL.md</td><td>Fewer, sharper triggers.</td></tr>
+  <tr><td><span class="tag p2">P2</span></td><td>Smoke-test every bundled script against the scenario data (the sero_ifr cache bug class).</td><td>CI / <code>ai-hackathon-testing</code></td><td>Catches runtime bugs static review can't.</td></tr>
+</table>
+
+<div class="foot">
+  <p>Sources: end-to-end workflow review of 11&nbsp;Dec&nbsp;2026 (<code>e2e_workflow_review_2026-12-11.html</code> + <code>workflow_edges_2026-12-11.csv</code>, 107 edges, on branch <code>e2e-run-2026-12-10</code>) and the full pipeline execution of 10&nbsp;Dec&nbsp;2026 on scenario&nbsp;A. Static review caveat: an edge graded compatible can still break on real data — pair fixes with test runs. No personal data appears in this document.</p>
+</div>
+
+</div>
+</body>
+</html>
