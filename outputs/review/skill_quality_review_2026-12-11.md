@@ -200,4 +200,17 @@ Tally: 17 Strong, 6 Adequate, 4 Weak.
 
 ---
 
+## Addendum — findings overtaken by PR #13 (merged 2026-12-11, while this review ran)
+
+PR #13 ("Add schema-standardization pipeline mode and fix full pipeline run") landed on main during the review, which graded the pre-PR state. It already addresses:
+
+- **Quick fix 2 / redundancy 10 (naming split):** `pipeline_checks.py` now accepts both `-isation` and `-ization` spellings and finds stage 3's `column_map.csv` under either folder name — pipeline stage 3 routing is repaired.
+- **Part of schema-standardization's rework (redundancy 4):** a new stage-3 `standardize_schema.py` runs in pipeline mode under a user-confirmed config, writes the shared contract (`column_map.csv`, `changes.csv`, `row_id`, timestamped output) and explicitly never removes/merges rows, drops or pseudonymises columns, or touches dates and place names. **Still open:** the standalone `standardize_outbreak.py` / `clean_outbreak_data.R` scripts are unchanged, so the hard-coded scenario sheets/columns, unguarded casts and step-4 scope findings stand for standalone use.
+- **data-anonymisation operability:** default paths now work with timestamped stage outputs.
+- **missing-value-imputation:** follows stage-3 renames so personal names are never written to `changes.csv`.
+
+Everything else in sections 3–5 (including the urgent nowcast-cases YAML fix) remains open as written.
+
+---
+
 *Review date 2026-12-11 · static review, no skill code executed · grades are expert judgement, not measurement — pair with `ai-hackathon-testing` runs for behavioural evidence and `e2e-workflow-review` for composition; have a domain expert confirm Weak grades before re-prioritising work.*
