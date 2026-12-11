@@ -1,0 +1,15 @@
+{
+  "calibration_dir": "outputs/modelling/cache/epinow2/main",
+  "fit_id": "main",
+  "target_date": "2027-01-08",
+  "CrIs": [0.2, 0.5, 0.9],
+  "reused_cached_fit": true,
+  "rt_reference": "infection",
+  "intervention_dates": [
+    {
+      "date": "2026-12-02",
+      "label": "Contact tracing started",
+      "modelled_as_breakpoint": false
+    }
+  ]
+}

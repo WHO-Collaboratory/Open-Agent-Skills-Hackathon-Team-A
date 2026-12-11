@@ -1,0 +1,73 @@
+{
+  "fit_id": "main",
+  "input_path": "outputs/descriptive/time/temporal_series_overall.csv",
+  "input_sha256": "d08ee199f2938675e76f341fa464dbe101670d4bff7e0a697b968f6c87581d17",
+  "case_filter": "confirmed + suspected (not ruled out), by onset date",
+  "date_column": "onset_date (C5 series date)",
+  "date_range_full": ["2026-07-06", "2027-01-08"],
+  "date_range_fitted": ["2026-07-06", "2027-01-08"],
+  "window_rationale": "Full series (186 days, ~16 generation times). Longer than the 8-12 GT default on purpose: intervention-impact compares transmission before and after 2026-12-02, which needs the pre-intervention period inside the same fit.",
+  "counts": {
+    "days": 187,
+    "total_cases": 742
+  },
+  "suitability_check": "Sustained local transmission: 742 dated cases over 186 days in one district of 350,000 with a linked contact network (3,561 contacts, 427 became cases); a single introduction (first onset 2026-07-06, Tesasa) and no evidence of repeated importation. Treated as one well-mixed closed population; the Mixing table shows cross-sub-county contact, so sub-county fits are not independent and were not run.",
+  "packages": {
+    "EpiNow2": "1.9.0.9000",
+    "R": "R version 4.6.2 (2026-10-29)"
+  },
+  "backend": "cmdstanr",
+  "seed": 20261211,
+  "stratified": false,
+  "distributions": {
+    "generation_time": {
+      "path": "outputs/modelling/cache/delays/serial_interval/dist_spec.rds",
+      "source": "C6 cache delay_id serial_interval (gamma, mean 11.8 d, fitted from 272 linked infector-infectee onset pairs)"
+    },
+    "incubation": {
+      "path": "outputs/modelling/cache/delays/incubation/dist_spec.rds",
+      "source": "C6 cache delay_id incubation (lognormal, mean 13.2 d, 242 exposure windows)"
+    },
+    "reporting": null,
+    "truncation": {
+      "path": "outputs/modelling/cache/delays/onset_to_report/dist_spec.rds",
+      "source": "C6 cache delay_id onset_to_report (gamma, mean 9.3 d)"
+    }
+  },
+  "generation_time_source": "serial interval",
+  "generation_time_cross_check": "C4 recommended_priors.csv gives generation_time gamma mean 10.5 sd 5.1 (filovirus analogues); the data-fitted serial interval (11.8) is consistent with it.",
+  "rt_reference": "infection",
+  "future_rt_setting": "latest",
+  "pop": 350000,
+  "horizon_days": 14,
+  "non_default_options": {
+    "retried": false,
+    "pop_depletion": true
+  },
+  "assumptions": [
+    "Case filter: confirmed + suspected (suspected = untested alerts, not ruled out). Confirmed-only was not used because a negative test is what defines not-a-case here, so suspected cases are genuinely undiagnosed cases, not pending reports.",
+    "Event date: onset (closest to infection; 10% of cases lack it and are excluded by the C5 series).",
+    "Generation time: the data-fitted serial interval stands in for the generation time.",
+    "Right truncation: onset-to-notification delay, so recent onsets are inflated back up.",
+    "Susceptible depletion on, population 350,000.",
+    "Forecast: 14 days, future Rt held at the latest estimate."
+  ],
+  "limitations": [
+    "One well-mixed closed population; no importations modelled.",
+    "Delays and generation time constant over time and across cases.",
+    "A serial interval used as the generation time is more variable than the true generation time, which pulls Rt toward 1 for a given growth rate.",
+    "Constant ascertainment assumed: the testing-coverage gap in Surte would appear as a change in Rt.",
+    "Rt changes smoothly; no breakpoint was modelled in this fit.",
+    "The most recent estimates rest on partial data and the truncation adjustment.",
+    "Doubling/halving time is unstable when the growth rate is near zero."
+  ],
+  "diagnostics": {
+    "max_rhat": 1.010337,
+    "min_ess_bulk": 659.917227,
+    "min_ess_tail": 447.454513,
+    "divergences": 3,
+    "divergence_share": 0.0015,
+    "runtime_min": 0.9
+  },
+  "converged": true
+}
