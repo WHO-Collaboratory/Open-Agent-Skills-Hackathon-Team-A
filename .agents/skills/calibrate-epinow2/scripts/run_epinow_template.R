@@ -71,6 +71,11 @@ if (!is.null(config$window_start)) {
 }
 setorderv(counts, c(by_cols, "date"))
 counts <- fill_missing(counts, missing_dates = "zero", by = by_cols)
+if (stratified) {
+  # regional_epinow() cannot build its summary with this column present, and
+  # with zero-filled dates it is FALSE throughout.
+  counts[, accumulate := NULL]
+}
 if (!is.null(config$breakpoint_dates)) {
   counts <- add_breakpoints(counts, dates = config$breakpoint_dates)
 }
@@ -160,6 +165,9 @@ stan <- stan_opts(
 )
 started <- Sys.time()
 fit <- run_fit(stan)
+if (stratified && is.null(fit$summary)) {
+  stop("regional_epinow() returned no summary; check its log for the cause")
+}
 diagnostics <- lapply(stanfits(fit), fit_diagnostics)
 non_default_options <- list()
 
