@@ -1,0 +1,7 @@
+sub_county,records,confirmed,suspected,not_a_case,class_missing,deaths,recovered,outcome_pending,hospitalised,population,confirmed_rate_per_10k,confirmed_suspected_rate_per_10k,deaths_rate_per_10k
+Bartebar,248,76,11,161,0,30,20,37,42,68100,11.2,12.8,4.4
+Lova,352,109,5,238,0,53,28,33,75,87900,12.4,13,6
+Selteli,198,78,6,114,0,33,13,38,42,35000,22.3,24,9.4
+Surte,549,313,103,133,0,208,116,92,232,56400,55.5,73.8,36.9
+Tesasa,431,118,5,308,0,58,27,38,68,102600,11.5,12,5.7
+Ante District (total),1778,694,130,954,0,382,204,238,459,350000,19.8,23.5,10.9

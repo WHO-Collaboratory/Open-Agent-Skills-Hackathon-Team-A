@@ -1,0 +1,5 @@
+dataset,variable,check,value,n,pct
+linelist,sub_county,missing,NA,0,0
+contacts,sub_county,missing,NA,0,0
+serosurvey,sub_county,missing,NA,0,0
+alerts,sub_county,missing,NA,0,0
