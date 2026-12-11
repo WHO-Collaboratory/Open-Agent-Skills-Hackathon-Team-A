@@ -1,0 +1,49 @@
+issue_id,table,column,issue_type,n_rows,example_values,example_row_ids,routed_to
+I044,Contacts,Date traced,missing values: 52% of rows,1840,,Contacts:2; Contacts:3; Contacts:4; Contacts:6; Contacts:7,clean-linelist:missingness
+I026,Linelist,date_test,"mixed date formats (5): %d %B %Y=563, %Y/%m/%d=229, a/b/yyyy=241, %Y-%m-%d=381, a-b-yyyy=254",1668,09 July 2026; 2026/07/22; 10/08/2026; 2026-08-28; 09-09-2026,Linelist:2; Linelist:3; Linelist:4; Linelist:5; Linelist:6,clean-linelist:dates
+I024,Linelist,Date notified,"mixed date formats (5): %d %B %Y=609, %Y/%m/%d=247, a/b/yyyy=259, a-b-yyyy=277, %Y-%m-%d=249",1641,08 July 2026; 2026/07/21; 09/08/2026; 08-09-2026; 2026-09-23,Linelist:2; Linelist:3; Linelist:4; Linelist:5; Linelist:6,clean-linelist:dates
+I020,Linelist,onset_date,"mixed date formats (5): %d %B %Y=606, %Y/%m/%d=248, a/b/yyyy=255, a-b-yyyy=280, %Y-%m-%d=240",1629,06 July 2026; 2026/07/18; 05/08/2026; 02-09-2026; 2026-09-05,Linelist:2; Linelist:3; Linelist:4; Linelist:5; Linelist:6,clean-linelist:dates
+I036,Linelist,first_contact,missing values: 83% of rows,1501,,Linelist:2; Linelist:3; Linelist:4; Linelist:5; Linelist:8,clean-linelist:missingness
+I038,Linelist,last_contact,missing values: 83% of rows,1488,,Linelist:2; Linelist:3; Linelist:4; Linelist:5; Linelist:8,clean-linelist:missingness
+I035,Linelist,outcome_date,"mixed date formats (5): %d %B %Y=497, %Y/%m/%d=224, a/b/yyyy=216, a-b-yyyy=231, %Y-%m-%d=213",1381,18 July 2026; 2026/07/27; 22/08/2026; 14-10-2026; 2026-09-14,Linelist:2; Linelist:3; Linelist:4; Linelist:5; Linelist:6,clean-linelist:dates
+I027,Linelist,admission_date,missing values: 65% of rows,1170,,Linelist:4; Linelist:5; Linelist:6; Linelist:8; Linelist:10,clean-linelist:missingness
+I029,Linelist,Hospital,missing values: 61% of rows,1106,,Linelist:4; Linelist:5; Linelist:6; Linelist:8; Linelist:10,clean-linelist:missingness
+I028,Linelist,admission_date,"mixed date formats (5): %d %B %Y=244, %Y/%m/%d=93, %Y-%m-%d=87, a/b/yyyy=99, a-b-yyyy=108",631,08 July 2026; 2026/07/23; 2026-09-09; 12/09/2026; 15-09-2026,Linelist:2; Linelist:3; Linelist:7; Linelist:9; Linelist:12,clean-linelist:dates
+I013,Linelist,Sex,9 spellings of 'Female',605,female; F; f; F ; f.,Linelist:2; Linelist:3; Linelist:4; Linelist:5; Linelist:7,clean-linelist:schema
+I012,Linelist,Sex,10 spellings of 'm',599,Male; male; M; Man; M ,Linelist:13; Linelist:14; Linelist:16; Linelist:18; Linelist:20,clean-linelist:schema
+I045,Contacts,Case,15% of distinct values not found in Linelist.Name (possible spelling problems in a link),456,***,Contacts:60; Contacts:61; Contacts:98; Contacts:99; Contacts:100,clean-linelist
+I043,Contacts,Status,missing values: 12% of rows,442,,Contacts:2; Contacts:3; Contacts:7; Contacts:9; Contacts:35,clean-linelist:missingness
+I042,Contacts,Status,possible placeholder values (unknown/99/999) — check whether they are real answers,442,unknown,Contacts:2; Contacts:3; Contacts:7; Contacts:9; Contacts:35,clean-linelist:missingness
+I034,Linelist,outcome_date,missing values: 23% of rows,420,,Linelist:15; Linelist:17; Linelist:21; Linelist:37; Linelist:52,clean-linelist:missingness
+I030,Linelist,Outcome ,missing values: 22% of rows,398,,Linelist:26; Linelist:36; Linelist:40; Linelist:41; Linelist:45,clean-linelist:missingness
+I039,Linelist,last_contact,"mixed date formats (5): %Y/%m/%d=48, %d %B %Y=110, a-b-yyyy=57, a/b/yyyy=43, %Y-%m-%d=55",313,2026/07/25; 07 Aug 2026; 01-09-2026; 31/08/2026; 2026-09-21,Linelist:6; Linelist:7; Linelist:9; Linelist:10; Linelist:16,clean-linelist:dates
+I037,Linelist,first_contact,"mixed date formats (5): %Y/%m/%d=44, %d %B %Y=105, a-b-yyyy=60, a/b/yyyy=40, %Y-%m-%d=51",300,2026/07/19; 31 Jul 2026; 27-08-2026; 31/08/2026; 2026-09-13,Linelist:6; Linelist:7; Linelist:9; Linelist:10; Linelist:16,clean-linelist:dates
+I047,Serosurvey,named_by,47% of distinct values not found in Contacts.Contact (possible spelling problems in a link),269,***,Serosurvey:2; Serosurvey:3; Serosurvey:5; Serosurvey:6; Serosurvey:7,clean-linelist
+I001,Linelist,Case ID,blank identifiers,214,,Linelist:19; Linelist:34; Linelist:41; Linelist:42; Linelist:44,clean-linelist:duplicates
+I005,Linelist,Case ID,identifiers with an unusual length,202,15635 ; 14922 ; ID-14838; 840; ID-16696,Linelist:18; Linelist:23; Linelist:26; Linelist:29; Linelist:35,clean-linelist:duplicates
+I015,Linelist,Age (years),missing values: 11% of rows,192,,Linelist:7; Linelist:16; Linelist:31; Linelist:32; Linelist:60,clean-linelist:missingness
+I006,Linelist,Name,missing values: 10% of rows,183,***,Linelist:8; Linelist:21; Linelist:22; Linelist:27; Linelist:42,clean-linelist:missingness
+I011,Linelist,Sex,missing values: 10% of rows,178,,Linelist:6; Linelist:8; Linelist:10; Linelist:19; Linelist:24,clean-linelist:missingness
+I019,Linelist,onset_date,missing values: 10% of rows,172,,Linelist:14; Linelist:15; Linelist:27; Linelist:31; Linelist:32,clean-linelist:missingness
+I017,Linelist,Sub-county,5 spellings of 'Surte',166,Sutre; SURTE; surte; Surte ,Linelist:13; Linelist:26; Linelist:29; Linelist:31; Linelist:33,clean-linelist:places
+I016,Linelist,Age (years),"numbers with units: ans=46, y=45, yrs=39, years=33",163,16 yrs; 40 years; 24 ans; 41 ans; 30y,Linelist:4; Linelist:13; Linelist:20; Linelist:24; Linelist:27,clean-linelist:schema
+I023,Linelist,Date notified,missing values: 9% of rows,160,,Linelist:7; Linelist:16; Linelist:19; Linelist:23; Linelist:36,clean-linelist:missingness
+I025,Linelist,date_test,missing values: 7% of rows,133,,Linelist:141; Linelist:157; Linelist:237; Linelist:263; Linelist:271,clean-linelist:missingness
+I003,Linelist,Case ID,identifiers with a decimal ending (.0),90,16242.0; 8237.0; 17221.0; 4994.0; 17837.0,Linelist:5; Linelist:8; Linelist:9; Linelist:27; Linelist:54,clean-linelist:duplicates
+I004,Linelist,Case ID,identifiers with leading zeros,87,0011998; 005318; 0014481; 0013447; 0010468,Linelist:6; Linelist:11; Linelist:69; Linelist:108; Linelist:110,clean-linelist:duplicates
+I046,Serosurvey,named_by,13% of distinct values not found in Linelist.Name (possible spelling problems in a link),75,***,Serosurvey:5; Serosurvey:10; Serosurvey:12; Serosurvey:18; Serosurvey:20,clean-linelist
+I041,Linelist,,rows identical except for ['Case ID'],62,,Linelist:77; Linelist:105; Linelist:140; Linelist:174; Linelist:205,clean-linelist:duplicates
+I018,Linelist,Sub-county,5 spellings of 'Selteli',62,SELTELI; Selteli ; selteli; Setleli,Linelist:174; Linelist:230; Linelist:249; Linelist:279; Linelist:326,clean-linelist:places
+I048,Linelist,Sub-county,place names not in the reference list,58,Sutre; Setleli,Linelist:33; Linelist:64; Linelist:83; Linelist:88; Linelist:99,clean-linelist:places
+I002,Linelist,Case ID,repeated identifiers (25 IDs used more than once),50,4243; 4120; 6252; 16930; 17088,Linelist:45; Linelist:77; Linelist:133; Linelist:174; Linelist:205,clean-linelist:duplicates
+I033,Linelist,Outcome ,7 rare values not matched to a frequent value (need a codebook),43,Discharged; alive; discharged; death; Deceased,Linelist:19; Linelist:32; Linelist:66; Linelist:120; Linelist:145,clean-linelist:schema
+I040,Linelist,,rows identical in every column,38,,Linelist:77; Linelist:105; Linelist:174; Linelist:205; Linelist:242,clean-linelist:duplicates
+I007,Linelist,Classification,4 spellings of 'Not a case',37,not a case; NOT A CASE; Not case,Linelist:815; Linelist:816; Linelist:823; Linelist:878; Linelist:882,clean-linelist:schema
+I008,Linelist,Classification,6 spellings of 'Confirmed case',32,CONFIRMED; conf; Conf.; confirmed ; lab confirmed,Linelist:27; Linelist:71; Linelist:118; Linelist:134; Linelist:153,clean-linelist:schema
+I031,Linelist,Outcome ,4 spellings of 'recovered',26,recovered ; RECOVERED; recov,Linelist:238; Linelist:472; Linelist:625; Linelist:828; Linelist:858,clean-linelist:schema
+I010,Linelist,Classification,2 rare values not matched to a frequent value (need a codebook),18,discarded; negative,Linelist:803; Linelist:867; Linelist:961; Linelist:974; Linelist:980,clean-linelist:schema
+I021,Linelist,onset_date,dates far from the bulk of the column (possible year typo),16,21 Nov 2025; 2027/11/27; 2027-12-15; 2027/12/17; 23 Dec 2025,Linelist:156; Linelist:270; Linelist:488; Linelist:509; Linelist:596,clean-linelist:dates
+I032,Linelist,Outcome ,3 spellings of 'died',10,died ; DIED,Linelist:6; Linelist:170; Linelist:214; Linelist:259; Linelist:265,clean-linelist:schema
+I022,Linelist,onset_date,dates after the extract date 2027-01-09,9,2027/11/27; 2027-12-15; 2027/12/17; 24 Dec 2027; 07 December 2027,Linelist:270; Linelist:488; Linelist:509; Linelist:605; Linelist:1447,clean-linelist:dates
+I009,Linelist,Classification,4 spellings of 'Suspected case',6,SUSPECTED; Suspect; suspect,Linelist:541; Linelist:633; Linelist:772; Linelist:774; Linelist:790,clean-linelist:schema
+I014,Linelist,Sex,1 rare values not matched to a frequent value (need a codebook),3,Woman,Linelist:212; Linelist:272; Linelist:722,clean-linelist:schema

@@ -1,0 +1,171 @@
+# Run configuration (contract C1) written by data-intake. Confirm every value whose source is inferred or default.
+context:
+  disease:
+    value: null
+    source: null
+  geography:
+    value: null
+    source: null
+  extract_date:
+    value: '2027-01-09'
+    source: user
+  study_period:
+    start:
+      value: null
+      source: null
+    end:
+      value: '2027-01-09'
+      source: inferred
+  data_languages:
+    value:
+    - en
+    - fr
+    source: inferred
+  date_convention:
+    value: infer
+    source: default
+data:
+  files:
+  - path: data-scenario-A/raw/outbreak_data_2027-01-09.xlsx
+    role: data
+    sha256: cfc509d820d7a7355580929099b2669dd2091507cf3e668a17b02e70fa438c0a
+  - path: data-scenario-A/raw/areas.geojson
+    role: reference
+    sha256: 72c7074f4ea12a197a66098f9d2299f361bcee6782df3f5e5ad01c602c28b06f
+  tables:
+  - file: data-scenario-A/raw/outbreak_data_2027-01-09.xlsx
+    sheet: Linelist
+    type: case_linelist
+    id_columns:
+    - Case ID
+    n_rows: 1801
+    n_cols: 15
+  - file: data-scenario-A/raw/outbreak_data_2027-01-09.xlsx
+    sheet: Contacts
+    type: contacts
+    id_columns: []
+    n_rows: 3561
+    n_cols: 10
+  - file: data-scenario-A/raw/outbreak_data_2027-01-09.xlsx
+    sheet: Serosurvey
+    type: survey
+    id_columns:
+    - participant_id
+    n_rows: 600
+    n_cols: 8
+  - file: data-scenario-A/raw/outbreak_data_2027-01-09.xlsx
+    sheet: Alerts
+    type: aggregated_counts
+    id_columns: []
+    n_rows: 980
+    n_cols: 5
+  - file: data-scenario-A/raw/outbreak_data_2027-01-09.xlsx
+    sheet: Hospitals
+    type: facilities
+    id_columns: []
+    n_rows: 5
+    n_cols: 6
+  - file: data-scenario-A/raw/outbreak_data_2027-01-09.xlsx
+    sheet: Population
+    type: population
+    id_columns: []
+    n_rows: 20
+    n_cols: 3
+  - file: data-scenario-A/raw/outbreak_data_2027-01-09.xlsx
+    sheet: Mixing
+    type: other
+    id_columns: []
+    n_rows: 25
+    n_cols: 3
+  link_keys:
+  - from: Linelist.Name
+    to: Contacts.Case
+    kind: name
+    share_shared: 0.856
+  - from: Linelist.Name
+    to: Serosurvey.named_by
+    kind: name
+    share_shared: 0.869
+  - from: Contacts.Case
+    to: Serosurvey.named_by
+    kind: name
+    share_shared: 1.0
+  - from: Contacts.Contact
+    to: Serosurvey.contact_name
+    kind: name
+    share_shared: 1.0
+  - from: Contacts.Contact
+    to: Serosurvey.named_by
+    kind: name
+    share_shared: 0.531
+  required_columns:
+    value: []
+    source: default
+  expected_totals:
+    value: {}
+    source: null
+reference:
+  boundary_file:
+    value: data-scenario-A/raw/areas.geojson
+    source: inferred
+  name_attribute:
+    value: sub_county
+    source: inferred
+  admin_level:
+    value: null
+    source: null
+  codebook:
+    value: default
+    source: default
+cleaning_rules:
+  missing_value_tokens:
+    value:
+    - ''
+    - NA
+    - N/A
+    - 'null'
+    - none
+    - '-'
+    - '?'
+    source: default
+  age_range:
+    value:
+    - 0
+    - 120
+    source: default
+  date_order:
+    value: null
+    source: null
+  duplicate_keys:
+    value: all_except_ids
+    source: default
+  on_uncertain:
+    value: flag
+    source: default
+security:
+  sharing_level:
+    value: internal
+    source: default
+  output_dir:
+    value: outputs/data-management/
+    source: user
+  secure_dir:
+    value: data-scenario-A/secure/
+    source: default
+  personal_data_columns:
+    value:
+    - Linelist.Name
+    - Contacts.Case
+    - Contacts.Contact
+    - Serosurvey.contact_name
+    - Serosurvey.named_by
+    source: inferred
+  external_services_allowed:
+    value: false
+    source: default
+  access:
+    value: null
+    source: null
+  retention:
+    value: null
+    source: null

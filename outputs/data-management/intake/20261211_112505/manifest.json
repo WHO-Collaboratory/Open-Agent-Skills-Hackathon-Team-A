@@ -1,0 +1,669 @@
+{
+  "status": "WARN",
+  "checked_at": "2026-12-11T11:25:06",
+  "inputs": [
+    {
+      "path": "data-scenario-A/raw/outbreak_data_2027-01-09.xlsx",
+      "role": "data",
+      "sha256": "cfc509d820d7a7355580929099b2669dd2091507cf3e668a17b02e70fa438c0a",
+      "dictionary_sheets": [
+        "Dictionary"
+      ],
+      "tables": [
+        {
+          "file": "data-scenario-A/raw/outbreak_data_2027-01-09.xlsx",
+          "sheet": "Linelist",
+          "type": "case_linelist",
+          "id_columns": [
+            "Case ID"
+          ],
+          "n_rows": 1801,
+          "n_cols": 15,
+          "columns": [
+            "Case ID",
+            "Name",
+            "Classification",
+            "Sex",
+            "Age (years)",
+            "Sub-county",
+            "onset_date",
+            "Date notified",
+            "date_test",
+            "admission_date",
+            "Hospital",
+            "Outcome ",
+            "outcome_date",
+            "first_contact",
+            "last_contact"
+          ]
+        },
+        {
+          "file": "data-scenario-A/raw/outbreak_data_2027-01-09.xlsx",
+          "sheet": "Contacts",
+          "type": "contacts",
+          "id_columns": [],
+          "n_rows": 3561,
+          "n_cols": 10,
+          "columns": [
+            "Case",
+            "Sub-county",
+            "Contact",
+            "Age (years)",
+            "Sex",
+            "first_contact",
+            "last_contact",
+            "Became case",
+            "Status",
+            "Date traced"
+          ]
+        },
+        {
+          "file": "data-scenario-A/raw/outbreak_data_2027-01-09.xlsx",
+          "sheet": "Serosurvey",
+          "type": "survey",
+          "id_columns": [
+            "participant_id"
+          ],
+          "n_rows": 600,
+          "n_cols": 8,
+          "columns": [
+            "participant_id",
+            "contact_name",
+            "named_by",
+            "Sub-county",
+            "date_sampled",
+            "age",
+            "sex",
+            "result"
+          ]
+        },
+        {
+          "file": "data-scenario-A/raw/outbreak_data_2027-01-09.xlsx",
+          "sheet": "Alerts",
+          "type": "aggregated_counts",
+          "id_columns": [],
+          "n_rows": 980,
+          "n_cols": 5,
+          "columns": [
+            "Date",
+            "Sub-county",
+            "Alerts",
+            "Investigated",
+            "Validated"
+          ]
+        },
+        {
+          "file": "data-scenario-A/raw/outbreak_data_2027-01-09.xlsx",
+          "sheet": "Hospitals",
+          "type": "facilities",
+          "id_columns": [],
+          "n_rows": 5,
+          "n_cols": 6,
+          "columns": [
+            "Hospital",
+            "Sub-county",
+            "Type",
+            "Beds",
+            "longitude",
+            "latitude"
+          ]
+        },
+        {
+          "file": "data-scenario-A/raw/outbreak_data_2027-01-09.xlsx",
+          "sheet": "Population",
+          "type": "population",
+          "id_columns": [],
+          "n_rows": 20,
+          "n_cols": 3,
+          "columns": [
+            "sub_county",
+            "age_group",
+            "population"
+          ]
+        },
+        {
+          "file": "data-scenario-A/raw/outbreak_data_2027-01-09.xlsx",
+          "sheet": "Mixing",
+          "type": "other",
+          "id_columns": [],
+          "n_rows": 25,
+          "n_cols": 3,
+          "columns": [
+            "origin",
+            "destination",
+            "share_of_contacts"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "data-scenario-A/raw/areas.geojson",
+      "role": "reference",
+      "sha256": "72c7074f4ea12a197a66098f9d2299f361bcee6782df3f5e5ad01c602c28b06f",
+      "tables": []
+    }
+  ],
+  "dictionary_comparison": [
+    {
+      "table": "Linelist",
+      "data_column": "Case ID",
+      "dictionary_column": "Case ID",
+      "match": "exact"
+    },
+    {
+      "table": "Linelist",
+      "data_column": "Name",
+      "dictionary_column": "Name",
+      "match": "exact"
+    },
+    {
+      "table": "Linelist",
+      "data_column": "Classification",
+      "dictionary_column": "Classification",
+      "match": "exact"
+    },
+    {
+      "table": "Linelist",
+      "data_column": "Sex",
+      "dictionary_column": "Sex",
+      "match": "exact"
+    },
+    {
+      "table": "Linelist",
+      "data_column": "Age (years)",
+      "dictionary_column": "Age (years)",
+      "match": "exact"
+    },
+    {
+      "table": "Linelist",
+      "data_column": "Sub-county",
+      "dictionary_column": "Sub-county",
+      "match": "exact"
+    },
+    {
+      "table": "Linelist",
+      "data_column": "onset_date",
+      "dictionary_column": "onset_date",
+      "match": "exact"
+    },
+    {
+      "table": "Linelist",
+      "data_column": "Date notified",
+      "dictionary_column": "Date notified",
+      "match": "exact"
+    },
+    {
+      "table": "Linelist",
+      "data_column": "date_test",
+      "dictionary_column": "date_test",
+      "match": "exact"
+    },
+    {
+      "table": "Linelist",
+      "data_column": "admission_date",
+      "dictionary_column": "admission_date",
+      "match": "exact"
+    },
+    {
+      "table": "Linelist",
+      "data_column": "Hospital",
+      "dictionary_column": "Hospital",
+      "match": "exact"
+    },
+    {
+      "table": "Linelist",
+      "data_column": "Outcome ",
+      "dictionary_column": "Outcome ",
+      "match": "exact"
+    },
+    {
+      "table": "Linelist",
+      "data_column": "outcome_date",
+      "dictionary_column": "outcome_date",
+      "match": "exact"
+    },
+    {
+      "table": "Linelist",
+      "data_column": "first_contact",
+      "dictionary_column": "first_contact",
+      "match": "exact"
+    },
+    {
+      "table": "Linelist",
+      "data_column": "last_contact",
+      "dictionary_column": "last_contact",
+      "match": "exact"
+    },
+    {
+      "table": "Contacts",
+      "data_column": "Case",
+      "dictionary_column": "Case",
+      "match": "exact"
+    },
+    {
+      "table": "Contacts",
+      "data_column": "Sub-county",
+      "dictionary_column": "Sub-county",
+      "match": "exact"
+    },
+    {
+      "table": "Contacts",
+      "data_column": "Contact",
+      "dictionary_column": "Contact",
+      "match": "exact"
+    },
+    {
+      "table": "Contacts",
+      "data_column": "Age (years)",
+      "dictionary_column": "Age (years)",
+      "match": "exact"
+    },
+    {
+      "table": "Contacts",
+      "data_column": "Sex",
+      "dictionary_column": "Sex",
+      "match": "exact"
+    },
+    {
+      "table": "Contacts",
+      "data_column": "first_contact",
+      "dictionary_column": "first_contact",
+      "match": "exact"
+    },
+    {
+      "table": "Contacts",
+      "data_column": "last_contact",
+      "dictionary_column": "last_contact",
+      "match": "exact"
+    },
+    {
+      "table": "Contacts",
+      "data_column": "Became case",
+      "dictionary_column": "Became case",
+      "match": "exact"
+    },
+    {
+      "table": "Contacts",
+      "data_column": "Status",
+      "dictionary_column": "Status",
+      "match": "exact"
+    },
+    {
+      "table": "Contacts",
+      "data_column": "Date traced",
+      "dictionary_column": "Date traced",
+      "match": "exact"
+    },
+    {
+      "table": "Serosurvey",
+      "data_column": "participant_id",
+      "dictionary_column": "participant_id",
+      "match": "exact"
+    },
+    {
+      "table": "Serosurvey",
+      "data_column": "contact_name",
+      "dictionary_column": "contact_name",
+      "match": "exact"
+    },
+    {
+      "table": "Serosurvey",
+      "data_column": "named_by",
+      "dictionary_column": "named_by",
+      "match": "exact"
+    },
+    {
+      "table": "Serosurvey",
+      "data_column": "Sub-county",
+      "dictionary_column": "sub_county",
+      "match": "near"
+    },
+    {
+      "table": "Serosurvey",
+      "data_column": "date_sampled",
+      "dictionary_column": "date_sampled",
+      "match": "exact"
+    },
+    {
+      "table": "Serosurvey",
+      "data_column": "age",
+      "dictionary_column": "age",
+      "match": "exact"
+    },
+    {
+      "table": "Serosurvey",
+      "data_column": "sex",
+      "dictionary_column": "sex",
+      "match": "exact"
+    },
+    {
+      "table": "Serosurvey",
+      "data_column": "result",
+      "dictionary_column": "result",
+      "match": "exact"
+    },
+    {
+      "table": "Alerts",
+      "data_column": "Date",
+      "dictionary_column": "Date",
+      "match": "exact"
+    },
+    {
+      "table": "Alerts",
+      "data_column": "Sub-county",
+      "dictionary_column": "Sub-county",
+      "match": "exact"
+    },
+    {
+      "table": "Alerts",
+      "data_column": "Alerts",
+      "dictionary_column": "Alerts",
+      "match": "exact"
+    },
+    {
+      "table": "Alerts",
+      "data_column": "Investigated",
+      "dictionary_column": "Investigated",
+      "match": "exact"
+    },
+    {
+      "table": "Alerts",
+      "data_column": "Validated",
+      "dictionary_column": "Validated",
+      "match": "exact"
+    },
+    {
+      "table": "Hospitals",
+      "data_column": "Hospital",
+      "dictionary_column": "Hospital",
+      "match": "exact"
+    },
+    {
+      "table": "Hospitals",
+      "data_column": "Sub-county",
+      "dictionary_column": "Sub-county",
+      "match": "exact"
+    },
+    {
+      "table": "Hospitals",
+      "data_column": "Type",
+      "dictionary_column": "Type",
+      "match": "exact"
+    },
+    {
+      "table": "Hospitals",
+      "data_column": "Beds",
+      "dictionary_column": "Beds",
+      "match": "exact"
+    },
+    {
+      "table": "Hospitals",
+      "data_column": "longitude",
+      "dictionary_column": "longitude",
+      "match": "exact"
+    },
+    {
+      "table": "Hospitals",
+      "data_column": "latitude",
+      "dictionary_column": "latitude",
+      "match": "exact"
+    },
+    {
+      "table": "Population",
+      "data_column": "sub_county",
+      "dictionary_column": "sub_county",
+      "match": "exact"
+    },
+    {
+      "table": "Population",
+      "data_column": "age_group",
+      "dictionary_column": "age_group",
+      "match": "exact"
+    },
+    {
+      "table": "Population",
+      "data_column": "population",
+      "dictionary_column": "population",
+      "match": "exact"
+    },
+    {
+      "table": "Mixing",
+      "data_column": "origin",
+      "dictionary_column": "origin",
+      "match": "exact"
+    },
+    {
+      "table": "Mixing",
+      "data_column": "destination",
+      "dictionary_column": "destination",
+      "match": "exact"
+    },
+    {
+      "table": "Mixing",
+      "data_column": "share_of_contacts",
+      "dictionary_column": "share_of_contacts",
+      "match": "exact"
+    }
+  ],
+  "reference_files": [
+    {
+      "path": "data-scenario-A/raw/areas.geojson",
+      "n_features": 5,
+      "crs": "urn:ogc:def:crs:OGC:1.3:CRS84",
+      "geometry_types": [
+        "MultiPolygon"
+      ],
+      "coordinates_out_of_range": 0,
+      "attributes": [
+        "sub_county",
+        "population",
+        "area_km2"
+      ],
+      "name_attribute": "sub_county",
+      "numeric_attributes": [
+        "population",
+        "area_km2"
+      ],
+      "place_columns": [
+        {
+          "table": "Linelist",
+          "column": "Sub-county",
+          "share_exact": 0.873,
+          "share_after_normalising": 0.968
+        },
+        {
+          "table": "Contacts",
+          "column": "Sub-county",
+          "share_exact": 1.0,
+          "share_after_normalising": 1.0
+        },
+        {
+          "table": "Serosurvey",
+          "column": "Sub-county",
+          "share_exact": 1.0,
+          "share_after_normalising": 1.0
+        },
+        {
+          "table": "Alerts",
+          "column": "Sub-county",
+          "share_exact": 1.0,
+          "share_after_normalising": 1.0
+        },
+        {
+          "table": "Hospitals",
+          "column": "Sub-county",
+          "share_exact": 1.0,
+          "share_after_normalising": 1.0
+        },
+        {
+          "table": "Population",
+          "column": "sub_county",
+          "share_exact": 1.0,
+          "share_after_normalising": 1.0
+        },
+        {
+          "table": "Mixing",
+          "column": "origin",
+          "share_exact": 1.0,
+          "share_after_normalising": 1.0
+        },
+        {
+          "table": "Mixing",
+          "column": "destination",
+          "share_exact": 1.0,
+          "share_after_normalising": 1.0
+        }
+      ]
+    }
+  ],
+  "personal_data_columns": [
+    {
+      "table": "Linelist",
+      "column": "Name",
+      "n_values": 1618,
+      "detected_by": [
+        "column name",
+        "dictionary",
+        "value shape"
+      ]
+    },
+    {
+      "table": "Contacts",
+      "column": "Case",
+      "n_values": 3561,
+      "detected_by": [
+        "dictionary"
+      ]
+    },
+    {
+      "table": "Contacts",
+      "column": "Contact",
+      "n_values": 3561,
+      "detected_by": [
+        "dictionary",
+        "value shape"
+      ]
+    },
+    {
+      "table": "Serosurvey",
+      "column": "contact_name",
+      "n_values": 600,
+      "detected_by": [
+        "column name",
+        "dictionary",
+        "value shape"
+      ]
+    },
+    {
+      "table": "Serosurvey",
+      "column": "named_by",
+      "n_values": 600,
+      "detected_by": [
+        "column name",
+        "dictionary",
+        "value shape"
+      ]
+    }
+  ],
+  "link_keys": [
+    {
+      "from": "Linelist.Name",
+      "to": "Contacts.Case",
+      "kind": "name",
+      "share_shared": 0.856
+    },
+    {
+      "from": "Linelist.Name",
+      "to": "Serosurvey.named_by",
+      "kind": "name",
+      "share_shared": 0.869
+    },
+    {
+      "from": "Contacts.Case",
+      "to": "Serosurvey.named_by",
+      "kind": "name",
+      "share_shared": 1.0
+    },
+    {
+      "from": "Contacts.Contact",
+      "to": "Serosurvey.contact_name",
+      "kind": "name",
+      "share_shared": 1.0
+    },
+    {
+      "from": "Contacts.Contact",
+      "to": "Serosurvey.named_by",
+      "kind": "name",
+      "share_shared": 0.531
+    }
+  ],
+  "security_checks": [
+    {
+      "check": "git ignores outputs/data-management/",
+      "result": "WARN",
+      "detail": "NOT ignored: files written there with personal data could be committed"
+    },
+    {
+      "check": "git ignores data-scenario-A/secure/",
+      "result": "OK",
+      "detail": "ignored"
+    },
+    {
+      "check": "cloud-synced folder",
+      "result": "OK",
+      "detail": "none"
+    },
+    {
+      "check": "input file permissions",
+      "result": "WARN",
+      "detail": "2 input files readable by every user on this machine"
+    },
+    {
+      "check": "secure folder permissions",
+      "result": "OK",
+      "detail": "checked"
+    },
+    {
+      "check": "input integrity (SHA-256 unchanged)",
+      "result": "OK",
+      "detail": "unchanged"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "WARN",
+      "file": "data-scenario-A/raw/outbreak_data_2027-01-09.xlsx",
+      "table": "Linelist",
+      "column": "Outcome ",
+      "message": "Column name has leading/trailing spaces: 'Outcome '"
+    },
+    {
+      "severity": "WARN",
+      "file": "data-scenario-A/raw/outbreak_data_2027-01-09.xlsx",
+      "table": "Serosurvey",
+      "column": "Sub-county",
+      "message": "Dictionary spells it 'sub_county'"
+    },
+    {
+      "severity": "WARN",
+      "file": null,
+      "table": null,
+      "column": null,
+      "message": "5 columns appear to hold personal data"
+    },
+    {
+      "severity": "WARN",
+      "file": null,
+      "table": null,
+      "column": null,
+      "message": "Security: git ignores outputs/data-management/: NOT ignored: files written there with personal data could be committed"
+    },
+    {
+      "severity": "WARN",
+      "file": null,
+      "table": null,
+      "column": null,
+      "message": "Security: input file permissions: 2 input files readable by every user on this machine"
+    }
+  ]
+}

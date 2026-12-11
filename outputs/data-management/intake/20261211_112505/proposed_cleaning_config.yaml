@@ -1,0 +1,78 @@
+# Proposed cleaning config — built by data-intake 20261211_112505
+# A proposal only: clean-linelist owns the confirmed config.
+confirmed_by_user: false
+run_config: outputs/data-management/intake/20261211_112505/run_config.yaml
+
+modules:
+  schema: # column names, category vocabularies, units, types
+    run: true
+    issues: [I007, I008, I009, I010, I012, I013, I014, I016, I031, I032, I033]
+    notes: >
+      Rename 'Outcome ' (trailing space) and align Serosurvey 'Sub-county' to
+      the dictionary's 'sub_county' naming. Standardise vocabularies:
+      Sex -> {male, female} ('Man', 'Woman', 'M ', 'f.' etc. mapped);
+      Classification -> {confirmed, suspected, not_a_case} with
+      'negative'/'discarded' mapped to not_a_case per the briefing
+      (positive test = confirmed, negative = not a case, untested = suspected);
+      Outcome -> {died, recovered} with 'death'/'Deceased' -> died and
+      'Discharged'/'alive'/'recov' -> recovered. Strip units from
+      Age (years) ('16 yrs', '24 ans', '30y' -> numeric years).
+  places: # names vs boundary GeoJSON
+    run: true
+    issues: [I017, I018, I048]
+    notes: >
+      Map case-insensitive/whitespace variants and the two transpositions
+      'Sutre' -> Surte and 'Setleli' -> Selteli against areas.geojson
+      (Surte, Lova, Tesasa, Bartebar, Selteli). No coordinates in the data;
+      nothing else to validate.
+  dates: # format repair, year typos, impossible dates
+    run: true
+    issues: [I020, I021, I022, I024, I026, I028, I035, I037, I039]
+    notes: >
+      Parse the 5 mixed formats with DAY-FIRST for ambiguous a/b/yyyy and
+      a-b-yyyy forms (profiling proves day-first from unambiguous rows).
+      Repair proven year typos (onset in Nov/Dec 2025 before the outbreak
+      start 2026-07-06, or in late 2027 after the extract date 2027-01-09,
+      where month/day match the cluster) and flag unprovable ones.
+      Flag (never silently drop) any date after extract date 2027-01-09
+      and any onset before 2026-06-20 (first known onset 2026-07-06,
+      small lead allowed); enforce ordering onset <= notification <= test
+      / admission <= outcome as flags.
+  duplicates: # identifier repair, exact duplicate removal, near-duplicate names
+    run: true
+    issues: [I001, I002, I003, I004, I005, I040, I041, I045, I046, I047]
+    notes: >
+      Normalise Case ID formats (strip '.0' decimal endings, whitespace,
+      'ID-' prefixes, leading zeros) to one canonical form, then: remove the
+      38 rows identical in every column; review the 62 rows identical except
+      Case ID (likely re-entries) and the 25 repeated IDs; mint tagged IDs
+      for the 214 blank identifiers. Cross-table name-link mismatches
+      (Contacts.Case / Serosurvey.named_by vs Linelist.Name) are
+      FLAG-ONLY: record match rates; no fuzzy rewriting of personal names.
+  missingness: # copy-only filling from agreeing rows; document the rest
+    run: true
+    issues: [I006, I011, I015, I019, I023, I025, I027, I029, I030, I034, I036, I038, I042, I043, I044]
+    notes: >
+      Copy-only filling where duplicate/near-duplicate rows agree; everything
+      else documented, never imputed. Expected missingness: admission_date/
+      Hospital (65%/61%) - non-hospitalised cases; outcome_date/Outcome
+      (23%/22%) - outcomes pending at extract; Contacts.Date traced (52%) -
+      tracing only began 2026-12-02; Linelist first/last_contact (83%) -
+      exposure known for a minority. Unexpected: Age 11%, Sex 10%,
+      onset_date 10%, Date notified 9%, date_test 7% (document only).
+      Contacts.Status 'unknown' (442) is treated as a real category, not a
+      missing token.
+
+anonymise_data: # for anonymise-data, not clean-linelist
+  issues: []
+  columns:
+    - Linelist.Name
+    - Contacts.Case
+    - Contacts.Contact
+    - Serosurvey.contact_name
+    - Serosurvey.named_by
+  notes: >
+    Direct identifiers (fictional names treated as real personal data).
+    Pseudonymise preserving the Linelist<->Contacts<->Serosurvey links;
+    key goes to data-scenario-A/secure/ (git-ignored). Quasi-identifiers
+    for generalisation: Age (years), Sex, Sub-county.

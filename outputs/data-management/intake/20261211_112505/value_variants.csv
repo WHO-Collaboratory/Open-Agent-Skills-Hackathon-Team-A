@@ -1,0 +1,61 @@
+table,column,group,value,count,suggested_standard
+Linelist,Classification,not a case,'Not a case',907,Not a case
+Linelist,Classification,not a case,'not a case',14,Not a case
+Linelist,Classification,not a case,'NOT A CASE',12,Not a case
+Linelist,Classification,not a case,'Not case',11,Not a case
+Linelist,Classification,confirmed case,'Confirmed case',674,Confirmed case
+Linelist,Classification,confirmed case,'CONFIRMED',11,Confirmed case
+Linelist,Classification,confirmed case,'conf',9,Confirmed case
+Linelist,Classification,confirmed case,'Conf.',6,Confirmed case
+Linelist,Classification,confirmed case,'confirmed ',4,Confirmed case
+Linelist,Classification,confirmed case,'lab confirmed',2,Confirmed case
+Linelist,Classification,suspected case,'Suspected case',127,Suspected case
+Linelist,Classification,suspected case,'SUSPECTED',4,Suspected case
+Linelist,Classification,suspected case,'Suspect',1,Suspected case
+Linelist,Classification,suspected case,'suspect',1,Suspected case
+Linelist,Classification,(unmatched),'discarded',10,
+Linelist,Classification,(unmatched),'negative',8,
+Linelist,Sex,m,'m',210,m
+Linelist,Sex,m,'Male',200,m
+Linelist,Sex,m,'male',194,m
+Linelist,Sex,m,'M',187,m
+Linelist,Sex,m,'Man',6,m
+Linelist,Sex,m,'M ',4,m
+Linelist,Sex,m,'Masculin',2,m
+Linelist,Sex,m,'male ',2,m
+Linelist,Sex,m,'m.',2,m
+Linelist,Sex,m,'MALE',2,m
+Linelist,Sex,female,'Female',206,Female
+Linelist,Sex,female,'female',201,Female
+Linelist,Sex,female,'F',197,Female
+Linelist,Sex,female,'f',186,Female
+Linelist,Sex,female,'F ',6,Female
+Linelist,Sex,female,'f.',5,Female
+Linelist,Sex,female,'Feminin',4,Female
+Linelist,Sex,female,'FEMALE',3,Female
+Linelist,Sex,female,'female ',3,Female
+Linelist,Sex,(unmatched),'Woman',3,
+Linelist,Sub-county,surte,'Surte',395,Surte
+Linelist,Sub-county,surte,'Sutre',49,Surte
+Linelist,Sub-county,surte,'SURTE',45,Surte
+Linelist,Sub-county,surte,'surte',39,Surte
+Linelist,Sub-county,surte,'Surte ',33,Surte
+Linelist,Sub-county,selteli,'Selteli',142,Selteli
+Linelist,Sub-county,selteli,'SELTELI',19,Selteli
+Linelist,Sub-county,selteli,'Selteli ',18,Selteli
+Linelist,Sub-county,selteli,'selteli',16,Selteli
+Linelist,Sub-county,selteli,'Setleli',9,Selteli
+Linelist,Outcome ,recovered,'recovered',867,recovered
+Linelist,Outcome ,recovered,'recovered ',11,recovered
+Linelist,Outcome ,recovered,'RECOVERED',9,recovered
+Linelist,Outcome ,recovered,'recov',6,recovered
+Linelist,Outcome ,died,'died',457,died
+Linelist,Outcome ,died,'died ',6,died
+Linelist,Outcome ,died,'DIED',4,died
+Linelist,Outcome ,(unmatched),'Discharged',13,
+Linelist,Outcome ,(unmatched),'alive',7,
+Linelist,Outcome ,(unmatched),'discharged',6,
+Linelist,Outcome ,(unmatched),'death',6,
+Linelist,Outcome ,(unmatched),'Deceased',5,
+Linelist,Outcome ,(unmatched),'dead',3,
+Linelist,Outcome ,(unmatched),'Dead',3,

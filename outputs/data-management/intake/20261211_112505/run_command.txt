@@ -1,0 +1,2 @@
+python .agents/skills/data-intake/scripts/validate_inputs.py data-scenario-A/raw/outbreak_data_2027-01-09.xlsx data-scenario-A/raw/areas.geojson --extract-date 2027-01-09 --out-root outputs/data-management/intake
+python .agents/skills/data-intake/scripts/profile_data.py --intake-dir outputs/data-management/intake/20261211_112505
