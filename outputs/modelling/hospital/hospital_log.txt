@@ -1,0 +1,62 @@
+Read 52559 rows from data-scenario-B/processed/outbreak_data_2026-04-29_clean_anon.xlsx [linelist]
+
+WARNING: 99 repeated ids remain after de-duplication (records differ in other fields). Check with data management.
+
+classification codes mapped using config:
+classification  confirmed  non_case  suspected
+classification                                
+Confirmed case       8790         0          0
+Not a case              0     41814          0
+Suspected case          0         0       1955
+
+outcome codes mapped using config:
+outcome    <blank>  death  pending  recovered
+outcome                                      
+<blank>      11127      0        0          0
+alive            0      0      183          0
+died             0    168        0          0
+recovered        0      0        0      41081
+
+WARNING: 1 records with admission before onset; these delays are excluded from delay fits.
+
+WARNING: 4 records with outcome_date before onset; these delays are excluded from delay fits.
+
+Missing onset: 2811 of 52559
+
+Missing report: 2989 of 52559
+
+Missing test: 1955 of 52559
+
+Missing admission: 50466 of 52559
+
+Missing outcome_date: 11101 of 52559
+
+CHECK: 2419 records have an outcome date but no outcome. They are treated as pending; they may be unrecorded deaths or recoveries. Report this and run the sensitivity analysis.
+
+CHECK: 2210 records have an outcome but no outcome date (excluded from delay fits).
+
+CHECK: 129 records name a hospital but have no admission date.
+
+Reference (data-complete-to) date from config: 2026-04-28
+
+Classes for severity ratios: ['confirmed']; 8790 cases, 1344 admitted
+
+Onset->admission (gamma, truncation-adjusted, n=1199): mean 2.2, median 2.0, p95 4.2 days
+
+Admitted without an admission date: 129; 128 imputed as onset + 2 days (or report date); 1 have no date at all and are left out of occupancy.
+
+No discharge date mapped: length of stay uses the outcome date (assumes discharge on recovery and death in hospital).
+
+Admission->death (gamma, truncation-adjusted, n=84): mean 12.5, p95 27.1 days
+
+HEADLINE HFR: report as a range across methods, 17.0% (Aalen-Johansen) to 17.1% (Nishiura); widest 95% CI 13.2%-20.6%. Nishiura counts every patient without a recorded death as a survivor; AJ keeps long-pending patients at risk. Which is closer depends on whether blank/pending outcomes are unrecorded deaths or unrecorded discharges: a person must check with the hospitals.
+
+Admissions per 100,000 residents (all areas): 157
+
+Admission -> line-list report: median 2 days, 90th percentile 8 days. Admissions in the last 8 days before 2026-04-28 are incomplete: recent occupancy and admission counts are underestimates.
+
+Occupancy: 71 known outcomes without a date given the median stay; 1 pending patients admitted more than 27 days ago (p95 stay) given the median stay (probably missing follow-up); 790 pending patients counted as still in hospital.
+
+DIRECTION OF OCCUPANCY ERROR IS UNCERTAIN. Pushing it up: admissions in the incomplete reporting period are missing. Pushing it down: the 790 pending patients counted as still in hospital may include unrecorded discharges or deaths. Say 'current occupancy is uncertain in both directions'; do not say it is probably higher or lower unless a hospital census confirms it.
+
+Occupancy scenarios: lower = confirmed only; main = confirmed+suspected; ruled-out patients until their negative test; upper = all admitted alerts, whole stay
