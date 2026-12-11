@@ -3,7 +3,9 @@ name: nowcast-cases
 description: Adjust recent right-truncated outbreak case counts for reporting or
   confirmation delays (nowcasting) from a cleaned line list or historical snapshots
   using EpiNow2::estimate_truncation() or baselinenowcast. Produces nowcasted counts
-  for descriptive epidemiology and visualisation. Not needed for Rt estimation:
+  for descriptive epidemiology and visualisation. Use when asked to nowcast, to
+  correct recent counts for reporting delay, or to show how many recent cases
+  are still to be reported. Not needed for Rt estimation, because
   calibrate-epinow2 handles truncation itself.
 ---
 
